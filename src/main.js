@@ -1,0 +1,50 @@
+
+
+import './assets/plugins/fontawesome-free/css/all.min.css'
+import './assets/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css'
+import './assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css'
+import './assets/plugins/jqvmap/jqvmap.min.css'
+import './assets/dist/css/adminlte.min.css'
+import './assets/plugins/overlayScrollbars/css/OverlayScrollbars.min.css'
+import './assets/plugins/daterangepicker/daterangepicker.css'
+import './assets/plugins/summernote/summernote-bs4.min.css'
+
+
+
+
+import { createApp } from 'vue'
+import App from './App.vue'
+import router from './router';
+import store from './store';
+
+
+// import OverdueNotification from './components/OverdueNotification.vue';
+
+// const app = createApp({});
+
+// app.component('overdue-notification', OverdueNotification);
+
+
+// import Echo from 'laravel-echo';
+// import Pusher from 'pusher-js';
+
+// window.Pusher = Pusher;
+
+// window.Echo = new Echo({
+//     broadcaster: 'pusher',
+//     key: process.env.MIX_PUSHER_APP_KEY,
+//     cluster: process.env.MIX_PUSHER_APP_CLUSTER,
+//     forceTLS: true
+// });
+
+// import * as bootstrap from 'bootstrap';
+// window.bootstrap = bootstrap;
+
+
+
+
+
+createApp(App)
+.use(router)
+.use(store)
+.mount('#app')
