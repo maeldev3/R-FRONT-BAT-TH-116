@@ -1,3 +1,4 @@
+
 <template>
   <div class="container">
     <div class="row mb-4">
@@ -11,7 +12,7 @@
 
     <div v-if="isLoading">
       <div class="d-flex justify-content-center mt-5">
-        <div class="spinner-border" role="status" aria-hidden="true"></div>
+        <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
       </div>
     </div>
 
@@ -24,14 +25,22 @@
             </div>
             <div class="card-body">
               <p class="card-text">
-                <strong>Date d'engagement:</strong> {{ operation.date_engagement }}<br />
-                <strong>Date de preuve:</strong> {{ operation.date_preuve }}<br />
-                <strong>Type de logement:</strong> {{ operation.type_logement }}<br />
-                <strong>Taille du chauffe-eau:</strong> {{ operation.taille_chauffe_eau }}<br />
-                <strong>Zone climatique:</strong> {{ operation.zone_climatique }}<br />
-                <strong>Certificats kWh Cumac:</strong> {{ operation.certificats_kwh_cumac }}
+                <span class="label-text">Date d'engagement:</span> <span class="value-text">{{ operation.date_engagement }}</span><br />
+                <span class="label-text">Date de preuve:</span> <span class="value-text">{{ operation.date_preuve }}</span><br />
+                <span class="label-text">Type de logement:</span> <span class="value-text">{{ operation.type_logement }}</span><br />
+                <span class="label-text">Taille du chauffe-eau:</span> <span class="value-text">{{ operation.taille_chauffe_eau }}</span><br />
+                <span class="label-text">Zone climatique:</span> <span class="value-text">{{ operation.zone_climatique }}</span><br />
+                <span class="label-text">Certificats kWh Cumac:</span> <span class="value-text">{{ operation.certificats_kwh_cumac }}</span><br />
+                <span class="text-warning">Assigned User:</span> <span class="value-text">{{ getAssignedUserName(operation.user_id) }}</span>
               </p>
-              <button class="btn btn-info btn-sm" @click="handleViewOperation(operation.id)">Voir détails</button>
+              <div class="form-group">
+                <label for="userSelect">Assign User:</label>
+                <select v-model="selectedUser[operation.id]" @change="assignUser(operation.id)" class="form-control" id="userSelect">
+                  <option disabled value="">Select User</option>
+                  <option v-for="user in users" :value="user.id" :key="user.id">{{ user.name }}</option>
+                </select>
+              </div>
+              <button class="btn btn-info btn-sm mt-2" @click="handleViewOperation(operation.id)">Voir détails</button>
             </div>
           </div>
         </div>
@@ -44,23 +53,40 @@
   </div>
 </template>
 
+
+
 <script setup>
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
+import { showMessage } from "@/services/swal";
 
 const router = useRouter();
 const operations = ref([]);
 const isLoading = ref(false);
+const selectedUser = ref({});
+const users = ref([]);
 
 onMounted(async () => {
   isLoading.value = true;
   try {
     const response = await apiClient.get('/operations');
-    console.log('response',response.data);
     operations.value = response.data;
+    // Initialize selectedUser with current assigned user
+    operations.value.forEach(operation => {
+      selectedUser.value[operation.id] = operation.user_id || '';
+    });
   } catch (error) {
     console.error('Erreur lors de la récupération des opérations:', error);
+  } finally {
+    isLoading.value = false;
+  }
+
+  try {
+    const userData = await apiClient.get('/filterUser');
+    users.value = userData.data;
+  } catch (error) {
+    console.error('Erreur lors de la récupération des utilisateurs:', error);
   } finally {
     isLoading.value = false;
   }
@@ -68,6 +94,28 @@ onMounted(async () => {
 
 const handleViewOperation = (id) => {
   router.push(`/attestation/detail/${id}`);
+};
+
+const assignUser = async (operationId) => {
+  try {
+    const response = await apiClient.post(`/operations/${operationId}/assign-user`, {
+      user_id: selectedUser.value[operationId]
+    });
+    showMessage(response.data.message)
+    // Update the operation's assigned user
+    const operation = operations.value.find(op => op.id === operationId);
+    if (operation) {
+      operation.user_id = selectedUser.value[operationId];
+    }
+  } catch (error) {
+    console.error('Erreur lors de l\'assignation de l\'utilisateur:', error);
+  }
+};
+
+// Helper function to get the assigned user's name
+const getAssignedUserName = (userId) => {
+  const user = users.value.find(user => user.id === userId);
+  return user ? user.name : 'No user assigned';
 };
 </script>
 
@@ -77,11 +125,11 @@ const handleViewOperation = (id) => {
   height: 3rem;
 }
 .card-header {
-  background-color: #007bff; /* Couleur principale pour l'en-tête */
+  background-color: #007bff;
   color: white;
 }
 .card {
-  border-radius: 0.75rem; /* Arrondir les coins des cartes */
+  border-radius: 0.75rem;
   overflow: hidden;
 }
 .card-body {
@@ -93,20 +141,8 @@ const handleViewOperation = (id) => {
 .card-text {
   line-height: 1.5;
 }
-.btn-info {
-  background-color: #17a2b8; /* Couleur d'information pour le bouton */
-  border: none;
-}
-.btn-info:hover {
-  background-color: #138496; /* Teinte plus foncée pour le survol */
-}
-.card {
-  margin-bottom: 1.5rem;
-}
-.shadow-sm {
-  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-}
-.border-0 {
-  border: none;
+.label-text {
+  font-weight: bold;
+  color: #007bff;
 }
 </style>

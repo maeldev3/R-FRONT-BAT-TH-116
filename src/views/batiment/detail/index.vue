@@ -1,0 +1,130 @@
+<template>
+  <div class="container mt-5 mb-5">
+    <h2><i class="bi bi-building"></i> Détails du Bâtiment</h2>
+
+
+    <div v-if="isLoading">
+      <div class="d-flex justify-content-center mt-5">
+        <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div v-else class="d-flex justify-content-center">
+      <div class="col-md-10">
+        <div class="card mt-4 shadow-sm bg-light text-dark mb-4">
+          <div class="card-body">
+            <h5 class="card-title">{{ building.nom_site }}</h5>
+            <p class="card-text">
+              <strong>Date d'engagement:</strong> {{ building.date_engagement }}<br>
+              <strong>Date Preuve:</strong> {{ building.date_preuve }}<br>
+              <strong>Reference Facture:</strong> {{ building.reference_facture }}<br>
+              <strong>Complement address:</strong> {{ building.complement_adresse }}<br>
+
+
+              <strong>Adresse:</strong> {{ building.adresse_travaux }}<br>
+              <strong>Code postal:</strong> {{ building.code_postal }}<br>
+              <strong>Ville:</strong> {{ building.ville }}<br>
+              <strong>Bâtiment tertiaire:</strong> <span class="badge bg-primary">{{ building.batiment_tertiaire ? 'Oui' : 'Non' }}</span><br>
+
+              <strong>Opération:</strong> {{ building.operation_concernant }}<br>
+              <strong>Classe C:</strong> <span class="badge bg-success">{{ building.classe_c ? 'Oui' : 'Non' }}</span><br>
+              <strong>Secteur d'activité:</strong> {{ building.secteur_activite }}<br>
+            </p>
+
+            <h6 class="mt-4">Détails Techniques</h6>
+            <div class="row">
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Surface chauffage:</span> {{ building.surface_chauffage }} m²
+              </div>
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Surface eau chaude sanitaire:</span> {{ building.surface_eau_chaude_sanitaire }} m²
+              </div>
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Surface refroidissement climatisation:</span> {{ building.surface_refroidissement_climatisation }} m²
+              </div>
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Surface éclairage:</span> {{ building.surface_eclairage }} m²
+              </div>
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Surface auxiliaires:</span> {{ building.surface_auxiliaires }} m²
+              </div>
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Classe norme:</span> {{ building.classe_norme }}
+              </div>
+            </div>
+
+            <h6 class="mt-4">Information complémentaire</h6>
+            <div class="row">
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Zone climatique:</span> {{ building.zone_climatique }}
+              </div>
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Marque système:</span> {{ building.marque_systeme }}
+              </div>
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Référence système:</span> {{ building.reference_systeme }}
+              </div>
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Certificat chauffage:</span> {{ building.certificat_chauffage }}
+              </div>
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Certificat eau chaude sanitaire:</span> <span class="badge bg-warning">  {{ building.certificat_eau_chaude_sanitaire }}</span>
+              </div>
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Certificat refroidissement climatisation:</span> {{ building.certificat_refroidissement_climatisation }}
+              </div>
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Certificat éclairage:</span> {{ building.certificat_eclairage }}
+              </div>
+
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Certificat auxiliaire</span> {{ building.certificat_auxiliaire }}
+              </div>
+              <div class="col-md-6 mb-2">
+                <span class="fw-bold">Total certificats:</span> <span class="badge bg-danger"> {{ building.total_certificats }} </span>
+              </div>
+
+
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        </div>
+        
+     </template>   
+
+
+  
+<script setup>
+import { ref, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
+import { apiClient } from '@/config/api.config';
+
+const route = useRoute();
+const building = ref({});
+const isLoading = ref(true);
+
+onMounted(async () => {
+  const id = route.params.id;
+  console.log('id',id);
+
+  try {
+    const response = await apiClient.get(`/building/${id}`);
+    console.log('response.data',response.data);
+    building.value = response.data;
+  } catch (error) {
+    console.error('Erreur lors de la récupération de building:', error);
+  } finally {
+    isLoading.value = false;
+  }
+});
+</script>
+
+<style scoped>
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+</style>

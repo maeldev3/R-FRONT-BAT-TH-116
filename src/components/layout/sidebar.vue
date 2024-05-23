@@ -129,12 +129,22 @@
               </p>
             </router-link>
             <ul class="nav nav-treeview">
+              
+              <li class="nav-item">
+                <router-link to="/building" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>En general</p>
+                </router-link>
+              </li>
+
               <li class="nav-item">
                 <router-link to="/attestation" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Attestation</p>
                 </router-link>
               </li>
+
+              
 
               <!-- <li class="nav-item">
                 <router-link to="/" class="nav-link">

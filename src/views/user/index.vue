@@ -1,5 +1,13 @@
 <template>
-  <div>
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <h2>Liste des clients</h2>
+      </div>
+      <div class="col-md-6 text-right">
+        <router-link to="/user/form/add" class="btn btn-primary" type="button">Ajouter</router-link>
+      </div>
+    </div>
     <div class="card-body">
       <div id="example2_wrapper" class="dataTables_wrapper dt-bootstrap4">
         <div class="row">
@@ -12,58 +20,96 @@
               aria-describedby="example2_info">
               <thead>
                 <tr>
-                  <th class="sorting" tabindex="0" aria-controls="example2" rowspan="1" colspan="1"
-                    aria-label="Rendering engine: activate to sort column ascending">Name</th>
-                  <th class="sorting" tabindex="0" aria-controls="example2" rowspan="1" colspan="1"
-                    aria-label="Browser: activate to sort column ascending">firstname</th>
-                  <th class="sorting" tabindex="0" aria-controls="example2" rowspan="1" colspan="1"
-                    aria-label="Platform(s): activate to sort column ascending">Email</th>
-                  <th class="sorting sorting_desc" tabindex="0" aria-controls="example2" rowspan="1" colspan="1"
-                    aria-label="Engine version: activate to sort column ascending" aria-sort="descending">City
-                  </th>
-                  <th class="sorting" tabindex="0" aria-controls="example2" rowspan="1" colspan="1"
-                    aria-label="CSS grade: activate to sort column ascending">Address</th>
+                  <th>Name</th>
+                  <th>Firstname</th>
+                  <th>Profession</th>
+                  <th>Address</th>
+                  <th>Phone</th>
+                  <th>Type Logement</th>
+                  <th>Phonenumber</th>
+                  <th>Lieu Habilitations</th>
+                  <th>Nature Travaux</th>
+                  <th>Superficie</th>
+                  <th>Code Agent</th>
+                  <th>Date Heure Intervation</th>
+                  <th>Type Agent</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Created At</th>
                 </tr>
               </thead>
               <tbody>
-
-                <tr class="odd">
-                  <td class="dtr-control" tabindex="0">Webkit</td>
-                  <td>Safari 3.0</td>
-                  <td>OSX.4+</td>
-                  <td class="sorting_1">522.1</td>
-                  <td>A</td>
-                </tr>
-                <tr class="even">
-                  <td class="dtr-control" tabindex="0">Webkit</td>
-                  <td>iPod Touch / iPhone</td>
-                  <td>iPod</td>
-                  <td class="sorting_1">420.1</td>
-                  <td>A</td>
+                <tr v-for="user in users" :key="user.id">
+                  <td>{{ user.name }}</td>
+                  <td>{{ user.firstname }}</td>
+                  <td>{{ user.profession }}</td>
+                  <td>{{ user.address }}</td>
+                  <td>{{ user.phone }}</td>
+                  <td>{{ user.type_logement }}</td>
+                  <td>{{ user.phonenumber }}</td>
+                  <td>{{ user.lieu_habilitations }}</td>
+                  <td>{{ user.nature_travaux }}</td>
+                  <td>{{ user.superficie }}</td>
+                  <td>{{ user.code_agent }}</td>
+                  <td>{{ user.date_heure_intervation }}</td>
+                  <td>{{ user.type_agent }}</td>
+                  <td>{{ user.email }}</td>
+                  <td>{{ user.role }}</td>
+                  <td>{{ user.created_at }}</td>
                 </tr>
               </tbody>
               <tfoot>
                 <tr>
-                  <th rowspan="1" colspan="1">Name</th>
-                  <th rowspan="1" colspan="1">Firstname</th>
-                  <th rowspan="1" colspan="1">Email</th>
-                  <th rowspan="1" colspan="1">City</th>
-                  <th rowspan="1" colspan="1">Address</th>
+                  <th>Name</th>
+                  <th>Firstname</th>
+                  <th>Profession</th>
+                  <th>Address</th>
+                  <th>Phone</th>
+                  <th>Type Logement</th>
+                  <th>Phonenumber</th>
+                  <th>Lieu Habilitations</th>
+                  <th>Nature Travaux</th>
+                  <th>Superficie</th>
+                  <th>Code Agent</th>
+                  <th>Date Heure Intervation</th>
+                  <th>Type Agent</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Created At</th>
                 </tr>
               </tfoot>
             </table>
           </div>
         </div>
-       
       </div>
     </div>
   </div>
 </template>
 
-<script>
-export default {
 
-}
+<script setup>
+import { ref, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
+import { apiClient } from "@/config/api.config";
+
+const router = useRouter();
+const users = ref([]);
+const isLoading = ref(false);
+
+onMounted(async () => {
+  isLoading.value = true;
+  try {
+    const response = await apiClient.get('/users');
+    console.log('user', response.data);
+    users.value = response.data;
+  } catch (error) {
+    console.error('Erreur lors de la récupération des opérations:', error);
+  } finally {
+    isLoading.value = false;
+  }
+});
+
+const handleViewOperation = (id) => {
+  router.push(`/attestation/detail/${id}`);
+};
 </script>
-
-<style></style>

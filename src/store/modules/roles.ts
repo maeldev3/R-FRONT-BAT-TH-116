@@ -30,7 +30,7 @@ const mutations = {
 
 const getters= {
     allRoles: (state) => state.roles,
-    isLoading: (state) => state.loading,
+    // isLoading: (state) => state.loading,
 };
 
 export default {

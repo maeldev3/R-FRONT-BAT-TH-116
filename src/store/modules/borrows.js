@@ -10,7 +10,7 @@ const state = {
 const getters = {
   allBorrows: (state) => state.borrows,
   singleBorrow: (state) => state.borrow,
-  isLoading: (state) => state.loading,
+  // isLoading: (state) => state.loading,
   hasError: (state) => state.error,
 };
 

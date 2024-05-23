@@ -135,10 +135,42 @@ const routes = [
   },
 
   {
-    path: "/attestation/detail/id",
+    path: "/attestation/detail/:id",
     name: "attestation_detail",
     component: () =>
       import(/* webpackChunkName: "index2" */ "../views/attestation/detail/index.vue"),
+  },
+
+  
+  {
+    path: "/user/form/add",
+    name: "add_user",
+    component: () =>
+      import(/* webpackChunkName: "index2" */ "../views/user/form/add.vue"),
+  },
+
+  
+  {
+    path: "/building",
+    name: "building",
+    component: () =>
+      import("../views/batiment/batiment.vue"),
+  },
+
+  
+  {
+    path: "/building/add",
+    name: "add_building",
+    component: () =>
+      import( "../views/batiment/form/add.vue"),
+  },
+
+  
+  {
+    path: "/building/:id",
+    name: "detail_building",
+    component: () =>
+      import("../views/batiment/detail/index.vue"),
   },
 
 ];
@@ -154,15 +186,7 @@ router.beforeEach(async (to, from, next) => {
 
   const token = localStorage.getItem('auth_token');
 
-  // Check if the route is public
   const isPublicRoute = to.matched.some(record => record.meta.public);
-
-  // If the user has a token, fetch user information if not already fetched
-  // if (token) {
-  //   if (!store.state.user) {
-  //     await store.dispatch('fetchUser');
-  //   }
-  // }
 
   // Handle protected routes
   if (to.meta.requiresPermission) {
