@@ -1,8 +1,9 @@
 <template>
     <div>
     <footer class="main-footer">
-    <strong>Projet Bibliothèque 
-      <a href="https://sitevoyagermaelrbm.netlify.app/reservation/add">Rabemiafara Andrianiraisaina ismael</a>.</strong>
+    <strong>BAR-TH-176,
+définissant le contenu de la partie A de l’attestation sur l’honneur 
+      <a href=""></a>.</strong>
     <div class="float-right d-none d-sm-inline-block">
       
     </div>

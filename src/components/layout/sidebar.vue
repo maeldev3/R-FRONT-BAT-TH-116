@@ -66,11 +66,11 @@
             </router-link>
           </li>
 
-          <li class="nav-item">
+          <!-- <li class="nav-item">
             <router-link to="#"  class="nav-link">
               <i class="nav-icon fas fa-copy"></i>
               <p>
-                Permission
+                Role
                 <i class="fas fa-angle-left right"></i>
                 
               </p>
@@ -91,9 +91,9 @@
               </li>
            
             </ul>
-          </li>
+          </li> -->
 
-          <li class="nav-item">
+          <!-- <li class="nav-item">
             <router-link to="#" class="nav-link">
               <i class="nav-icon fas fa-copy"></i>
               <p>
@@ -116,14 +116,32 @@
                   <p>Emprunter</p>
                 </router-link>
               </li>
+            </ul>
+          </li> -->
 
+          <li class="nav-item">
+            <router-link to="#" class="nav-link">
+              <i class="nav-icon fas fa-copy"></i>
+              <p>
+                Batiment
+                <i class="fas fa-angle-left right"></i>
+                <span class="badge badge-info right">6</span>
+              </p>
+            </router-link>
+            <ul class="nav nav-treeview">
               <li class="nav-item">
-                <router-link to="/overdue" class="nav-link">
+                <router-link to="/attestation" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
-                  <p>En retard</p>
+                  <p>Attestation</p>
                 </router-link>
               </li>
 
+              <!-- <li class="nav-item">
+                <router-link to="/" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>En general</p>
+                </router-link>
+              </li> -->
             </ul>
           </li>
         </ul>

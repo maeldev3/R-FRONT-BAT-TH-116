@@ -1,55 +1,54 @@
 <template>
   <div class="card-body">
-    <div id="example2_wrapper" class="dataTables_wrapper dt-bootstrap4">
-      <div class="row">
-        <div class="col-sm-12 col-md-6"></div>
-        <div class="col-sm-12 col-md-6"></div>
+    <div v-for="role in roles" :key="role.id">
+    <div class="role-information">
+      <div class="role-name">
+        <h2>{{ role.name }}</h2>
       </div>
-      <div class="row">
-        <div class="col-sm-12">
-          <table id="example2" class="table table-bordered table-hover dataTable dtr-inline"
-            aria-describedby="example2_info">
-            <thead>
-              <tr>
-                <th class="sorting" tabindex="0" aria-controls="example2" rowspan="1" colspan="1"
-                  aria-label="Rendering engine: activate to sort column ascending">Name</th>
-                <th class="sorting" tabindex="0" aria-controls="example2" rowspan="1" colspan="1"
-                  aria-label="Browser: activate to sort column ascending">Description</th>
-
-              </tr>
-            </thead>
-            <tbody>
-
-              <tr class="odd">
-                <td class="dtr-control" tabindex="0">Webkit</td>
-                <td>Safari 3.0</td>
-
-              </tr>
-              <tr class="even">
-                <td class="dtr-control" tabindex="0">Webkit</td>
-                <td>iPod Touch / iPhone</td>
-
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <th rowspan="1" colspan="1">Name</th>
-                <th rowspan="1" colspan="1">Description</th>
-
-              </tr>
-            </tfoot>
-          </table>
-        </div>
+      <div class="role-description">
+        <p>{{ role.guard_name }}</p>
       </div>
-
     </div>
+  </div>
   </div>
 </template>
 
-<script>
-export default {
-
+<style scoped>
+/* Style the role information container */
+.role-information {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
 }
+
+/* Style the role name */
+.role-name {
+  margin-bottom: 10px;
+}
+
+/* Style the role description (only displayed if available) */
+.role-description {
+  font-style: italic;
+  color: #888;
+}
+</style>
+<script setup>
+import { computed, onMounted } from 'vue';
+import { useStore } from 'vuex';
+
+const store = useStore();
+
+const roles = computed(() => store.getters.allRoles);
+
+const isLoading = computed(() => store.getters.isLoading);
+
+onMounted(() => {
+  store.dispatch('fetchRoles');
+});
 </script>
+
 
 <style></style>

@@ -7,10 +7,10 @@
         <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
       </li>
       <li class="nav-item d-none d-sm-inline-block">
-        <router-link to="/user" class="nav-link">Utilisateur</router-link>
+        <router-link to="/attestation" class="nav-link">Attestation sur l'honneur</router-link>
       </li>
       <li class="nav-item d-none d-sm-inline-block">
-        <router-link to="/permission" class="nav-link">Permission</router-link>
+        <router-link to="/user" class="nav-link">Client</router-link>
       </li>
     </ul>
 

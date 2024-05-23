@@ -18,6 +18,9 @@ import router from './router';
 import store from './store';
 
 
+import Swal from 'sweetalert2';
+window.Swal = Swal;
+
 // import OverdueNotification from './components/OverdueNotification.vue';
 
 // const app = createApp({});

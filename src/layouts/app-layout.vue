@@ -28,6 +28,6 @@ import Footer from '@/components/layout/footer.vue';
 const router = useRouter();
 const shouldShowLayout = computed(() => {
     const currentRoute = router.currentRoute.value;
-    return !['/login', '/register'].includes(currentRoute.path);
+    return !['/login', '/register','/forgot-password','/reset-password/token'].includes(currentRoute.path);
 });
 </script>

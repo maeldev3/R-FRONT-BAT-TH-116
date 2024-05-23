@@ -24,6 +24,19 @@ const routes = [
       import(/* webpackChunkName: "index2" */ "../views/auth/login.vue"),
   },
   {
+     path: '/reset-password/token',
+    name: 'ResetPassword',
+    component: () =>
+      import(/* webpackChunkName: "index2" */ "../views/auth/reset-password.vue"),
+  },
+  {
+    path: "/forgot-password",
+    name: "forgot-password",
+    meta: { public: true } ,
+    component: () =>
+      import(/* webpackChunkName: "index2" */ "../views/auth/forgot-password.vue"),
+  },
+  {
     path: "/register",
     name: "register",
     meta: { public: true } ,
@@ -101,6 +114,31 @@ const routes = [
     component: () =>
       import(/* webpackChunkName: "index2" */ "../views/book/overdue/overdue.vue"),
     props: true,
+  },
+  {
+    path: "/attestation",
+    name: "attestation",
+    component: () =>
+      import(/* webpackChunkName: "index2" */ "../views/attestation/attestation.vue"),
+  },
+  {
+    path: "/attestation/add",
+    name: "attestation_add",
+    component: () =>
+      import(/* webpackChunkName: "index2" */ "../views/attestation/form/add.vue"),
+  },
+  {
+    path: "/attestation/update/id",
+    name: "attestation_update",
+    component: () =>
+      import(/* webpackChunkName: "index2" */ "../views/attestation/form/update.vue"),
+  },
+
+  {
+    path: "/attestation/detail/id",
+    name: "attestation_detail",
+    component: () =>
+      import(/* webpackChunkName: "index2" */ "../views/attestation/detail/index.vue"),
   },
 
 ];

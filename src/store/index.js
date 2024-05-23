@@ -2,6 +2,9 @@ import { createStore } from 'vuex';
 import auth from './modules/auth';
 import books from './modules/books';
 import borrows from './modules/borrows';
+import roles from './modules/roles';
+import permission from './modules/permission';
+import operations from './modules/operationsStore';
 
 const store = createStore({
     state: {
@@ -47,6 +50,9 @@ const store = createStore({
         auth,
         books,
         borrows,
+        roles,
+        permission,
+        operations
     },
 });
 

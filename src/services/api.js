@@ -1,12 +1,12 @@
 
-import { apiClient } from "../config/api.config";
+import { apiClient } from "@/config/api.config";
 
 export default {
   // Books
   async fetchBooks() {
    return  await apiClient.get('/books');
   },
-  fetchBook(id) {
+  fetchBook(id) { 
     return apiClient.get(`/books/${id}`);
   },
   addBook(book) {
