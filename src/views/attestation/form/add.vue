@@ -13,16 +13,14 @@
           <div class="col-md-4 mb-3">
             <label for="date_preuve" class="form-label">Date de preuve:</label>
             <input type="date" id="date_preuve" class="form-control" v-model="engagement.date_preuve" required />
-            <div class="invalid-feedback">
-              Veuillez saisir une date de preuve valide.
-            </div>
+            <span v-if="errors.date_preuve" class="text-danger">{{ errors.date_preuve }}</span>
+
           </div>
           <div class="col-md-4 mb-3">
             <label for="reference_facture" class="form-label">Référence facture:</label>
             <input type="text" id="reference_facture" class="form-control" v-model="engagement.reference_facture" required />
-            <div class="invalid-feedback">
-              Veuillez saisir une référence de facture valide.
-            </div>
+            <span v-if="errors.reference_facture" class="text-danger">{{ errors.reference_facture }}</span>
+
           </div>
         </div>
   
@@ -30,13 +28,13 @@
           <div class="col-md-4 mb-3">
             <label for="nom_site" class="form-label">Nom du site:</label>
             <input type="text" id="nom_site" class="form-control" v-model="engagement.nom_site" />
+            <span v-if="errors.nom_site" class="text-danger">{{ errors.nom_site }}</span>
+
           </div>
           <div class="col-md-4 mb-3">
             <label for="adresse_travaux" class="form-label">Adresse des travaux:</label>
             <input type="text" id="adresse_travaux" class="form-control" v-model="engagement.adresse_travaux" required />
-            <div class="invalid-feedback">
-              Veuillez saisir une adresse de travaux valide.
-            </div>
+           <span v-if="errors.adresse_travaux" class="text-danger">{{ errors.adresse_travaux }}</span>
           </div>
           <div class="col-md-4 mb-3">
             <label for="complement_adresse" class="form-label">Complément d'adresse:</label>
@@ -49,16 +47,13 @@
           <div class="col-md-4 mb-3">
             <label for="code_postal" class="form-label">Code postal:</label>
             <input type="text" id="code_postal" class="form-control" v-model="engagement.code_postal" required />
-            <div class="invalid-feedback">
-              Veuillez saisir un code postal valide.
-            </div>
+            <span v-if="errors.code_postal" class="text-danger">{{ errors.code_postal }}</span>
+
           </div>
           <div class="col-md-4 mb-3">
             <label for="ville" class="form-label">Ville:</label>
             <input type="text" id="ville" class="form-control" v-model="engagement.ville" required />
-            <div class="invalid-feedback">
-              Veuillez saisir une ville valide.
-            </div>
+            <span v-if="errors.ville" class="text-danger">{{ errors.ville }}</span>
           </div>
           <div class="col-md-4 mb-3">
             <div class="form-check mt-4">
@@ -142,6 +137,7 @@
               <option value="Maison individuelle">Maison individuelle</option>
               <option value="Appartement">Appartement</option>
             </select>
+            <span v-if="errors.type_logement" class="text-danger">{{ errors.type_logement }}</span>
           </div>
 
           <div class="col-md-4 mb-3">
@@ -150,6 +146,7 @@
               <option value="10-150L">10-150L</option>
               <option value=">150L">&gt;150L</option>
             </select>
+            <span v-if="errors.taille_chauffe_eau" class="text-danger">{{ errors.taille_chauffe_eau }}</span>
           </div>
           
          
@@ -160,6 +157,8 @@
               <option value="H2">H2</option>
               <option value="H3">H3</option>
             </select>
+            <span v-if="errors.zone_climatique" class="text-danger">{{ errors.zone_climatique }}</span>
+
           </div>
         </div>
 
@@ -251,42 +250,63 @@ const showMessage = (msg = '', type = 'success') => {
 
 const onSubmit = async () => {
   isLoading.value = true; // Set loading state to true before submission
+  errors.value = {}; // Clear previous errors
 
-     if (!engagement.date_engagement) {
+      if (!engagement.date_engagement) {
         errors.value.date_engagement = "La date d'engagement est requise.";
+        isLoading.value = false;
+
+        return;
       }
       if (!engagement.date_preuve) {
         errors.value.date_preuve = "La date de preuve est requise.";
+        isLoading.value = false;
+        return;
       }
       if (!engagement.reference_facture) {
         errors.value.reference_facture = "La référence facture est requise.";
+        isLoading.value = false;
+        return;
       }
 
-    if (
-        !engagement.date_engagement ||
-
-        !engagement.date_preuve ||
-
-        !engagement.reference_facture ||
-
-        !engagement.adresse_travaux ||
-
-        !engagement.code_postal ||
-
-        !engagement.ville ||
-
-        !engagement.type_logement ||
-
-        !engagement.taille_chauffe_eau
-
-    ) {
-
-        alert("Veuillez remplir tous les champs obligatoires.");
-        isLoading.value = false; // Reset loading state on error
-
+      if (!engagement.nom_site) {
+        errors.value.nom_site = "Le nom du site est requis.";
+        isLoading.value = false;
         return;
+      }
+      if (!engagement.adresse_travaux) {
+        errors.value.adresse_travaux = "L'adresse des travaux est requise.";
+        isLoading.value = false;
+        return;
+      }
+      if (!engagement.code_postal) {
+        errors.value.code_postal = "Le code postal est requis.";
+        isLoading.value = false;
+        return;
+      }
+      if (!engagement.ville) {
+        errors.value.ville = "La ville est requise.";
+        isLoading.value = false;
+        return;
+      }
+      
+      if (!engagement.zone_climatique) {
+        errors.value.zone_climatique = "La zone climatique est requise.";
+        isLoading.value = false;
+        return;
+      }
+      if (!engagement.type_logement) {
+        errors.value.type_logement = "Type logement est requise.";
+        isLoading.value = false;
+        return;
+      }
+    
+      if (!engagement.taille_chauffe_eau) {
+        errors.value.taille_chauffe_eau = "Taille eau chau est requise.";
+        isLoading.value = false;
+        return;
+      }
 
-    }
 
     try {
         console.log('engagement',engagement);
@@ -300,7 +320,8 @@ const onSubmit = async () => {
 
     } catch (error) {
         console.error("Erreur de soumission du formulaire:", error);
-        alert("Erreur de soumission du formulaire.");
+        //alert("Erreur de soumission du formulaire.");
+        showMessage('Erreur de soumission du formulaire!.','warning');
         isLoading.value = false; // Reset loading state in both success and error scenarios
   } finally {
     isLoading.value = false; // Reset loading state in both success and error scenarios
