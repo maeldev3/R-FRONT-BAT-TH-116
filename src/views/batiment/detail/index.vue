@@ -28,7 +28,7 @@
 
               <strong>Opération:</strong> {{ building.operation_concernant }}<br>
               <strong>Classe C:</strong> <span class="badge bg-success">{{ building.classe_c ? 'Oui' : 'Non' }}</span><br>
-              <strong>Secteur d'activité:</strong> {{ building.secteur_activite }}<br>
+              <strong>Secteur d'activité:</strong> <span class="badge bg-warning"> {{ building.secteur_activite }}</span> <br>
             </p>
 
             <h6 class="mt-4">Détails Techniques</h6>
@@ -37,7 +37,7 @@
                 <span class="fw-bold">Surface chauffage:</span> {{ building.surface_chauffage }} m²
               </div>
               <div class="col-md-6 mb-2">
-                <span class="fw-bold">Surface eau chaude sanitaire:</span> {{ building.surface_eau_chaude_sanitaire }} m²
+                <span class="fw-bold">Surface eau chaude sanitaire:</span> <span class="badge bg-warning"> {{ building.surface_eau_chaude_sanitaire }} </span> m² 
               </div>
               <div class="col-md-6 mb-2">
                 <span class="fw-bold">Surface refroidissement climatisation:</span> {{ building.surface_refroidissement_climatisation }} m²
@@ -49,14 +49,14 @@
                 <span class="fw-bold">Surface auxiliaires:</span> {{ building.surface_auxiliaires }} m²
               </div>
               <div class="col-md-6 mb-2">
-                <span class="fw-bold">Classe norme:</span> {{ building.classe_norme }}
+                <span class="fw-bold">Classe norme:</span> <span class="badge bg-warning">  {{ building.classe_norme }}</span>
               </div>
             </div>
 
             <h6 class="mt-4">Information complémentaire</h6>
             <div class="row">
               <div class="col-md-6 mb-2">
-                <span class="fw-bold">Zone climatique:</span> {{ building.zone_climatique }}
+                <span class="fw-bold">Zone climatique:</span>  <span class="badge bg-warning">  {{ building.zone_climatique }} </span>
               </div>
               <div class="col-md-6 mb-2">
                 <span class="fw-bold">Marque système:</span> {{ building.marque_systeme }}
@@ -68,7 +68,7 @@
                 <span class="fw-bold">Certificat chauffage:</span> {{ building.certificat_chauffage }}
               </div>
               <div class="col-md-6 mb-2">
-                <span class="fw-bold">Certificat eau chaude sanitaire:</span> <span class="badge bg-warning">  {{ building.certificat_eau_chaude_sanitaire }}</span>
+                <span class="fw-bold">Certificat eau chaude sanitaire:</span> <span class="badge bg-danger">  {{ building.certificat_eau_chaude_sanitaire }}</span>
               </div>
               <div class="col-md-6 mb-2">
                 <span class="fw-bold">Certificat refroidissement climatisation:</span> {{ building.certificat_refroidissement_climatisation }}
@@ -85,6 +85,11 @@
               </div>
 
 
+              <div>
+                <span class="text-warning">Utilisateur effectuer tâche:</span>
+                <span v-if="building.assigned_user" class="value-text mr-2">{{ building.assigned_user.name }} {{ building.assigned_user.firstname }}</span>
+                <span v-else class="value-text">Utilisateur non assigné</span>
+              </div>
             </div>
            </div>
           </div>

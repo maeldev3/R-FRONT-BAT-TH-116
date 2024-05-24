@@ -3,14 +3,12 @@
       <div class="text-center mb-4">
         <h2 class="text-primary">FORMULAIRE ATTESTATION SUR L'HONNEUR</h2>
       </div>
-      <form @submit.prevent="onSubmit" class="needs-validation" novalidate>
+      <form @submit.prevent="onSubmit" class="needs-validation mb-5" novalidate>
         <div class="row">
           <div class="col-md-4 mb-3">
             <label for="date_engagement" class="form-label">Date d'engagement:</label>
             <input type="date" class="form-control" id="date_engagement" v-model="engagement.date_engagement" required />
-            <div class="invalid-feedback">
-              Veuillez saisir une date d'engagement valide.
-            </div>
+            <span v-if="errors.date_engagement" class="text-danger">{{ errors.date_engagement }}</span>
           </div>
           <div class="col-md-4 mb-3">
             <label for="date_preuve" class="form-label">Date de preuve:</label>
@@ -188,7 +186,7 @@ import { useRouter } from 'vue-router'; // Import `useRouter`
 const store = useStore();
 const isLoading = ref(false); // Flag to control loading button state
 const router = useRouter(); // Create router instance
-
+const errors =ref({});
 const engagement = reactive({
 
     date_engagement: "",
@@ -253,6 +251,16 @@ const showMessage = (msg = '', type = 'success') => {
 
 const onSubmit = async () => {
   isLoading.value = true; // Set loading state to true before submission
+
+     if (!engagement.date_engagement) {
+        errors.value.date_engagement = "La date d'engagement est requise.";
+      }
+      if (!engagement.date_preuve) {
+        errors.value.date_preuve = "La date de preuve est requise.";
+      }
+      if (!engagement.reference_facture) {
+        errors.value.reference_facture = "La référence facture est requise.";
+      }
 
     if (
         !engagement.date_engagement ||

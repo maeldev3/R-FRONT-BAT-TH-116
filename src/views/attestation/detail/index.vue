@@ -42,8 +42,8 @@
                 <span class="label-text">Certificats kWh Cumac:</span> <span class="badge bg-danger">{{ attestation.certificats_kwh_cumac }}</span>
               </p>
               <div>
-                <span class="text-warning">Utilisateur effectue tâche:</span>
-                <span v-if="attestation.assigned_user" class="value-text">{{ attestation.assigned_user.name }}</span>
+                <span class="text-warning">Utilisateur effectuer tâche:</span>
+                <span v-if="attestation.assigned_user" class="value-text mr-2">{{ attestation.assigned_user.name }} {{ attestation.assigned_user.firstname }}</span>
                 <span v-else class="value-text">Utilisateur non assigné</span>
               </div>
             </div>

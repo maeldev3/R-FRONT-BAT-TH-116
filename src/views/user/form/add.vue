@@ -2,22 +2,22 @@
 <template>
     <div class="d-flex justify-content-center mb-5">
       <div class="col-md-8">
-        <h3 class="text-center mb-4">Ajouter Client</h3>
-        <div class="card">
+        <div class="card ">
+          <h3 class="text-center mt-4 mb-4">Formulaire Ajouter Client</h3>
           <div class="card-body">
             <form @submit.prevent="handleSubmit">
               <h5 class="mb-3">Informations Personnelles</h5>
               <div class="row mb-3">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="name">Nom:</label>
-                    <input type="text" id="name" v-model="formData.name" class="form-control" required>
+                    <label for="name">Nom: <span class="text-danger">*</span></label>
+                    <input type="text" id="name" v-model="formData.name" class="form-control" >
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
                     <label for="firstname">Prénom:</label>
-                    <input type="text" id="firstname" v-model="formData.firstname" class="form-control">
+                    <input required type="text" id="firstname" v-model="formData.firstname" class="form-control">
                   </div>
                 </div>
               </div>
@@ -25,8 +25,8 @@
               <div class="row mb-3">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="profession">Profession:</label>
-                    <input type="text" id="profession" v-model="formData.profession" class="form-control">
+                    <label for="profession">Profession: <span class="text-danger">*</span></label>
+                    <input  type="text" id="profession" v-model="formData.profession" class="form-control">
                   </div>
                 </div>
                 <div class="col-md-6">
@@ -41,14 +41,14 @@
               <div class="row mb-3">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="phone">Téléphone:</label>
-                    <input type="tel" id="phone" v-model="formData.phone" class="form-control">
+                    <label for="phone">Téléphone: <span class="text-danger">*</span></label>
+                    <input required type="tel" id="phone" v-model="formData.phone" class="form-control">
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="type_logement">Type de Logement:</label>
-                    <select id="type_logement" v-model="formData.type_logement" class="form-control">
+                    <label for="type_logement">Type de Logement: <span class="text-danger">*</span></label>
+                    <select required id="type_logement" v-model="formData.type_logement" class="form-control">
                       <option value="Maison individuelle">Maison individuelle</option>
                       <option value="Appartement">Appartement</option>
                     </select>
@@ -61,28 +61,13 @@
                 <div class="col-md-6">
                   <div class="form-group">
                     <label for="lieu_habilitations">Lieu des Habilitations:</label>
-                    <input type="text" id="lieu_habilitations" v-model="formData.lieu_habilitations" class="form-control">
+                    <input   type="text" id="lieu_habilitations" v-model="formData.lieu_habilitations" class="form-control">
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="nature_travaux">Nature des Travaux:</label>
-                    <input type="text" id="nature_travaux" v-model="formData.nature_travaux" class="form-control">
-                  </div>
-                </div>
-              </div>
-  
-              <div class="row mb-3">
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="superficie">Superficie:</label>
-                    <input type="text" id="superficie" v-model="formData.superficie" class="form-control">
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="code_agent">Code Agent:</label>
-                    <input type="text" id="code_agent" v-model="formData.code_agent" class="form-control">
+                    <label for="nature_travaux">Nature des Travaux: <span class="text-danger">*</span></label>
+                    <input required type="text" id="nature_travaux" v-model="formData.nature_travaux" class="form-control">
                   </div>
                 </div>
               </div>
@@ -90,14 +75,29 @@
               <div class="row mb-3">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="date_heure_intervation">Date et Heure d'Intervention:</label>
-                    <input type="datetime-local" id="date_heure_intervation" v-model="formData.date_heure_intervation" class="form-control">
+                    <label for="superficie">Superficie: <span class="text-danger">*</span></label>
+                    <input required type="text" id="superficie" v-model="formData.superficie" class="form-control">
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="type_agent">Type d'Agent:</label>
-                    <select id="type_agent" v-model="formData.type_agent" class="form-control">
+                    <label for="code_agent">Code Agent: <span class="text-danger">*</span></label>
+                    <input required type="text" id="code_agent" v-model="formData.code_agent" class="form-control">
+                  </div>
+                </div>
+              </div>
+  
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="date_heure_intervation">Date et Heure d'Intervention: <span class="text-danger">*</span></label>
+                    <input required type="datetime-local" id="date_heure_intervation" v-model="formData.date_heure_intervation" class="form-control">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="type_agent">Type d'Agent: <span class="text-danger">*</span></label>
+                    <select required id="type_agent" v-model="formData.type_agent" class="form-control">
                       <option value="locataire">Locataire</option>
                       <option value="proprietaire">Proprietaire</option>
                     </select>
@@ -110,7 +110,7 @@
               <div class="row mb-3">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="email">Email:</label>
+                    <label for="email">Email: <span class="text-danger">*</span></label>
                     <div class="input-group">
                       <input v-model="formData.email" type="email" id="email" class="form-control" placeholder="Email" required>
                       <div class="input-group-append">
@@ -126,7 +126,7 @@
               <div class="row mb-3">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="password">Mot de Passe:</label>
+                    <label for="password">Mot de Passe: <span class="text-danger">*</span></label>
                     <div class="input-group">
                       <input v-model="formData.password" :type="showPassword ? 'text' : 'password'" id="password" class="form-control" placeholder="Password" required :disabled="loading">
                       <div class="input-group-append">
@@ -139,7 +139,7 @@
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label for="passwordConfirmation">Confirmer Mot de Passe:</label>
+                    <label for="passwordConfirmation">Confirmer Mot de Passe: <span class="text-danger">*</span></label>
                     <div class="input-group">
                       <input v-model="formData.passwordConfirmation" :type="showPassword ? 'text' : 'password'" id="passwordConfirmation" class="form-control" placeholder="Retype password" required :disabled="loading">
                       <div class="input-group-append">
@@ -152,7 +152,7 @@
                 </div>
               </div>
   
-              <div class="text-center">
+              <div class="float-right">
               <button type="submit" class="btn btn-primary" :disabled="loading">
                 <span v-if="!loading">Enregistre</span>
                 <span v-else>
