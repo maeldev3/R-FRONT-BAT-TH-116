@@ -96,6 +96,38 @@
 </template>
 
 
+
+
+<script setup>
+import { ref, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
+import { apiClient } from "@/config/api.config";
+
+const router = useRouter();
+const users = ref([]);
+const isLoading = ref(false);
+const error = ref(null);
+
+onMounted(async () => {
+  isLoading.value = true;
+  try {
+    const response = await apiClient.get('/users');
+    console.log('user', response.data);
+    users.value = response.data;
+  } catch (err) {
+    error.value = err;
+    console.error('Erreur lors de la récupération des opérations:', err);
+  } finally {
+    isLoading.value = false;
+  }
+});
+
+const handleViewOperation = (id) => {
+  router.push(`/attestation/detail/${id}`);
+};
+</script>
+
+<!-- 
 <script setup>
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
@@ -121,4 +153,4 @@ onMounted(async () => {
 const handleViewOperation = (id) => {
   router.push(`/attestation/detail/${id}`);
 };
-</script>
+</script> -->

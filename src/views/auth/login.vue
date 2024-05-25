@@ -1,4 +1,4 @@
- <template>
+<template>
   <div class="d-flex justify-content-center align-items-center min-vh-100 animated-background">
     <div class="card card-outline col-11 col-sm-8 col-md-6 col-lg-4 col-xl-3 p-0 shadow-lg">
       <div class="card-header text-center bg-primary text-white">
@@ -56,6 +56,9 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import store from '@/store';
 
+// import { useStore } from 'vuex';
+// const store = useStore();
+
 import { apiLogin } from "@/config/api.config";
 
 // Define reactive state variables
@@ -83,9 +86,12 @@ const login = async () => {
       remember: remember.value,
     });
 
-    // Assuming the API returns a user object and a token
+    
     const { user, token } = response.data;
 
+    // store.commit('setToken', token);  // Use the appropriate mutation
+
+    // commit('auth/setToken', token);  
     // Store the token in localStorage or cookie
     localStorage.setItem('auth_token', token);
 
@@ -97,7 +103,7 @@ const login = async () => {
    
 
   } catch (err) {
-    console.error('Login failed:', err);
+    console.error('Login failed:', err.message);
     error.value = 'Login failed. Please check your email and password and try again.';
   } finally {
     isLoading.value = false;
