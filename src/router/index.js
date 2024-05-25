@@ -176,9 +176,8 @@ const routes = [
 ];
 
 const router = new createRouter({
-  // mode: 'history',
-  history: createWebHistory(),
-  // history: createWebHistory(process.env.BASE_URL),
+  mode: 'history',
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes,
 });
 

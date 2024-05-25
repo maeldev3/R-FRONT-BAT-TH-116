@@ -8,7 +8,16 @@
         <router-link to="/user/form/add" class="btn btn-primary" type="button">Ajouter</router-link>
       </div>
     </div>
-    <div class="card-body">
+
+    <div v-if="isLoading">
+      <div class="d-flex justify-content-center mt-5">
+        <div class="spinner-border" role="status">
+          <span class="visually-hidden"></span>
+        </div>
+      </div>
+    </div>
+
+    <div v-else class="card-body">
       <div id="example2_wrapper" class="dataTables_wrapper dt-bootstrap4">
         <div class="row">
           <div class="col-sm-12 col-md-6"></div>

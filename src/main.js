@@ -3,15 +3,15 @@
 import './assets/plugins/fontawesome-free/css/all.min.css'
 import './assets/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css'
 import './assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css'
-import './assets/plugins/jqvmap/jqvmap.min.css'
+// import './assets/plugins/jqvmap/jqvmap.min.css'
 import './assets/dist/css/adminlte.min.css'
-import './assets/plugins/overlayScrollbars/css/OverlayScrollbars.min.css'
-import './assets/plugins/daterangepicker/daterangepicker.css'
-import './assets/plugins/summernote/summernote-bs4.min.css'
+// import './assets/plugins/overlayScrollbars/css/OverlayScrollbars.min.css'
+// import './assets/plugins/daterangepicker/daterangepicker.css'
+// import './assets/plugins/summernote/summernote-bs4.min.css'
 
 
 
-
+// import moment from 'moment';
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router';

@@ -94,6 +94,7 @@ const login = async () => {
 
     // Redirect to the dashboard or home page
     router.push({ name: 'dashboard' });
+   
 
   } catch (err) {
     console.error('Login failed:', err);
