@@ -85,23 +85,16 @@ const login = async () => {
       password: password.value,
       remember: remember.value,
     });
-
-    
     const { user, token } = response.data;
-
     // store.commit('setToken', token);  // Use the appropriate mutation
 
     // commit('auth/setToken', token);  
     // Store the token in localStorage or cookie
     localStorage.setItem('auth_token', token);
-
     // Commit the user to the Vuex store
     store.commit('setUser', user);
-
     // Redirect to the dashboard or home page
     router.push({ name: 'dashboard' });
-   
-
   } catch (err) {
     console.error('Login failed:', err.message);
     error.value = 'Login failed. Please check your email and password and try again.';
