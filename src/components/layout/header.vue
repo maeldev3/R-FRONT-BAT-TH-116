@@ -10,8 +10,12 @@
       <router-link to="/attestation" class="nav-link">Attestation sur l'honneur</router-link>
     </li>
     <li class="nav-item d-none d-sm-inline-block">
+      <router-link to="/building" class="nav-link">Batiment</router-link>
+    </li>
+    <li class="nav-item d-none d-sm-inline-block">
       <router-link to="/user" class="nav-link">Client</router-link>
     </li>
+
   </ul>
 
   <!-- Right navbar links -->

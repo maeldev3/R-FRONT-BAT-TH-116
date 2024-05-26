@@ -5,8 +5,6 @@ export const apiLogin = axios.create({
 });
 
 
-
-
 export const apiClient = axios.create({
   baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
   headers: {
