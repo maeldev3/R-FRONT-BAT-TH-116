@@ -6,7 +6,7 @@
 // import '@/assets/dist/css/adminlte.min.css'
 
 // MyComponent.vue
-import '../public/css/adminlte.min.css';
+import '/public/css/adminlte.min.css';
 
 
 
