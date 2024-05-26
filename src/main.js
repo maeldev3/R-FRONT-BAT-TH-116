@@ -6,7 +6,8 @@
 // import '@/assets/dist/css/adminlte.min.css'
 
 // MyComponent.vue
-import '/public/css/adminlte.min.css';
+import '/public/assets/plugins/fontawesome-free/css/all.min.css'
+import '/public/assets/css/adminlte.min.css';
 
 
 
