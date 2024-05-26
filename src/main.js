@@ -7,11 +7,10 @@
 
 // MyComponent.vue
 import '/public/assets/plugins/fontawesome-free/css/all.min.css';
+// import '/public/assets/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css';
+// import '/public/assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css';
+
 import '/public/assets/css/adminlte.min.css';
-
-import '/public/assets/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css';
-import '/public/assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css';
-
 
 
 
