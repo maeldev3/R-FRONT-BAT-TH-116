@@ -85,9 +85,10 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiLogin } from "../../config/api.config";
-import '@/assets/plugins/fontawesome-free/css/all.min.css';
-import '@/assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css';
-import '@/assets/dist/css/adminlte.min.css';
+
+// import '@/assets/plugins/fontawesome-free/css/all.min.css';
+// import '@/assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css';
+// import '@/assets/dist/css/adminlte.min.css';
 
 // Form data
 const name = ref('');
