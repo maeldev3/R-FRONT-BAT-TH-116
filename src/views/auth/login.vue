@@ -2,10 +2,10 @@
   <div class="d-flex justify-content-center align-items-center min-vh-100 animated-background">
     <div class="card card-outline col-11 col-sm-8 col-md-6 col-lg-4 col-xl-3 p-0 shadow-lg">
       <div class="card-header text-center bg-primary text-white">
-        <h1 class="h3"><b>CONNEXION</b></h1>
+        <h1 class="h3"><b>Se Connecter</b></h1>
       </div>
       <div class="card-body">
-        <p class="login-box-msg text-muted">Sign in to start your session</p>
+        <p class="login-box-msg text-muted"></p>
 
         <form @submit.prevent="login">
           <div class="input-group mb-3">
@@ -17,7 +17,7 @@
             </div>
           </div>
           <div class="input-group mb-3">
-            <input v-model="password" :type="showPassword ? 'text' : 'password'" class="form-control" placeholder="Password" required>
+            <input v-model="password" :type="showPassword ? 'text' : 'password'" class="form-control" placeholder="Mot de passe" required>
             <div class="input-group-append">
               <div class="input-group-text" @click="togglePasswordVisibility" style="cursor: pointer;">
                 <span :class="showPassword ? 'fas fa-eye' : 'fas fa-lock'"></span>
@@ -27,12 +27,12 @@
           
           <div class="form-check mb-4">
             <input class="form-check-input" type="checkbox" v-model="remember" id="remember">
-            <label class="form-check-label" for="remember"> Remember Me </label>
+            <label class="form-check-label" for="remember">Se souvenir de moi</label>
           </div>
 
           <button type="submit" class="btn btn-primary btn-block" :disabled="isLoading">
             <span v-if="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-            <span v-if="isLoading"> Please wait...</span>
+            <span v-if="isLoading"> Veuillez patienter...</span>
             <span v-else>Sign In</span>
           </button>
         </form>
@@ -41,9 +41,9 @@
           {{ error }}
         </div>
         
-        <router-link to="/forgot-password" class="text-muted d-block mt-4 text-center">Forgot Password?</router-link>
+        <router-link to="/forgot-password" class="text-muted d-block mt-4 text-center">Mot de passe oublié ?</router-link>
         <p class="mb-0 text-center">
-          <router-link to="/register" class="text-muted">Register a new membership</router-link>
+          <router-link to="/register" class="text-muted">Créer un nouveau compte</router-link>
         </p>
       </div>
     </div>
@@ -97,7 +97,7 @@ const login = async () => {
     router.push({ name: 'dashboard' });
   } catch (err) {
     console.error('Login failed:', err.message);
-    error.value = 'Login failed. Please check your email and password and try again.';
+    error.value = 'Échec de la connexion. Veuillez vérifier votre adresse e-mail et votre mot de passe, puis réessayer.';
   } finally {
     isLoading.value = false;
   }
