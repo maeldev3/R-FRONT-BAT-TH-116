@@ -16,6 +16,15 @@
       <router-link to="/user" class="nav-link">Client</router-link>
     </li>
 
+    <li class="nav-item d-none d-sm-inline-block">
+      <router-link to="/interview" class="nav-link">Intervention</router-link>
+    </li>
+
+    <li class="nav-item d-none d-sm-inline-block">
+      <router-link to="/facture" class="nav-link">Facture</router-link>
+    </li>
+
+
   </ul>
 
   <!-- Right navbar links -->
@@ -143,7 +152,7 @@
       </a>
       <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
         <a class="dropdown-item" @click="logout">
-          <i class="fas fa-sign-out-alt"></i> Logout
+          <i class="fas fa-sign-out-alt"></i> Deconnexion
         </a>
       </div>
     </li>

@@ -171,7 +171,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { apiLogin } from '@/config/api.config';
+import { apiLogin,apiClient } from '@/config/api.config';
 
 
 
@@ -225,9 +225,9 @@ const handleSubmit = async () => {
   try {
       loading.value = true; 
 
-        const response = await apiLogin.post('/register', formData.value);
+        const response = await apiClient.post('/customer', formData.value);
         loading.value = false; 
-        showMessage('Registration successful! Please login.');
+        showMessage('Registration customer successful! Please login.');
 
         router.push(`/user`);
     } catch (error) {

@@ -133,7 +133,7 @@
               <li class="nav-item">
                 <router-link to="/building" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
-                  <p>En general</p>
+                  <p>Bâtiment</p>
                 </router-link>
               </li>
 
@@ -143,6 +143,22 @@
                   <p>Attestation</p>
                 </router-link>
               </li>
+
+              <li class="nav-item">
+                <router-link to="/interview" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Intervation</p>
+                </router-link>
+              </li>
+
+              <li class="nav-item">
+                <router-link to="/facture" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Facture</p>
+                </router-link>
+              </li>
+
+              
 
               
 

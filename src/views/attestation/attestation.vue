@@ -45,6 +45,39 @@
           </div>
         </div>
       </div>
+
+      <!-- Pagination -->
+    <div class="d-flex justify-content-center mb-5">
+      <nav aria-label="Page navigation">
+        <ul class="pagination">
+          <!-- Bouton "First" -->
+          <li class="page-item" :class="{ disabled: pagination.current_page === 1 }">
+            <a class="page-link" href="#" @click.prevent="changePage(1)">First</a>
+          </li>
+
+          <!-- Bouton "Previous" -->
+          <li class="page-item" :class="{ disabled: !pagination.prev_page_url }">
+            <a class="page-link" href="#" @click.prevent="changePage(pagination.current_page - 1)">Previous</a>
+          </li>
+
+          <!-- Boutons de pagination numérotés -->
+          <li v-for="page in pagination.last_page" :key="page" class="page-item" :class="{ active: page === pagination.current_page }">
+            <a class="page-link" href="#" @click.prevent="changePage(page)">{{ page }}</a>
+          </li>
+
+          <!-- Bouton "Next" -->
+          <li class="page-item" :class="{ disabled: !pagination.next_page_url }">
+            <a class="page-link" href="#" @click.prevent="changePage(pagination.current_page + 1)">Next</a>
+          </li>
+
+          <!-- Bouton "Last" -->
+          <li class="page-item" :class="{ disabled: pagination.current_page === pagination.last_page }">
+            <a class="page-link" href="#" @click.prevent="changePage(pagination.last_page)">Last</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
     </div>
 
     <div v-else>
@@ -53,9 +86,7 @@
   </div>
 </template>
 
-
-
-<script setup>
+<!-- <script setup>
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
@@ -69,6 +100,7 @@ const users = ref([]);
 
 onMounted(async () => {
   isLoading.value = true;
+ 
   try {
     const response = await apiClient.get('/operations');
     operations.value = response.data;
@@ -117,7 +149,106 @@ const getAssignedUserName = (userId) => {
   const user = users.value.find(user => user.id === userId);
   return user ? user.name : 'No user assigned';
 };
+</script> -->
+
+
+<script setup>
+import { ref, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
+import { apiClient } from "@/config/api.config";
+import { showMessage } from "@/services/swal";
+
+const router = useRouter();
+const operations = ref([]);
+const isLoading = ref(false);
+const selectedUser = ref({});
+const users = ref([]);
+const filters = ref({
+  start_date: '',
+  end_date: ''
+});
+const perPage = ref(10);
+const pagination = ref({
+  current_page: 1,
+  last_page: 1
+});
+
+const fetchOperations = async (url = '/operations') => {
+  isLoading.value = true;
+  try {
+    const params = {
+      start_date: filters.value.start_date,
+      end_date: filters.value.end_date,
+      page: pagination.value.current_page || 1,
+      per_page: perPage.value
+    };
+    const response = await apiClient.get(url, { params });
+    operations.value = response.data.data;
+    pagination.value = response.data;
+    // Initialize selectedUser with current assigned user
+    operations.value.forEach(operation => {
+      selectedUser.value[operation.id] = operation.user_id || '';
+    });
+  } catch (error) {
+    console.error('Erreur lors de la récupération des opérations:', error);
+  } finally {
+    isLoading.value = false;
+  }
+};
+
+onMounted(async () => {
+  isLoading.value = true;
+  try {
+    await fetchOperations();
+    const userData = await apiClient.get('/filterUser');
+    users.value = userData.data;
+  } catch (error) {
+    console.error('Erreur lors de la récupération des données:', error);
+  } finally {
+    isLoading.value = false;
+  }
+});
+
+const handleViewOperation = (id) => {
+  router.push(`/attestation/detail/${id}`);
+};
+
+const assignUser = async (operationId) => {
+  try {
+    const response = await apiClient.post(`/operations/${operationId}/assign-user`, {
+      user_id: selectedUser.value[operationId]
+    });
+    showMessage(response.data.message);
+    // Update the operation's assigned user
+    const operation = operations.value.find(op => op.id === operationId);
+    if (operation) {
+      operation.user_id = selectedUser.value[operationId];
+    }
+  } catch (error) {
+    console.error('Erreur lors de l\'assignation de l\'utilisateur:', error);
+  }
+};
+
+// Helper function to get the assigned user's name
+const getAssignedUserName = (userId) => {
+  const user = users.value.find(user => user.id === userId);
+  return user ? user.name : 'No user assigned';
+};
+
+// Fonction de suppression d'une opération
+const deleteOperation = async (operationId) => {
+  try {
+    const response = await apiClient.delete(`/operations/${operationId}`);
+    showMessage(response.data.message);
+    // Recharger les opérations après suppression
+    await fetchOperations();
+  } catch (error) {
+    console.error('Erreur lors de la suppression de l\'opération:', error);
+  }
+};
+
 </script>
+
 
 <style scoped>
 .spinner-border {
@@ -146,3 +277,8 @@ const getAssignedUserName = (userId) => {
   color: #007bff;
 }
 </style>
+
+
+
+
+

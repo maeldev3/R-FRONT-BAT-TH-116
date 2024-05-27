@@ -149,6 +149,13 @@ const routes = [
       import(/* webpackChunkName: "index2" */ "../views/user/form/add.vue"),
   },
 
+  {
+    path: '/user/form/edit/:id',
+    name: 'EditUser',
+    component: () => import('@/components/client/EditUserForm.vue'),
+  },
+  
+
   
   {
     path: "/building",
@@ -172,6 +179,33 @@ const routes = [
     component: () =>
       import("../views/batiment/detail/index.vue"),
   },
+
+  
+  {
+    path: '/interview/form/edit/:id',
+    name: 'EditInterview',
+    component: () => import('@/components/interview/InterventionEdit.vue'),
+  },
+
+  
+  {
+    path: '/interview/add',
+    name: 'AddInterview',
+    component: () => import('@/components/interview/InterventionForm.vue'),
+  },
+
+  
+  {
+    path: '/interview',
+    name: 'ListInterview',
+    component: () => import('@/views/interview/InterventionList.vue'),
+  },
+
+  // {
+  //   path: '/interview/detail/:id',
+  //   name: 'EditInterview',
+  //   component: () => import('@/components/interview/IntervationDetaille.vue'),
+  // },
 
 ];
 

@@ -1,0 +1,191 @@
+<template>
+  <div class="container">
+    <h1 class="display-4 mb-4 text-primary">Interventions</h1>
+
+     <div v-if="isLoading" class="d-flex justify-content-center align-items-center position-fixed top-0 left-0 w-100 h-100 bg-white bg-opacity-75 z-index-999">
+      <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
+    </div>
+
+    <div class="filter-section mb-3 d-flex justify-content-between align-items-center">
+      <div class="form-group d-flex align-items-center">
+        <label for="filterStatus" class="me-2">Status:</label>
+        <select id="filterStatus" class="form-select form-select-sm" v-model="filterStatus" @change="fetchInterventions">
+          <option value="">All</option>
+          <option value="pending">Pending</option>
+          <option value="in_progress">In Progress</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div class="d-flex align-items-center">
+        <label for="startDate" class="me-2">Start Date:</label>
+        <input type="date" id="startDate" class="form-control form-control-sm me-2" v-model="startDate" @change="fetchInterventions">
+        <label for="endDate" class="me-2">End Date:</label>
+        <input type="date" id="endDate" class="form-control form-control-sm" v-model="endDate" @change="fetchInterventions">
+      </div>
+    </div>
+
+    <router-link class="btn btn-primary mt-3 mb-3" to="/interview/add">Add Intervention</router-link>
+
+
+
+    <div class="row row-cols-md-2 row-cols-lg-3">
+      <div v-for="intervention in interventions" :key="intervention.id" class="col mb-4">
+        <div class="card shadow-sm border-intervention-status">
+          <div class="card-header d-flex justify-content-between align-items-center bg-intervention-status" :class="{ 'bg-warning': intervention.status === 'Pending', 'bg-info': intervention.status === 'InProgress', 'bg-success': intervention.status === 'Completed', 'bg-danger': intervention.status === 'Cancelled' }">
+            <h5 class="card-title m-0">{{ intervention.name }}</h5>
+            <span class="badge bg-light rounded-pill">{{ intervention.status }}</span>
+          </div>
+          <div class="card-body text-muted">
+            <p class="card-text"><strong>Nature of Work:</strong> {{ intervention.nature_travaux }}</p>
+            <p class="card-text"><strong>Superficie:</strong> {{ intervention.superficie }}</p>
+            <p class="card-text"><strong>Date/Time:</strong> {{ intervention.date_heure_intervation }}</p>
+            <p class="card-text"><strong>Address:</strong> {{ intervention.address }}</p>
+            <p class="card-text"><strong>Materiel:</strong> {{ intervention.materiel }}</p>
+            <p class="card-text"><strong>Vehicule:</strong> {{ intervention.vehicule }}</p>
+
+            <hr class="mt-3 mb-2 bg-intervention-status">
+            <h6 class="card-subtitle mb-2">Information Client</h6>
+            <p class="card-text"><strong>Nom Client:</strong> {{ intervention.customer.name }}</p>
+            <p class="card-text"><strong>Profession:</strong> {{ intervention.customer.profession }}</p>
+          
+            <hr class="mt-3 mb-2 bg-intervention-status">
+            <h6 class="card-subtitle mb-2">Fiche Technichien </h6>
+            <p class="card-text"><strong>Technicien:</strong> {{ intervention.user.name }} {{ intervention.user.firstname }}</p>
+          
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <small class="text-muted">Intervention ID: {{ intervention.id }}</small>
+            <div class="btn-group">
+              <router-link  class="btn mr-1 btn-sm btn-primary" @click="editIntervention(intervention.id)"><i class="fas fa-edit"></i></router-link>
+              <router-link  class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i class="fas fa-trash-alt"></i></router-link>
+              <router-link v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-success" @click="deleteIntervention(intervention.id)">Valider</router-link>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <ul class="pagination mt-3 justify-content-center">
+      <li v-if="pagination.prev_page_url" class="page-item">
+        <button class="page-link" @click="fetchInterventions(pagination.prev_page_url)">Previous</button>
+      </li>
+      <li v-for="page in pagination.links" :key="page.url" class="page-item">
+        <button class="page-link" :class="{ 'active': page.url === url }" @click="fetchInterventions(page.url)">
+          {{ page.label }}
+        </button>
+      </li>
+      <li v-if="pagination.next_page_url" class="page-item">
+        <button class="page-link" @click="fetchInterventions(pagination.next_page_url)">Next</button>
+      </li>
+    </ul>
+  </div>
+</template>
+
+
+
+
+<script setup>
+import { ref, onMounted, watch } from 'vue';
+import { useRouter } from 'vue-router';
+import { apiClient } from "@/config/api.config";
+
+const interventions = ref([]);
+const pagination = ref({
+  prev_page_url: null,
+  next_page_url: null,
+  links: [],
+});
+const filterStatus = ref('');
+const startDate = ref('');
+const endDate = ref('');
+const url = ref('/interventions'); // Initial URL for fetching data
+const router = useRouter();
+const isLoading = ref(true); // Set to true initially
+
+const interventionStatusColors = {
+  pending: 'bg-warning',
+  'in_progress': 'bg-info',
+  completed: 'bg-success',
+  cancelled: 'bg-danger',
+};
+
+const fetchInterventions = async (url = '/interventions') => {
+  isLoading.value = true; // Set loading flag before request
+  try {
+    const response = await apiClient.get(url, {
+      params: {
+        // status: filterStatus.value,
+        // start_date: startDate.value,
+        // end_date: endDate.value,
+      },
+    });
+    interventions.value = response.data.data;
+    pagination.value = {
+      prev_page_url: response.data.prev_page_url,
+      next_page_url: response.data.next_page_url,
+      links: response.data.links,
+    };
+  } catch (error) {
+    console.error("Error fetching interventions:", error);
+  } finally {
+    isLoading.value = false; // Set loading flag to false after request
+  }
+};
+
+onMounted(() => {
+  fetchInterventions();
+});
+
+// Watch for changes in filters and refetch data
+watch([filterStatus, startDate, endDate], () => {
+  url.value = '/interventions'; // Reset URL to base endpoint
+  fetchInterventions();
+});
+
+</script>
+
+
+<style scoped>
+
+.bg-intervention-status {
+  /* Customize background color for different statuses here */
+  color: #fff; /* Ensure text is readable against any background color */
+}
+
+.text-muted {
+  color: #868e96; /* Muted text color */
+}
+
+.text-secondary {
+  color: #6c757d; /* Secondary text color (for customer/user info) */
+}
+
+.border-intervention-status {
+  border-color: inherit; /* Inherit border color from background */
+}
+
+.filter-section {
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+.filter-section label {
+  font-weight: bold;
+}
+
+.filter-section .form-select {
+  width: auto;
+  margin-right: 10px; /* Adjust spacing as needed */
+}
+
+.filter-section .form-control {
+  width: 120px; /* Adjust date picker width as needed */
+}
+
+</style>
+
+
