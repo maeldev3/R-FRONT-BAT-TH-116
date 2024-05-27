@@ -105,7 +105,7 @@
         <span class="badge badge-info navbar-badge">1</span>
       </a>
       <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-        <span class="dropdown-item dropdown-header">Notifications</span>
+        <span class="dropdown-item dropdown-header">1 Notifications</span>
         <div class="dropdown-divider"></div>
         <a href="#" class="dropdown-item">
           <i class="fas fa-envelope mr-2"></i> 4 Nouvelle Bâtiment
