@@ -75,14 +75,19 @@
                 <div class="col-md-6">
                   <div class="form-group">
                     <label for="superficie">Superficie: <span class="text-danger">*</span></label>
-                    <input required type="text" id="superficie" v-model="formData.superficie" class="form-control">
+                    <select required id="type_logement" v-model="formData.superficie" class="form-control">
+                      <option value="10-150L">10-150L</option>
+                      <option value=">150L">&gt;150L</option>
+                    </select>
                   </div>
                 </div>
                 <div class="col-md-6">
-                  <!-- <div class="form-group">
-                    <label for="code_agent">Code Agent: <span class="text-danger">*</span></label>
-                    <input required type="text" id="code_agent" v-model="formData.code_agent" class="form-control">
-                  </div> -->
+                  <label for="zone_climatique">Zone climatique: <span class="text-danger">*</span></label>
+                  <select id="zone_climatique" class="form-control form-select" v-model="formData.zone_climatique" required>
+                    <option value="H1">H1</option>
+                    <option value="H2">H2</option>
+                    <option value="H3">H3</option>
+                  </select>
                 </div>
               </div>
   
@@ -152,7 +157,7 @@
    -->
               <div class="float-right">
                 <button type="submit" class="btn btn-primary" :disabled="loading">
-                  <span v-if="!loading">Enregistrer</span>
+                  <span v-if="!loading">Modifier</span>
                   <span v-else>
                     <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
                     Chargement...
@@ -192,7 +197,7 @@
     lieu_habilitations: '',
     nature_travaux: '',
     superficie: '',
-    // code_agent: '',
+    zone_climatique:'',
     date_heure_intervation: '',
     type_agent: '',
     email: '',
