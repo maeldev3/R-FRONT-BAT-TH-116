@@ -2,11 +2,15 @@
 <template>
   <div class="container mt-5">
     <div class="row mb-4">
-      <div class="col-md-6">
-        <h2>Liste des Informations Bâtiment</h2>
+      <div class="col-md-6 d-flex align-items-center">
+        <h2 class="mr-2 building-list-title">
+          Liste des Informations Bâtiment
+          <span class="text-muted">(Gestion durable)</span>
+        </h2>
+        <span class="building-list-slogan text-muted">Optimisez l'efficacité énergétique de vos bâtiments</span>
       </div>
       <div class="col-md-6 text-right">
-        <router-link to="/building/add" class="btn btn-primary" type="button">Ajouter</router-link>
+        <router-link to="/building/add" class="btn btn-primary" type="button">Ajouter Bâtiment</router-link>
       </div>
     </div>
 
@@ -19,39 +23,44 @@
     </div>
 
     <div v-else>
-      <div class="row">
-        <div v-for="item in buildings" :key="item.id" class="col-md-6 mb-4">
-          <div class="card building-card"> <div class="card-body d-flex flex-column justify-content-between"> <div>
-                <h5 class="card-title">{{ item.nom_site }}</h5>
-                <p class="card-text">
-                  <strong>Adresse:</strong> {{ item.adresse_travaux }}<br>
-                  <strong>Code postal:</strong> {{ item.code_postal }}<br>
-                  <strong>Ville:</strong> {{ item.ville }}<br>
-                  <strong>Type de bâtiment:</strong> {{ item.batiment_tertiaire ? 'Tertiaire' : 'Autre' }}<br>
-                  <strong>Opération:</strong> {{ item.operation_concernant }}<br>
-                  <strong>Classe C:</strong> {{ item.classe_c ? 'Oui' : 'Non' }}<br>
-                  <strong>Surface totale:</strong> {{ item.surface_chauffage + item.surface_eau_chaude_sanitaire + item.surface_refroidissement_climatisation + item.surface_eclairage + item.surface_auxiliaires }} m²<br>
-                  <strong>Classe norme:</strong> {{ item.classe_norme }}<br>
-                  <strong>Zone climatique:</strong> {{ item.zone_climatique }}<br>
-                  <span class="text-warning">Assigned User:</span> <span class="value-text">{{ getAssignedUserName(item.user_id) }}</span>
-                </p>
+      <div class="building-list row g-4">
+        <div v-for="item in buildings" :key="item.id" class="col-md-6 col-lg-4">
+          <div class="card building-card shadow-sm border-info rounded-lg">
+            <div class="card-header d-flex justify-content-between align-items-center" :class="{ 'bg-info text-white': item.batiment_tertiaire, 'bg-warning text-dark': !item.batiment_tertiaire }">
+              <h5 class="card-title mb-0">{{ item.nom_site }}</h5>
+              <span class="badge bg-light text-info rounded-pill">{{ item.batiment_tertiaire ? 'Tertiaire' : 'Autre' }}</span>
+            </div>
+
+            <div class="card-body">
+              <p class="card-text">
+                <strong>Adresse:</strong> {{ item.adresse_travaux }}<br>
+                <strong>Code postal:</strong> {{ item.code_postal }}<br>
+                <strong>Ville:</strong> {{ item.ville }}<br>
+                <strong>Opération:</strong> {{ item.operation_concernant }}<br>
+                <strong>Classe C:</strong> {{ item.classe_c ? 'Oui' : 'Non' }}<br>
+                <strong>Surface totale:</strong> <span class="badge bg-primary">{{ item.surface_chauffage + item.surface_eau_chaude_sanitaire + item.surface_refroidissement_climatisation + item.surface_eclairage + item.surface_auxiliaires }} m²</span><br>
+                <strong>Classe norme:</strong> {{ item.classe_norme }}<br>
+                <strong>Zone climatique:</strong> {{ item.zone_climatique }}<br>
+                <span class="text-muted">Assigned User:</span> <span class="value-text">{{ getAssignedUserName(item.user_id) }}</span>
+              </p>
+            </div>
+
+            <div class="card-footer bg-transparent d-flex justify-content-between">
+              <div class="form-group mb-0">
+                <select v-model="selectedUser[item.id]" @change="assignUser(item.id)" class="form-control form-select-sm" id="userSelect">
+                  <option disabled value="">Sélectionnez un utilisateur</option>
+                  <option v-for="user in users" :value="user.id" :key="user.id">{{ user.name }}</option>
+                </select>
               </div>
-              <div class="d-flex justify-content-between mt-auto"> <div class="form-group mb-0">
-                  <select v-model="selectedUser[item.id]" @change="assignUser(item.id)" class="form-control" id="userSelect">
-                    <option disabled value="">Select User</option>
-                    <option v-for="user in users" :value="user.id" :key="user.id">{{ user.name }}</option>
-                  </select>
-                </div>
-                <router-link :to="'/building/' + item.id" class="btn btn-primary">Voir détails</router-link>  </div>
-            
-                
-              </div>
+              <router-link :to="'/building/' + item.id" class="btn btn-info">Détails</router-link>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 </template>
+
 
 <script setup>
 

@@ -1,3 +1,4 @@
+
 <template>
   <div class="dashboard">
     <h1>Tableau de Bord Administrateur Bâtiment</h1>

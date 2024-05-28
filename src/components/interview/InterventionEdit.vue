@@ -11,7 +11,7 @@
       </div>
       <div class="form-group col-md-6">
         <label for="vehicle">Véhicule :</label>
-        <input type="text" id="vehicle" class="form-control" v-model="form.vehicle">
+        <input type="text" id="vehicle" class="form-control" v-model="form.vehicule">
       </div>
     </div>
 
@@ -46,7 +46,7 @@
     </div>
 
     <button type="submit" class="btn btn-primary mb-5" :disabled="isSubmitting">
-      <span v-if="!isSubmitting">Créer Tâche</span>
+      <span v-if="!isSubmitting">Mofifier</span>
       <span v-else>
         <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
         Envoi en Cours...
@@ -60,9 +60,11 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
 import { apiClient } from "@/config/api.config"; // Assuming apiClient is imported
-import { useRouter } from 'vue-router'; // Import `useRouter`
+import { useRouter, useRoute } from 'vue-router';
+  
+  const router = useRouter();
+  const route = useRoute();
 
-const router = useRouter(); 
 
 const form = ref({
   vehicule: '',
@@ -83,13 +85,17 @@ onMounted(async () => {
 
   const customerResponse = await apiClient.get('/customer/select');
   customers.value = customerResponse.data;
+
+  const interventionResponse = await apiClient.get(`/interventions/${route.params.id}`);
+
+   form.value = interventionResponse.data;
 });
 
 const handleSubmit = async () => {
   isSubmitting.value = true; // Show loading indicator
   try {
-    const response = await apiClient.post('/interventions', form.value);
-    console.log('Created interview:', response.data);
+    const response = await apiClient.put(`/interventions/${route.params.id}`, form.value);
+    console.log('Updated interview:', response.data);
     router.push('/interview'); // Redirect to success page
     resetForm(); // Clear the form after submission
   } catch (error) {

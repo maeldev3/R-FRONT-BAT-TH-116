@@ -3,6 +3,10 @@
   <div class="container mt-5 mb-5">
   <h1>Attribuer une Tâche</h1>
 
+  <div v-if="isLoading" class="d-flex justify-content-center">
+      <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
+    </div>
+    <div v-else>
   <form @submit.prevent="handleSubmit" class="task-form">
     <div class="form-row">
       <div class="form-group col-md-6">
@@ -46,13 +50,14 @@
     </div>
 
     <button type="submit" class="btn btn-primary mb-5" :disabled="isSubmitting">
-      <span v-if="!isSubmitting">Créer Tâche</span>
+      <span v-if="!isSubmitting">Créer</span>
       <span v-else>
         <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
         Envoi en Cours...
       </span>
     </button>
   </form>
+</div>
 </div>
 
 </template>
@@ -63,6 +68,8 @@ import { apiClient } from "@/config/api.config"; // Assuming apiClient is import
 import { useRouter } from 'vue-router'; // Import `useRouter`
 
 const router = useRouter(); 
+const isLoading = ref(false); // Set to true initially
+
 
 const form = ref({
   vehicule: '',
@@ -78,11 +85,17 @@ const customers = ref([]);
 const isSubmitting = ref(false);
 
 onMounted(async () => {
+  isLoading.value = true // Set to true initially
+
   const userResponse = await apiClient.get('/users');
   users.value = userResponse.data;
 
   const customerResponse = await apiClient.get('/customer/select');
   customers.value = customerResponse.data;
+
+   isLoading.value = false // Set to true initially
+
+
 });
 
 const handleSubmit = async () => {
