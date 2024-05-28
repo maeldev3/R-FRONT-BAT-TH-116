@@ -2,10 +2,10 @@
   <div class="container">
     <h1 class="display-4 mb-4 text-primary">Interventions</h1>
 
-     <div v-if="isLoading" class="d-flex justify-content-center align-items-center position-fixed top-0 left-0 w-100 h-100 bg-white bg-opacity-75 z-index-999">
+     <div v-if="isLoading" class="d-flex justify-content-center">
       <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
     </div>
-
+    <div v-else>
     <div class="filter-section mb-3 d-flex justify-content-between align-items-center">
       <div class="form-group d-flex align-items-center">
         <label for="filterStatus" class="me-2">Status:</label>
@@ -25,7 +25,7 @@
       </div>
     </div>
 
-    <router-link class="btn btn-primary mt-3 mb-3" to="/interview/add">Add Intervention</router-link>
+    <router-link class="btn btn-primary mt-3 mb-3" to="/interview/add">Ajouter Intervention</router-link>
 
 
 
@@ -57,7 +57,7 @@
           <div class="card-footer d-flex justify-content-between align-items-center">
             <small class="text-muted">Intervention ID: {{ intervention.id }}</small>
             <div class="btn-group">
-              <router-link  class="btn mr-1 btn-sm btn-primary" @click="editIntervention(intervention.id)"><i class="fas fa-edit"></i></router-link>
+              <router-link  class="btn mr-1 btn-sm btn-primary" :to="`/interview/form/edit/${intervention.id}`"><i class="fas fa-edit"></i></router-link>
               <router-link  class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i class="fas fa-trash-alt"></i></router-link>
               <router-link v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-success" @click="deleteIntervention(intervention.id)">Valider</router-link>
 
@@ -82,6 +82,7 @@
       </li>
     </ul>
   </div>
+  </div>
 </template>
 
 
@@ -103,7 +104,7 @@ const startDate = ref('');
 const endDate = ref('');
 const url = ref('/interventions'); // Initial URL for fetching data
 const router = useRouter();
-const isLoading = ref(true); // Set to true initially
+const isLoading = ref(false); // Set to true initially
 
 const interventionStatusColors = {
   pending: 'bg-warning',

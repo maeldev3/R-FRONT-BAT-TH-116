@@ -45,7 +45,7 @@
                   <td>{{ user.nature_travaux }}</td>
                   <td>{{ user.user.name  }} {{ user.user.firstname  }} <small class="badge bg-primary">{{ user.user.role.name  }}</small></td>
                   <td>{{ user.date_heure_intervation }}</td>
-                  <td> <span class="badge bg-success"> {{ user.status }}</span></td>
+                  <td> <span :class="{ 'bg-warning': user.status === 'Pending', 'bg-info': user.status === 'InProgress', 'bg-success': user.status === 'Completed', 'bg-danger': user.status === 'Cancelled' }"> {{ user.status }}</span></td>
                   <td>
                     <div class="row">
                       <div class="col-md-6">

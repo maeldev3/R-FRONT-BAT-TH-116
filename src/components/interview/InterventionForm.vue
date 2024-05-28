@@ -1,59 +1,68 @@
 
-
 <template>
   <div class="container mt-5 mb-5">
-    <h1>Assigner une tâche à ce technicien</h1>
+  <h1>Attribuer une Tâche</h1>
 
-    <form @submit.prevent="handleSubmit" class="task-form">
-      <div class="form-group">
-        <label for="vehicle">Véhicule:</label>
-        <input type="text" id="vehicle" class="form-control" v-model="form.vehicule" required>
-      </div>
-      <div class="form-group">
-        <label for="name">Nom:</label>
+  <form @submit.prevent="handleSubmit" class="task-form">
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="name">Nom d'intervention : <span class="text-danger">*</span></label>
         <input type="text" id="name" class="form-control" v-model="form.name" required>
       </div>
-      <div class="form-group">
-        <label for="date">Date:</label>
-        <input type="date" id="date" class="form-control" v-model="form.date" required>
+      <div class="form-group col-md-6">
+        <label for="vehicle">Véhicule :</label>
+        <input type="text" id="vehicle" class="form-control" v-model="form.vehicle">
       </div>
-      <div class="form-group">
-        <label for="autre">Autres informations:</label> <textarea id="autre" class="form-control" rows="3" v-model="form.autre"></textarea>
-      </div>
-      <div class="form-group">
-        <label for="materiel">Matériel:</label>
-        <textarea id="materiel" class="form-control" rows="3" v-model="form.materiel"></textarea>
-      </div>
-      <div class="form-group">
-        <label for="assignedUser">Technicien:</label>
+    </div>
+
+    <div class="form-group">
+      <label for="date">Date d'Intervention :</label>
+      <input type="date" id="date" class="form-control" v-model="form.date">
+    </div>
+
+    <div class="form-group">
+      <label for="materiel">Matériel Requis :</label>
+      <textarea id="materiel" class="form-control" rows="3" v-model="form.materiel"></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="assignedUser">Technicien Assigné :<span class="text-danger">*</span></label>
         <select id="assignedUser" class="form-control form-select" v-model="form.user_id" required>
           <option v-for="user in users" :key="user.id" :value="user.id">{{ user.name }}</option>
         </select>
       </div>
-      <div class="form-group">
-        <label for="client">Client:</label>
+      <div class="form-group col-md-6">
+        <label for="client">Client : <span class="text-danger">*</span></label>
         <select id="client" class="form-control form-select" v-model="form.customer_id" required>
           <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
         </select>
       </div>
-      <button type="submit" class="btn btn-primary mb-5" :disabled="isSubmitting">
-        <span v-if="!isSubmitting">Créer</span>
-        <span v-else>
-          <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
-          Envoi en cours...
-        </span>
-      </button>
-    </form>
-  </div>
+    </div>
+
+    <div class="form-group">
+      <label for="autre">Informations Complémentaires :</label>
+      <textarea id="autre" class="form-control" rows="3" v-model="form.autre"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary mb-5" :disabled="isSubmitting">
+      <span v-if="!isSubmitting">Créer Tâche</span>
+      <span v-else>
+        <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
+        Envoi en Cours...
+      </span>
+    </button>
+  </form>
+</div>
+
 </template>
-
-
-   
-
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
 import { apiClient } from "@/config/api.config"; // Assuming apiClient is imported
+import { useRouter } from 'vue-router'; // Import `useRouter`
+
+const router = useRouter(); 
 
 const form = ref({
   vehicule: '',
@@ -79,11 +88,12 @@ onMounted(async () => {
 const handleSubmit = async () => {
   isSubmitting.value = true; // Show loading indicator
   try {
-    const response = await apiClient.post('/intervation', form.value);
-    console.log('Created task:', response.data);
+    const response = await apiClient.post('/interventions', form.value);
+    console.log('Created interview:', response.data);
+    router.push('/interview'); // Redirect to success page
     resetForm(); // Clear the form after submission
   } catch (error) {
-    console.error('Error creating task:', error);
+    console.error('Error creating interview:', error);
   } finally {
     isSubmitting.value = false; // Hide loading indicator
   }
@@ -108,5 +118,23 @@ const resetForm = () => {
     margin: 0 auto;
   }
   
+  .task-form {
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 4px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-control {
+  border-color: #ccc;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+}
   
   </style>
