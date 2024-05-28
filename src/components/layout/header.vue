@@ -21,7 +21,7 @@
     </li>
 
     <li class="nav-item d-none d-sm-inline-block">
-      <router-link to="/facture" class="nav-link">Facture</router-link>
+      <router-link to="/invoice" class="nav-link">Facture</router-link>
     </li>
 
 

@@ -200,12 +200,11 @@ const routes = [
     name: 'ListInterview',
     component: () => import('@/views/interview/InterventionList.vue'),
   },
-
-  // {
-  //   path: '/interview/detail/:id',
-  //   name: 'EditInterview',
-  //   component: () => import('@/components/interview/IntervationDetaille.vue'),
-  // },
+  {
+    path: '/invoice',
+    name: 'Invoice',
+    component: () => import('@/views/facture/invoice.vue'),
+  },
 
 ];
 

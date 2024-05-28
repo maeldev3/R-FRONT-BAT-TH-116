@@ -152,7 +152,7 @@
               </li>
 
               <li class="nav-item">
-                <router-link to="/facture" class="nav-link">
+                <router-link to="/invoice" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Facture</p>
                 </router-link>
