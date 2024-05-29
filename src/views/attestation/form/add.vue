@@ -18,7 +18,7 @@
           </div>
           <div class="col-md-4 mb-3">
             <label for="reference_facture" class="form-label">Référence facture:</label>
-            <input type="text" id="reference_facture" class="form-control" v-model="engagement.reference_facture" required />
+            <input type="text" disabled id="reference_facture" class="form-control" v-model="engagement.reference_facture" required />
             <span v-if="errors.reference_facture" class="text-danger">{{ errors.reference_facture }}</span>
 
           </div>
@@ -177,15 +177,26 @@
 </template>   
 
 <script setup>
-import { ref, reactive, computed, onMounted } from "vue";
+import { ref, reactive, computed, onMounted,watch  } from "vue";
 import { useStore } from 'vuex';
 import { apiClient } from "@/config/api.config";
 import { useRouter } from 'vue-router'; // Import `useRouter`
+import { useRoute } from 'vue-router';
 
+const route = useRoute();
 const store = useStore();
 const isLoading = ref(false); // Flag to control loading button state
 const router = useRouter(); // Create router instance
 const errors =ref({});
+
+const interview_id = ref(null);
+
+onMounted(()=>{
+  interview_id.value = parseInt(route.params.id, 10);
+  console.log('interview_id.value', interview_id.value);
+  engagement.interview_id = interview_id.value;
+})
+
 const engagement = reactive({
 
     date_engagement: "",
@@ -230,7 +241,9 @@ const engagement = reactive({
 
     certificats_kwh_cumac: null,
 
-    zone_climatique:"H1"
+    zone_climatique:"H1",
+
+    interview_id : null
 
 });
 
@@ -248,6 +261,10 @@ const showMessage = (msg = '', type = 'success') => {
         });
     };
 
+// watch(interview_id, (newId) => {
+//   engagement.interview_id = newId;
+// });
+
 const onSubmit = async () => {
   isLoading.value = true; // Set loading state to true before submission
   errors.value = {}; // Clear previous errors
@@ -263,11 +280,11 @@ const onSubmit = async () => {
         isLoading.value = false;
         return;
       }
-      if (!engagement.reference_facture) {
-        errors.value.reference_facture = "La référence facture est requise.";
-        isLoading.value = false;
-        return;
-      }
+      // if (!engagement.reference_facture) {
+      //   errors.value.reference_facture = "La référence facture est requise.";
+      //   isLoading.value = false;
+      //   return;
+      // }
 
       if (!engagement.nom_site) {
         errors.value.nom_site = "Le nom du site est requis.";
@@ -316,7 +333,7 @@ const onSubmit = async () => {
 
     // Handle successful response
     isLoading.value = false; // Reset loading state on success
-    router.push('/attestation'); // Redirect to success page
+    router.push('/invoice'); // Redirect to success page
 
     } catch (error) {
         console.error("Erreur de soumission du formulaire:", error);

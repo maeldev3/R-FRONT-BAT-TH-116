@@ -5,9 +5,9 @@
       <div class="col-md-6">
         <h2>Liste des attestations sur l'honneur</h2>
       </div>
-      <div class="col-md-6 text-right">
+      <!-- <div class="col-md-6 text-right">
         <router-link to="/attestation/add" class="btn btn-primary" type="button">Ajouter</router-link>
-      </div>
+      </div> -->
     </div>
 
     <div v-if="isLoading">
@@ -34,11 +34,11 @@
                 <span class="text-warning">Assigned User:</span> <span class="value-text">{{ getAssignedUserName(operation.user_id) }}</span>
               </p>
               <div class="form-group">
-                <label for="userSelect">Assign User:</label>
+                <!-- <label for="userSelect">Assign User:</label>
                 <select v-model="selectedUser[operation.id]" @change="assignUser(operation.id)" class="form-control" id="userSelect">
                   <option disabled value="">Select User</option>
                   <option v-for="user in users" :value="user.id" :key="user.id">{{ user.name }}</option>
-                </select>
+                </select> -->
               </div>
               <button class="btn btn-info btn-sm mt-2" @click="handleViewOperation(operation.id)">Voir détails</button>
             </div>

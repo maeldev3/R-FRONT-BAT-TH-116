@@ -122,7 +122,7 @@ const routes = [
       import(/* webpackChunkName: "index2" */ "../views/attestation/attestation.vue"),
   },
   {
-    path: "/attestation/add",
+    path: "/attestation/add/:id",
     name: "attestation_add",
     component: () =>
       import(/* webpackChunkName: "index2" */ "../views/attestation/form/add.vue"),

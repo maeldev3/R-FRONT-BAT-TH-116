@@ -3,26 +3,26 @@
    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
   <!-- Left navbar links -->
   <ul class="navbar-nav">
+   
     <li class="nav-item">
       <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+    </li>
+    <li class="nav-item d-none d-sm-inline-block">
+      <router-link to="/user" class="nav-link">Client</router-link>
+    </li>
+    <li class="nav-item d-none d-sm-inline-block">
+      <router-link to="/interview" class="nav-link">Intervention</router-link>
     </li>
     <li class="nav-item d-none d-sm-inline-block">
       <router-link to="/attestation" class="nav-link">Attestation sur l'honneur</router-link>
     </li>
     <li class="nav-item d-none d-sm-inline-block">
-      <router-link to="/building" class="nav-link">Batiment</router-link>
-    </li>
-    <li class="nav-item d-none d-sm-inline-block">
-      <router-link to="/user" class="nav-link">Client</router-link>
-    </li>
-
-    <li class="nav-item d-none d-sm-inline-block">
-      <router-link to="/interview" class="nav-link">Intervention</router-link>
-    </li>
-
-    <li class="nav-item d-none d-sm-inline-block">
       <router-link to="/invoice" class="nav-link">Facture</router-link>
     </li>
+    <li class="nav-item d-none d-sm-inline-block">
+      <router-link to="/building" class="nav-link">Batiment</router-link>
+    </li>
+   
 
 
   </ul>

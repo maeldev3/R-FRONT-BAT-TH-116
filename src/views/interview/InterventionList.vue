@@ -57,10 +57,9 @@
           <div class="card-footer d-flex justify-content-between align-items-center">
             <small class="text-muted">Intervention ID: {{ intervention.id }}</small>
             <div class="btn-group">
-              <router-link  class="btn mr-1 btn-sm btn-primary" :to="`/interview/form/edit/${intervention.id}`"><i class="fas fa-edit"></i></router-link>
+              <router-link  v-if="intervention.status !== 'Completed'" class="btn mr-1 btn-sm btn-primary" :to="`/interview/form/edit/${intervention.id}`"><i class="fas fa-edit"></i></router-link>
               <router-link  class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i class="fas fa-trash-alt"></i></router-link>
-              <router-link v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-success" @click="deleteIntervention(intervention.id)">Valider</router-link>
-
+              <router-link :to="`/attestation/add/${intervention.id}`" v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-success" >Gerer</router-link>
             </div>
           </div>
         </div>

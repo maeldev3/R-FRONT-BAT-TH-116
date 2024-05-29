@@ -131,16 +131,9 @@
             <ul class="nav nav-treeview">
               
               <li class="nav-item">
-                <router-link to="/building" class="nav-link">
+                <router-link to="/user" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
-                  <p>Bâtiment</p>
-                </router-link>
-              </li>
-
-              <li class="nav-item">
-                <router-link to="/attestation" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Attestation</p>
+                  <p>Client</p>
                 </router-link>
               </li>
 
@@ -152,13 +145,26 @@
               </li>
 
               <li class="nav-item">
+                <router-link to="/attestation" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Attestation</p>
+                </router-link>
+              </li>
+
+              <li class="nav-item">
                 <router-link to="/invoice" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Facture</p>
                 </router-link>
               </li>
 
-              
+              <li class="nav-item">
+                <router-link to="/building" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Bâtiment</p>
+                </router-link>
+              </li>
+     
 
               
 
