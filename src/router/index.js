@@ -6,7 +6,7 @@ const routes = [
     path: "/",
     name: "Home",
     component: () =>
-    import(/* webpackChunkName: "index2" */ "../views/home/index.vue"),
+    import(/* webpackChunkName: "index2" */ "../views/index.vue"),
     // meta: { requiresPermission: 'manage books' }
   },
   {
@@ -194,12 +194,18 @@ const routes = [
     component: () => import('@/components/interview/InterventionForm.vue'),
   },
 
+  {
+    path: '/interview/detail/:id',
+    name: 'AddInterview',
+    component: () => import('@/components/interview/InterventionDetail.vue'),
+  },
   
   {
     path: '/interview',
     name: 'ListInterview',
     component: () => import('@/views/interview/InterventionList.vue'),
   },
+  
   {
     path: '/invoice',
     name: 'Invoice',

@@ -1,5 +1,3 @@
-
-
 <template>
   <div class="container mt-5">
     <div class="row mb-4 justify-content-between align-items-center">
@@ -28,14 +26,14 @@
                 <h5 class="card-title" v-bind:style="{ 'white-space': 'nowrap', 'overflow': 'hidden', 'text-overflow': 'ellipsis' }">{{ invoice.intervention.facture }}</h5>
                 <div class="d-flex">
                   <router-link
-                    :to="{ path: '/intervention/' + invoice.intervention.id }"
+                    :to="{ path: '/interview/detail/' + invoice.interview_id }"
                     class="btn btn-sm"
                     :class="{ 'btn-success': invoice.status === 'Paid', 'btn-warning': invoice.status === 'Pending', 'btn-danger': invoice.status === 'Overdue' }"
                   >
                     Intervention
                   </router-link>
                   <router-link
-                    :to="{ path: '/attestation/detail/' + invoice.intervention.id }"
+                    :to="{ path: '/attestation/detail/' + invoice.operation_id }"
                     class="btn btn-sm btn-secondary"
                   >
                     Attestation
@@ -43,6 +41,7 @@
                   <button @click="closeInvoice(invoice.id)" class="btn btn-sm btn-warning">Clôturer</button>
                 </div>
               </div>
+
               <div class="card-body">
                 <p class="card-text">
                   Date de création : {{ invoice.createdDate | formatDate }}
@@ -67,6 +66,7 @@
       <p class="text-center">Aucune facture trouvée.</p>
     </div>
   </div>
+
 </template>
 
 
@@ -135,6 +135,10 @@
   </script>
   
   <style scoped>
+
+.container {
+      margin-bottom: 5rem; /* Adjust margin-bottom as needed */
+    }
   .card {
   background-color: #fff;
   border: 1px solid #ddd;

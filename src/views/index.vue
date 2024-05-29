@@ -1,23 +1,84 @@
 
 <template>
-  <div class="dashboard">
-    <h1>Tableau de Bord Administrateur Bâtiment</h1>
-
-    <div v-if="isLoading">
-      <p>Chargement en cours...</p>
+  <div class="container mb-5">
+    <h1 class="display-4 mb-4 text-primary">Tableau de Bord Administrateur Bâtiment</h1>
+    
+    <div v-if="isLoading" class="d-flex justify-content-center">
+      <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
+      <!-- <p>Chargement en cours...</p> -->
     </div>
-
    
     <div v-else>
-      <div class="card" :class="{ 'building-count': buildingCount.value > 0, 'user-count': userCount.value > 0 }">
-        <h3>Nombre de Bâtiments</h3>
-        <p>{{ buildingCount }}</p>
+      
+      <div class="card-container mb-4">
+        <div v-if="customerCount" class="card_count" :class="{ 'customer-count': customerCount > 0 }">
+  <h3>Nombre de Client</h3>
+  <p>{{ customerCount }}</p>
+</div>
+
+<div v-if="invoiceCount" class="card_count" :class="{ 'invoice-count': invoiceCount > 0 }">
+  <h3>Nombre Facture</h3>
+  <p>{{ invoiceCount }}</p>
+</div>
+
+<div v-if="buildingCount" class="card_count" :class="{ 'building-count': buildingCount > 0 }">
+  <h3>Nombre de Bâtiments</h3>
+  <p>{{ buildingCount }}</p>
+</div>
+
+<div v-if="userCount" class="card_count" :class="{ 'user-count': userCount > 0 }">
+  <h3>Nombre technicien</h3>
+  <p>{{ userCount }}</p>
+</div>
+
+  </div>
+
+      
+      <div class="row row-cols-md-2 row-cols-lg-3" v-if="interventions && interventions.length>0">
+      <div v-for="intervention in interventions" :key="intervention.id" class="col mb-4">
+        <div class="card shadow-sm border-intervention-status">
+          <div class="card-header d-flex justify-content-between align-items-center bg-intervention-status" :class="{ 'bg-warning': intervention.status === 'Pending', 'bg-info': intervention.status === 'InProgress', 'bg-success': intervention.status === 'Completed', 'bg-danger': intervention.status === 'Cancelled' }">
+            <h5 class="card-title m-0">{{ intervention.name }}</h5>
+            <span class="badge bg-light rounded-pill">{{ intervention.status }}</span>
+          </div>
+          <div class="card-body text-muted">
+            <p class="card-text"><strong>Nature of Work:</strong> {{ intervention.nature_travaux }}</p>
+            <p class="card-text"><strong>Superficie:</strong> {{ intervention.superficie }}</p>
+            <p class="card-text"><strong>Date/Time:</strong> {{ intervention.date_heure_intervation }}</p>
+            <p class="card-text"><strong>Address:</strong> {{ intervention.address }}</p>
+            <p class="card-text"><strong>Materiel:</strong> {{ intervention.materiel }}</p>
+            <p class="card-text"><strong>Vehicule:</strong> {{ intervention.vehicule }}</p>
+
+            <hr class="mt-3 mb-2 bg-intervention-status">
+            <h6 class="card-subtitle mb-2">Information Client</h6>
+            <!-- <p class="card-text"><strong>Nom Client:</strong> {{ intervention.customer.name }}</p>
+            <p class="card-text"><strong>Profession:</strong> {{ intervention.customer.profession }}</p> -->
+          
+            <hr class="mt-3 mb-2 bg-intervention-status">
+            <h6 class="card-subtitle mb-2">Fiche Technichien </h6>
+            <!-- <p class="card-text"><strong>Technicien:</strong> {{ intervention.user.name }} {{ intervention.user.firstname }}</p> -->
+          
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <small class="text-muted">Intervention ID: {{ intervention.id }}</small>
+            <div class="btn-group">
+              <router-link  v-if="intervention.status !== 'Completed'" class="btn mr-1 btn-sm btn-primary" :to="`/interview/form/edit/${intervention.id}`"><i class="fas fa-edit"></i></router-link>
+              <router-link  class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i class="fas fa-trash-alt"></i></router-link>
+                            <!-- <router-link :to="`/attestation/add/${intervention.id}`" v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-success" >Gerer</router-link> -->
+                            <router-link
+                :to="intervention.status !== 'Completed' ? `/attestation/add/${intervention.id}` : ''"
+                v-if="intervention.status !== 'Completed'"
+                class="btn btn-sm btn-success"
+              >
+                Gerer
+              </router-link>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="card" :class="{ 'building-count': buildingCount.value > 0, 'user-count': userCount.value > 0 }">
-        <h3>Nombre d'Utilisateurs</h3>
-        <p>{{ userCount }}</p>
       </div>
+
     </div>
   
   </div>
@@ -29,16 +90,26 @@ import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
 
 const isLoading = ref(false);
+
 const userCount = ref({});
 const buildingCount = ref({});
+const invoiceCount = ref({});
+const customerCount = ref({});
+
+const interventions = ref([]);
 
 onMounted(async () => {
   isLoading.value = true;
   try {
-    const temp = await apiClient.get('/counts');
-    console.log('temps',temp)
-    buildingCount.value = temp.data.buildingCount;
-    userCount.value = temp.data.userCount;
+    const userResponse = await apiClient.get('/user');
+    buildingCount.value = userResponse.data.buildingCount;
+    userCount.value = userResponse.data.userCount;
+
+    invoiceCount.value = userResponse.data.invoiceCount;
+    customerCount.value = userResponse.data.customerCount;
+    
+
+    interventions.value = userResponse.data.interventions;
   } catch (error) {
     console.error('Erreur lors de la récupération des counts:', error);
   } finally {
@@ -48,33 +119,98 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.dashboard {
+/* .dashboard {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-around;
   margin: 20px;
+} */
+
+
+.bg-intervention-status {
+  /* Customize background color for different statuses here */
+  color: #fff; /* Ensure text is readable against any background color */
 }
 
-.card {
-  padding: 15px;
+.text-muted {
+  color: #868e96; /* Muted text color */
+}
+
+.text-secondary {
+  color: #6c757d; /* Secondary text color (for customer/user info) */
+}
+
+.border-intervention-status {
+  border-color: inherit; /* Inherit border color from background */
+}
+
+.filter-section {
   border: 1px solid #ddd;
   border-radius: 5px;
-  margin: 10px;
-  text-align: center;
+  padding: 10px;
 }
 
-.card p {
-  font-size: 20px;
+.filter-section label {
   font-weight: bold;
-  color: #333; /* Adjust color as desired */
 }
 
-/* Conditional styling for building and user counts */
+.filter-section .form-select {
+  width: auto;
+  margin-right: 10px; /* Adjust spacing as needed */
+}
+
+.filter-section .form-control {
+  width: 120px; /* Adjust date picker width as needed */
+}
+
+
+
+.card-container {
+  display: flex; /* Arrange cards horizontally */
+  flex-wrap: wrap; /* Allow cards to wrap if needed */
+  gap: 1rem; /* Add some spacing between cards */
+  /* Optional: Center cards horizontally */
+  justify-content: center;
+}
+
+.card_count {
+  background-color: #fff; /* Light background */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  padding: 1rem; /* Add padding for content */
+  border-radius: 4px; /* Rounded corners for a clean look */
+  width: 200px; /* Set a fixed width for consistent layout */
+  text-align: center; /* Center content within the card */
+}
+
 .building-count {
-  color: #007bff; /* Blue for building count */
+  background-color: #3498db; /* Blue color for building count */
+  color: #fff; /* White text for readability */
 }
 
 .user-count {
-  color: #28a745; /* Green for user count */
+  background-color: #e74c3c; /* Red color for user count */
+  color: #fff; /* White text for readability */
 }
+
+
+
+
+.customer-count{
+  background-color: #50943a; /* Green color for client and invoice counts */
+  color: #fff; /* White text for readability */
+}
+.invoice-count {
+  background-color: #f7b822; /* Green color for client and invoice counts */
+  color: #fff; /* White text for readability */
+}
+
+h3 {
+  margin-bottom: 0.5rem; /* Reduce margin for compact layout */
+  font-size: 1.2rem; /* Adjust font size for readability */
+}
+
+p {
+  font-size: 1rem; /* Set font size for data */
+}
+
 </style>

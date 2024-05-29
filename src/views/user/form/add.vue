@@ -130,7 +130,7 @@
                 </div>
               </div>
   
-              <div class="row mb-3">
+              <!-- <div class="row mb-3">
                 <div class="col-md-6">
                   <div class="form-group">
                     <label for="password">Mot de Passe: <span class="text-danger">*</span></label>
@@ -157,7 +157,7 @@
                     </div>
                   </div>
                 </div>
-              </div>
+              </div> -->
               <div class="float-right">
               <button type="submit" class="btn btn-primary" :disabled="loading">
                 <span v-if="!loading">Enregistre</span>

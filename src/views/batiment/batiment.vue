@@ -1,6 +1,6 @@
 
 <template>
-  <div class="container mt-5">
+  <div class="container mt-5 mb-5">
     <div class="row mb-4">
       <div class="col-md-6 d-flex align-items-center">
         <h2 class="mr-2 building-list-title">

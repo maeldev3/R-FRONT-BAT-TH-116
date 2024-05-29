@@ -1,3 +1,4 @@
+
 <template>
   <div class="container mt-4">
     <div v-if="isLoading">
@@ -7,17 +8,36 @@
     </div>
     <div v-else>
       <div class="card">
-        <div class="card-header bg-info text-white">
-          <h5 class="card-title">{{ attestation.nom_site }}</h5>
+        <div class="card border"> 
+          <div class="card-header bg-light"> <h5 class="card-title">{{ attestation.nom_site }}</h5>
         </div>
+      </div>
         <div class="card-body">
           <div class="row">
             <div class="col-md-6">
+              <span class="font-weight-bold">Informations générales</span><br />
+
               <p class="card-text">
-                <span class="label-text">Date d'engagement:</span> <span class="value-text">{{ attestation.date_engagement }}</span><br />
-                <span class="label-text">Date de preuve:</span> <span class="value-text">{{ attestation.date_preuve }}</span><br />
+
+                <div class="row"> 
+                  <div class="col-sm-4">
+                    <span class="label-text">Date d'engagement:</span>
+                  </div>
+                  <div class="col-sm-8">
+                    <span class="value-text">{{ attestation.date_engagement }}</span>
+                  </div>
+
+                  <div class="col-sm-4">
+                    <span class="label-text">Date de preuve:</span>
+                  </div>
+                  <div class="col-sm-8">
+                    <span class="value-text">{{ attestation.date_preuve }}</span>
+                  </div>
+
+                </div>
+
                 <span class="label-text">Référence de la facture:</span> <span class="value-text">{{ attestation.reference_facture }}</span><br />
-                <span class="label-text">Nom du site:</span> <span class="value-text">{{ attestation.nom_site }}</span><br />
+                <span class="label-text font-weight-bold">Nom du site:</span> <span class="value-text">{{ attestation.nom_site }}</span><br />
                 <span class="label-text">Adresse des travaux:</span> <span class="value-text">{{ attestation.adresse_travaux }}</span><br />
                 <span class="label-text">Complément d'adresse:</span> <span class="value-text">{{ attestation.complement_adresse }}</span><br />
                 <span class="label-text">Code postal:</span> <span class="value-text">{{ attestation.code_postal }}</span><br />

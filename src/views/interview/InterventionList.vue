@@ -27,7 +27,7 @@
 
     <router-link class="btn btn-primary mt-3 mb-3" to="/interview/add">Ajouter Intervention</router-link>
 
-
+    
 
     <div class="row row-cols-md-2 row-cols-lg-3">
       <div v-for="intervention in interventions" :key="intervention.id" class="col mb-4">
@@ -59,7 +59,14 @@
             <div class="btn-group">
               <router-link  v-if="intervention.status !== 'Completed'" class="btn mr-1 btn-sm btn-primary" :to="`/interview/form/edit/${intervention.id}`"><i class="fas fa-edit"></i></router-link>
               <router-link  class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i class="fas fa-trash-alt"></i></router-link>
-              <router-link :to="`/attestation/add/${intervention.id}`" v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-success" >Gerer</router-link>
+              <!-- <router-link :to="`/attestation/add/${intervention.id}`" v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-success" >Gerer</router-link> -->
+              <router-link
+  :to="intervention.status !== 'Completed' ? `/attestation/add/${intervention.id}` : ''"
+  v-if="intervention.status !== 'Completed'"
+  class="btn btn-sm btn-success"
+>
+  Gerer
+</router-link>
             </div>
           </div>
         </div>

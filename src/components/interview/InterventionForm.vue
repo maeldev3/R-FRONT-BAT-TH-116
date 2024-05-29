@@ -85,6 +85,7 @@ const customers = ref([]);
 const isSubmitting = ref(false);
 
 onMounted(async () => {
+  console.log('test');
   isLoading.value = true // Set to true initially
 
   const userResponse = await apiClient.get('/users');
