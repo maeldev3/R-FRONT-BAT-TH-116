@@ -41,7 +41,7 @@
                 </div>
               </div>
             </div>
-            <div class="input-group mb-3">
+            <!-- <div class="input-group mb-3">
               <select v-model="role" class="form-control" required :disabled="loading">
                 <option value="" disabled>Selectionner rôle</option>
                 <option value="user">User</option>
@@ -52,7 +52,7 @@
                   <span class="fas fa-user-tag"></span>
                 </div>
               </div>
-            </div>
+            </div> -->
             <div class="row">
               <div class="col-7">
                 <div class="icheck-primary">

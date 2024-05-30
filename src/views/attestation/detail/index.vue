@@ -1,6 +1,6 @@
 
 <template>
-  <div class="container mt-4">
+  <div class="container mt-4 mb-5">
     <div v-if="isLoading">
       <div class="d-flex justify-content-center mt-5">
         <div class="spinner-border" role="status" aria-hidden="true"></div>
@@ -18,7 +18,6 @@
               <span class="font-weight-bold">Informations générales</span><br />
 
               <p class="card-text">
-
                 <div class="row"> 
                   <div class="col-sm-4">
                     <span class="label-text">Date d'engagement:</span>
@@ -26,14 +25,12 @@
                   <div class="col-sm-8">
                     <span class="value-text">{{ attestation.date_engagement }}</span>
                   </div>
-
                   <div class="col-sm-4">
                     <span class="label-text">Date de preuve:</span>
                   </div>
                   <div class="col-sm-8">
                     <span class="value-text">{{ attestation.date_preuve }}</span>
                   </div>
-
                 </div>
 
                 <span class="label-text">Référence de la facture:</span> <span class="value-text">{{ attestation.reference_facture }}</span><br />
@@ -67,57 +64,124 @@
                 <span v-else class="value-text">Utilisateur non assigné</span>
               </div>
             </div>
+           
+            <div class="row">
+              <div class="row">
+                <div class="col-md-6">
+                  <label for="">Signature</label>
+                  <SignatureComponent
+                    width="200"
+                    height="100"
+                    @signatureSaved="handleSignatureSaved"
+                    v-model="signatureData" 
+                  />
+                  <p v-if="attestationIsSigned">Signature enregistrée</p> 
+                </div>
+                <div class="col-md-6 d-flex justify-content-end align-items-center">
+                  <button class="btn btn-primary btn-sm"  @click="saveSignature">Ajouter Signature</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 </template>
+ 
 
-  <script setup>
-  import { ref, onMounted } from 'vue';
-  import { useRoute } from 'vue-router';
-  import { apiClient } from '@/config/api.config';
-  
-  const route = useRoute();
-  const attestation = ref({});
-  const isLoading = ref(true);
-  
-  onMounted(async () => {
-    console.log('test');
-    const id = route.params.id;
-    console.log('id',id);
+<script setup>
+import { ref, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
+import { apiClient } from '@/config/api.config';
+import SignatureComponent from '@/components/SignatureComponent.vue'; 
 
-    try {
-      const response = await apiClient.get(`/operations/${id}`);
-      console.log('response.data',response.data);
-      attestation.value = response.data;
-    } catch (error) {
-      console.error('Erreur lors de la récupération de l\'attestation:', error);
-    } finally {
-      isLoading.value = false;
+const route = useRoute();
+const attestation = ref({});
+const isLoading = ref(true);
+const attestationIsSigned = ref(false);
+const signatureData = ref(null);
+
+const handleSignatureSaved = (svgDataUrl) => {
+  console.log('svgDataUrl:', svgDataUrl);
+  signatureData.value = svgDataUrl;
+};
+
+onMounted(async () => {
+  const id = route.params.id;
+
+  try {
+    const response = await apiClient.get(`/operations/${id}`);
+    attestation.value = response.data;
+
+    if (attestation.value.signature) {
+      signatureData.value = attestation.value.signature;
+      attestationIsSigned.value = true;
     }
-  });
-  </script>
-  
-  <style scoped>
-  .spinner-border {
-    width: 3rem;
-    height: 3rem;
+  } catch (error) {
+    console.error('Erreur lors de la récupération de l\'attestation:', error);
+  } finally {
+    isLoading.value = false;
   }
-  .card-header {
-    background-color: #17a2b8;
-    color: white;
+});
+
+const saveSignature = async () => {
+  try {
+    console.log('signatureData.value',signatureData.value)
+    // const response = await apiClient.put(`/operations/${attestation.value.id}/save-signature/`, {
+    //   signature: signatureData.value,
+    // });
+
+    // console.log('Signature saved successfully:', response.data);
+    // attestationIsSigned.value = true;
+  } catch (error) {
+    console.error('Error saving signature:', error);
   }
-  .label-text {
+};
+</script>
+
+<style scoped>
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+.card-header {
+  background-color: #17a2b8;
+  color: white;
+}
+.label-text {
   font-weight: bold;
-  color: #007bff; /* Couleur bleue, vous pouvez changer selon vos préférences */
+  color: #007bff;
 }
 .value-text {
-  color: #000; /* Couleur noire par défaut pour les valeurs */
+  color: #000;
 }
-  </style>
+.signature-container {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
 
+.attestation-details {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 1rem;
+}
 
+.attestation-details-list {
+  margin-bottom: 0;
+}
 
-  
+.label-text {
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.value-text {
+  color: #333;
+}
+
+.signature-container {
+  margin-top: 2rem;
+}
+
+</style>

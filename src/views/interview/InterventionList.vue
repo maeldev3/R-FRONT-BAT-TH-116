@@ -25,7 +25,7 @@
       </div>
     </div>
 
-    <router-link class="btn btn-primary mt-3 mb-3" to="/interview/add">Ajouter Intervention</router-link>
+    <router-link class="btn btn-primary mt-3 mb-3" to="/interview/form">Ajouter Intervention</router-link>
 
     
 
@@ -58,15 +58,16 @@
             <small class="text-muted">Intervention ID: {{ intervention.id }}</small>
             <div class="btn-group">
               <router-link  v-if="intervention.status !== 'Completed'" class="btn mr-1 btn-sm btn-primary" :to="`/interview/form/edit/${intervention.id}`"><i class="fas fa-edit"></i></router-link>
-              <router-link  class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i class="fas fa-trash-alt"></i></router-link>
-              <!-- <router-link :to="`/attestation/add/${intervention.id}`" v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-success" >Gerer</router-link> -->
+              <!-- <button type="button" class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i class="fas fa-trash-alt"></i></button> -->
+              <button type="button" class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i class="fas fa-trash-alt"></i></button>
+
               <router-link
-  :to="intervention.status !== 'Completed' ? `/attestation/add/${intervention.id}` : ''"
-  v-if="intervention.status !== 'Completed'"
-  class="btn btn-sm btn-success"
->
-  Gerer
-</router-link>
+                    :to="intervention.status !== 'Completed' ? `/attestation/add/${intervention.id}` : ''"
+                    v-if="intervention.status !== 'Completed'"
+                    class="btn btn-sm btn-success"
+                  >
+                      Gerer
+                    </router-link>
             </div>
           </div>
         </div>
@@ -98,6 +99,8 @@
 import { ref, onMounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
+import Swal from 'sweetalert2';  // Import SweetAlert2
+window.Swal = Swal; // Assign to window object
 
 const interventions = ref([]);
 const pagination = ref({
@@ -152,6 +155,46 @@ watch([filterStatus, startDate, endDate], () => {
   fetchInterventions();
 });
 
+const deleteIntervention = async (interventionId) => {
+  
+  const swalResult = await Swal.fire({
+  title: 'Confirmation requise',  // Title in French
+  text: `Êtes-vous sûr de vouloir supprimer l'intervention ${interventionId} ? Cette action est irréversible.`,  // Text in French
+  icon: 'warning',
+  showCancelButton: true,
+  confirmButtonColor: '#3085d6',
+  cancelButtonColor: '#d33',
+  confirmButtonAriaLabel: 'Supprimer',  // Confirmation button aria-label (French)
+  cancelButtonAriaLabel: 'Annuler',  // Cancel button aria-label (French)
+  customClass: {
+    popup: 'swal-popup-modified',  // Add your custom class for popup styling
+    title: 'swal-title-modified',  // Add class for title styling
+    text: 'swal-text-modified',  // Add class for text styling
+    confirmButton: 'swal-confirm-modified',  // Add class for confirm button styling
+    cancelButton: 'swal-cancel-modified',  // Add class for cancel button styling
+  }
+});
+
+
+  if (swalResult.isConfirmed) {
+    try {
+      const response = await apiClient.delete(`/interventions/${interventionId}`);
+      if (response.status === 200) {
+        // Intervention supprimée avec succès (French for "deleted successfully")
+        const updatedInterventions = interventions.value.filter(intervention => intervention.id !== interventionId);
+        interventions.value = updatedInterventions;
+        console.log(`Intervention ${interventionId} supprimée avec succès.`);
+      } else {
+        console.error(`Erreur lors de la suppression de l'intervention ${interventionId} :`, response);
+      }
+    } catch (error) {
+      console.error(`Erreur lors de la suppression de l'intervention ${interventionId} :`, error);
+    }
+  }
+};
+
+
+
 </script>
 
 
@@ -193,6 +236,67 @@ watch([filterStatus, startDate, endDate], () => {
   width: 120px; /* Adjust date picker width as needed */
 }
 
+
+
+
+.swal-popup-modified
+{
+  background-color: #f0f0f0;  
+  padding: 20px;
+  border-radius: 5px;
+  
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);  /* Subtle shadow */
+  font-family: sans-serif;
+
+  /* Style 2: Information Alert with Soft Border */
+  border: 2px solid #ddd;
+
+  /* Style 3: Confirmation Alert with Emphasis on Buttons */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.swal-title-modified {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.swal-text-modified {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.swal-confirm-modified,
+.swal-cancel-modified {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.swal-confirm-modified {
+  background-color: #4CAF50;
+  color: #fff;
+}
+
+.swal-confirm-modified:hover {
+  background-color: #388E3C;
+}
+
+.swal-cancel-modified {
+  background-color: #f44336;
+  color: #fff;
+}
+
+.swal-cancel-modified:hover {
+  background-color: #da291c;
+}
 </style>
 
 

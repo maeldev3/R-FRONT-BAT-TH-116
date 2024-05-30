@@ -195,6 +195,12 @@ const routes = [
   },
 
   {
+    path: '/interview/form',
+    name: 'Formterview',
+    component: () => import('@/components/interview/FormIntervention.vue'),
+  },
+
+  {
     path: '/interview/detail/:id',
     name: 'AddInterview',
     component: () => import('@/components/interview/InterventionDetail.vue'),
@@ -210,6 +216,11 @@ const routes = [
     path: '/invoice',
     name: 'Invoice',
     component: () => import('@/views/facture/invoice.vue'),
+  },
+  {
+    path: '/signature',
+    name: 'signature',
+    component: () => import('@/components/signature/SignatureComponent.vue'),
   },
 
 ];

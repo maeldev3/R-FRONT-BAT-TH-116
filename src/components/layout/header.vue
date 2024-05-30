@@ -22,9 +22,6 @@
     <li class="nav-item d-none d-sm-inline-block">
       <router-link to="/building" class="nav-link">Batiment</router-link>
     </li>
-   
-
-
   </ul>
 
   <!-- Right navbar links -->
