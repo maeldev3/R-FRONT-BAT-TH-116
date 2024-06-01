@@ -211,7 +211,7 @@
             <div class="col">
               <div class="card mb-3" :class="{ 'bg-light': invoice.status === 'Paid' }">
                 <div class="card-header d-flex justify-content-between">
-                  <h5 class="card-title" v-bind:style="{ 'white-space': 'nowrap', 'overflow': 'hidden', 'text-overflow': 'ellipsis' }">{{ invoice.intervention.facture }}</h5>
+                  <h5 class="card-title" v-bind:style="{ 'white-space': 'nowrap', 'overflow': 'hidden', 'text-overflow': 'ellipsis' }">{{ invoice.invoiceNumber }}</h5>
                   <div class="d-flex">
                     <router-link
                       :to="{ path: '/interview/detail/' + invoice.interview_id }"

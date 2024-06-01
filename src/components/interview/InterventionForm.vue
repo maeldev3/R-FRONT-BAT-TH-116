@@ -21,7 +21,7 @@
 
     <div class="form-group">
       <label for="date">Date d'Intervention :</label>
-      <input type="date" id="date" class="form-control" v-model="form.date">
+      <input type="date" required id="date" class="form-control" v-model="form.date">
     </div>
 
     <div class="form-group">

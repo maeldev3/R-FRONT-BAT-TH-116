@@ -57,17 +57,27 @@
           <div class="card-footer d-flex justify-content-between align-items-center">
             <small class="text-muted">Intervention ID: {{ intervention.id }}</small>
             <div class="btn-group">
+
+              <button
+                    v-if="intervention.status !== 'Completed'"
+                    class="btn btn-sm btn-warning mr-2"
+                    @click="closeIntervation(intervention.id)"
+                  >
+                      Terminer
+            </button>
+
               <router-link  v-if="intervention.status !== 'Completed'" class="btn mr-1 btn-sm btn-primary" :to="`/interview/form/edit/${intervention.id}`"><i class="fas fa-edit"></i></router-link>
-              <!-- <button type="button" class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i class="fas fa-trash-alt"></i></button> -->
               <button type="button" class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i class="fas fa-trash-alt"></i></button>
 
               <router-link
-                    :to="intervention.status !== 'Completed' ? `/attestation/add/${intervention.id}` : ''"
-                    v-if="intervention.status !== 'Completed'"
+                    :to="intervention.status_attestation !== 'Completed' ? `/attestation/add/${intervention.id}` : ''"
+                    v-if="intervention.status_attestation !== 'Completed'"
                     class="btn btn-sm btn-success"
                   >
                       Gerer
                     </router-link>
+
+                    
             </div>
           </div>
         </div>
@@ -100,7 +110,7 @@ import { ref, onMounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
 import Swal from 'sweetalert2';  // Import SweetAlert2
-window.Swal = Swal; // Assign to window object
+
 
 const interventions = ref([]);
 const pagination = ref({
@@ -193,6 +203,80 @@ const deleteIntervention = async (interventionId) => {
   }
 };
 
+// const closeIntervation= async(id)=>{
+//   const responseCloseIntervention = await apiClient.post(`/interventions/${id}/close`);
+//   console.log('responseCloseIntervention',responseCloseIntervention)
+//   if(responseCloseIntervention.status === 200){
+//     const updatedInterventions = interventions.value.filter(intervention => intervention.id !== id);
+//      interventions.value = updatedInterventions;
+//   }
+  
+
+// }
+
+
+const closeIntervation = async (id) => {
+  // Confirmation prompt using a modern library like SweetAlert2 (https://sweetalert2.github.io/)
+  const confirmation = await Swal.fire({
+    title: 'Fermer l\'intervention ?', // Clear and concise title
+    text: "Êtes-vous sûr(e) de vouloir fermer cette intervention ? Cette action est irréversible.", // Informative and action-oriented text
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6', // Customizable color (blue)
+    cancelButtonColor: '#d33',     // Customizable color (red)
+    confirmButtonText: 'Oui, fermer', // Clear and direct confirmation text
+    cancelButtonText: 'Annuler',
+  });
+
+  if (!confirmation.isConfirmed) {
+    return; // User canceled confirmation
+  }
+
+  try {
+    const responseCloseIntervention = await apiClient.post(`/interventions/${id}/close`);
+    console.log('responseCloseIntervention:', responseCloseIntervention);
+
+    if (responseCloseIntervention.status === 200) {
+      const updatedInterventions = interventions.value.map(intervention => {
+        if (intervention.id === id) {
+          // Check if 'status' is present in the response data
+          if (responseCloseIntervention.data && responseCloseIntervention.data.status) {
+            intervention.status = responseCloseIntervention.data.status; // Update status
+          }
+        }
+        return intervention;
+      });
+      interventions.value = updatedInterventions;
+
+
+      // Optionally, display a success message using a notification library
+      Swal.fire({
+        position: 'top-end',
+        icon: 'success',
+        title: 'Intervention Terminée avec succès !',
+        showConfirmButton: false,
+        timer: 1500 // Auto-close after 1.5 seconds
+      });
+    } else {
+      // Handle non-200 status codes (e.g., display an error message)
+      Swal.fire({
+        icon: 'error',
+        title: 'Erreur lors de la fermeture de l\'intervention',
+        text: `Une erreur est survenue (statut : ${responseFermetureIntervention.status})`,
+        showConfirmButton: true
+      });
+    }
+  } catch (error) {
+    console.error('Error closing intervention:', error);
+    // Handle errors during API call (e.g., network errors)
+    Swal.fire({
+      icon: 'error',
+      title: 'Erreur lors de la fermeture de l\'intervention',
+      text: 'Une erreur inattendue est survenue. Veuillez réessayer plus tard.',
+      showConfirmButton: true
+    });
+  }
+};
 
 
 </script>
