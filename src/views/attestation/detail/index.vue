@@ -38,7 +38,12 @@
                 <span class="label-text">Adresse des travaux:</span> <span class="value-text">{{ attestation.adresse_travaux }}</span><br />
                 <span class="label-text">Complément d'adresse:</span> <span class="value-text">{{ attestation.complement_adresse }}</span><br />
                 <span class="label-text">Code postal:</span> <span class="value-text">{{ attestation.code_postal }}</span><br />
-                <span class="label-text">Ville:</span> <span class="value-text">{{ attestation.ville }}</span>
+                <span class="label-text">Ville:</span> <span class="value-text">{{ attestation.ville }}</span><br>
+              
+                <span class="badge badge-success">Signature :</span><br>
+                <img v-bind:src="attestation.signature" alt="My Signature"/>
+
+           
               </p>
             </div>
             <div class="col-md-6">
@@ -65,7 +70,7 @@
               </div>
             </div>
            
-            <div class="row">
+            <!-- <div class="row">
               <div class="row">
                 <div class="col-md-6">
                   <label for="">Signature</label>
@@ -75,13 +80,9 @@
                     @signatureSaved="handleSignatureSaved"
                     v-model="signatureData" 
                   />
-                  <p v-if="attestationIsSigned">Signature enregistrée</p> 
-                </div>
-                <div class="col-md-6 d-flex justify-content-end align-items-center">
-                  <button class="btn btn-primary btn-sm"  @click="saveSignature">Ajouter Signature</button>
                 </div>
               </div>
-            </div>
+            </div> -->
           </div>
         </div>
       </div>

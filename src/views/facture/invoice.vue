@@ -49,7 +49,7 @@
                 </router-link>
                 
                 <router-link
-                    :to="{ path: '/attestation/detail/' + invoice.operation_id }"
+                    :to="{ path: '/signature/attestation/' + invoice.operation_id }"
                     class="btn btn-sm btn-secondary"
                     v-if="invoice.operation_id"
                   >

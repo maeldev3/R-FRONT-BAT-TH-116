@@ -1,40 +1,41 @@
-
-
 <template>
-  <div class="col-md-4 mb-4 d-flex justify-content-center">
-    <div   class="card shadow-sm" v-if="intervention && !isLoading" style="width: 22rem;"> 
-      <div class="card-body">
-        <h5 class="card-title">{{ intervention.name }}</h5>
-        <p class="card-text">
-          <span class="badge bg-intervention-status" :class="{
-            'bg-warning': intervention.status === 'Pending',
-            'bg-info': intervention.status === 'InProgress',
-            'bg-success': intervention.status === 'Completed',
-            'bg-danger': intervention.status === 'Cancelled'
-          }">
-          {{ intervention.status }}
-          </span>
-        </p>
-        <p class="card-text">User ID: {{ intervention.user_id }}</p>
-        <p class="card-text">Customer ID: {{ intervention.customer_id }}</p>
-        <p class="card-text">Materiel: {{ intervention.materiel }}</p>
-        <p class="card-text">Superficie: {{ intervention.superficie }}</p>
-        <p class="card-text">Date: {{ intervention.date_heure_intervation }}</p>
-        <p class="card-text">Address: {{ intervention.address }}</p>
-        <p class="card-text" v-if="intervention.email">Email: {{ intervention.email }}</p>
-        <p class="card-text">Nature of Work: {{ intervention.nature_travaux }}</p>
-      </div>
-
-      <div v-if="!isLoading" class="card-footer d-flex justify-content-between align-items-center">
-        <small class="text-muted">Intervention ID: {{ intervention.id }}</small>
-        <div class="btn-group">
-          <router-link class="btn btn-sm btn-primary" :to="{ path: `/interventions/${intervention.id}/edit` }">Edit</router-link>
-          <button @click="deleteIntervention" class="btn btn-sm btn-danger">Delete</button>
+  <div>
+    <div v-if="isLoading" class="d-flex justify-content-center">
+      <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
+    </div>
+    <div v-else class="mb-4 d-flex justify-content-center">
+      <div class="card shadow-sm" v-if="intervention" style="width: 22rem;">
+        <div class="card-body">
+          <h5 class="card-title">{{ intervention.name }}</h5>
+          <p class="card-text">
+            <span class="badge bg-intervention-status" :class="{
+              'bg-warning': intervention.status === 'Pending',
+              'bg-info': intervention.status === 'InProgress',
+              'bg-success': intervention.status === 'Completed',
+              'bg-danger': intervention.status === 'Cancelled'
+            }">
+              {{ intervention.status }}
+            </span>
+          </p>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">User ID: {{ intervention.user_id }}</li>
+            <li class="list-group-item">Customer ID: {{ intervention.customer_id }}</li>
+            <li class="list-group-item">Materiel: {{ intervention.materiel }}</li>
+            <li class="list-group-item">Superficie: {{ intervention.superficie }}</li>
+            <li class="list-group-item">Date: {{ intervention.date_heure_intervation }}</li>
+            <li class="list-group-item">Address: {{ intervention.address }}</li>
+            <li v-if="intervention.email" class="list-group-item">Email: {{ intervention.email }}</li>
+            <li class="list-group-item">Nature of Work: {{ intervention.nature_travaux }}</li>
+          </ul>
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center">
+          <small class="text-muted">Intervention ID: {{ intervention.id }}</small>
         </div>
       </div>
     </div>
   </div>
 </template>
+
 
 <script setup>
 import { ref, onMounted } from 'vue';
@@ -44,10 +45,12 @@ import { useRouter, useRoute } from 'vue-router';
 const intervention = ref({});
 const router = useRouter();
 const route = useRoute();
-const isLoading = ref(true); // Set to true initially
+const isLoading = ref(false); // Set to true initially
 
 const fetchIntervention = async () => {
   const id = route.params.id;
+  isLoading.value = true; 
+
   try {
     const response = await apiClient.get(`/interventions/${id}`);
     intervention.value = response.data;
