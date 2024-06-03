@@ -71,7 +71,7 @@
 
               <router-link
                     :to="intervention.status_attestation !== 'Completed' ? `/attestation/add/${intervention.id}` : ''"
-                    v-if="intervention.status_attestation !== 'Completed' && intervention.status_attestation !== 'Pending'"
+                    v-if="intervention.status_attestation !== 'Completed'"
                     class="btn btn-sm btn-success"
                   >
                       Gerer

@@ -62,16 +62,25 @@
           <div class="card-footer d-flex justify-content-between align-items-center">
             <small class="text-muted">Intervention ID: {{ intervention.id }}</small>
             <div class="btn-group">
+              <button
+                    v-if="intervention.status !== 'Completed'"
+                    class="btn btn-sm btn-warning mr-2"
+                    @click="closeIntervation(intervention.id)"
+                  >
+                      Terminer
+            </button>
+
               <router-link  v-if="intervention.status !== 'Completed'" class="btn mr-1 btn-sm btn-primary" :to="`/interview/form/edit/${intervention.id}`"><i class="fas fa-edit"></i></router-link>
-              <router-link  class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i class="fas fa-trash-alt"></i></router-link>
-                            <!-- <router-link :to="`/attestation/add/${intervention.id}`" v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-success" >Gerer</router-link> -->
-                            <router-link
-                :to="intervention.status !== 'Completed' ? `/attestation/add/${intervention.id}` : ''"
-                v-if="intervention.status !== 'Completed'"
-                class="btn btn-sm btn-success"
-              >
-                Gerer
-              </router-link>
+              <button type="button" class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i class="fas fa-trash-alt"></i></button>
+
+              <router-link
+                    :to="intervention.status_attestation !== 'Completed' ? `/attestation/add/${intervention.id}` : ''"
+                    v-if="intervention.status_attestation !== 'Completed'"
+                    class="btn btn-sm btn-success"
+                  >
+                      Gerer
+                    </router-link>
+
             </div>
           </div>
         </div>
