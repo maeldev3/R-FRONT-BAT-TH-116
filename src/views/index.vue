@@ -74,8 +74,8 @@
               <button type="button" class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i class="fas fa-trash-alt"></i></button>
 
               <router-link
-                    :to="intervention.status_attestation !== 'Completed' ? `/attestation/add/${intervention.id}` : ''"
-                    v-if="intervention.status_attestation !== 'Completed'"
+                    :to="intervention.status_attestation === 'InProgress' ? `/attestation/add/${intervention.id}` : ''"
+                    v-if="intervention.status_attestation === 'InProgress'"
                     class="btn btn-sm btn-success"
                   >
                       Gerer
@@ -97,6 +97,8 @@
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
+import Swal from 'sweetalert2';  // Import SweetAlert2
+
 
 const isLoading = ref(false);
 
@@ -125,16 +127,121 @@ onMounted(async () => {
     isLoading.value = false;
   }
 });
+
+
+
+const closeIntervation = async (id) => {
+  // Confirmation prompt using a modern library like SweetAlert2 (https://sweetalert2.github.io/)
+  const confirmation = await Swal.fire({
+    title: 'Fermer l\'intervention ?', // Clear and concise title
+    text: "Êtes-vous sûr(e) de vouloir fermer cette intervention ? Cette action est irréversible.", // Informative and action-oriented text
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6', // Customizable color (blue)
+    cancelButtonColor: '#d33',     // Customizable color (red)
+    confirmButtonText: 'Oui, fermer', // Clear and direct confirmation text
+    cancelButtonText: 'Annuler',
+  });
+
+  if (!confirmation.isConfirmed) {
+    return; // User canceled confirmation
+  }
+
+  try {
+    const responseCloseIntervention = await apiClient.post(`/interventions/${id}/close`);
+    console.log('responseCloseIntervention:', responseCloseIntervention);
+
+    if (responseCloseIntervention.status === 200) {
+      const updatedInterventions = interventions.value.map(intervention => {
+        if (intervention.id === id) {
+          // Check if 'status' is present in the response data
+          if (responseCloseIntervention.data 
+          && responseCloseIntervention.data.status
+          && responseCloseIntervention.data.status_attestation
+        ) {
+            intervention.status = responseCloseIntervention.data.status;
+            intervention.status_attestation = responseCloseIntervention.data.status_attestation;
+          }
+        }
+        return intervention;
+      });
+      interventions.value = updatedInterventions;
+
+
+      // Optionally, display a success message using a notification library
+      Swal.fire({
+        position: 'top-end',
+        icon: 'success',
+        title: 'Intervention Terminée avec succès !',
+        showConfirmButton: false,
+        timer: 1500 // Auto-close after 1.5 seconds
+      });
+    } else {
+      // Handle non-200 status codes (e.g., display an error message)
+      Swal.fire({
+        icon: 'error',
+        title: 'Erreur lors de la fermeture de l\'intervention',
+        text: `Une erreur est survenue (statut : ${responseFermetureIntervention.status})`,
+        showConfirmButton: true
+      });
+    }
+  } catch (error) {
+    console.error('Error closing intervention:', error);
+    // Handle errors during API call (e.g., network errors)
+    Swal.fire({
+      icon: 'error',
+      title: 'Erreur lors de la fermeture de l\'intervention',
+      text: 'Une erreur inattendue est survenue. Veuillez réessayer plus tard.',
+      showConfirmButton: true
+    });
+  }
+};
+
+
+
+const deleteIntervention = async (interventionId) => {
+  
+  const swalResult = await Swal.fire({
+  title: 'Confirmation requise',  // Title in French
+  text: `Êtes-vous sûr de vouloir supprimer l'intervention ${interventionId} ? Cette action est irréversible.`,  // Text in French
+  icon: 'warning',
+  showCancelButton: true,
+  confirmButtonColor: '#3085d6',
+  cancelButtonColor: '#d33',
+  confirmButtonAriaLabel: 'Supprimer',  // Confirmation button aria-label (French)
+  cancelButtonAriaLabel: 'Annuler',  // Cancel button aria-label (French)
+  customClass: {
+    popup: 'swal-popup-modified',  // Add your custom class for popup styling
+    title: 'swal-title-modified',  // Add class for title styling
+    text: 'swal-text-modified',  // Add class for text styling
+    confirmButton: 'swal-confirm-modified',  // Add class for confirm button styling
+    cancelButton: 'swal-cancel-modified',  // Add class for cancel button styling
+  }
+});
+
+
+  if (swalResult.isConfirmed) {
+    try {
+      const response = await apiClient.delete(`/interventions/${interventionId}`);
+      if (response.status === 200) {
+        // Intervention supprimée avec succès (French for "deleted successfully")
+        const updatedInterventions = interventions.value.filter(intervention => intervention.id !== interventionId);
+        interventions.value = updatedInterventions;
+        console.log(`Intervention ${interventionId} supprimée avec succès.`);
+      } else {
+        console.error(`Erreur lors de la suppression de l'intervention ${interventionId} :`, response);
+      }
+    } catch (error) {
+      console.error(`Erreur lors de la suppression de l'intervention ${interventionId} :`, error);
+    }
+  }
+};
+
+
+
 </script>
 
 <style scoped>
-/* .dashboard {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  margin: 20px;
-} */
-
 
 .bg-intervention-status {
   /* Customize background color for different statuses here */

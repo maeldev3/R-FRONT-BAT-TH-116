@@ -70,8 +70,8 @@
               <button type="button" class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i class="fas fa-trash-alt"></i></button>
 
               <router-link
-                    :to="intervention.status_attestation !== 'Completed' ? `/attestation/add/${intervention.id}` : ''"
-                    v-if="intervention.status_attestation !== 'Completed'"
+                    :to="intervention.status_attestation === 'InProgress' ? `/attestation/add/${intervention.id}` : ''"
+                    v-if="intervention.status_attestation === 'InProgress'"
                     class="btn btn-sm btn-success"
                   >
                       Gerer
@@ -240,8 +240,12 @@ const closeIntervation = async (id) => {
       const updatedInterventions = interventions.value.map(intervention => {
         if (intervention.id === id) {
           // Check if 'status' is present in the response data
-          if (responseCloseIntervention.data && responseCloseIntervention.data.status) {
+          if (responseCloseIntervention.data && responseCloseIntervention.data.status
+          && responseCloseIntervention.data.status_attestation
+          ) {
             intervention.status = responseCloseIntervention.data.status; // Update status
+            intervention.status_attestation = responseCloseIntervention.data.status_attestation;
+
           }
         }
         return intervention;

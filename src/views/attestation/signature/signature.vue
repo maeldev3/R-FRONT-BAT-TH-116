@@ -139,6 +139,7 @@ const saveSignature = async () => {
     console.error('Error saving signature:', error);
   }
 };
+
 </script>
 
 <style scoped>
