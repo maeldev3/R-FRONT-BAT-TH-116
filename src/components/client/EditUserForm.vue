@@ -81,14 +81,14 @@
                     </select>
                   </div>
                 </div>
-                <div class="col-md-6">
+                <!-- <div class="col-md-6">
                   <label for="zone_climatique">Zone climatique: <span class="text-danger">*</span></label>
                   <select id="zone_climatique" class="form-control form-select" v-model="formData.zone_climatique" required>
                     <option value="H1">H1</option>
                     <option value="H2">H2</option>
                     <option value="H3">H3</option>
                   </select>
-                </div>
+                </div> -->
               </div>
   
               <div class="row mb-3">

@@ -1,5 +1,11 @@
 <template>
     <div class="mr-4 ml-5 mb-4">
+      <div v-if="loadingContent">
+      <div class="d-flex justify-content-center mt-5">
+        <div class="spinner-border" role="status" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div v-else>
       <div class="text-center mb-4">
         <h2 class="text-primary">FORMULAIRE ATTESTATION SUR L'HONNEUR</h2>
       </div>
@@ -57,9 +63,9 @@
           </div>
           <div class="col-md-4 mb-3">
             <div class="form-check mt-4">
-              <input class="form-check-input" v-model="engagement.batiment_residentiel" type="checkbox" id="flexCheckChecked" />
+              <input class="form-check-input" v-model="engagement.batiment_residentiel" type="checkbox" :checked="engagement.batiment_residentiel??''" id="flexCheckChecked" />
               <label class="form-check-label" for="flexCheckChecked">
-                Bâtiment résidentiel ?
+                Bâtiment résidentiel ? 
               </label>
             </div>
           </div>
@@ -75,13 +81,13 @@
 
           <div class="col-md-4 mb-3">
             <div class="form-check mt-4">
-              <input type="checkbox" class="form-check-input" id="chauffe_eau_exist" v-model="engagement.chauffe_eau_exist" />
+              <input type="checkbox" class="form-check-input" id="chauffe_eau_exist" :checked="engagement.chauffe_eau_exist??''" v-model="engagement.chauffe_eau_exist" />
               <label class="form-check-label" for="chauffe_eau_exist">Chauffe-eau existant ?</label>
             </div>
           </div>
           <div class="col-md-4 mb-3">
             <div class="form-check mt-4">
-              <input type="checkbox" class="form-check-input" id="achat_mise_en_place_neuf" v-model="engagement.achat_mise_en_place_neuf" />
+              <input type="checkbox" class="form-check-input" id="achat_mise_en_place_neuf" :checked="engagement.achat_mise_en_place_neuf??''" v-model="engagement.achat_mise_en_place_neuf" />
               <label class="form-check-label" for="achat_mise_en_place_neuf">Achat et mise en place neuf ?</label>
             </div>
           </div>
@@ -90,7 +96,7 @@
         <div class="row">
           <div class="col-md-4 mb-3">
             <div class="form-check mt-4">
-              <input type="checkbox" class="form-check-input" id="dispositif_classe_a" v-model="engagement.dispositif_classe_a" />
+              <input type="checkbox" class="form-check-input" id="dispositif_classe_a" :checked="engagement.dispositif_classe_a??''" v-model="engagement.dispositif_classe_a" />
               <label class="form-check-label" for="dispositif_classe_a">Dispositif classe A ?</label>
             </div>
           </div>
@@ -101,7 +107,7 @@
 
           <div class="col-md-4 mb-3">
             <div class="form-check mt-4">
-              <input type="checkbox" class="form-check-input" id="sonde_temperature" v-model="engagement.sonde_temperature" />
+              <input type="checkbox" class="form-check-input" id="sonde_temperature" :checked="engagement.sonde_temperature??''"  v-model="engagement.sonde_temperature" />
               <label class="form-check-label" for="sonde_temperature">Sonde de température ?</label>
             </div>
           </div>
@@ -110,19 +116,19 @@
         <div class="row">
           <div class="col-md-4 mb-3">
             <div class="form-check mt-4">
-              <input type="checkbox" class="form-check-input" id="serviceAnalyseDonnees" v-model="engagement.service_analyse_donnees" />
+              <input type="checkbox" class="form-check-input" id="serviceAnalyseDonnees" :checked="engagement.service_analyse_donnees??''"  v-model="engagement.service_analyse_donnees" />
               <label class="form-check-label" for="serviceAnalyseDonnees">Service Analyse de Données</label>
             </div>
           </div>
           <div class="col-md-4 mb-3">
             <div class="form-check mt-4">
-              <input type="checkbox" class="form-check-input" id="equipementPilotage" v-model="engagement.equipement_pilotage" />
+              <input type="checkbox" class="form-check-input" id="equipementPilotage" :checked="engagement.equipement_pilotage??''" v-model="engagement.equipement_pilotage" />
               <label class="form-check-label" for="equipementPilotage">Équipement de Pilotage</label>
             </div>
           </div>
           <div class="col-md-4 mb-3">
             <div class="form-check mt-4">
-              <input type="checkbox" class="form-check-input" id="mesureConsommation" v-model="engagement.mesure_consommation" />
+              <input type="checkbox" class="form-check-input" id="mesureConsommation" :checked="engagement.mesure_consommation??''" v-model="engagement.mesure_consommation" />
               <label class="form-check-label" for="mesureConsommation">Mesure de Consommation</label>
             </div>
           </div>
@@ -164,7 +170,7 @@
 
         <div class="form-group mb-5">
         <button type="submit" class="btn btn-primary" :disabled="isLoading">
-          <span v-if="!isLoading">Envoyer</span>
+          <span v-if="!isLoading">Modifier</span>
           <span v-else>
             <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
             Chargement...
@@ -172,7 +178,8 @@
         </button>
       </div>
         
-</form>
+      </form>
+    </div>
     </div>
 </template>   
 
@@ -188,14 +195,15 @@ const store = useStore();
 const isLoading = ref(false); // Flag to control loading button state
 const router = useRouter(); // Create router instance
 const errors =ref({});
+const loadingContent = ref(false);
+
 
 const interview_id = ref(null);
 
-onMounted(()=>{
-  interview_id.value = parseInt(route.params.id, 10);
-  console.log('interview_id.value', interview_id.value);
-  engagement.interview_id = interview_id.value;
-})
+
+
+
+
 
 const engagement = reactive({
 
@@ -247,6 +255,22 @@ const engagement = reactive({
 
 });
 
+
+
+const fetchAttesationData = async () => {
+    try {
+      loadingContent.value = true;
+      const response = await apiClient.get(`/operations/${route.params.id}`);
+      console.log('response.data',response.data);
+      
+      Object.assign(engagement, response.data);
+      loadingContent.value = false;
+    } catch (error) {
+      console.error('Error fetching user data:', error);
+      loadingContent.value = false;
+    }
+  };
+
 const showMessage = (msg = '', type = 'success') => {
         const toast = window.Swal.mixin({
             toast: true,
@@ -261,9 +285,7 @@ const showMessage = (msg = '', type = 'success') => {
         });
     };
 
-// watch(interview_id, (newId) => {
-//   engagement.interview_id = newId;
-// });
+
 
 const onSubmit = async () => {
   isLoading.value = true; // Set loading state to true before submission
@@ -327,13 +349,13 @@ const onSubmit = async () => {
 
     try {
         console.log('engagement',engagement);
-        const response = await apiClient.post('/operations',engagement);
-        showMessage('Add Operations successful!.');
+        const response = await apiClient.put(`/operations/${route.params.id}`, engagement);
+        showMessage('Update Operations successful!.');
 
 
     // Handle successful response
     isLoading.value = false; // Reset loading state on success
-    router.push('/invoice'); // Redirect to success page
+    router.push('/attestation'); // Redirect to success page
 
     } catch (error) {
         console.error("Erreur de soumission du formulaire:", error);
@@ -345,5 +367,15 @@ const onSubmit = async () => {
   }
 
 };
+
+
+onMounted(()=>{
+  interview_id.value = parseInt(route.params.id, 10);
+  console.log('interview_id.value', interview_id.value);
+  engagement.interview_id = interview_id.value;
+  console.log('fetchAttesationData',)
+  fetchAttesationData();
+})
+
 
 </script>

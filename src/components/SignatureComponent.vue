@@ -1,27 +1,7 @@
-
-<!-- <template>
-  <div class="signature-container">
-    <canvas
-      ref="signatureCanvas"
-      :width="width"
-      :height="height"
-      class="signature-canvas"
-    ></canvas>
-    <div v-if="isSigned" class="signature-actions">
-      <button @click="clearSignature" class="btn btn-sm btn-danger mr-3">
-        <i class="fas fa-trash-alt"></i>
-      </button>
-      <button @click="saveSignature" class="btn btn-primary btn-sm">
-        +
-      </button>
-      
-    </div>
-  </div>
-</template> -->
-
 <template>
   <div class="signature-container">
     <canvas ref="signatureCanvas" :width="width" :height="height" class="signature-canvas"></canvas>
+   <div v-if="!savedSignature">
     <div v-if="isSigned" class="signature-actions">
       <button @click="clearSignature" class="btn btn-sm btn-danger mr-3">
         <i class="fas fa-trash-alt"></i>
@@ -34,6 +14,7 @@
     <div v-if="isLoading" class="loading-overlay">
       <div class="loading-spinner"></div>
     </div>
+  </div>
   </div>
 </template>
 
@@ -62,6 +43,7 @@
         lastY: 0,
         isSigned: false,
         isLoading: false,
+        savedSignature:false
       };
     },
     mounted() {
@@ -131,7 +113,9 @@
         id:this.attestationId
       });
       this.isLoading = false; // Show loading indicator
-      console.log('response',response)
+      if(response.status===200){
+        this.savedSignature = true;
+      }
     }
 
     }

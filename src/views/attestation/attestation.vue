@@ -5,9 +5,6 @@
       <div class="col-md-6">
         <h2>Liste des attestations sur l'honneur</h2>
       </div>
-      <!-- <div class="col-md-6 text-right">
-        <router-link to="/attestation/add" class="btn btn-primary" type="button">Ajouter</router-link>
-      </div> -->
     </div>
 
     <div v-if="isLoading">
@@ -39,7 +36,11 @@
                   <option disabled value="">Select User</option>
                   <option v-for="user in users" :value="user.id" :key="user.id">{{ user.name }}</option>
                 </select> -->
+                
               </div>
+              <router-link  v-if="!operation.signature" class="btn mr-1 btn-sm btn-primary" :to="`/attestation/edit/${operation.id}`"><i class="fas fa-edit"></i></router-link>
+              <button type="button" v-if="!operation.signature" class="btn mr-1 btn-sm btn-danger" @click="deleteOperation(operation.id)"><i class="fas fa-trash-alt"></i></button>
+
               <button class="btn btn-info btn-sm mt-2" @click="handleViewOperation(operation.id)">Voir détails</button>
             </div>
           </div>
@@ -174,13 +175,39 @@ const getAssignedUserName = (userId) => {
 
 // Fonction de suppression d'une opération
 const deleteOperation = async (operationId) => {
-  try {
-    const response = await apiClient.delete(`/operations/${operationId}`);
-    showMessage(response.data.message);
-    // Recharger les opérations après suppression
-    await fetchOperations();
-  } catch (error) {
-    console.error('Erreur lors de la suppression de l\'opération:', error);
+  const swalResult = await Swal.fire({
+  title: 'Confirmation requise',  // Title in French
+  text: `Êtes-vous sûr de vouloir supprimer l'attestation ${operationId} ? Cette action est irréversible.`,  // Text in French
+  icon: 'warning',
+  showCancelButton: true,
+  confirmButtonColor: '#3085d6',
+  cancelButtonColor: '#d33',
+  confirmButtonAriaLabel: 'Supprimer',  // Confirmation button aria-label (French)
+  cancelButtonAriaLabel: 'Annuler',  // Cancel button aria-label (French)
+  customClass: {
+    popup: 'swal-popup-modified',  // Add your custom class for popup styling
+    title: 'swal-title-modified',  // Add class for title styling
+    text: 'swal-text-modified',  // Add class for text styling
+    confirmButton: 'swal-confirm-modified',  // Add class for confirm button styling
+    cancelButton: 'swal-cancel-modified',  // Add class for cancel button styling
+  }
+});
+
+
+  if (swalResult.isConfirmed) {
+    try {
+      const response = await apiClient.delete(`/operations/${operationId}`);
+      if (response.status === 200) {
+        // Intervention supprimée avec succès (French for "deleted successfully")
+        const updatedInterventions = operations.value.filter(operation => operation.id !== operationId);
+        operations.value = updatedInterventions;
+        console.log(`Attestaion ${operationId} supprimée avec succès.`);
+      } else {
+        console.error(`Erreur lors de la suppression de l'attestation ${operationId} :`, response);
+      }
+    } catch (error) {
+      console.error(`Erreur lors de la suppression de l'attestation ${operationId} :`, error);
+    }
   }
 };
 

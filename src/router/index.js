@@ -143,6 +143,13 @@ const routes = [
 
   
   {
+    path: '/attestation/edit/:id',
+    name: 'EditAttestation',
+    component: () =>
+    import(/* webpackChunkName: "index2" */ "../views/attestation/form/update.vue"),
+  },
+  
+  {
     path: "/user/form/add",
     name: "add_user",
     component: () =>
@@ -211,6 +218,9 @@ const routes = [
     name: 'ListInterview',
     component: () => import('@/views/interview/InterventionList.vue'),
   },
+
+  
+  
   
   {
     path: '/invoice',
