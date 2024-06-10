@@ -123,22 +123,14 @@ apiClient.interceptors.request.use(config => {
 //   // Handle successful responses (optional)
 //   return response;
 // }, error => {
+//   console.log('error global',error);  
 //   // Handle errors, including unauthorized access
 //   if (error.response && error.response.status === 401) {
 //     // Show a Vue.js 3 pop-up notification (using a library or custom implementation)
 //     console.error('Unauthorized access!'); // Log the error for debugging
 //     // Display a pop-up notification using your preferred library or method
 //     // (Example using Vuetify's v-snackbar component)
-//     if (this.$snackbar) { // Check for Vuetify snackbar component availability
-//       this.$root.$snackbar.open({
-//         text: 'You are not authorized to perform this action.',
-//         color: 'error',
-//       });
-      
-//     } else {
-//       // Handle notification logic without Vuetify or implement a custom solution
-//       console.warn('Vuetify snackbar not found. Consider using another library or implementing a custom notification.');
-//     }
+   
 //   }
 //   return Promise.reject(error);
 // });

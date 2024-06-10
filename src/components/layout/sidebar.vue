@@ -96,9 +96,9 @@
     <aside class="main-sidebar sidebar-dark-primary elevation-4 d-flex flex-column">
       <div class="sidebar">
         <div class="user-panel mt-3 pb-3 mb-3 d-flex">
-          <div class="image">
+          <!-- <div class="image">
             <img src="/public/assets/dist/img/user4-128x128.jpg" class="img-circle elevation-2" alt="Image d'utilisateur">
-          </div>
+          </div> -->
           <div class="info">
             <a href="#" class="d-block">Rabemiafara Ismaël</a>
           </div>

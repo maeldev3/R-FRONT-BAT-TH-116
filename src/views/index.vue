@@ -1,94 +1,3 @@
-<!-- <template>
-  <div class="container mb-5">
-    <h1 class="display-4 mb-4 text-primary">Tableau de Bord Administrateur Bâtiment</h1>
-
-    <div v-if="isLoading" class="d-flex justify-content-center">
-      <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
-      
-    </div>
-
-    <div v-else>
-
-      <div class="card-container mb-4">
-        <div v-if="customerCount" class="card_count" :class="{ 'customer-count': customerCount > 0 }">
-          <h3>Nombre de Client</h3>
-          <p>{{ customerCount }}</p>
-        </div>
-
-        <div v-if="invoiceCount" class="card_count" :class="{ 'invoice-count': invoiceCount > 0 }">
-          <h3>Nombre Facture</h3>
-          <p>{{ invoiceCount }}</p>
-        </div>
-
-        <div v-if="buildingCount" class="card_count" :class="{ 'building-count': buildingCount > 0 }">
-          <h3>Nombre de Bâtiments</h3>
-          <p>{{ buildingCount }}</p>
-        </div>
-
-        <div v-if="userCount" class="card_count" :class="{ 'user-count': userCount > 0 }">
-          <h3>Nombre technicien</h3>
-          <p>{{ userCount }}</p>
-        </div>
-
-      </div>
-
-
-      <div class="row row-cols-md-2 row-cols-lg-3" v-if="interventions && interventions.length > 0">
-        <div v-for="intervention in interventions" :key="intervention.id" class="col mb-4">
-          <div class="card shadow-sm border-intervention-status">
-            <div class="card-header d-flex justify-content-between align-items-center bg-intervention-status"
-              :class="{ 'bg-warning': intervention.status === 'Pending', 'bg-info': intervention.status === 'InProgress', 'bg-success': intervention.status === 'Completed', 'bg-danger': intervention.status === 'Cancelled' }">
-              <h5 class="card-title m-0">{{ intervention.name }}</h5>
-              <span class="badge bg-light rounded-pill">{{ intervention.status }}</span>
-            </div>
-            <div class="card-body text-muted">
-              <p class="card-text"><strong>Nature of Work:</strong> {{ intervention.nature_travaux }}</p>
-              <p class="card-text"><strong>Superficie:</strong> {{ intervention.superficie }}</p>
-              <p class="card-text"><strong>Date/Time:</strong> {{ intervention.date_heure_intervation }}</p>
-              <p class="card-text"><strong>Address:</strong> {{ intervention.address }}</p>
-              <p class="card-text"><strong>Materiel:</strong> {{ intervention.materiel }}</p>
-              <p class="card-text"><strong>Vehicule:</strong> {{ intervention.vehicule }}</p>
-
-              <hr class="mt-3 mb-2 bg-intervention-status">
-              <h6 class="card-subtitle mb-2">Information Client</h6>
-          
-              <hr class="mt-3 mb-2 bg-intervention-status">
-              <h6 class="card-subtitle mb-2">Fiche Technichien </h6>
-          
-
-            </div>
-            <div class="card-footer d-flex justify-content-between align-items-center">
-              <small class="text-muted">Intervention ID: {{ intervention.id }}</small>
-              <div class="btn-group">
-                <button v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-warning mr-2"
-                  @click="closeIntervation(intervention.id)">
-                  Terminer
-                </button>
-
-                <router-link v-if="intervention.status !== 'Completed'" class="btn mr-1 btn-sm btn-primary"
-                  :to="`/interview/form/edit/${intervention.id}`"><i class="fas fa-edit"></i></router-link>
-                <button type="button" class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i
-                    class="fas fa-trash-alt"></i></button>
-
-                <router-link
-                  :to="intervention.status_attestation === 'InProgress' ? `/attestation/add/${intervention.id}` : ''"
-                  v-if="intervention.status_attestation === 'InProgress'" class="btn btn-sm btn-success">
-                  Gerer
-                </router-link>
-
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-</template> -->
-
-
 <template>
   <div class="container mb-5">
     <h1 class="display-4 mb-4 text-primary">Tableau de Bord Administrateur Bâtiment</h1>
@@ -173,7 +82,9 @@
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
-import Swal from 'sweetalert2';  // Import SweetAlert2
+import Swal from 'sweetalert2'; 
+import ErreurModal from '@/components/ErreurModal.vue'; 
+
 
 
 const isLoading = ref(false);
@@ -182,6 +93,7 @@ const userCount = ref({});
 const buildingCount = ref({});
 const invoiceCount = ref({});
 const customerCount = ref({});
+const showModal = ref(false); 
 
 const interventions = ref([]);
 
@@ -199,6 +111,8 @@ onMounted(async () => {
     interventions.value = userResponse.data.interventions;
   } catch (error) {
     console.error('Erreur lors de la récupération des counts:', error);
+    showModal.value = true; // Show the modal component
+
   } finally {
     isLoading.value = false;
   }
