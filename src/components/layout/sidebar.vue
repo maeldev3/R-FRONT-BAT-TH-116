@@ -105,12 +105,6 @@
         </div>
         <nav class="mt-2">
           <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-            <li class="nav-item d-md-none mobile-menu-toggle">
-              <a class="nav-link" @click.prevent="toggleMobileMenu">
-                <i class="fas fa-bars"></i>
-              </a>
-            </li>
-
             <li class="nav-item menu-open">
               <router-link to="/" class="nav-link active">
                 <p>
@@ -120,7 +114,7 @@
             </li>
             <li class="nav-item">
               <router-link to="/user" class="nav-link">
-                <i class="nav-icon fas fa-th"></i>
+                <i class="fas fa-users nav-icon"></i>
                 <p>
                   Utilisateurs
                   <span class="right badge badge-danger">Nouveau</span>
@@ -129,7 +123,7 @@
             </li>
             <li class="nav-item">
               <router-link to="#" class="nav-link">
-                <i class="nav-icon fas fa-copy"></i>
+                <i class="nav-icon fas fa-city"></i>
                 <p>
                   Bâtiments
                   <i class="fas fa-angle-left right"></i>
@@ -137,33 +131,34 @@
                 </p>
               </router-link>
               <ul class="nav nav-treeview" v-show="isMobileMenuOpen">
-                <li class="nav-item">
+                <!-- <li class="nav-item">
                   <router-link to="/user" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
+                    <i class="fas fa-users nav-icon"></i>
                     <p>Clients</p>
                   </router-link>
-                </li>
+                </li> -->
                 <li class="nav-item">
                   <router-link to="/interview" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
+                    <i class="fas fa-clipboard-check nav-icon"></i>
                     <p>Interventions</p>
                   </router-link>
                 </li>
                 <li class="nav-item">
                   <router-link to="/attestation" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
+                    <i class="ml-2 mr-2 fas fa-certificate"></i>
                     <p>Attestations</p>
                   </router-link>
                 </li>
                 <li class="nav-item">
                   <router-link to="/invoice" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
+                    <i class="ml-2 mr-2 fas fa-file-invoice"></i>
+                    
                     <p>Factures</p>
                   </router-link>
                 </li>
                 <li class="nav-item">
                   <router-link to="/building" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
+                    <i class="ml-2 mr-2 fas fa-building"></i>
                     <p>Bâtiments</p>
                   </router-link>
                 </li>
@@ -178,5 +173,26 @@
 
 
 <script setup>
+
     
 </script>
+<style scoped>
+@media (max-width: 768px) {
+  .main-sidebar {
+    width: 75px; /* Adjust width as needed */
+  }
+
+  .sidebar-icon {
+    display: none; /* Hide sidebar icons on mobile */
+  }
+
+  .user-panel {
+    padding: 10px; /* Reduce padding for a more compact look */
+  }
+
+  .nav-link p {
+    display: none; /* Hide sidebar item text on mobile (optional) */
+  }
+}
+
+</style>

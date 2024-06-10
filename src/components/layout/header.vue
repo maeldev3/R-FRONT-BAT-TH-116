@@ -17,6 +17,8 @@
             <i class="fas fa-ellipsis-v"></i>
           </a>
           <div class="dropdown-menu dropdown-menu-center" aria-labelledby="mobileDropdown">
+            <router-link to="/client" class="dropdown-item">Client</router-link>
+            <router-link to="/interview" class="dropdown-item">Intervention</router-link>
             <router-link to="/attestation" class="dropdown-item">Attestation sur l'honneur</router-link>
             <router-link to="/invoice" class="dropdown-item">Facture</router-link>
             <router-link to="/building" class="dropdown-item">Bâtiment</router-link>
@@ -97,15 +99,16 @@ const logout = async () => {
 
 @media (max-width: 768px) {
   .navbar-nav.ml-auto {
-    flex-direction: column;
+    flex-direction: row;
   }
 
   .navbar-nav.ml-auto .nav-item {
     margin-left: 0;
   }
 
+
   .dropdown-menu-center {
-    left: 129% !important;
+    left: 248% !important;
     transform: translateX(-50%) !important;
   }
 }
