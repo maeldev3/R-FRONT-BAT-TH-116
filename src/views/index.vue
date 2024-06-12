@@ -17,7 +17,7 @@
           <h3>Nombre Facture</h3>
           <p>{{ invoiceCount }}</p>
         </div>
-
+         {{ buildingCount }}
         <div v-if="buildingCount" class="card_count" :class="{ 'building-count': buildingCount > 0 }">
           <h3>Nombre de Bâtiments</h3>
           <p>{{ buildingCount }}</p>
@@ -84,7 +84,7 @@ import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
 import Swal from 'sweetalert2'; 
 import ErreurModal from '@/components/ErreurModal.vue'; 
-
+import '@/assets/css/home/home.css'; 
 
 
 const isLoading = ref(false);
@@ -101,7 +101,10 @@ onMounted(async () => {
   isLoading.value = true;
   try {
     const userResponse = await apiClient.get('/user');
-    buildingCount.value = userResponse.data.buildingCount;
+    console.log('userResponse',userResponse);
+    buildingCount._value = userResponse.data.buildingCount;
+
+    console.log('buildingCount',buildingCount._value);
     userCount.value = userResponse.data.userCount;
 
     invoiceCount.value = userResponse.data.invoiceCount;
@@ -232,185 +235,5 @@ const deleteIntervention = async (interventionId) => {
 </script>
 
 <style scoped>
-.bg-intervention-status {
-  /* Customize background color for different statuses here */
-  color: #fff;
-  /* Ensure text is readable against any background color */
-}
-
-.text-muted {
-  color: #868e96;
-  /* Muted text color */
-}
-
-.text-secondary {
-  color: #6c757d;
-  /* Secondary text color (for customer/user info) */
-}
-
-.border-intervention-status {
-  border-color: inherit;
-  /* Inherit border color from background */
-}
-
-.filter-section {
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  padding: 10px;
-}
-
-.filter-section label {
-  font-weight: bold;
-}
-
-.filter-section .form-select {
-  width: auto;
-  margin-right: 10px;
-  /* Adjust spacing as needed */
-}
-
-.filter-section .form-control {
-  width: 120px;
-  /* Adjust date picker width as needed */
-}
-
-
-
-.card-container {
-  display: flex;
-  /* Arrange cards horizontally */
-  flex-wrap: wrap;
-  /* Allow cards to wrap if needed */
-  gap: 1rem;
-  /* Add some spacing between cards */
-  /* Optional: Center cards horizontally */
-  justify-content: center;
-}
-
-.card_count {
-  background-color: #fff;
-  /* Light background */
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  /* Subtle shadow for depth */
-  padding: 1rem;
-  /* Add padding for content */
-  border-radius: 4px;
-  /* Rounded corners for a clean look */
-  width: 200px;
-  /* Set a fixed width for consistent layout */
-  text-align: center;
-  /* Center content within the card */
-}
-
-.building-count {
-  background-color: #3498db;
-  /* Blue color for building count */
-  color: #fff;
-  /* White text for readability */
-}
-
-.user-count {
-  background-color: #e74c3c;
-  /* Red color for user count */
-  color: #fff;
-  /* White text for readability */
-}
-
-
-
-
-.customer-count {
-  background-color: #50943a;
-  /* Green color for client and invoice counts */
-  color: #fff;
-  /* White text for readability */
-}
-
-.invoice-count {
-  background-color: #f7b822;
-  /* Green color for client and invoice counts */
-  color: #fff;
-  /* White text for readability */
-}
-
-h3 {
-  margin-bottom: 0.5rem;
-  /* Reduce margin for compact layout */
-  font-size: 1.2rem;
-  /* Adjust font size for readability */
-}
-
-p {
-  font-size: 1rem;
-  /* Set font size for data */
-}
-
-.card-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.card_count {
-  flex: 1;
-  min-width: 150px;
-  max-width: 250px;
-  text-align: center;
-  padding: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 0.25rem;
-  background-color: #f8f9fa;
-}
-
-.card-header, .card-footer {
-  text-align: center;
-}
-
-@media (max-width: 768px) {
-  .card-container {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .card_count {
-    flex-basis: 100%;
-    max-width: 90%;
-  }
-
-  .card-header, .card-footer {
-    text-align: center;
-  }
-
-  .card-footer .btn-group {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .card-footer .btn-group .btn {
-    margin-bottom: 0.5rem;
-    width: 100%;
-  }
-
-  .card-footer .btn-group .btn:last-child {
-    margin-bottom: 0;
-  }
-
-  .card-body .card-text {
-    text-align: left;
-    word-wrap: break-word;
-  }
-
-  .card-body .card-text strong {
-    display: block;
-    margin-bottom: 0.5rem;
-  }
-}
-@media (max-width: 768px) {
-  .display-4 {
-    font-size: 2rem;
-    line-height: 2.4rem;
-  }
-}
 
 </style>

@@ -1,0 +1,204 @@
+.skeleton-loader {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem; /* Adjust spacing between elements */
+}
+
+.skeleton-card {
+  background-color: #eee;
+  border-radius: 4px;
+  padding: 1rem;
+  animation: skeleton- shimmer 1s ease-in-out infinite; /* Add shimmer animation */
+}
+
+.skeleton-header {
+  height: 20px;
+  width: 100%;
+  background-color: #ddd;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.skeleton-text {
+  height: 15px;
+  width: 70%;
+  background-color: #ddd;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -1000px 0;
+  }
+}
+
+
+.bg-intervention-status {
+    /* Customize background color for different statuses here */
+    color: #fff; /* Ensure text is readable against any background color */
+  }
+  
+  .text-muted {
+    color: #868e96; /* Muted text color */
+  }
+  
+  .text-secondary {
+    color: #6c757d; /* Secondary text color (for customer/user info) */
+  }
+  
+  .border-intervention-status {
+    border-color: inherit; /* Inherit border color from background */
+  }
+  
+  .filter-section {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+  }
+  
+  .filter-section label {
+    font-weight: bold;
+  }
+  
+  .filter-section .form-select {
+    width: auto;
+    margin-right: 10px; /* Adjust spacing as needed */
+  }
+  
+  .filter-section .form-control {
+    width: 120px; /* Adjust date picker width as needed */
+  }
+  
+  
+  
+  
+  .swal-popup-modified
+  {
+    background-color: #f0f0f0;  
+    padding: 20px;
+    border-radius: 5px;
+    
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);  /* Subtle shadow */
+    font-family: sans-serif;
+  
+    /* Style 2: Information Alert with Soft Border */
+    border: 2px solid #ddd;
+  
+    /* Style 3: Confirmation Alert with Emphasis on Buttons */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .swal-title-modified {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+  }
+  
+  .swal-text-modified {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.5;
+  }
+  
+  .swal-confirm-modified,
+  .swal-cancel-modified {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+  }
+  
+  .swal-confirm-modified {
+    background-color: #4CAF50;
+    color: #fff;
+  }
+  
+  .swal-confirm-modified:hover {
+    background-color: #388E3C;
+  }
+  
+  .swal-cancel-modified {
+    background-color: #f44336;
+    color: #fff;
+  }
+  
+  .swal-cancel-modified:hover {
+    background-color: #da291c;
+  }
+  
+  h1 {
+    font-size: 1.5rem; /* Adjust for smaller screens */
+  }
+  
+  .filter-section {
+    flex-wrap: wrap; /* Wrap elements on smaller screens */
+    margin-bottom: 1rem; /* Maintain some spacing for clarity */
+  }
+  
+  .form-group,
+  .d-flex > label {
+    margin-bottom: 0.5rem; /* Adjust spacing for stacked elements */
+  }
+  
+  .btn {
+    margin-top: 1rem; /* Adjust margin for different layouts */
+  }
+  
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 1.2rem; /* Further adjust font size for very small screens */
+    }
+  
+    .filter-section {
+      justify-content: flex-start; /* Align filter elements vertically */
+    }
+  
+    .form-group,
+    .d-flex > label {
+      width: 100%; /* Make each element take full width on mobile */
+    }
+  
+    .btn {
+      width: 100%; /* Make button take full width on mobile */
+    }
+  
+  
+    /*partie swal */
+    .swal2-title,
+    .swal2-content {
+      font-size: 10px; /* Example: Adjust font size for mobile */
+    }
+  
+    .swal2-buttons button {
+      padding: 4px 12px; /* Example: Adjust button padding for mobile */
+    }
+   
+    .swal2-popup.swal2-modal.swal-popup-modified.swal2-icon-warning.swal2-show {
+      width: 230px;
+      height: 323px;
+    }
+    .swal2-icon.swal2-warning.swal2-icon-show {
+      width: 50px;
+      height: 50px;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .swal2-confirm,
+    .swal2-cancel {
+        font-size: 14px; /* Example: Reduce font size */
+        padding: 8px 12px; /* Example: Adjust padding */
+    }
+    
+    
+  }
+  

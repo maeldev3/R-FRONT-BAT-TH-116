@@ -41,7 +41,7 @@
               <router-link  v-if="!operation.signature" class="btn mr-1 btn-sm btn-primary" :to="`/attestation/edit/${operation.id}`"><i class="fas fa-edit"></i></router-link>
               <button type="button" v-if="!operation.signature" class="btn mr-1 btn-sm btn-danger" @click="deleteOperation(operation.id)"><i class="fas fa-trash-alt"></i></button>
 
-              <button class="btn btn-info btn-sm mt-2" @click="handleViewOperation(operation.id)">Voir détails</button>
+              <button class="btn btn-info btn-sm" @click="handleViewOperation(operation.id)">Voir détails</button>
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 
 <template>
-  <div class="container mt-5 mb-5">
+  <div class="container">
   <h1>Attribuer une Tâche</h1>
 
   <form @submit.prevent="handleSubmit" class="task-form">

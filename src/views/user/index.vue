@@ -2,10 +2,10 @@
   <div class="container">
     <div class="row mb-4">
       <div class="col-md-6">
-        <h2>Liste des clients</h2>
+        <h6>Liste des clients</h6>
       </div>
       <div class="col-md-6 text-right">
-        <router-link to="/user/form/add" class="btn btn-primary" type="button">Ajouter</router-link>
+        <router-link to="/user/form/add" class="btn btn-primary btn btn-xs" type="button">+</router-link>
       </div>
     </div>
 
@@ -17,6 +17,7 @@
       </div>
     </div>
 
+    
     <div v-else class="card-body">
       <div id="example2_wrapper" class="dataTables_wrapper dt-bootstrap4">
         <div class="row">
@@ -184,10 +185,23 @@ onMounted(() => {
 }
 
 .btn-xs {
-  /* Adjust font-size and padding here for smaller buttons */
-  font-size: 0.8rem; /* Example for smaller font size */
-  padding: 5px 8px; /* Example for smaller padding */
+  font-size: 0.8rem; 
+  padding: 5px 8px; 
 }
+
+/* @media (max-width: 768px) {
+  .table th,
+  .table td {
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+  }
+
+  .table th[data-field="Name"],
+  .table td[data-field="Name"] {
+    width: 10%; 
+  }
+} */
 
 
 </style>

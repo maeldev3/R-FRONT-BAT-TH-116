@@ -96,6 +96,7 @@ import { ref, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { apiClient } from '@/config/api.config';
 import SignatureComponent from '@/components/SignatureComponent.vue'; 
+import  '@/assets/css/attestation/detail.css'; 
 
 const route = useRoute();
 const attestation = ref({});
@@ -143,47 +144,5 @@ const saveSignature = async () => {
 </script>
 
 <style scoped>
-.spinner-border {
-  width: 3rem;
-  height: 3rem;
-}
-.card-header {
-  background-color: #17a2b8;
-  color: white;
-}
-.label-text {
-  font-weight: bold;
-  color: #007bff;
-}
-.value-text {
-  color: #000;
-}
-.signature-container {
-  border: 1px solid #ccc;
-  padding: 10px;
-}
-
-.attestation-details {
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  padding: 1rem;
-}
-
-.attestation-details-list {
-  margin-bottom: 0;
-}
-
-.label-text {
-  font-weight: bold;
-  margin-right: 10px;
-}
-
-.value-text {
-  color: #333;
-}
-
-.signature-container {
-  margin-top: 2rem;
-}
 
 </style>

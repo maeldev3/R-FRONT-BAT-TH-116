@@ -182,6 +182,7 @@
   const errors = ref({}); 
   const showPassword = ref(false);
   const loading = ref(false); 
+  const isLoading = ref(false);
   
   const togglePasswordVisibility = () => {
     showPassword.value = !showPassword.value;
@@ -234,13 +235,13 @@
   
   const fetchClientData = async () => {
     try {
-      loading.value = true;
+      isLoading.value = true;
       const response = await apiClient.get(`/customer/${route.params.id}`);
       Object.assign(formData.value, response.data);
-      loading.value = false;
+      isLoading.value = false;
     } catch (error) {
       console.error('Error fetching user data:', error);
-      loading.value = false;
+      isLoading.value = false;
     }
   };
   

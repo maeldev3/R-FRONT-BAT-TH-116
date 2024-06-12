@@ -1,15 +1,14 @@
-
 <template>
-  <div class="container mt-5 mb-5">
-    <div class="row mb-4">
-      <div class="col-md-6 d-flex align-items-center">
-        <h2 class="mr-2 building-list-title">
+  <div class="container">
+    <div class="row mb-4 bt-info-iformation">
+      <div class="col-md-6 d-flex flex-column align-items-center">
+        <h4 class="mr-5 building-list-title">
           Liste des Informations Bâtiment
           <span class="text-muted">(Gestion durable)</span>
-        </h2>
+        </h4>
         <span class="building-list-slogan text-muted">Optimisez l'efficacité énergétique de vos bâtiments</span>
       </div>
-      <div class="col-md-6 text-right">
+      <div class="col-md-6 d-flex justify-content-center">
         <router-link to="/building/add" class="btn btn-primary" type="button">Ajouter Bâtiment</router-link>
       </div>
     </div>
@@ -22,13 +21,17 @@
       </div>
     </div>
 
+
+
     <div v-else>
       <div class="building-list row g-4">
         <div v-for="item in buildings" :key="item.id" class="col-md-6 col-lg-4">
           <div class="card building-card shadow-sm border-info rounded-lg">
-            <div class="card-header d-flex justify-content-between align-items-center" :class="{ 'bg-info text-white': item.batiment_tertiaire, 'bg-warning text-dark': !item.batiment_tertiaire }">
+            <div class="card-header d-flex justify-content-between align-items-center"
+              :class="{ 'bg-info text-white': item.batiment_tertiaire, 'bg-warning text-dark': !item.batiment_tertiaire }">
               <h5 class="card-title mb-0">{{ item.nom_site }}</h5>
-              <span class="badge bg-light text-info rounded-pill">{{ item.batiment_tertiaire ? 'Tertiaire' : 'Autre' }}</span>
+              <span class="badge bg-light text-info rounded-pill">{{ item.batiment_tertiaire ? 'Tertiaire' : 'Autre'
+                }}</span>
             </div>
 
             <div class="card-body">
@@ -38,16 +41,20 @@
                 <strong>Ville:</strong> {{ item.ville }}<br>
                 <strong>Opération:</strong> {{ item.operation_concernant }}<br>
                 <strong>Classe C:</strong> {{ item.classe_c ? 'Oui' : 'Non' }}<br>
-                <strong>Surface totale:</strong> <span class="badge bg-primary">{{ item.surface_chauffage + item.surface_eau_chaude_sanitaire + item.surface_refroidissement_climatisation + item.surface_eclairage + item.surface_auxiliaires }} m²</span><br>
+                <strong>Surface totale:</strong> <span class="badge bg-primary">{{ item.surface_chauffage +
+                  item.surface_eau_chaude_sanitaire + item.surface_refroidissement_climatisation +
+                  item.surface_eclairage + item.surface_auxiliaires }} m²</span><br>
                 <strong>Classe norme:</strong> {{ item.classe_norme }}<br>
                 <strong>Zone climatique:</strong> {{ item.zone_climatique }}<br>
-                <span class="text-muted">Assigned User:</span> <span class="value-text">{{ getAssignedUserName(item.user_id) }}</span>
+                <span class="text-muted">Assigned User:</span> <span class="value-text">{{
+                  getAssignedUserName(item.user_id) }}</span>
               </p>
             </div>
 
             <div class="card-footer bg-transparent d-flex justify-content-between">
               <div class="form-group mb-0">
-                <select v-model="selectedUser[item.id]" @change="assignUser(item.id)" class="form-control form-select-sm" id="userSelect">
+                <select v-model="selectedUser[item.id]" @change="assignUser(item.id)"
+                  class="form-control form-select-sm" id="userSelect">
                   <option disabled value="">Sélectionnez un utilisateur</option>
                   <option v-for="user in users" :value="user.id" :key="user.id">{{ user.name }}</option>
                 </select>
@@ -75,7 +82,7 @@ const isLoading = ref(false);
 const selectedUser = ref({});
 const users = ref([]);
 
-    
+
 
 
 onMounted(async () => {
@@ -113,7 +120,7 @@ const assignUser = async (buildingId) => {
       user_id: selectedUser.value[buildingId]
     });
     showMessage(response.data.message)
-    
+
     const building = buildings.value.find(op => op.id === buildingId);
     if (building) {
       building.user_id = selectedUser.value[buildingId];
@@ -128,7 +135,7 @@ const getAssignedUserName = (userId) => {
   const user = users.value.find(user => user.id === userId);
   return user ? user.name : 'No user assigned';
 };
-  
+
 </script>
 
 <style scoped>
@@ -144,4 +151,17 @@ const getAssignedUserName = (userId) => {
 .card-text {
   color: #6c757d;
 }
+
+@media (max-width: 768px) {
+  .row {
+    flex-wrap: wrap; /* Wrap elements on smaller screens */
+  }
+
+  .col-md-6 {
+    flex: 1 0 100%; /* 100% width on mobile */
+  }
+}
+
+
+
 </style>

@@ -98,6 +98,7 @@ const logout = async () => {
 }
 
 @media (max-width: 768px) {
+  
   .navbar-nav.ml-auto {
     flex-direction: row;
   }
@@ -111,19 +112,29 @@ const logout = async () => {
     left: 248% !important;
     transform: translateX(-50%) !important;
   }
-}
-
-.bars_pushmenu {
-  order: -1; /* Move the push menu icon to the start on mobile */
-}
-
-@media (max-width: 768px) {
   .dropdown-item {
     max-width: 200px; /* Adjust as needed */
     white-space: nowrap; /* Prevent wrapping initially */
     overflow: hidden; /* Hide excess content */
     text-overflow: ellipsis; /* Add ellipsis (...) for overflow */
   }
+
+  .dropdown-menu.dropdown-menu-right {
+    font-size: 0.8rem; /* Adjust font size for mobile */
+    padding: 0.5rem 1rem; /* Reduce padding for compactness */
+  }
+
+  .dropdown-menu.dropdown-menu-right .dropdown-item .fas.fa-sign-out-alt {
+    font-size: 0.7rem; /* Adjust icon size (optional) */
+  }
+
+ 
 }
+
+.bars_pushmenu {
+  order: -1; /* Move the push menu icon to the start on mobile */
+}
+
+
 
 </style>

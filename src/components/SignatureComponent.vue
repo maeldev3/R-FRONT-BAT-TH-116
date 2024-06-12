@@ -125,6 +125,7 @@
   <style scoped>
   .signature-container {
     border: 1px solid #ccc;
+    margin-bottom: 100px;
   }
   </style>
   

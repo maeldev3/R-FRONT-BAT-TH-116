@@ -1,0 +1,64 @@
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+  }
+  .card-header {
+    background-color: #17a2b8;
+    color: white;
+  }
+  .label-text {
+    font-weight: bold;
+    color: #007bff;
+  }
+  .value-text {
+    color: #000;
+  }
+  .signature-container {
+    border: 1px solid #ccc;
+    padding: 10px;
+  }
+  
+  .attestation-details {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 1rem;
+  }
+  
+  .attestation-details-list {
+    margin-bottom: 0;
+  }
+  
+  .label-text {
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  
+  .value-text {
+    color: #333;
+  }
+  
+  .signature-container {
+    margin-top: 2rem;
+  }
+
+  h2 {
+    display: none; /* Hide on all screens by default */
+  }
+  @media (max-width: 768px) {
+    .row {
+      flex-wrap: wrap;
+      -webkit-box-pack: justify; /* For older Webkit browsers */
+      justify-content: space-between; /* Distribute cards evenly */
+    }
+    h2 {
+      display: block; /* Show on screens wider than 768px */
+    }
+  }
+  
+  @media (min-width: 768px) and (max-width: 992px) {
+    .row {
+      -webkit-box-pack: justify; /* For older Webkit browsers */
+      justify-content: space-between; /* Two columns for medium screens */
+    }
+  }
+  
