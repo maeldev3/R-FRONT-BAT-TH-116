@@ -17,7 +17,6 @@
           <h3>Nombre Facture</h3>
           <p>{{ invoiceCount }}</p>
         </div>
-         {{ buildingCount }}
         <div v-if="buildingCount" class="card_count" :class="{ 'building-count': buildingCount > 0 }">
           <h3>Nombre de Bâtiments</h3>
           <p>{{ buildingCount }}</p>
