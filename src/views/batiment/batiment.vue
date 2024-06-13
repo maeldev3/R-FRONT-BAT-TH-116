@@ -1,25 +1,25 @@
 <template>
   <div class="container">
     <div class="row mb-4 bt-info-iformation">
-      <div class="col-md-6 d-flex flex-column align-items-center">
-        <h4 class="mr-5 building-list-title">
-          Liste des Informations Bâtiment
-          <span class="text-muted">(Gestion durable)</span>
-        </h4>
-        <span class="building-list-slogan text-muted">Optimisez l'efficacité énergétique de vos bâtiments</span>
-      </div>
-      <div class="col-md-6 d-flex justify-content-center">
-        <router-link to="/building/add" class="btn btn-primary" type="button">Ajouter Bâtiment</router-link>
-      </div>
-    </div>
+  <div class="col-12 d-flex flex-column align-items-center">
+    <h4 class="building-list-title">
+      Liste des Informations Bâtiment
+      <span class="text-muted">(Gestion durable)</span>
+    </h4>
+    <span class="building-list-slogan text-muted">Optimisez l'efficacité énergétique de vos bâtiments</span>
+  </div>
+  <div class="col-12 d-flex justify-content-center mt-4"> <router-link to="/building/add" class="btn btn-xs btn-primary" type="button">Ajouter Bâtiment</router-link>
+  </div>
+</div>
 
-    <div v-if="isLoading">
-      <div class="d-flex justify-content-center align-items-center">
-        <div class="spinner-border text-primary" role="status">
-          <span class="sr-only">Chargement en cours...</span>
-        </div>
-      </div>
+<div v-if="isLoading">
+  <div class="d-flex justify-content-center align-items-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="sr-only">Chargement en cours...</span>
     </div>
+  </div>
+</div>
+
 
 
 
@@ -139,7 +139,7 @@ const getAssignedUserName = (userId) => {
 </script>
 
 <style scoped>
-.card {
+/* .card {
   background-color: #f8f9fa;
   border-color: #ced4da;
 }
@@ -154,14 +154,14 @@ const getAssignedUserName = (userId) => {
 
 @media (max-width: 768px) {
   .row {
-    flex-wrap: wrap; /* Wrap elements on smaller screens */
+    flex-wrap: wrap; 
   }
 
   .col-md-6 {
-    flex: 1 0 100%; /* 100% width on mobile */
+    flex: 1 0 100%; 
   }
 }
 
-
+ */
 
 </style>
