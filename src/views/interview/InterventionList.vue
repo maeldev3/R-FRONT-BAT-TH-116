@@ -39,37 +39,71 @@
               <h5 class="card-title m-0">{{ intervention.name }}</h5>
               <span class="badge bg-light rounded-pill">{{ intervention.status }}</span>
             </div>
-            <div class="card-body text-muted">
-              <p class="card-text"><strong>Nature of Work:</strong> {{ intervention.nature_travaux }}</p>
-              <p class="card-text"><strong>Superficie:</strong> {{ intervention.superficie }}</p>
-              <p class="card-text"><strong>Date/Time:</strong> {{ intervention.date_heure_intervation }}</p>
-              <p class="card-text"><strong>Address:</strong> {{ intervention.address }}</p>
-              <p class="card-text"><strong>Materiel:</strong> {{ intervention.materiel }}</p>
-              <p class="card-text"><strong>Vehicule:</strong> {{ intervention.vehicule }}</p>
+            <div class="card-body">
+             
+              <div class="card-text" v-if="intervention.nature_travaux">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Travaux:</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ intervention.nature_travaux }}</small>
+                </p>
+              </div>
+              <div class="" v-if="intervention.superficie">
+              <p class="card-text d-flex align-items-center">
+                <span class="text-muted font-weight-bold mr-1">Superficie:</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ intervention.superficie }}</small>
+              </p>
+              </div>
+              <p class="card-text" v-if="intervention.date_heure_intervation">
+                <span class="text-muted font-weight-bold mr-1">Date:</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ intervention.date_heure_intervation }}</small>
+              </p>
+              <div class="card-text" v-if="intervention.address">
+                <p class="d-flex align-items-center">
+                <span class="text-muted font-weight-bold mr-1">Address:</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ intervention.address }}</small>
+                </p>
+              </div>
+              <div class="card-text" v-if="intervention.materiel">
+                <p class="d-flex align-items-center">
+                <span class="text-muted font-weight-bold mr-1">Materiel:</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ intervention.materiel }}</small>
+                </p>
+              </div>
+              <div class="card-text" v-if="intervention.vehicule">
+                <p class="d-flex align-items-center">
+                <span class="text-muted font-weight-bold mr-1">Vehicule:</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ intervention.vehicule}}</small>
+                </p>
+              </div>
+
 
               <hr class="mt-3 mb-2 bg-intervention-status">
-              <h6 class="card-subtitle mb-2">Information Client</h6>
-              <p class="card-text"><strong>Nom Client:</strong> {{ intervention.customer.name }}</p>
-              <p class="card-text"><strong>Profession:</strong> {{ intervention.customer.profession }}</p>
-
+              <div class="card-text" >
+                <p class="d-flex align-items-center">
+                <span class="text-muted font-weight-bold mr-1">Client:</span>
+                  <small style="white-space: nowrap; overflow: hidden;"></small>
+                </p>
+              </div>
               <hr class="mt-3 mb-2 bg-intervention-status">
-              <h6 class="card-subtitle mb-2">Fiche Technichien </h6>
-              <p class="card-text"><strong>Technicien:</strong> {{ intervention.user.name }} {{
-                intervention.user.firstname }}</p>
-
+              <div class="card-text" >
+                <p class="d-flex align-items-center">
+                <span class="text-muted font-weight-bold mr-1">Technichien:</span>
+                  <small style="white-space: nowrap; overflow: hidden;"></small>
+                </p>
+              </div>
             </div>
-            <div class="card-footer d-flex justify-content-between align-items-center">
-              <small class="text-muted">Intervention ID: {{ intervention.id }}</small>
-              <div class="btn-group">
 
-                <button v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-warning mr-2"
-                  @click="closeIntervation(intervention.id)">
+            <div class="card-footer">
+              <div class="d-flex justify-content-start align-items-center"> 
+                <button v-if="intervention.status !== 'Completed'"
+                  class="btn btn-sm btn-warning mr-2" @click="closeIntervation(intervention.id)">
                   Terminer
                 </button>
 
-                <router-link v-if="intervention.status !== 'Completed'" class="btn mr-1 btn-sm btn-primary"
+                <router-link v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-primary mr-2"
                   :to="`/interview/form/edit/${intervention.id}`"><i class="fas fa-edit"></i></router-link>
-                <button type="button" class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i
+
+                <button type="button" class="btn btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i
                     class="fas fa-trash-alt"></i></button>
 
                 <router-link
@@ -78,6 +112,7 @@
                   Gerer
                 </router-link>
               </div>
+              <small class="float-left mt-2 text-muted">Intervention ID: {{ intervention.id }}</small>
             </div>
           </div>
         </div>

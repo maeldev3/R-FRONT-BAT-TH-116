@@ -17,7 +17,7 @@
             <i class="fas fa-ellipsis-v"></i>
           </a>
           <div class="dropdown-menu dropdown-menu-center" aria-labelledby="mobileDropdown">
-            <router-link to="/client" class="dropdown-item">Client</router-link>
+            <router-link to="/user" class="dropdown-item">Client</router-link>
             <router-link to="/interview" class="dropdown-item">Intervention</router-link>
             <router-link to="/attestation" class="dropdown-item">Attestation sur l'honneur</router-link>
             <router-link to="/invoice" class="dropdown-item">Facture</router-link>
@@ -33,6 +33,7 @@
       </ul>
 
       <ul class="navbar-nav ml-auto">
+        
         <li class="nav-item dropdown">
           <a class="nav-link" data-toggle="dropdown" href="#">
             <i class="far fa-bell"></i>

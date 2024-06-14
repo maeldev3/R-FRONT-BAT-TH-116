@@ -171,12 +171,29 @@
       display: block;
       margin-bottom: 0.5rem;
     }
-  }
-  @media (max-width: 768px) {
-    .display-4 {
-      font-size: 2rem;
-      line-height: 2.4rem;
+
+    
+    .card-footer .btn {
+      /* Adjust button size for small screens */
+      font-size: 0.8rem; /* Example: Reduce font size */
+      padding: 4px 8px; /* Example: Adjust padding for better touch targets */
     }
+    .display-4 {
+      font-size: 1.3rem;
+      line-height: 1.5rem;
+    }
+
+
+  }
+
+  .card-container h6,
+  .card-container p {
+    font-size: 14px; /* Adjust as needed */
+  }
+
+  /* Optional: Set card width or height limits */
+  .card_count {
+    max-width: 200px; /* Adjust as needed */
   }
   
   

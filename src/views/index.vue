@@ -1,34 +1,34 @@
 <template>
   <div class="container mb-5">
-    <h1 class="display-4 mb-4 text-primary">Tableau de Bord Administrateur Bâtiment</h1>
+    <h1 class="display-4 mb-2 text-primary">Tableau de Bord Administrateur Bâtiment</h1>
 
     <div v-if="isLoading" class="d-flex justify-content-center">
       <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
     </div>
 
     <div v-else>
-      <div class="card-container mb-4">
+      <div class="card-container">
         <div v-if="customerCount" class="card_count" :class="{ 'customer-count': customerCount > 0 }">
-          <h3>Nombre de Client</h3>
+          <h6>Nombre de Client</h6>
           <p>{{ customerCount }}</p>
         </div>
 
         <div v-if="invoiceCount" class="card_count" :class="{ 'invoice-count': invoiceCount > 0 }">
-          <h3>Nombre Facture</h3>
+          <h6>Nombre Facture</h6>
           <p>{{ invoiceCount }}</p>
         </div>
         <div v-if="buildingCount" class="card_count" :class="{ 'building-count': buildingCount > 0 }">
-          <h3>Nombre de Bâtiments</h3>
+          <h6>Nombre de Bâtiments</h6>
           <p>{{ buildingCount }}</p>
         </div>
 
         <div v-if="userCount" class="card_count" :class="{ 'user-count': userCount > 0 }">
-          <h3>Nombre technicien</h3>
+          <h6>Nombre technicien</h6>
           <p>{{ userCount }}</p>
         </div>
       </div>
 
-      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" v-if="interventions && interventions.length > 0">
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3" v-if="interventions && interventions.length > 0">
         <div v-for="intervention in interventions" :key="intervention.id" class="col mb-4">
           <div class="card shadow-sm border-intervention-status">
             <div class="card-header d-flex justify-content-between align-items-center bg-intervention-status"
@@ -36,31 +36,71 @@
               <h5 class="card-title m-0">{{ intervention.name }}</h5>
               <span class="badge bg-light rounded-pill">{{ intervention.status }}</span>
             </div>
-            <div class="card-body text-muted">
-              <p class="card-text"><strong>Nature of Work:</strong> {{ intervention.nature_travaux }}</p>
-              <p class="card-text"><strong>Superficie:</strong> {{ intervention.superficie }}</p>
-              <p class="card-text"><strong>Date/Time:</strong> {{ intervention.date_heure_intervation }}</p>
-              <p class="card-text"><strong>Address:</strong> {{ intervention.address }}</p>
-              <p class="card-text"><strong>Materiel:</strong> {{ intervention.materiel }}</p>
-              <p class="card-text"><strong>Vehicule:</strong> {{ intervention.vehicule }}</p>
+            <div class="card-body">
+
+              <div class="card-text" v-if="intervention.nature_travaux">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Travaux:</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ intervention.nature_travaux }}</small>
+                </p>
+              </div>
+              <div class="" v-if="intervention.superficie">
+                <p class="card-text d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Superficie:</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ intervention.superficie }}</small>
+                </p>
+              </div>
+              <p class="card-text" v-if="intervention.date_heure_intervation">
+                <span class="text-muted font-weight-bold mr-1">Date:</span>
+                <small style="white-space: nowrap; overflow: hidden;">{{ intervention.date_heure_intervation }}</small>
+              </p>
+              <div class="card-text" v-if="intervention.address">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Address:</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ intervention.address }}</small>
+                </p>
+              </div>
+              <div class="card-text" v-if="intervention.materiel">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Materiel:</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ intervention.materiel }}</small>
+                </p>
+              </div>
+              <div class="card-text" v-if="intervention.vehicule">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Vehicule:</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ intervention.vehicule }}</small>
+                </p>
+              </div>
+
 
               <hr class="mt-3 mb-2 bg-intervention-status">
-              <h6 class="card-subtitle mb-2">Information Client</h6>
-          
+              <div class="card-text">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Client:</span>
+                  <small style="white-space: nowrap; overflow: hidden;"></small>
+                </p>
+              </div>
               <hr class="mt-3 mb-2 bg-intervention-status">
-              <h6 class="card-subtitle mb-2">Fiche Technichien </h6>
+              <div class="card-text">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Technichien:</span>
+                  <small style="white-space: nowrap; overflow: hidden;"></small>
+                </p>
+              </div>
             </div>
-            <div class="card-footer d-flex justify-content-between align-items-center">
-              <small class="text-muted">Intervention ID: {{ intervention.id }}</small>
-              <div class="btn-group">
+
+            <div class="card-footer">
+              <div class="d-flex justify-content-start align-items-center">
                 <button v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-warning mr-2"
                   @click="closeIntervation(intervention.id)">
                   Terminer
                 </button>
 
-                <router-link v-if="intervention.status !== 'Completed'" class="btn mr-1 btn-sm btn-primary"
+                <router-link v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-primary mr-2"
                   :to="`/interview/form/edit/${intervention.id}`"><i class="fas fa-edit"></i></router-link>
-                <button type="button" class="btn mr-1 btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i
+
+                <button type="button" class="btn btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i
                     class="fas fa-trash-alt"></i></button>
 
                 <router-link
@@ -69,21 +109,98 @@
                   Gerer
                 </router-link>
               </div>
+              <small class="float-left mt-2 text-muted">Intervention ID: {{ intervention.id }}</small>
             </div>
           </div>
         </div>
       </div>
+
+      <div v-if="interventions && interventions.length === 0">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-3">
+              <div class="card">
+                <div class="card-header">
+                  <h5 class="card-title">Interventions</h5>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                      <a :href="'#intervention-'" class="text-decoration-none">
+                        Tâche
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card">
+                <div class="card-header">
+                  <h5 class="card-title">Bâtiments</h5>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                      <a :href="'#building-'" class="text-decoration-none">
+                        Bâtiment Th V 38
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card">
+                <div class="card-header">
+                  <h5 class="card-title">Factures</h5>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                      <a :href="'#invoice-'" class="text-decoration-none">
+                        Facture
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card">
+                <div class="card-header">
+                  <h5 class="card-title">Attestation</h5>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                      <a :href="'#affidavit-'" class="text-decoration-none">
+                        Titre Attestation
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div> 
+      </div>
+
+      </div>
     </div>
-  </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
-import Swal from 'sweetalert2'; 
-import ErreurModal from '@/components/ErreurModal.vue'; 
-import '@/assets/css/home/home.css'; 
+import Swal from 'sweetalert2';
+import ErreurModal from '@/components/ErreurModal.vue';
+import '@/assets/css/home/home.css';
 
 
 const isLoading = ref(false);
@@ -92,7 +209,7 @@ const userCount = ref({});
 const buildingCount = ref({});
 const invoiceCount = ref({});
 const customerCount = ref({});
-const showModal = ref(false); 
+const showModal = ref(false);
 
 const interventions = ref([]);
 
@@ -100,10 +217,10 @@ onMounted(async () => {
   isLoading.value = true;
   try {
     const userResponse = await apiClient.get('/user');
-    console.log('userResponse',userResponse);
+    console.log('userResponse', userResponse);
     buildingCount._value = userResponse.data.buildingCount;
 
-    console.log('buildingCount',buildingCount._value);
+    console.log('buildingCount', buildingCount._value);
     userCount.value = userResponse.data.userCount;
 
     invoiceCount.value = userResponse.data.invoiceCount;
@@ -233,6 +350,4 @@ const deleteIntervention = async (interventionId) => {
 
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

@@ -2,7 +2,7 @@
   <div class="d-flex justify-content-center align-items-center min-vh-100 animated-background">
     <div class="card card-outline col-11 col-sm-8 col-md-6 col-lg-4 col-xl-3 p-0 shadow-lg">
       <div class="card-header text-center bg-primary text-white">
-        <h1 class="h3"><b>Se Connecter</b></h1>
+        <h6 class=""><b>Se Connecter</b></h6>
       </div>
       <div class="card-body">
         <p class="login-box-msg text-muted"></p>
@@ -55,9 +55,8 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import store from '@/store';
+import { showMessage } from "@/services/swal.js";
 
-// import { useStore } from 'vuex';
-// const store = useStore();
 
 import { apiLogin } from "@/config/api.config";
 
@@ -87,6 +86,7 @@ const login = async () => {
     });
     const { user, token } = response.data;
     // store.commit('setToken', token);  // Use the appropriate mutation
+    showMessage('Vous êtes connecté !');
 
     // commit('auth/setToken', token);  
     // Store the token in localStorage or cookie
@@ -169,4 +169,5 @@ const login = async () => {
   background-color: #ced4da;
   cursor: pointer;
 }
+
 </style>
