@@ -8,7 +8,7 @@
     </h4>
     <span class="building-list-slogan text-muted">Optimisez l'efficacité énergétique de vos bâtiments</span>
   </div>
-  <div class="col-12 d-flex justify-content-center mt-4"> <router-link to="/building/add" class="btn btn-xs btn-primary" type="button">Ajouter Bâtiment</router-link>
+  <div class="col-12 d-flex justify-content-end mt-4"> <router-link to="/building/add" class="btn btn-xs btn-primary" type="button">Ajouter Bâtiment</router-link>
   </div>
 </div>
 
@@ -114,13 +114,18 @@
 
             <div class="card-footer">
               <div class="d-flex">
+                <div class="col-md-9">
+
+                
                 <select v-model="selectedUser[item.id]" @change="assignUser(item.id)"
-                  class="form-control form-select-sm mr-1" id="userSelect">
+                  class="form-control form-select-sm " id="userSelect">
                   <option disabled value="">Sélectionnez un utilisateur</option>
                   <option v-for="user in users" :value="user.id" :key="user.id">{{ user.name }}</option>
                 </select>
-
-                  <router-link :to="'/building/' + item.id" class="btn btn-lg btn-info">Détails</router-link>
+              </div>
+                <div class="col-md-2">
+                  <router-link :to="'/building/' + item.id" class="btn btn-info">Détails</router-link>
+                </div>
               </div>
             </div>
           </div>
@@ -225,5 +230,8 @@ const getAssignedUserName = (userId) => {
 }
 
  */
+ .btn{
+  margin-top: 0 !important;
+ }
 
 </style>
