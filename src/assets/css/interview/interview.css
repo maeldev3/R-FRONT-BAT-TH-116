@@ -199,6 +199,20 @@
         padding: 8px 12px; /* Example: Adjust padding */
     }
     
-    
+    .btn-mobile-plus {
+      padding: 5px 10px; 
+      font-size: 10px; 
+      width: 40px;
+    }
+    .close_itervation,
+    .edit_itervation,
+    .delete_itervation,
+    .gerer_itervation{
+      padding: 5px 10px; 
+      font-size: 10px; 
+      width: 70px;
+    }
+      
   }
+  
   

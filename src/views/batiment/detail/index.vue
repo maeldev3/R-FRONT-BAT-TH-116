@@ -1,5 +1,5 @@
 <template>
-  <div class="container mt-5 mb-5">
+  <div class="container mb-5">
     <h2><i class="bi bi-building"></i> Détails du Bâtiment</h2>
 
 
@@ -11,24 +11,24 @@
 
     <div v-else class="d-flex justify-content-center">
       <div class="col-md-10">
-        <div class="card mt-4 shadow-sm bg-light text-dark mb-4">
+        <div class="card shadow-sm bg-light text-dark mb-4">
           <div class="card-body">
             <h5 class="card-title">{{ building.nom_site }}</h5>
             <p class="card-text">
-              <strong>Date d'engagement:</strong> {{ building.date_engagement }}<br>
-              <strong>Date Preuve:</strong> {{ building.date_preuve }}<br>
-              <strong>Reference Facture:</strong> {{ building.reference_facture }}<br>
-              <strong>Complement address:</strong> {{ building.complement_adresse }}<br>
+              <span class="text-muted font-weight-bold mr-1">Date d'engagement:</span> <small>{{ building.date_engagement }}</small> <br>
+              <span class="text-muted font-weight-bold mr-1">Date Preuve:</span> <small>{{ building.date_preuve }}</small><br>
+              <span class="text-muted font-weight-bold mr-1">Reference Facture:</span> <small> {{ building.reference_facture }} </small><br>
+              <span class="text-muted font-weight-bold mr-1">Complement address:</span> <small> {{ building.complement_adresse }}</small><br>
 
 
-              <strong>Adresse:</strong> {{ building.adresse_travaux }}<br>
-              <strong>Code postal:</strong> {{ building.code_postal }}<br>
-              <strong>Ville:</strong> {{ building.ville }}<br>
-              <strong>Bâtiment tertiaire:</strong> <span class="badge bg-primary">{{ building.batiment_tertiaire ? 'Oui' : 'Non' }}</span><br>
+              <span class="text-muted font-weight-bold mr-1">Adresse:</span> <small>{{ building.adresse_travaux }}</small>ll><br>
+              <span class="text-muted font-weight-bold mr-1">Code postal:</span> <small>{{ building.code_postal }}</small><br>
+              <span class="text-muted font-weight-bold mr-1">Ville:</span> <small>{{ building.ville }}</small><br>
+              <span class="text-muted font-weight-bold mr-1">Bâtiment tertiaire:</span> <span class="baddiv>ge bg-primary">{{ building.batiment_tertiaire ? 'Oui' : 'Non' }}</span><br>
 
-              <strong>Opération:</strong> {{ building.operation_concernant }}<br>
-              <strong>Classe C:</strong> <span class="badge bg-success">{{ building.classe_c ? 'Oui' : 'Non' }}</span><br>
-              <strong>Secteur d'activité:</strong> <span class="badge bg-warning"> {{ building.secteur_activite }}</span> <br>
+              <span class="text-muted font-weight-bold mr-1">Opération:</span> {{ building.operation_concernant }}<br>
+              <span class="text-muted font-weight-bold mr-1">Classe C:</span> <span class="badge bg-success">{{ building.classe_c ? 'Oui' : 'Non' }}</span><br>
+              <span class="text-muted font-weight-bold mr-1">Secteur d'activité:</span> <span class="badge bg-warning"> {{ building.secteur_activite }}</span> <br>
             </p>
 
             <h6 class="mt-4">Détails Techniques</h6>

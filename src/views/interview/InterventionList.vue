@@ -3,34 +3,29 @@
     <h1>Interventions</h1>
     <div v-if="isLoading" class="d-flex justify-content-center">
       <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
-      <!-- <VSkeletonLoading :lines="3" /> 
-      <VContentLoader width="100%" height="300px" />  -->
+
     </div>
     <div v-else>
-      <div class="filter-section mb-3 d-flex justify-content-between align-items-center">
+      <div class="filter-section d-flex justify-content-between align-items-center">
         <div class="form-group d-flex align-items-center">
-          <label for="filterStatus" class="me-2">Status:</label>
-          <select id="filterStatus" class="form-select form-select-sm" v-model="filterStatus"
-            @change="fetchInterventions">
+          <label for="filterStatus" class="me-2 sr-only">Status:</label> <select id="filterStatus"
+            class="form-select form-select-sm" v-model="filterStatus" @change="fetchInterventions">
             <option value="">All</option>
             <option value="pending">Pending</option>
             <option value="in_progress">In Progress</option>
             <option value="completed">Completed</option>
-            <option value="cancelled">Cancelled</option>
           </select>
         </div>
         <div class="d-flex align-items-center">
-          <label for="startDate" class="me-2">Start Date:</label>
-          <input type="date" id="startDate" class="form-control form-control-sm me-2" v-model="startDate"
-            @change="fetchInterventions">
-          <label for="endDate" class="me-2">End Date:</label>
-          <input type="date" id="endDate" class="form-control form-control-sm" v-model="endDate"
-            @change="fetchInterventions">
+          <label for="startDate" class="me-2 sr-only">Start Date:</label> <input type="date" id="startDate"
+            class="form-control form-control-sm me-2" v-model="startDate" @change="fetchInterventions"
+            placeholder="Start Date">
+          <label for="endDate" class="me-2 sr-only">End Date:</label> <input type="date" id="endDate"
+            class="form-control form-control-sm" v-model="endDate" @change="fetchInterventions" placeholder="End Date">
         </div>
       </div>
-
-      <router-link class="btn btn-primary mt-3 mb-3" to="/interview/form">Ajouter Intervention</router-link>
-
+        <router-link class="btn btn-primary btn-mobile-plus mt-3 mb-3" to="/interview/form">+</router-link>
+      
       <div class="row row-cols-md-2 row-cols-lg-3">
         <div v-for="intervention in interventions" :key="intervention.id" class="col mb-4">
           <div class="card shadow-sm border-intervention-status">
@@ -77,14 +72,14 @@
               </div>
 
 
-              <hr class="mt-3 mb-2 bg-intervention-status">
+              <hr class="bg-intervention-status">
               <div class="card-text" >
                 <p class="d-flex align-items-center">
                 <span class="text-muted font-weight-bold mr-1">Client:</span>
                   <small style="white-space: nowrap; overflow: hidden;"></small>
                 </p>
               </div>
-              <hr class="mt-3 mb-2 bg-intervention-status">
+              <hr class="bg-intervention-status">
               <div class="card-text" >
                 <p class="d-flex align-items-center">
                 <span class="text-muted font-weight-bold mr-1">Technichien:</span>
@@ -96,19 +91,19 @@
             <div class="card-footer">
               <div class="d-flex justify-content-start align-items-center"> 
                 <button v-if="intervention.status !== 'Completed'"
-                  class="btn btn-sm btn-warning mr-2" @click="closeIntervation(intervention.id)">
+                  class="btn btn-sm btn-warning close_itervation mr-2" @click="closeIntervation(intervention.id)">
                   Terminer
                 </button>
 
-                <router-link v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-primary mr-2"
+                <router-link v-if="intervention.status !== 'Completed'" class="btn btn-sm btn-primary edit_itervation mr-2"
                   :to="`/interview/form/edit/${intervention.id}`"><i class="fas fa-edit"></i></router-link>
 
-                <button type="button" class="btn btn-sm btn-danger" @click="deleteIntervention(intervention.id)"><i
+                <button type="button" class="btn btn-sm btn-danger delete_itervation" @click="deleteIntervention(intervention.id)"><i
                     class="fas fa-trash-alt"></i></button>
 
                 <router-link
                   :to="intervention.status_attestation === 'InProgress' ? `/attestation/add/${intervention.id}` : ''"
-                  v-if="intervention.status_attestation === 'InProgress'" class="btn btn-sm btn-success">
+                  v-if="intervention.status_attestation === 'InProgress'" class="btn btn-sm btn-success gerer_itervation">
                   Gerer
                 </router-link>
               </div>
@@ -118,6 +113,9 @@
         </div>
 
       </div>
+
+     
+
 
       <ul class="pagination mt-3 justify-content-center">
         <li v-if="pagination.prev_page_url" class="page-item">

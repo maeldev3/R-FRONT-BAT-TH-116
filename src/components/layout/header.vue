@@ -13,8 +13,8 @@
           <router-link to="/attestation" class="nav-link">Attestation sur l'honneur</router-link>
         </li>
         <li class="nav-item d-md-none dropdown mobile-menu-item">
-          <a class="nav-link dropdown-toggle" href="#" id="mobileDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <i class="fas fa-ellipsis-v"></i>
+            <a data-v-b6b49adf="" class="nav-link dropdown-toggle" href="#" id="mobileDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <i data-v-b6b49adf="" class="fas fa-chevron-down"></i>
           </a>
           <div class="dropdown-menu dropdown-menu-center" aria-labelledby="mobileDropdown">
             <router-link to="/user" class="dropdown-item">Client</router-link>
@@ -86,6 +86,28 @@ const logout = async () => {
 </script>
 
 <style scoped>
+
+.nav-link.dropdown-toggle {
+  position: relative; /* Enable positioning for the indicator */
+}
+
+.nav-link.dropdown-toggle:after {
+  content: ""; /* Empty content to create an element */
+  position: absolute;
+  top: 50%; /* Center the indicator vertically */
+  right: 10px; /* Position the indicator to the right */
+  transform: translateY(-50%); /* Align with the text */
+  border-width: 0 3px 3px 0; /* Create a triangle shape */
+  border-style: solid;
+  border-color: #ccc; /* Adjust color as needed */
+}
+
+.nav-link.dropdown-toggle.show:after {
+  /* Style the indicator when the dropdown is open */
+  transform: translateY(-50%) rotate(180deg); /* Rotate the triangle down */
+}
+
+
 .navbar-nav {
   flex-direction: row;
 }

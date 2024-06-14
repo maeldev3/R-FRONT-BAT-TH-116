@@ -35,31 +35,93 @@
             </div>
 
             <div class="card-body">
-              <p class="card-text">
-                <strong>Adresse:</strong> {{ item.adresse_travaux }}<br>
-                <strong>Code postal:</strong> {{ item.code_postal }}<br>
-                <strong>Ville:</strong> {{ item.ville }}<br>
-                <strong>Opération:</strong> {{ item.operation_concernant }}<br>
-                <strong>Classe C:</strong> {{ item.classe_c ? 'Oui' : 'Non' }}<br>
-                <strong>Surface totale:</strong> <span class="badge bg-primary">{{ item.surface_chauffage +
+              
+
+
+                <div class="card-text" v-if="item.adresse_travaux">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Adresse:</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ item.adresse_travaux }}</small>
+                </p>
+              </div>
+
+                <div class="card-text" v-if="item.code_postal">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Code postal:</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ item.code_postal }}</small>
+                </p>
+              </div>
+
+                
+
+                
+                <div class="card-text" v-if="item.ville">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Ville :</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ item.ville }}</small>
+                </p>
+              </div>
+
+
+                <div class="card-text" v-if="item.operation_concernant">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Opération :</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ item.operation_concernant }}</small>
+                </p>
+              </div>
+
+
+
+                <div class="card-text" v-if="item.operation_concernant">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Classe C:</span>
+                  <small style="white-space: nowrap; overflow: hidden;">{{ item.classe_c ? 'Oui' : 'Non' }}</small>
+                </p>
+              </div>
+
+                <div class="card-text">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Surface totale:</span>
+                  <small style="white-space: nowrap; overflow: hidden;" class="badge bg-primary">{{ item.surface_chauffage +
                   item.surface_eau_chaude_sanitaire + item.surface_refroidissement_climatisation +
-                  item.surface_eclairage + item.surface_auxiliaires }} m²</span><br>
-                <strong>Classe norme:</strong> {{ item.classe_norme }}<br>
-                <strong>Zone climatique:</strong> {{ item.zone_climatique }}<br>
-                <span class="text-muted">Assigned User:</span> <span class="value-text">{{
+                  item.surface_eclairage + item.surface_auxiliaires }} m²</small>
+                </p>
+              </div>
+
+
+                
+
+                <div class="card-text" v-if="item.classe_norme">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Classe norme:</span>
+                  <small style="white-space: nowrap; overflow: hidden;" class="badge bg-primary">{{ item.classe_norme  }} </small>
+                </p>
+              </div>
+
+
+                <div class="card-text" v-if="item.zone_climatique">
+                <p class="d-flex align-items-center">
+                  <span class="text-muted font-weight-bold mr-1">Zone climatique:</span>
+                  <small style="white-space: nowrap; overflow: hidden;" class="badge bg-primary">{{ item.zone_climatique}}</small>
+                </p>
+              </div>
+
+                <span class="text-muted">Assigned User:</span> 
+                <span class="value-text">{{
                   getAssignedUserName(item.user_id) }}</span>
-              </p>
+              
             </div>
 
-            <div class="card-footer bg-transparent d-flex justify-content-between">
-              <div class="form-group mb-0">
+            <div class="card-footer">
+              <div class="d-flex">
                 <select v-model="selectedUser[item.id]" @change="assignUser(item.id)"
-                  class="form-control form-select-sm" id="userSelect">
+                  class="form-control form-select-sm mr-1" id="userSelect">
                   <option disabled value="">Sélectionnez un utilisateur</option>
                   <option v-for="user in users" :value="user.id" :key="user.id">{{ user.name }}</option>
                 </select>
+
+                  <router-link :to="'/building/' + item.id" class="btn btn-lg btn-info">Détails</router-link>
               </div>
-              <router-link :to="'/building/' + item.id" class="btn btn-info">Détails</router-link>
             </div>
           </div>
         </div>

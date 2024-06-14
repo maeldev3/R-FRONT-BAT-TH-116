@@ -3,7 +3,7 @@
   <div class="container">
     <div class="row mb-4">
       <div class="col-md-6">
-        <h2>Liste des attestations sur l'honneur</h2>
+        <h6>Liste des attestations sur l'honneur</h6>
       </div>
     </div>
 

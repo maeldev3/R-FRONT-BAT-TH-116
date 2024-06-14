@@ -1,6 +1,6 @@
 
 <template>
-  <div class="container mt-4 mb-5">
+  <div class="container mb-5">
     <div v-if="isLoading">
       <div class="d-flex justify-content-center mt-5">
         <div class="spinner-border" role="status" aria-hidden="true"></div>
