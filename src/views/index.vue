@@ -359,12 +359,12 @@ const deleteIntervention = async (interventionId) => {
     <div class="container">
       <div v-scroll-spy class="row">
 
-        <div id="chartColumn" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 layout-spacing">
+        <div id="chartColumn" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
                 <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                  <h4>Montant de facture par mois</h4>
+                  <h6>Montant de facture par mois</h6>
                 </div>
               </div>
             </div>
@@ -374,39 +374,100 @@ const deleteIntervention = async (interventionId) => {
           </div>
         </div>
 
-        <div id="chartColumn" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 layout-spacing">
+        <div id="chartColumn" v-if="invoices.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
                 <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                  <h4>les 5 dernières facture Clients</h4>
-                </div>
+                  <h6>Détail des 3 dernières factures émises</h6>
+                  </div>
               </div>
             </div>
             <div class="panel br-6 p-0">
               <div class="custom-table">
                 <div class="">
                   <div class="table-responsive">
-                    <table class="table " summary="false">
+                    <table class="improved-table"> 
                       <tbody>
-                        <tr  v-for="invoice in invoices" :key="invoice.id">
-                          <td tabindex="0" class="">{{invoice.invoiceNumber}}</td>
-                          <td tabindex="0" class="">{{invoice.intervention.customer.name}}</td>
-                          <td tabindex="0" class="">{{invoice.created_at_raw}}</td>
-                          <td tabindex="0" class="">{{invoice.amount}}$</td>
+                        <tr v-for="invoice in invoices" :key="invoice.id">
+                          <td>{{invoice.invoiceNumber}}</td>
+                          <td>{{invoice.intervention.customer.name}}</td>
+                          <td>{{invoice.amount}}</td>
+                          <td>{{invoice.created_at_raw}}</td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
-                
                 </div>
               </div>
             </div>
           </div>
         </div>
 
+        
+        <div id="chartColumn" v-if="customer_draft.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
+          <div class="statbox panel box box-shadow">
+            <div class="panel-heading">
+              <div class="row">
+                <div class="col-xl-12 col-md-12 col-sm-12 col-12">
+                  <h6>Liste des 5 derniers brouillons en attente de validation</h6>
+                  </div>
+              </div>
+            </div>
+            <div class="panel br-6 p-0">
+              <div class="custom-table">
+                <div class="">
+                  <div class="table-responsive">
+                    <table class="improved-table"> 
+                      <tbody>
+                        <tr v-for="invoice in customer_draft" :key="invoice.id">
+                          <td>{{invoice.name}}</td>
+                          <td>{{invoice.firstname}}</td>
+                          <td>{{invoice.superficie}}m2</td>
+                          <td>{{invoice.created_at_row}}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <div id="chartColumnStacked" class="col-xl-12 layout-spacing">
+        <div id="chartColumn" v-if="customer_invoices.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
+          <div class="statbox panel box box-shadow">
+            <div class="panel-heading">
+              <div class="row">
+                <div class="col-xl-12 col-md-12 col-sm-12 col-12">
+                  <h6>Les 5 plus anciennes factures client impayées</h6>
+                  </div>
+              </div>
+            </div>
+            <div class="panel br-6 p-0">
+              <div class="custom-table">
+                <div class="">
+                  <div class="table-responsive">
+                    <table class="improved-table"> 
+                      <tbody>
+                        <tr v-for="invoice in customer_invoices" :key="invoice.id">
+                          <td>{{invoice.name}}</td>
+                          <td>{{invoice.firstname}}</td>
+                          <td>{{invoice.amount}}</td>
+                          <td>{{invoice.created_at_row}}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+
+        <!-- <div id="chartColumnStacked" class="col-xl-12 layout-spacing">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
@@ -417,8 +478,6 @@ const deleteIntervention = async (interventionId) => {
             </div>
             <div class="panel-body">
               <apexchart v-if="options_4" height="350" type="bar" :options="options_4" :series="series_4"></apexchart>
-
-
             </div>
           </div>
         </div>
@@ -518,7 +577,7 @@ const deleteIntervention = async (interventionId) => {
 
             </div>
           </div>
-        </div>
+        </div> -->
       </div>
 
     </div>
@@ -540,6 +599,9 @@ import { useStore } from 'vuex';
 const invoiceData = ref([]);
 const series_3 = ref([]);
 const invoices = ref([]);
+const customer_draft = ref([]);
+const customer_invoices = ref([]);
+
 
 const store = useStore();
 
@@ -745,42 +807,137 @@ const getMonthFromIsoString = (dateString) => {
 
 
 
+// const getInvoices = async () => {
+//   try {
+//     const invoiceResponse = await apiClient.get('/invoices');
+//     console.log('invoiceResponse.data',invoiceResponse.data);
+//     invoices.value =invoiceResponse.data.last_five_invoices;
+//     customer_draft.value =invoiceResponse.data.last_five_customer_draft;
+//     customer_invoices.value =invoiceResponse.data.ancienne_five_customer_invoice;
+    
+    
+    // invoiceData.value = invoiceResponse.data.invoices.map(invoice => ({
+    //   month: getMonthFromIsoString(invoice.created_at),
+    //   amount: parseFloat(invoice.amount),
+    //   cumac: parseFloat(invoice.cumac),
+    // }));
+
+
+
+
+//     series_3.value = [
+//       {
+//         name: 'Factures',
+//         data: invoiceData.value.map(invoice => invoice.amount)
+//       },
+//       // { name: 'Cumac', data: invoiceData.value.map(invoice => invoice.cumac)  },
+//     ]
+//     console.log('invoiceData.value', invoiceData.value);
+//   } catch (error) {
+//     console.error('Error fetching invoices:', error);
+
+//   }
+// };
+
+
+
+
+// onMounted(async () => {
+//   await getInvoices();
+// });
+
+// const options_3 = computed(() => {
+//   const is_dark = store.state.is_dark_mode;
+
+//   return {
+//     chart: { toolbar: { show: false } },
+//     dataLabels: { enabled: false },
+//     stroke: { show: true, width: 2, colors: ['transparent'] },
+//     plotOptions: { bar: { horizontal: false, columnWidth: '55%', borderRadius: 8 } },
+    
+//     xaxis: {
+//       categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+//       // categories: invoiceData.value.map(invoice => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+//       // [invoice.month]) 
+//     },
+    
+//     yaxis: { title: { text: '$ (Montant)', style: { fontWeight: 'normal' } } },
+//     grid: { borderColor: is_dark ? '#191e3a' : '#e0e6ed' },
+//     fill: { opacity: 1 },
+//     tooltip: {
+//       theme: is_dark ? 'dark' : 'light',
+//       y: {
+//         formatter: function (val) {
+//           return '$ ' + val + ' Montant';
+//         },
+//       },
+//     },
+//   };
+// });
+
+
+
 const getInvoices = async () => {
   try {
     const invoiceResponse = await apiClient.get('/invoices');
-    console.log('invoiceResponse.data',invoiceResponse.data);
-    invoices.value =invoiceResponse.data.last_five_invoices;
-    invoiceData.value = invoiceResponse.data.invoices.map(invoice => ({
-      month: getMonthFromIsoString(invoice.created_at),
-      amount: parseFloat(invoice.amount),
-      cumac: parseFloat(invoice.cumac),
-    }));
+    const invoices = invoiceResponse.data;
 
+    invoices.value = invoices.last_five_invoices;
+    customer_draft.value = invoices.last_five_customer_draft;
+    customer_invoices.value = invoices.ancienne_five_customer_invoice;
 
-    series_3.value = [
-      {
-        name: 'Factures',
-        data: invoiceData.value.map(invoice => invoice.amount)
-      },
-      // { name: 'Cumac', data: invoiceData.value.map(invoice => invoice.cumac)  },
-    ]
-    console.log('invoiceData.value', invoiceData.value);
-  } catch (error) {
-    console.error('Error fetching invoices:', error);
+    // Process invoices to create monthly data structure
+    const invoiceData = {
+  value: invoices.invoices.reduce((acc, invoice) => {
+    // Handle potential undefined 'created_at_raw' property
+    const createdAtRaw = invoice.created_at || ''; // Assign empty string if undefined
 
-  }
+    // Extract month using a robust date parsing function (replace with your implementation)
+    const month = getMonthFromIsoString(createdAtRaw);
+
+    const existingMonthData = acc[month] || { month, amount: 0, cumac: 0 };
+
+    existingMonthData.amount += parseFloat(invoice.amount);
+    existingMonthData.cumac += parseFloat(invoice.cumac);
+
+    acc[month] = existingMonthData;
+    return acc;
+  }, {}),
 };
 
 
 
+    // invoiceData.value = invoices.invoices.map(invoice => ({
+    //   month: getMonthFromIsoString(invoice.created_at),
+    //   amount: parseFloat(invoice.amount),
+    //   cumac: parseFloat(invoice.cumac),
+    // }));
+
+
+
+    console.log('invoiceData.value', invoiceData.value);
+    series_3.value = [
+      {
+        name: 'Factures',
+        data: Object.values(invoiceData.value).map(invoice => invoice.amount),
+      },
+      // { name: 'Cumac', data: Object.values(invoiceData.value).map(invoice => invoice.cumac) },
+    ];
+
+    
+  } catch (error) {
+    console.error('Error fetching invoices:', error);
+  }
+};
 
 onMounted(async () => {
   await getInvoices();
-
 });
 
 const options_3 = computed(() => {
   const is_dark = store.state.is_dark_mode;
+
+  const invoiceMonths = Object.values(invoiceData.value).map(invoice => invoice.month);
 
   return {
     chart: { toolbar: { show: false } },
@@ -788,9 +945,7 @@ const options_3 = computed(() => {
     stroke: { show: true, width: 2, colors: ['transparent'] },
     plotOptions: { bar: { horizontal: false, columnWidth: '55%', borderRadius: 8 } },
     xaxis: {
-      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-      // categories: invoiceData.value.map(invoice => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-      // [invoice.month]) 
+      categories: invoiceMonths, // Use dynamic month labels from invoiceData.value
     },
     yaxis: { title: { text: '$ (Montant)', style: { fontWeight: 'normal' } } },
     grid: { borderColor: is_dark ? '#191e3a' : '#e0e6ed' },
@@ -799,7 +954,7 @@ const options_3 = computed(() => {
       theme: is_dark ? 'dark' : 'light',
       y: {
         formatter: function (val) {
-          return '$ ' + val + ' Montant';
+          return '$ ' + val.toFixed(2) + ' Montant'; // Format value with 2 decimal places
         },
       },
     },
@@ -807,3 +962,22 @@ const options_3 = computed(() => {
 });
 
 </script>
+<style scoped>
+.improved-table {
+  width: 100%; 
+  border-collapse: collapse; 
+  margin: 1rem; 
+}
+
+.improved-table th,
+.improved-table td {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd; 
+}
+
+.improved-table thead th {
+  background-color: #f2f2f2;
+  text-align: left; 
+}
+
+</style>

@@ -116,12 +116,20 @@
             </li>
             <li class="nav-item">
               <router-link to="/user" class="nav-link">
-                <i class="fas fa-users nav-icon"></i>
+                <i class="fas fa-store nav-icon"></i>
                 <p>
-                  Utilisateurs
+                  Commercial
                   <span class="right badge badge-danger">Nouveau</span>
                 </p>
               </router-link>
+              <ul class="nav nav-treeview" v-show="isMobileMenuOpen">
+                 <li class="nav-item">
+                  <router-link to="/user/form/add" class="nav-link">
+                    <i class="fas fa-user nav-icon"></i>
+                    <p>Clients</p>
+                  </router-link>
+                </li>
+              </ul>
             </li>
             <li class="nav-item">
               <router-link to="#" class="nav-link">

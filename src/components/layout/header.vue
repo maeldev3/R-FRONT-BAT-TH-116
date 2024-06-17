@@ -4,7 +4,7 @@
     <nav class="main-header navbar navbar-expand navbar-white navbar-light">
       <ul class="navbar-nav">
         <li class="nav-item d-none d-sm-inline-block">
-          <router-link to="/user" class="nav-link">Client</router-link>
+          <router-link to="/user" class="nav-link">Commercial</router-link>
         </li>
         <li class="nav-item d-none d-sm-inline-block">
           <router-link to="/interview" class="nav-link">Intervention</router-link>
@@ -17,7 +17,7 @@
             <i data-v-b6b49adf="" class="fas fa-chevron-down"></i>
           </a>
           <div class="dropdown-menu dropdown-menu-center" aria-labelledby="mobileDropdown">
-            <router-link to="/user" class="dropdown-item">Client</router-link>
+            <router-link to="/user" class="dropdown-item">Commercial</router-link>
             <router-link to="/interview" class="dropdown-item">Intervention</router-link>
             <router-link to="/attestation" class="dropdown-item">Attestation sur l'honneur</router-link>
             <router-link to="/invoice" class="dropdown-item">Facture</router-link>

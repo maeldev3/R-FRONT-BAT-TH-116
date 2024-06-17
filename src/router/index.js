@@ -194,13 +194,6 @@ const routes = [
     component: () => import('@/components/interview/InterventionEdit.vue'),
   },
 
-  
-  {
-    path: '/interview/add',
-    name: 'AddInterview',
-    component: () => import('@/components/interview/InterventionForm.vue'),
-  },
-
   {
     path: '/interview/form',
     name: 'Formterview',

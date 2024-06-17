@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <div class="container">
     <div class="row mb-4">
       <div class="col-md-6">
@@ -189,19 +189,267 @@ onMounted(() => {
   padding: 5px 8px; 
 }
 
-/* @media (max-width: 768px) {
-  .table th,
-  .table td {
-    white-space: nowrap; 
-    overflow: hidden; 
-    text-overflow: ellipsis; 
+</style> -->
+
+
+<template>
+  <div class="container mb-5">
+    <div class="container mb-5">
+      <div v-scroll-spy class="row">
+        <div id="chartDonut" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
+          <div class="statbox panel box box-shadow">
+            <div class="panel-heading">
+              <div class="row">
+                <div class="col-xl-12 col-md-12 col-sm-12 col-12">
+                  <h6>Statistiques-Proposition Commercial</h6>
+                </div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <apexchart v-if="options_7" height="350" type="donut" :options="options_7" :series="series_7"></apexchart>
+            </div>
+          </div>
+        </div>
+
+        <div id="" v-if="customerinvoices && customerinvoices.length> 0"  class="col-xl-6 col-md-6 col-lg-6 col-sm-12 col-xs-12 layout-spacing">
+          <div class="statbox panel box box-shadow">
+            <div class="panel-heading">
+              <div class="row">
+                <div class="col-xl-12 col-md-12 col-sm-12 col-12">
+                  <h6>Historique des 3 dernières factures client</h6>
+                </div>
+              </div>
+            </div>
+            <div class="panel br-6 p-0">
+              <div class="custom-table">
+                <div class="">
+                  <div class="table-responsive">
+                    <table class="improved-table">
+                      <tbody>
+                        <tr v-for="invoice in customerinvoices" :key="invoice.id">
+                          <td>{{ invoice.name }}</td>
+                          <td>{{ invoice.firstname }}</td>
+                          <td>{{ invoice.amount }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="" v-if="customerdraft && customerdraft.length > 0 " class="col-xl-6 col-md-6 col-lg-6 col-sm-12 col-xs-12 layout-spacing">
+          <div class="statbox panel box box-shadow">
+            <div class="panel-heading">
+              <div class="row">
+                <div class="col-xl-12 col-md-12 col-sm-12 col-12">
+                  <h6>Aperçu des 3 derniers brouillons client</h6>
+                </div>
+              </div>
+            </div>
+            <div class="panel br-6 p-0">
+              <div class="custom-table">
+                <div class="">
+                  <div class="table-responsive">
+                    <table class="improved-table">
+                      <tbody>
+                        <tr v-for="invoice in customerdraft" :key="invoice.id">
+                          <td>{{ invoice.name }}</td>
+                          <td>{{ invoice.firstname }}</td>
+                          <td>{{ invoice.superficie }} m2</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div id="" v-if="customeropen && customeropen.length>0 " class="col-xl-6 col-md-6 col-lg-6 col-sm-12 col-xs-12 layout-spacing">
+          <div class="statbox panel box box-shadow">
+            <div class="panel-heading">
+              <div class="row">
+                <div class="col-xl-12 col-md-12 col-sm-12 col-12">
+                  <h6>Les 3 clients qui ont été payés le plus récemment</h6>
+                </div>
+              </div>
+            </div>
+            <div class="panel br-6 p-0">
+              <div class="custom-table">
+                <div class="">
+                  <div class="table-responsive">
+                    <table class="improved-table">
+                      <tbody>
+                        <tr v-for="invoice in customeropen" :key="invoice.id">
+                          <td>{{ invoice.name }}</td>
+                          <td>{{ invoice.firstname }}</td>
+                          <td>{{ invoice.superficie }}m2</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="" v-if="customersigned && customersigned.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
+          <div class="statbox panel box box-shadow">
+            <div class="panel-heading">
+              <div class="row">
+                <div class="col-xl-12 col-md-12 col-sm-12 col-12">
+                  <h4>Les 4 clients les plus récents ayant signé</h4>
+                </div>
+              </div>
+            </div>
+            <div class="panel br-6 p-0">
+              <div class="custom-table">
+                <div class="">
+                  <div class="table-responsive">
+                    <table class="improved-table">
+                      <tbody>
+                        <tr v-for="invoice in customersigned" :key="invoice.id">
+                          <td>{{ invoice.name }}</td>
+                          <td>{{ invoice.firstname }}</td>
+                          <td>{{ invoice.amount }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- <div id="chartRadial" class="col-xl-12 layout-spacing">
+                  <div class="statbox panel box box-shadow">
+                      <div class="panel-heading">
+                          <div class="row">
+                              <div class="col-xl-12 col-md-12 col-sm-12 col-12">
+                                  <h4>Radial</h4>
+                              </div>
+                          </div>
+                      </div>
+                      <div class="panel-body">
+                          <apexchart v-if="options_8" height="350" type="radialBar" :options="options_8" :series="series_8"></apexchart>
+                      </div>
+                  </div>
+              </div> -->
+      </div>
+
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { computed, ref, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
+import { apiClient } from "@/config/api.config";
+import apexchart from 'vue3-apexcharts';
+import { useStore } from 'vuex';
+
+
+
+const store = useStore();
+
+const code_arr = ref([]);
+const series_7 = ref([]);
+const customerinvoices = ref([]);
+const customersigned = ref([]);
+const customerdraft = ref([]);
+const customeropen = ref([]);
+// const series_7 = ref([44, 55, 41, 17]);
+
+//Radial
+const series_8 = ref([44, 55, 67, 83]);
+
+//Donut
+const options_7 = computed(() => {
+  const is_dark = store.state.is_dark_mode;
+  const labels = ['Brouillon', 'Signe', 'Ouvert', 'Non Signe'];
+  return {
+    chart: { toolbar: { show: false } },
+    stroke: { colors: is_dark ? '#191e3a' : 'transparent' },
+    responsive: [{ breakpoint: 480, options: { chart: { width: 200 }, legend: { position: 'bottom' } } }],
+    labels: labels,
+  };
+});
+
+//Radial
+const options_8 = computed(() => {
+  return {
+    chart: { toolbar: { show: false } },
+    plotOptions: {
+      radialBar: {
+        dataLabels: {
+          total: {
+            show: true,
+            fontSize: '24px',
+            fontWeight: 'normal',
+            label: 'Total',
+            formatter: function () {
+              return 249;
+            },
+          },
+        },
+      },
+    },
+    labels: ['Apples', 'Oranges', 'Bananas', 'Berries'],
+  };
+});
+
+const fectClient = async () => {
+  try {
+    const customerResponse = await apiClient.get('/customer/statistique');
+    console.log('customerResponse', customerResponse.data);
+    customerinvoices.value = customerResponse.data.customerinvoice;
+    customeropen.value = customerResponse.data.customeropen;
+    customersigned.value = customerResponse.data.customersigned;
+    customerdraft.value = customerResponse.data.customerdraft;
+    
+    let brouillon = customerResponse.data.statistics.Brouillon;
+    let signe = customerResponse.data.statistics.Signe;
+    let ouvert = customerResponse.data.statistics.Ouver;
+    let nonsigne = customerResponse.data.statistics.NonSigne;
+    let facture = customerResponse.data.statistics.Facture;
+
+    series_7.value = [brouillon, signe, nonsigne, facture];
+
+  } catch (error) {
+    console.error('Error fetching invoices:', error);
+
   }
+};
 
-  .table th[data-field="Name"],
-  .table td[data-field="Name"] {
-    width: 10%; 
-  }
-} */
+onMounted(() => {
+  fectClient();
+})
 
+</script>
 
+<style scoped>
+.improved-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem;
+}
+
+.improved-table th,
+.improved-table td {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+}
+
+.improved-table thead th {
+  background-color: #f2f2f2;
+  text-align: left;
+}
 </style>

@@ -76,7 +76,7 @@
                 <div class="col-md-6">
                   <div class="form-group">
                     <label for="superficie">Superficie: <span class="text-danger">*</span></label>
-                    <input required type="text" id="superficie" v-model="formData.superficie" class="form-control">
+                    <input required type="number" id="superficie" v-model="formData.superficie" class="form-control">
                     <!-- <select required id="type_logement" v-model="formData.superficie" class="form-control">
                       <option value="10-150L">10-150L</option>
                       <option value=">150L">&gt;150L</option>
