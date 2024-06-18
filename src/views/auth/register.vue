@@ -152,7 +152,7 @@ const register = async () => {
 
     // Handle success
     // alert('Registration successful! Please login.');
-    showMessage('Registration successful! Please login.');
+    showMessage('Enregistrement succees!');
 
     router.push({ name: 'login' });
   } catch (err) {

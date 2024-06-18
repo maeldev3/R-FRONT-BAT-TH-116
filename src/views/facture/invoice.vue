@@ -212,13 +212,11 @@
   try {
     const invoiceResponse = await apiClient.get('/invoices/diagramme');
     console.log('invoiceResponse',invoiceResponse.data);
-     let closed = invoiceResponse.data.closed;
-     let attestation = invoiceResponse.data.cumac;
+     let closed = invoiceResponse.data.closed > 0 ? invoiceResponse.data.closed : 0;
+     let attestation = invoiceResponse.data.cumac > 0 ? invoiceResponse.data.cumac:0;
      let invoices = invoiceResponse.data.invoices
-     let pending = invoiceResponse.data.pending
-
+     let pending = invoiceResponse.data.pending > 0 ? invoiceResponse.data.pending:0;
     series_7.value = [attestation,closed, pending];
-
   } catch (error) {
     console.error('Error fetching invoices:', error);
 
