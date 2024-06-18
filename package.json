@@ -23,11 +23,16 @@
     "vue-skeleton-loading": "^1.0.2",
     "vue3-apexcharts": "^1.5.3",
     "vue3-nouislider": "^1.0.0",
-    "vuex": "^4.0.0"
+    "vuex": "^4.0.0",
+    "v-tables-3": "^0.4.7",
+    "vue3-json-excel": "^1.0.10-alpha",
+    "jspdf": "^2.5.0",
+    "jspdf-autotable": "^3.5.23"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.0.4",
     "vite": "^5.2.8",
-    "sass": "^1.49.0"
+    "sass": "^1.49.0",
+    "sass-loader": "^12.4.0"
   }
 }
