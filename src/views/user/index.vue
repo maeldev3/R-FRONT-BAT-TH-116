@@ -304,7 +304,7 @@ onMounted(() => {
             <div class="panel-heading">
               <div class="row">
                 <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                  <h4>Les 4 clients les plus récents ayant signé</h4>
+                  <h6>Les 4 clients les plus récents ayant signé</h6>
                 </div>
               </div>
             </div>
