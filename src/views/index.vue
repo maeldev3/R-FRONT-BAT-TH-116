@@ -590,11 +590,11 @@ import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
 import apexchart from 'vue3-apexcharts';
 import { useStore } from 'vuex';
+import { useMeta } from '@/composables/use-meta';
+useMeta({ title: 'Tableau de bord' });
 
 // import '@/assets/sass/scrollspyNav.scss';
 // import highlight from '@/components/plugins/highlight.vue';
-// import { useMeta } from '@/composables/use-meta';
-// useMeta({ title: 'Apex Chart' });
 
 const invoiceData = ref([]);
 const series_3 = ref([]);

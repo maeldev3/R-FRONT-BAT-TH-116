@@ -183,6 +183,8 @@
   import { ref, onMounted } from 'vue';
   import { useRouter, useRoute } from 'vue-router';
   import { apiClient } from '@/config/api.config';
+  import { useMeta } from '@/composables/use-meta';
+useMeta({ title: 'Modifier client' });
   
   const router = useRouter();
   const route = useRoute();

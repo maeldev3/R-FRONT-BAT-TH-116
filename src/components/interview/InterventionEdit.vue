@@ -61,6 +61,8 @@
 import { ref, reactive, onMounted } from 'vue';
 import { apiClient } from "@/config/api.config"; // Assuming apiClient is imported
 import { useRouter, useRoute } from 'vue-router';
+import { useMeta } from '@/composables/use-meta';
+useMeta({ title: 'Modifier Intervention' });
   
   const router = useRouter();
   const route = useRoute();

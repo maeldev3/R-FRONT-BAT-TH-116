@@ -160,6 +160,8 @@
   import { apiClient } from "@/config/api.config";
   import apexchart from 'vue3-apexcharts';
   import { useStore } from 'vuex';
+  import { useMeta } from '@/composables/use-meta';
+  useMeta({ title: 'Facture' });
 
   // import { useMeta } from '@/composables/use-meta';
   // useMeta({ title: 'Apex Chart' });

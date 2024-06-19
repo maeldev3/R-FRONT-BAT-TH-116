@@ -15,7 +15,7 @@
         </div>
         <div class="form-group col-md-6">
           <label for="vehicle">Véhicule :</label>
-          <input type="text" id="vehicle" class="form-control" v-model="form.vehicle">
+          <input type="text" id="vehicle" class="form-control" v-model="form.vehicule">
         </div>
       </div>
   
@@ -66,9 +66,10 @@
   import { ref, reactive, onMounted } from 'vue';
   import { apiClient } from "@/config/api.config"; // Assuming apiClient is imported
   import { useRouter } from 'vue-router'; // Import `useRouter`
-  
+  import { useMeta } from '@/composables/use-meta';
+  useMeta({ title: 'Ajouter intervention' });
   const router = useRouter(); 
-  const isLoading = ref(false); // Set to true initially
+  const isLoading = ref(false); 
   
   
   const form = ref({

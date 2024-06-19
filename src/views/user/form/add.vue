@@ -178,7 +178,8 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiLogin,apiClient } from '@/config/api.config';
-
+import { useMeta } from '@/composables/use-meta';
+useMeta({ title: 'Ajouter client' });
 
 
 const router = useRouter();

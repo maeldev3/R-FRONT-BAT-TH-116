@@ -41,6 +41,8 @@
 import { ref, onMounted } from 'vue';
 import { apiClient } from "@/config/api.config";
 import { useRouter, useRoute } from 'vue-router';
+import { useMeta } from '@/composables/use-meta';
+useMeta({ title: 'Détail intervention' });
 
 const intervention = ref({});
 const router = useRouter();

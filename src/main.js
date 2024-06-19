@@ -56,9 +56,18 @@ window.Swal = Swal;
 
 
 
+import { ClientTable } from 'v-tables-3';
+import vue3JsonExcel from 'vue3-json-excel';
+
+import { createHead } from '@vueuse/head';
+const head = createHead();
+
 
 
 createApp(App)
 .use(router)
 .use(store)
+.use(head)
+.use(ClientTable)
+.use(vue3JsonExcel)
 .mount('#app')

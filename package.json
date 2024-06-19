@@ -13,26 +13,27 @@
     "axios": "^1.6.8",
     "bootstrap": "^5.1.3",
     "bootstrap-vue": "^2.23.1",
+    "jspdf": "^2.5.1",
+    "jspdf-autotable": "^3.8.2",
     "mdb-vue-ui-kit": "^5.0.0",
     "moment": "^2.30.1",
+    "sass": "^1.77.6",
+    "sass-loader": "^14.2.1",
     "sweetalert2": "^11.4.17",
+    "v-tables-3": "^0.4.7",
     "vue": "^3.4.21",
     "vue-i18n": "^9.1.10",
     "vue-router": "^4.3.2",
     "vue-signature": "^2.6.0",
     "vue-skeleton-loading": "^1.0.2",
+    "vue-tables-3": "^2.0.1-beta05",
     "vue3-apexcharts": "^1.5.3",
-    "vue3-nouislider": "^1.0.0",
-    "vuex": "^4.0.0",
-    "v-tables-3": "^0.4.7",
     "vue3-json-excel": "^1.0.10-alpha",
-    "jspdf": "^2.5.0",
-    "jspdf-autotable": "^3.5.23"
+    "vue3-nouislider": "^1.0.0",
+    "vuex": "^4.0.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.0.4",
-    "vite": "^5.2.8",
-    "sass": "^1.49.0",
-    "sass-loader": "^12.4.0"
+    "vite": "^5.2.8"
   }
 }

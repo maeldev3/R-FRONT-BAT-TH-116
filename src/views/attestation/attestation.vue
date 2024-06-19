@@ -95,6 +95,8 @@ import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
 import { showMessage } from "@/services/swal";
+import { useMeta } from '@/composables/use-meta';
+  useMeta({ title: 'Attestation' });
 
 const router = useRouter();
 const operations = ref([]);
