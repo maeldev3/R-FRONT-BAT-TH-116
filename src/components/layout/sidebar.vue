@@ -1,96 +1,3 @@
-<!-- <template>
-    <div>
-    <aside class="main-sidebar sidebar-dark-primary elevation-4">
-    <div class="sidebar">
-      
-      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
-        <div class="image">
-          <img src="/public/assets/dist/img/user4-128x128.jpg" class="img-circle elevation-2" alt="User Image">
-        </div>
-        <div class="info">
-          <a href="#" class="d-block">Rabemiafara Ismael</a>
-        </div>
-      </div>
-      <nav class="mt-2">
-        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-          <li class="nav-item menu-open">
-            <router-link to="/" class="nav-link active">
-              <p>
-                Dashboard
-              </p>
-            </router-link>
-          </li>
-          <li class="nav-item">
-            <router-link to="/user" class="nav-link">
-              <i class="nav-icon fas fa-th"></i>
-              <p>
-                Utilisateur
-                <span class="right badge badge-danger">New</span>
-              </p>
-            </router-link>
-          </li>
-          <li class="nav-item">
-            <router-link to="#" class="nav-link">
-              <i class="nav-icon fas fa-copy"></i>
-              <p>
-                Batiment
-                <i class="fas fa-angle-left right"></i>
-                <span class="badge badge-info right">6</span>
-              </p>
-            </router-link>
-            <ul class="nav nav-treeview">
-              
-              <li class="nav-item">
-                <router-link to="/user" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Client</p>
-                </router-link>
-              </li>
-
-              <li class="nav-item">
-                <router-link to="/interview" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Intervation</p>
-                </router-link>
-              </li>
-
-              <li class="nav-item">
-                <router-link to="/attestation" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Attestation</p>
-                </router-link>
-              </li>
-
-              <li class="nav-item">
-                <router-link to="/invoice" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Facture</p>
-                </router-link>
-              </li>
-
-              <li class="nav-item">
-                <router-link to="/building" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Bâtiment</p>
-                </router-link>
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </nav>
-      
-    </div>
-    
-    </aside>
-
-   <aside class="control-sidebar control-sidebar-dark">
-    
-  </aside>
-
-
-    </div>
-</template> -->
-
 <template>
   <div>
     <aside class="main-sidebar sidebar-dark-primary elevation-4 d-flex flex-column">
@@ -105,6 +12,7 @@
         </div>
         <nav class="mt-2">
           <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+           
             <li class="nav-item menu-open">
 
               <router-link to="/" class="nav-link active">
@@ -114,8 +22,9 @@
                 </p>
               </router-link>
             </li>
+
             <li class="nav-item">
-              <router-link class="nav-link">
+              <router-link to="#" class="nav-link">
                 <i class="fas fa-store nav-icon"></i>
                 <p>
                   Commercial
@@ -171,9 +80,9 @@
               </ul>
 
             </li>
-
+            
             <li class="nav-item"> 
-              <router-link  class="nav-link">
+              <router-link to="#"  class="nav-link">
                 <i class="fas fa-box nav-icon"></i>
                 <p>Produit <i class="fas fa-angle-left right"></i><span class="right badge badge-primary"></span></p>
               </router-link>
@@ -212,7 +121,7 @@
             </li>
 
             <li class="nav-item">
-              <router-link class="nav-link">
+              <router-link to="#"  class="nav-link">
                 <i class="fas fa-handshake nav-icon"></i>
                 <p>Services <i class="fas fa-angle-left right"></i><span class="right badge badge-info"></span></p>
               </router-link>
@@ -239,7 +148,7 @@
             </li>
  
             <li class="nav-item">
-              <router-link  class="nav-link">
+              <router-link to="#"  class="nav-link">
                 <i class="fas fa-warehouse nav-icon"></i>
                 <p>Entrepôt <i class="fas fa-angle-left right"></i> <span class="right badge badge-info"></span></p>
               </router-link>
@@ -276,7 +185,7 @@
             </li>
 
             <li class="nav-item">
-              <router-link  class="nav-link">
+              <router-link to="#"  class="nav-link">
                 <i class="fas fa-clipboard-check  nav-icon"></i>
                 <p>Interventions <i class="fas fa-angle-left right"></i><span class="right badge badge-info"></span></p>
               </router-link>
@@ -303,7 +212,6 @@
                 </li>
               </ul>
             </li>
-
 
             <li class="nav-item">
               <router-link to="#" class="nav-link">
@@ -337,6 +245,7 @@
                 </li>
               </ul>
             </li>
+
           </ul>
         </nav>
       </div>
