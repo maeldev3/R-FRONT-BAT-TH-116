@@ -1,7 +1,12 @@
 <template>
   <div class="mb-5">
 
-    <div class="container mb-5">
+    <div v-if="isLoading" class="d-flex justify-content-center">
+        <div class="spinner-border text-primary" role="status" aria-hidden="true">
+        </div>
+      </div>
+    
+    <div v-else class="container mb-5">
       <div class="layout-px-spacing mb-5">
         <div class="row layout-top-spacing">
           
@@ -17,7 +22,7 @@
                     <button variant="primary" class="btn btn-primary m-1" @click="export_table('print')">Print</button>
                     <button variant="primary" class="btn btn-primary m-1" @click="export_table('pdf')">PDF</button>
                   </div>
-                  <div class="d-flex flex-wrap justify-content-end w-50">
+                  <!-- <div class="d-flex flex-wrap justify-content-end w-50">
                     <div class="d-flex align-items-center flex-column flex-sm-row me-1">
                       <span class="text-nowrap me-sm-2">Minimum Date:</span>
                       <input v-model="min_date" type="date" class="form-control form-control-sm"
@@ -28,12 +33,41 @@
                       <input v-model="max_date" type="date" class="form-control form-control-sm"
                         placeholder="Maximum date..." @change="date_range_change()" />
                     </div>
+                  </div> -->
+                </div>
+                <div class="d-flex justify-content-between">
+                  <div class="d-flex justify-content-start px-3 pt-3 pb-0">
+                    <select id="client" class="form-control form-select mr-1" @change="filteredItemsCustomer" required v-model="selectedCustomer">
+                      <option value="">Sélectionner un tiers</option>  
+                      <option v-for="customer in customers" :key="customer.id" :value="customer.name">
+                          {{ customer.name }}
+                        </option>
+                    </select>
+                    <select id="assignedUser" class="ml-1 form-control form-select" @change="filteredItemsUser" v-model="selectedUser" required>
+                      <option value="">Sélectionner un Utilisateur</option>  
+                      <option v-for="user in users" :key="user.id" :value="user.name"><i class="far fa-user nav-icon"></i> {{ user.name }}</option>
+                    </select>
+
+                  </div>
+                  <div class="d-flex flex-wrap justify-content-end">
+                    <div class="d-flex align-items-center flex-column flex-sm-row me-1">
+                      <span class="text-nowrap me-sm-2"></span>
+                      <input v-model="min_date" type="date" class="form-control form-control-sm"
+                        placeholder="Minimum date..." @change="date_range_change()" />
+                    </div>
+                    <div class="d-flex align-items-center flex-column flex-sm-row ms-1">
+                      <span class="text-nowrap me-sm-2"></span>
+                      <input v-model="max_date" type="date" class="form-control form-control-sm"
+                        placeholder="Maximum date..." @change="date_range_change()" />
+                    </div>
                   </div>
                 </div>
-                <router-link class="btn btn-success btn-mobile-plus mt-1 mb-1" to="/interview/form">+</router-link>
-                <v-client-table :data="items" :columns="columns" :options="table_option">
-                  <template #action="props">
-                    <button v-if="props.row.status !== 'Termine'" class="btn btn-xs btn-warning close_itervation mb-3"
+                
+
+
+                <v-client-table :data="items" :columns="columns" :options="table_option"    @pagination="handlePagination">
+                  <template #action="props" >
+                    <button v-if="props.row.Status_devis !== 'Termine'" class="btn btn-xs btn-warning close_itervation mb-3"
                       @click="closeIntervation(props.row.id)">
                       Terminé
                     </button>
@@ -47,7 +81,7 @@
                         <line x1="14" y1="11" x2="14" y2="17"></line>
                       </svg>
                     </a>
-                    <router-link v-if="props.row.status !== 'Termine'" :to="`/interview/form/edit/${props.row.id}`">
+                    <router-link v-if="props.row.Status_devis !== 'Termine'" :to="`/interview/form/edit/${props.row.id}`">
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                         class="feather feather-edit-2 s-task-edit">
@@ -60,15 +94,16 @@
                       Gerer
                     </router-link>
                   </template>
-                  <template #salary="props"> ${{ props.row.salary }} </template>
+
                 </v-client-table>
+                <!-- <template #customer="props"> {{ props.row.customer.name }} {{ props.row.customer.firstname }} </template> -->
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-
+ 
 
     <!-- <div class="container">
       
@@ -198,7 +233,7 @@
 
 
 <script setup>
-import { ref, onMounted, watch } from 'vue';
+import { ref, onMounted, watch,computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
 import Swal from 'sweetalert2';  // Import SweetAlert2
@@ -224,6 +259,10 @@ const url = ref('/interventions'); // Initial URL for fetching data
 const router = useRouter();
 const isLoading = ref(false);
 const allinterview = ref([]);
+const customers = ref([]);
+const users = ref([]);
+const selectedCustomer = ref('');
+const selectedUser = ref('');
 
 const interventionStatusColors = {
   En_attente: 'bg-warning',
@@ -243,10 +282,27 @@ const fetchInterventions = async (url = '/interventions') => {
       },
     });
     interventions.value = response.data.interventions.data;
-    items_all.value = items.value = response.data.interview;
-    console.log('items_all.value', items_all.value);
+    items_all.value = items.value = response.data.interview.map(intervention => ({
+      Référence: intervention.ref,
+      Etat_du_devis: intervention.status,
+      Utilisateur: intervention.user.name || intervention.user.firstname, 
+      Tiers: intervention.customer.name || intervention.customer.firstname, 
+      Date_début: intervention.date_debut, 
+      Date_fin: intervention.date_fin, 
+      Quantité_main_d_œuvre: intervention.quantite_mon, 
+      Quantité_chaise: intervention.quantite_cha, 
+      Quantité_salon: intervention.quantite_salon, 
+      Quantité_matériel_de_nettoyage: intervention.quantite_mcp, 
+      Quantité_salle: intervention.quantite_salle, 
+      Montant: intervention.montant, 
+      Quantité_totale: intervention.quantite_total, 
+      Motif: intervention.motif, 
 
-    console.log('interventions.value', response);
+         }));
+    customers.value = response.data.customers;
+    users.value = response.data.users;
+
+    
     pagination.value = {
       prev_page_url: interventions.value.prev_page_url,
       next_page_url: interventions.value.next_page_url,
@@ -384,27 +440,94 @@ const closeIntervation = async (id) => {
 
 
 
-const columns = ref(['name', 'superficie', 'status', 'date', 'cout_materiel', 'action']);
+const columns = ref([
+  'Référence', // ref
+  'Etat_du_devis', // Status_devis
+  'Utilisateur', // utilisateur
+  'Tiers', // tiers
+  'Date_début', // date_debut
+  'Date_fin', // date_fin
+  'Quantité_main_d_œuvre', // quantite_mon
+  'Quantité_chaise', // quantite_cha
+  'Quantité_salon', // quantite_salon
+  'Quantité_matériel_de_nettoyage', // quantite_mcp
+  'Quantité_salle', // quantite_salle
+  'Montant', // montant
+  'Quantité_totale', // quantite_total
+  'Motif', // motif
+  'Action', // action
+]);
+
 const items_all = ref([]);
 const items = ref([]);
 const table_option = ref({
   perPage: 10,
-  perPageValues: [5, 10, 20, 50],
+  perPageValues: [5, 10, 20, 50,100,200,],
   skin: 'table table-hover',
   columnsClasses: { action: 'actions text-center' },
   sortable: [],
   pagination: { nav: 'scroll', chunk: 5 },
   texts: {
-    count: 'Showing {from} to {to} of {count}',
+    count: 'Affichage de {from} à {to} sur {count}',
     filter: '',
-    filterPlaceholder: 'Search...',
-    limit: 'Results:',
+    filterPlaceholder: 'Rechercher...',
+    limit: 'Résultats:',
   },
   resizableColumns: false,
 });
 
+const calculateFilteredTotal = () => {
+  const filteredTotals = {
+    Quantité_main_d_œuvre: 0,
+    Quantité_chaise: 0,
+    Quantité_salon: 0,
+    Quantité_matériel_de_nettoyage: 0,
+    Quantité_salle: 0,
+  };
+
+  for (const row of items.value) {
+    filteredTotals.Quantité_main_d_œuvre += row.Quantité_main_d_œuvre;
+    filteredTotals.Quantité_chaise += row.Quantité_chaise;
+    filteredTotals.Quantité_salon += row.Quantité_salon;
+    filteredTotals.Quantité_matériel_de_nettoyage += row.Quantité_matériel_de_nettoyage;
+    filteredTotals.Quantité_salle += row.Quantité_salle;
+  }
+
+  return filteredTotals;
+};
+
+const calculateFilteredTotals = (items) => {
+      const filteredTotals = {
+        Quantité_main_d_œuvre: 0,
+        Quantité_chaise: 0,
+        Quantité_salon: 0,
+        Quantité_matériel_de_nettoyage: 0,
+        Quantité_salle: 0,
+      };
+
+      for (const row of items) {
+        filteredTotals.Quantité_main_d_œuvre += row.Quantité_main_d_œuvre || 0;
+        filteredTotals.Quantité_chaise += row.Quantité_chaise || 0;
+        filteredTotals.Quantité_salon += row.Quantité_salon || 0;
+        filteredTotals.Quantité_matériel_de_nettoyage += row.Quantité_matériel_de_nettoyage || 0;
+        filteredTotals.Quantité_salle += row.Quantité_salle || 0;
+      }
+
+      return filteredTotals;
+    };
+
+
+const  handlePagination =(currentPage, limit) => {
+    console.log('currentPage',currentPage)
+    console.log('limit',limit);
+    //this.filteredTotals = this.calculateFilteredTotals(this.items.slice((currentPage - 1) * limit, currentPage * limit));
+  }
+
+
 const min_date = ref('');
 const max_date = ref('');
+
+const filter_customer = ref('');
 
 
 const date_range_change = () => {
@@ -418,13 +541,52 @@ const date_range_change = () => {
 
   // Filter based on both min and max date (if set)
   if (minDateObj) {
-    dt = dt.filter((d) => new Date(d.date) >= minDateObj); // Include minimum date itself
+    dt = dt.filter((d) => new Date(d.Date_début) >= minDateObj); // Include minimum date itself
   }
   if (maxDateObj) {
-    dt = dt.filter((d) => new Date(d.date) <= maxDateObj);
+    dt = dt.filter((d) => new Date(d.Date_fin) <= maxDateObj);
   }
   items.value = dt;
 };
+
+
+// if (selectedCustomer.value) {
+//     const dt = items_all.value;
+//     const filteredDt = dt.filter((item) => item.Tiers === selectedCustomer.value);
+//     items.value = filteredDt;
+//   } else {
+//     // Reset items to original data (assuming items_all is the original data)
+//     items.value = items_all.value;  // Corrected: Use items_all directly
+//   }
+
+const filteredItemsCustomer = () => {
+  
+  if(selectedCustomer.value){
+    
+    const dt = items_all.value;
+    const filteredDt = dt.filter((item) => item.Tiers === selectedCustomer.value);
+    console.log('filteredDt',filteredDt);
+    items.value = filteredDt;
+  }else{
+    items.value = items_all.value;
+  }
+
+    
+}
+
+const filteredItemsUser = () => {
+  if(selectedUser.value){
+    const dt = items_all.value;
+  const filteredDt = dt.filter((item) => item.Utilisateur === selectedUser.value);
+   items.value = filteredDt;
+  }else{
+    items.value = items_all.value;
+  }
+  
+}
+
+
+
 
 
 const export_table = (type) => {

@@ -85,6 +85,8 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiLogin } from "../../config/api.config";
+import { useMeta } from '@/composables/use-meta';
+useMeta({ title: 'Inscription' });
 
 // import '@/assets/plugins/fontawesome-free/css/all.min.css';
 // import '@/assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css';

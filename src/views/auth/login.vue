@@ -56,6 +56,8 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import store from '@/store';
 import { showMessage } from "@/services/swal.js";
+import { useMeta } from '@/composables/use-meta';
+useMeta({ title: 'Connexion' });
 
 
 import { apiLogin } from "@/config/api.config";

@@ -391,7 +391,9 @@ const deleteIntervention = async (interventionId) => {
                       <tbody>
                         <tr v-for="invoice in invoices" :key="invoice.id">
                           <td>{{invoice.invoiceNumber}}</td>
-                          <td>{{invoice.intervention.customer.name}}</td>
+                          <td>
+                            
+                          </td>
                           <td>{{invoice.amount}}</td>
                           <td>{{invoice.created_at_raw}}</td>
                         </tr>
