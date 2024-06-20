@@ -212,6 +212,11 @@ const routes = [
     component: () => import('@/views/interview/InterventionList.vue'),
   },
 
+  {
+    path: '/interview/statistique',
+    name: 'StatistiqueInterview',
+    component: () => import('@/views/interview/Statistique.vue'),
+  },
   
   
   

@@ -205,7 +205,7 @@
                   </router-link>
                 </li>
                 <li class="nav-item">
-                  <router-link to="/user/form/add" class="nav-link">
+                  <router-link to="/interview/statistique" class="nav-link">
                     <i class="fas fa-chart-bar nav-icon mr-1 ml-3"></i>
                     <p>Statistiques</p>
                   </router-link>

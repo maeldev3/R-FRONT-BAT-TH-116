@@ -374,7 +374,7 @@ const deleteIntervention = async (interventionId) => {
           </div>
         </div>
 
-        <div id="chartColumn" v-if="invoices.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
+        <div id="chartColumn" v-if="invoices && invoices.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
@@ -391,10 +391,7 @@ const deleteIntervention = async (interventionId) => {
                       <tbody>
                         <tr v-for="invoice in invoices" :key="invoice.id">
                           <td>{{invoice.invoiceNumber}}</td>
-                          <td>
-                            
-                          </td>
-                          <td>{{invoice.amount}}</td>
+                          <td v-if="invoice.amount">{{invoice.amount}}</td>
                           <td>{{invoice.created_at_raw}}</td>
                         </tr>
                       </tbody>
@@ -407,7 +404,7 @@ const deleteIntervention = async (interventionId) => {
         </div>
 
         
-        <div id="chartColumn" v-if="customer_draft.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
+        <div id="chartColumn" v-if="customer_draft && customer_draft.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
@@ -423,7 +420,7 @@ const deleteIntervention = async (interventionId) => {
                     <table class="improved-table"> 
                       <tbody>
                         <tr v-for="invoice in customer_draft" :key="invoice.id">
-                          <td>{{invoice.key}}</td>
+                          <td>{{invoice.ref}}</td>
                           <td>{{invoice.name}} {{invoice.firstname}}</td>
                           <td>{{invoice.superficie}}m2</td>
                           <td>{{invoice.created_at_row}}</td>
@@ -437,7 +434,7 @@ const deleteIntervention = async (interventionId) => {
           </div>
         </div>
 
-        <div id="chartColumn" v-if="customer_invoices.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
+        <div id="chartColumn" v-if="customer_invoices && customer_invoices.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
@@ -453,9 +450,9 @@ const deleteIntervention = async (interventionId) => {
                     <table class="improved-table"> 
                       <tbody>
                         <tr v-for="invoice in customer_invoices" :key="invoice.id">
-                          <td>{{invoice.name}}</td>
-                          <td>{{invoice.firstname}}</td>
-                          <td>{{invoice.amount}}</td>
+                          <td v-if="invoice.name">{{invoice.name}}</td>
+                          <td v-if="invoice.firstname">{{invoice.firstname}}</td>
+                          <td v-if="invoice.amount">{{invoice.amount}}</td>
                           <td>{{invoice.created_at_row}}</td>
                         </tr>
                       </tbody>

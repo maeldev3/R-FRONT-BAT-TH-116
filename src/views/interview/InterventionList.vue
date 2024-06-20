@@ -281,13 +281,13 @@ const fetchInterventions = async (url = '/interventions') => {
         // end_date: endDate.value,
       },
     });
-    interventions.value = response.data.interventions.data;
+    // interventions.value = response.data.interventions.data;
     items_all.value = items.value = response.data.interview.map(intervention => ({
       Référence: intervention.ref,
       Etat_du_devis: intervention.status,
       Utilisateur: intervention.user.name || intervention.user.firstname, 
       Tiers: intervention.customer.name || intervention.customer.firstname, 
-      Date_début: intervention.date_debut, 
+      Date_debut: intervention.date_debut, 
       Date_fin: intervention.date_fin, 
       Quantité_main_d_œuvre: intervention.quantite_mon, 
       Quantité_chaise: intervention.quantite_cha, 
@@ -304,9 +304,9 @@ const fetchInterventions = async (url = '/interventions') => {
 
     
     pagination.value = {
-      prev_page_url: interventions.value.prev_page_url,
-      next_page_url: interventions.value.next_page_url,
-      links: interventions.value.links,
+      // prev_page_url: interventions.value.prev_page_url,
+      // next_page_url: interventions.value.next_page_url,
+      // links: interventions.value.links,
     };
   } catch (error) {
     console.error("Error fetching interventions:", error);
@@ -445,7 +445,7 @@ const columns = ref([
   'Etat_du_devis', // Status_devis
   'Utilisateur', // utilisateur
   'Tiers', // tiers
-  'Date_début', // date_debut
+  'Date_debut', // date_debut
   'Date_fin', // date_fin
   'Quantité_main_d_œuvre', // quantite_mon
   'Quantité_chaise', // quantite_cha
@@ -462,7 +462,7 @@ const items_all = ref([]);
 const items = ref([]);
 const table_option = ref({
   perPage: 10,
-  perPageValues: [5, 10, 20, 50,100,200,],
+  perPageValues: [5, 10, 20, 50,100,200],
   skin: 'table table-hover',
   columnsClasses: { action: 'actions text-center' },
   sortable: [],
@@ -533,15 +533,19 @@ const filter_customer = ref('');
 const date_range_change = () => {
   let dt = items_all.value;
 
+  console.log('dt',dt);
+  console.log('min_date.value',min_date.value);
   const targetDate = new Date(min_date.value); // Set a target date
   const previousDay = new Date(targetDate.setDate(targetDate.getDate() - 1));
 
-  const minDateObj = min_date.value ? previousDay : null;
+  const minDateObj = min_date.value ? new Date(min_date.value) : null;
   const maxDateObj = max_date.value ? new Date(max_date.value) : null;
+  console.log('minDateObj',minDateObj);
 
   // Filter based on both min and max date (if set)
   if (minDateObj) {
-    dt = dt.filter((d) => new Date(d.Date_début) >= minDateObj); // Include minimum date itself
+    dt = dt.filter((d) => new Date(d.Date_debut) >= minDateObj); 
+    
   }
   if (maxDateObj) {
     dt = dt.filter((d) => new Date(d.Date_fin) <= maxDateObj);
@@ -550,14 +554,7 @@ const date_range_change = () => {
 };
 
 
-// if (selectedCustomer.value) {
-//     const dt = items_all.value;
-//     const filteredDt = dt.filter((item) => item.Tiers === selectedCustomer.value);
-//     items.value = filteredDt;
-//   } else {
-//     // Reset items to original data (assuming items_all is the original data)
-//     items.value = items_all.value;  // Corrected: Use items_all directly
-//   }
+
 
 const filteredItemsCustomer = () => {
   
@@ -697,18 +694,8 @@ const capitalize = (text) => {
     .join(' ');
 };
 
-// const delete_row = (item) => {
-//   if (confirm('Are you sure want to delete selected row ?')) {
-//     items.value = items.value.filter((d) => d.id != item.id);
-//   }
-// };
-
 </script>
 
 <style scoped>
-/* In your CSS file */
 
-.custom-table .VueTables .VuePagination nav .VuePagination__count {
-  display: none !important;
-}
 </style>
