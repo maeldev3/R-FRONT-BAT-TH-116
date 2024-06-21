@@ -357,7 +357,11 @@ const deleteIntervention = async (interventionId) => {
 <template>
   <div class="container mb-5">
     <div class="container">
-      <div v-scroll-spy class="row">
+      <div v-if="isLoading" class="d-flex justify-content-center">
+        <div class="spinner-border text-primary" role="status" aria-hidden="true">
+        </div>
+      </div>
+      <div v-else v-scroll-spy class="row">
 
         <div id="chartColumn" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
           <div class="statbox panel box box-shadow">
@@ -600,6 +604,8 @@ const series_3 = ref([]);
 const invoices = ref([]);
 const customer_draft = ref([]);
 const customer_invoices = ref([]);
+const isLoading = ref(false);
+
 
 
 const store = useStore();
@@ -807,6 +813,8 @@ const getMonthFromIsoString = (dateString) => {
 
 
 const getInvoices = async () => {
+  isLoading.value = true; // Set loading flag before request
+
   try {
     const invoiceResponse = await apiClient.get('/invoices');
     console.log('invoiceResponse.data',invoiceResponse.data);
@@ -834,7 +842,8 @@ const getInvoices = async () => {
     console.log('invoiceData.value', invoiceData.value);
   } catch (error) {
     console.error('Error fetching invoices:', error);
-
+  }finally {
+    isLoading.value = false; // Set loading flag to false after request
   }
 };
 

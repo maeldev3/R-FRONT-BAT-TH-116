@@ -1,13 +1,17 @@
    <template>
     <div class="container">
         <div class="container">
-            <div v-scroll-spy class="row">
-                <div id="chartDonut" class="col-xl-6 layout-spacing">
+            <div v-if="isLoading" class="d-flex justify-content-center">
+        <div class="spinner-border text-primary" role="status" aria-hidden="true">
+        </div>
+      </div>
+            <div v-else v-scroll-spy class="row">
+                <div id="chartDonut" class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12  layout-spacing mb-5">
                     <div class="statbox panel box box-shadow">
                         <div class="panel-heading">
                             <div class="row">
                                 <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                                    <h4>Intervention</h4>
+                                    <h6>Statistique Intervention</h6>
                                 </div>
                             </div>
                         </div>
@@ -16,22 +20,7 @@
                         </div>
                     </div>
                 </div>
-  
-                <!-- <div id="chartRadial" class="col-xl-12 layout-spacing">
-                    <div class="statbox panel box box-shadow">
-                        <div class="panel-heading">
-                            <div class="row">
-                                <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                                    <h4>Radial</h4>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="panel-body">
-                            <apexchart v-if="options_8" height="350" type="radialBar" :options="options_8" :series="series_8"></apexchart>
-                        </div>
-                    </div>
-                </div> -->
-            </div>
+   </div>
         </div>
     </div>
   </template>
@@ -49,6 +38,7 @@
   
     const code_arr = ref([]);
     const series_7 = ref([])
+    const isLoading = ref(false);
     // const series_7 = ref([44, 55, 41, 17]);
   
     //Radial
@@ -57,7 +47,7 @@
     //Donut
     const options_7 = computed(() => {
         const is_dark = store.state.is_dark_mode;
-        const labels = [ 'Brouillon','Validéé']; 
+        const labels = [ 'Brouillon','Validée']; 
         return {
             chart: { toolbar: { show: false } },
             stroke: { colors: is_dark ? '#191e3a' : 'transparent' },
@@ -90,6 +80,8 @@
     });
   
     const getInvoices = async () => {
+        isLoading.value = true; // Set loading flag before request
+
     try {
       const invoiceResponse = await apiClient.get('/interventions/statistique');
       console.log('invoiceResponse',invoiceResponse.data);
@@ -98,8 +90,9 @@
       series_7.value = [draft,valide];
     } catch (error) {
       console.error('Error fetching invoices:', error);
-  
-    }
+    }finally {
+    isLoading.value = false; // Set loading flag to false after request
+  }
   };
   
     onMounted(()=>{

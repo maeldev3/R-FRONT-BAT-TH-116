@@ -236,6 +236,32 @@ const routes = [
     component: () => import('@/views/attestation/signature/signature.vue'),
   },
 
+  {
+    path: '/commercial/brouillon',
+    name: 'commercial_brouillon',
+    component: () => import('@/views/commercial/brouillon.vue'),
+  },
+  {
+    path: '/commercial/signe',
+    name: 'commercial_signe',
+    component: () => import('@/views/commercial/signe.vue'),
+  },
+  {
+    path: '/commercial/facture',
+    name: 'commercial_facture',
+    component: () => import('@/views/commercial/facture.vue'),
+  },
+  {
+    path: '/commercial/nonsigne',
+    name: 'commercial_nonsigne',
+    component: () => import('@/views/commercial/nonsigne.vue'),
+  },
+  {
+    path: '/commercial/ouvert',
+    name: 'commercial_ouvert',
+    component: () => import('@/views/commercial/ouvert.vue'),
+  },
+
 ];
 
 const router = new createRouter({

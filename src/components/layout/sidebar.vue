@@ -42,43 +42,72 @@
                 </li>
 
                 <li class="nav-item">
-                  <router-link to="/user" class="nav-link">
+                  <router-link to="/commercial/brouillon" class="nav-link">
                     <i class="fas fa-edit mr-1 ml-3"></i>
                     <p>Brouillons</p>
                   </router-link>
                 </li>
 
                 <li class="nav-item">
-                  <router-link to="/user/open" class="nav-link"> <i class="fas fa-folder-open mr-1 ml-3"></i>
+                  <router-link to="/commercial/ouvert" class="nav-link"> <i class="fas fa-folder-open mr-1 ml-3"></i>
                     <p>Ouvert</p>
                   </router-link>
                 </li>
 
                 <li class="nav-item">
-                  <router-link to="/user/signed" class="nav-link"> <i class="fas fa-check-circle mr-1 ml-3"></i>
+                  <router-link to="/commercial/brouillon" class="nav-link"> <i class="fas fa-check-circle mr-1 ml-3"></i>
                     <p>Signé</p>
                   </router-link>
                 </li>
 
                 <li class="nav-item">
-                  <router-link to="/user/unsigned" class="nav-link"> <i class="fas fa-times-circle mr-1 ml-3"></i>
+                  <router-link to="/commercial/nonsigne" class="nav-link"> <i class="fas fa-times-circle mr-1 ml-3"></i>
                     <p>Non Signé</p>
                   </router-link>
                 </li>
 
                 <li class="nav-item">
-                  <router-link to="/user/invoiced" class="nav-link"> <i class="fas fa-file-invoice mr-1 ml-3"></i>
+                  <router-link to="/commercial/facture" class="nav-link"> <i class="fas fa-file-invoice mr-1 ml-3"></i>
                     <p>Facturé</p>
                   </router-link>
                 </li>
 
                 <li class="nav-item">
-                  <router-link to="/user/statistics" class="nav-link"> <i class="fas fa-chart-bar mr-1 ml-3"></i>
+                  <router-link to="/user" class="nav-link"> <i class="fas fa-chart-bar mr-1 ml-3"></i>
                     <p>Statistiques</p>
                   </router-link>
                 </li>
               </ul>
 
+            </li>
+
+            <li class="nav-item">
+              <router-link to="#"  class="nav-link">
+                <i class="fas fa-clipboard-check  nav-icon"></i>
+                <p>Interventions <i class="fas fa-angle-left right"></i><span class="right badge badge-info"></span></p>
+              </router-link>
+              <ul class="nav nav-treeview" v-show="isMobileMenuOpen">
+
+                <li class="nav-item">
+                  <router-link to="/interview/form" class="nav-link">
+                    <i class="fas fa-plus nav-icon mr-1 ml-3"></i>
+                    <p>Nouvelle Intervention</p>
+                  </router-link>
+                </li>
+
+                <li class="nav-item">
+                  <router-link to="/interview" class="nav-link">
+                    <i class="fas fa-list nav-icon mr-1 ml-3"></i>
+                    <p>Liste</p>
+                  </router-link>
+                </li>
+                <li class="nav-item">
+                  <router-link to="/interview/statistique" class="nav-link">
+                    <i class="fas fa-chart-bar nav-icon mr-1 ml-3"></i>
+                    <p>Statistiques</p>
+                  </router-link>
+                </li>
+              </ul>
             </li>
             
             <li class="nav-item"> 
@@ -184,34 +213,7 @@
               </ul>
             </li>
 
-            <li class="nav-item">
-              <router-link to="#"  class="nav-link">
-                <i class="fas fa-clipboard-check  nav-icon"></i>
-                <p>Interventions <i class="fas fa-angle-left right"></i><span class="right badge badge-info"></span></p>
-              </router-link>
-              <ul class="nav nav-treeview" v-show="isMobileMenuOpen">
-
-                <li class="nav-item">
-                  <router-link to="/interview/form" class="nav-link">
-                    <i class="fas fa-plus nav-icon mr-1 ml-3"></i>
-                    <p>Nouvelle Intervation</p>
-                  </router-link>
-                </li>
-
-                <li class="nav-item">
-                  <router-link to="/interview" class="nav-link">
-                    <i class="fas fa-list nav-icon mr-1 ml-3"></i>
-                    <p>Liste</p>
-                  </router-link>
-                </li>
-                <li class="nav-item">
-                  <router-link to="/interview/statistique" class="nav-link">
-                    <i class="fas fa-chart-bar nav-icon mr-1 ml-3"></i>
-                    <p>Statistiques</p>
-                  </router-link>
-                </li>
-              </ul>
-            </li>
+           
 
             <li class="nav-item">
               <router-link to="#" class="nav-link">
@@ -260,24 +262,23 @@
 </script>
 <style scoped>
 @media (max-width: 768px) {
-  .main-sidebar {
+  /* .main-sidebar {
     width: 75px;
-    /* Adjust width as needed */
   }
 
   .sidebar-icon {
     display: none;
-    /* Hide sidebar icons on mobile */
+    
   }
 
   .user-panel {
     padding: 10px;
-    /* Reduce padding for a more compact look */
+    
   }
 
   .nav-link p {
     display: none;
-    /* Hide sidebar item text on mobile (optional) */
-  }
+    
+  } */
 }
 </style>

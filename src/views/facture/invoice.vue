@@ -119,13 +119,18 @@
 <template>
   <div class="container">
       <div class="container">
-          <div v-scroll-spy class="row">
-              <div id="chartDonut" class="col-xl-6 layout-spacing">
+        <div v-if="isLoading" class="d-flex justify-content-center">
+        <div class="spinner-border text-primary" role="status" aria-hidden="true">
+        </div>
+      </div>
+
+          <div v-else v-scroll-spy class="row">
+              <div id="chartDonut" class="col-xl-6 col-lg-6 col-md-6 col-xs-6 col-sm-12 layout-spacing">
                   <div class="statbox panel box box-shadow">
                       <div class="panel-heading">
                           <div class="row">
                               <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                                  <h4>Factures</h4>
+                                  <h6>Statistique Factures</h6>
                               </div>
                           </div>
                       </div>
@@ -149,7 +154,8 @@
                       </div>
                   </div>
               </div> -->
-          </div>
+        
+            </div>
       </div>
   </div>
 </template>
@@ -169,7 +175,9 @@
   const store = useStore();
 
   const code_arr = ref([]);
-  const series_7 = ref([])
+  const series_7 = ref([]);
+  const isLoading = ref(false);
+
   // const series_7 = ref([44, 55, 41, 17]);
 
   //Radial
@@ -211,6 +219,8 @@
   });
 
   const getInvoices = async () => {
+    isLoading.value = true; // Set loading flag to false after request
+
   try {
     const invoiceResponse = await apiClient.get('/invoices/diagramme');
     console.log('invoiceResponse',invoiceResponse.data);
@@ -218,10 +228,11 @@
      let attestation = invoiceResponse.data.cumac > 0 ? invoiceResponse.data.cumac:0;
      let invoices = invoiceResponse.data.invoices
      let pending = invoiceResponse.data.pending > 0 ? invoiceResponse.data.pending:0;
-    series_7.value = [attestation,closed, pending];
+    series_7.value = [4,5,7];
   } catch (error) {
     console.error('Error fetching invoices:', error);
-
+  }finally {
+    isLoading.value = false; // Set loading flag to false after request
   }
 };
 

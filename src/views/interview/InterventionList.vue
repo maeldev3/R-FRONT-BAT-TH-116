@@ -63,11 +63,9 @@
                   </div>
                 </div>
                 
-
-
                 <v-client-table :data="items" :columns="columns" :options="table_option"    @pagination="handlePagination">
                   <template #action="props" >
-                    <button v-if="props.row.Status_devis !== 'Termine'" class="btn btn-xs btn-warning close_itervation mb-3"
+                    <button class="btn btn-xs btn-warning close_itervation mb-3"
                       @click="closeIntervation(props.row.id)">
                       Terminé
                     </button>
@@ -81,7 +79,7 @@
                         <line x1="14" y1="11" x2="14" y2="17"></line>
                       </svg>
                     </a>
-                    <router-link v-if="props.row.Status_devis !== 'Termine'" :to="`/interview/form/edit/${props.row.id}`">
+                    <router-link  :to="`/interview/form/edit/${props.row.id}`">
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                         class="feather feather-edit-2 s-task-edit">
@@ -89,8 +87,8 @@
                       </svg>
                     </router-link>
                     <router-link
-                      :to="props.row.status_attestation === 'En_cours' ? `/attestation/add/${props.row.id}` : ''"
-                      v-if="props.row.status_attestation === 'En_cours'" class="btn btn-xs btn-success mb-3">
+                      :to="`/attestation/add/${props.row.id}`"
+                       class="btn btn-xs btn-success mb-3">
                       Gerer
                     </router-link>
                   </template>
@@ -238,7 +236,7 @@ import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
 import Swal from 'sweetalert2';  // Import SweetAlert2
 import "@/assets/css/interview/interview.css";
-import '@/assets/sass/tables/table-custom.scss';
+// import '@/assets/sass/tables/table-custom.scss';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 
@@ -297,7 +295,7 @@ const fetchInterventions = async (url = '/interventions') => {
       Montant: intervention.montant, 
       Quantité_totale: intervention.quantite_total, 
       Motif: intervention.motif, 
-
+      Action: '', 
          }));
     customers.value = response.data.customers;
     users.value = response.data.users;

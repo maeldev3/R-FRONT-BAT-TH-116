@@ -195,7 +195,13 @@ onMounted(() => {
 <template>
   <div class="container mb-5">
     <div class="container mb-5">
-      <div v-scroll-spy class="row">
+
+      <div v-if="isLoading" class="d-flex justify-content-center">
+        <div class="spinner-border text-primary" role="status" aria-hidden="true">
+        </div>
+      </div>
+
+      <div v-else v-scroll-spy class="row">
         <div id="chartDonut" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing mb-2">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
@@ -345,6 +351,7 @@ onMounted(() => {
               </div> -->
       </div>
 
+
     </div>
   </div>
 </template>
@@ -368,6 +375,8 @@ const customerinvoices = ref([]);
 const customersigned = ref([]);
 const customerdraft = ref([]);
 const customeropen = ref([]);
+const isLoading = ref(false);
+
 // const series_7 = ref([44, 55, 41, 17]);
 
 //Radial
@@ -409,6 +418,7 @@ const options_8 = computed(() => {
 });
 
 const fectClient = async () => {
+  isLoading.value = true; // Set loading flag before request
   try {
     const customerResponse = await apiClient.get('/customer/statistique');
     console.log('customerResponse', customerResponse.data);
@@ -427,7 +437,8 @@ const fectClient = async () => {
 
   } catch (error) {
     console.error('Error fetching invoices:', error);
-
+  }finally {
+    isLoading.value = false; // Set loading flag to false after request
   }
 };
 
