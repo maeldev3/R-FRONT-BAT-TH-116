@@ -398,6 +398,7 @@ const deleteIntervention = async (interventionId) => {
                           <td v-if="invoice.amount">{{invoice.amount}} €</td>
                           <td>{{invoice.created_at_raw}}</td>
                         </tr>
+                        
                       </tbody>
                     </table>
                   </div>
@@ -882,8 +883,7 @@ const getInvoices = async () => {
      },
    };
  });
-
-
+ 
 
 </script>
 <style scoped>
@@ -902,6 +902,21 @@ const getInvoices = async () => {
 .improved-table thead th {
   background-color: #f2f2f2;
   text-align: left; 
+}
+
+.invoice-tooltip {
+  /* Style the tooltip element */
+  position: absolute;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  z-index: 1;
+  display: none; /* Initially hidden */
+}
+
+.improved-table tr:hover + .invoice-tooltip {
+  display: block; /* Display tooltip on hover */
 }
 
 </style>

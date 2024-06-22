@@ -316,57 +316,6 @@ const handleSubmit = async () => {
       </div>
     </div>
   </div>
-      <!-- <h5 class="mb-3">Informations Personnelles</h5>
-      
-      <div class="row mb-3">
-        <div class="col-md-6">
-          <div class="form-group">
-            <label for="name">Nom: <span class="text-danger">*</span></label>
-            <input type="text" id="name" v-model="formData.name" class="form-control">
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="form-group">
-            <label for="firstname">Prénom:</label>
-            <input required type="text" id="firstname" v-model="formData.firstname" class="form-control">
-          </div>
-        </div>
-      </div>
-
-      <div class="row mb-3">
-        <div class="col-md-6">
-          <div class="form-group">
-            <label for="profession">Profession: <span class="text-danger">*</span></label>
-            <input type="text" id="profession" v-model="formData.profession" class="form-control">
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="form-group">
-            <label for="address">Adresse:</label>
-            <input type="text" id="address" v-model="formData.address" class="form-control">
-          </div>
-        </div>
-      </div> -->
-
-      <!-- <h5 class="mb-3">Contact et Logement</h5>
-      <div class="row mb-3">
-        <div class="col-md-6">
-          <div class="form-group">
-            <label for="phone">Téléphone: <span class="text-danger">*</span></label>
-            <input required type="tel" id="phone" v-model="formData.phone" class="form-control">
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="form-group">
-            <label for="type_logement">Type de Logement: <span class="text-danger">*</span></label>
-            <select required id="type_logement" v-model="formData.type_logement" class="form-control">
-              <option value="Maison individuelle">Maison individuelle</option>
-              <option value="Appartement">Appartement</option>
-            </select>
-          </div>
-        </div>
-      </div> -->
-
       <h5 class="mb-3">Informations Supplémentaires</h5>
       <div class="row mb-3">
         <div class="col-md-6">
@@ -595,4 +544,55 @@ const handleSubmit = async () => {
   .input-group-text {
     cursor: pointer;
   }
+  /* Style the heading */
+h5.supplementary-info-heading {
+  text-align: center; /* Center the heading text */
+  margin-bottom: 2rem; /* Add some spacing below the heading */
+  font-weight: 600; /* Increase font weight for emphasis */
+  color: #333; /* Use a dark gray color for contrast */
+}
+
+/* Style the form group container */
+.form-group {
+  margin-bottom: 1.5rem; /* Add spacing between form groups */
+}
+
+/* Style the form labels */
+label {
+  display: block; /* Make labels block-level for better spacing */
+  margin-bottom: 0.5rem; /* Add some space between labels and inputs */
+  font-weight: 500; /* Increase font weight for labels */
+  color: #666; /* Use a lighter gray color for labels */
+}
+
+/* Style the form inputs */
+input[type="text"],
+input[type="number"],
+input[type="datetime-local"],
+select {
+  width: 100%; /* Make inputs span the full width */
+  padding: 0.8rem; /* Add some padding for better visual appearance */
+  border: 1px solid #ccc; /* Add a subtle border */
+  border-radius: 4px; /* Add rounded corners for a modern look */
+  box-sizing: border-box; /* Ensure padding and border are included in width calculation */
+}
+
+/* Style the required indicator (red asterisk) */
+.text-danger {
+  margin-left: 5px; /* Add some space to the left of the asterisk */
+}
+/* Style the custom dropdown arrow (replace with your desired arrow image) */
+select {
+  appearance: none; /* Remove default dropdown arrow */
+  padding-right: 0.8rem; /* Add space for the custom arrow */
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMCAxMCI+PGVsbCBkPSJNNSAybDIgMiBMMCA4IiBmaWxsPSIjYWFhIi8+PC9zdmc+"); /* Replace with your base64 encoded SVG image data */
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center; /* Position the arrow at the right edge */
+  background-size: 12px; /* Adjust the size of the arrow image */
+}
+
+/* Style the select element on focus (optional) */
+select:focus {
+  outline: 1px solid #ccc; /* Add a light outline on focus */
+}
 </style>
