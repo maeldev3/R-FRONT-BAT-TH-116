@@ -50,7 +50,7 @@
                   <td>
                     <div class="row">
                       <div class="col-md-6">
-                        <router-link :to="`/user/form/edit/${user.id}`" class="btn btn-xs btn-warning"> <i class="fas fa-edit"></i></router-link>
+                        <router-link :to="`/user/form/edit/€{user.id}`" class="btn btn-xs btn-warning"> <i class="fas fa-edit"></i></router-link>
                       </div>
                       <div class="col-md-6">
                         <button class="btn btn-xs btn-danger" @click="confirmDelete(user.id)"> <i class="fas fa-trash-alt"></i></button>
@@ -158,7 +158,7 @@ const confirmDelete = (id) => {
 
 const deleteUser = async () => {
   try {
-    await apiClient.delete(`/customer/${userIdToDelete.value}`);
+    await apiClient.delete(`/customer/€{userIdToDelete.value}`);
     fetchUsers(); // Refresh the list after deletion
     showMessage('Client a été bien supprimé.','danger');
   } catch (err) {
@@ -235,7 +235,7 @@ onMounted(() => {
                         <tr v-for="invoice in customerinvoices" :key="invoice.id">
                           <td>{{ invoice.name }}</td>
                           <td>{{ invoice.firstname }}</td>
-                          <td>{{ invoice.amount }}</td>
+                          <td v-if="invoice.amount">{{ invoice.amount }}</td>
                         </tr>
                       </tbody>
                     </table>
@@ -264,7 +264,7 @@ onMounted(() => {
                         <tr v-for="invoice in customerdraft" :key="invoice.id">
                           <td>{{ invoice.name }}</td>
                           <td>{{ invoice.firstname }}</td>
-                          <td>{{ invoice.superficie }} m2</td>
+                          <td>{{ invoice.superficie }} m²</td>
                         </tr>
                       </tbody>
                     </table>
@@ -294,7 +294,7 @@ onMounted(() => {
                         <tr v-for="invoice in customeropen" :key="invoice.id">
                           <td>{{ invoice.name }}</td>
                           <td>{{ invoice.firstname }}</td>
-                          <td>{{ invoice.superficie }}m2</td>
+                          <td>{{ invoice.superficie }}m²</td>
                         </tr>
                       </tbody>
                     </table>
@@ -323,7 +323,7 @@ onMounted(() => {
                         <tr v-for="invoice in customersigned" :key="invoice.id">
                           <td>{{ invoice.name }}</td>
                           <td>{{ invoice.firstname }}</td>
-                          <td>{{ invoice.amount }}</td>
+                          <td v-if="invoice.amount">{{ invoice.amount }}</td>
                         </tr>
                       </tbody>
                     </table>
