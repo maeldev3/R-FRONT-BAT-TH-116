@@ -1,12 +1,11 @@
 <template>
   <div class="mb-5">
-
     <div v-if="isLoading" class="d-flex justify-content-center">
         <div class="spinner-border text-primary" role="status" aria-hidden="true">
         </div>
       </div>
     
-    <div v-else class="container mb-5">
+    <div v-else class="mb-5">
       <div class="layout-px-spacing mb-5">
         <div class="row layout-top-spacing">
           
@@ -22,18 +21,6 @@
                     <button variant="primary" class="btn btn-primary m-1" @click="export_table('print')">Print</button>
                     <button variant="primary" class="btn btn-primary m-1" @click="export_table('pdf')">PDF</button>
                   </div>
-                  <!-- <div class="d-flex flex-wrap justify-content-end w-50">
-                    <div class="d-flex align-items-center flex-column flex-sm-row me-1">
-                      <span class="text-nowrap me-sm-2">Minimum Date:</span>
-                      <input v-model="min_date" type="date" class="form-control form-control-sm"
-                        placeholder="Minimum date..." @change="date_range_change()" />
-                    </div>
-                    <div class="d-flex align-items-center flex-column flex-sm-row ms-1">
-                      <span class="text-nowrap me-sm-2">Maximum Date:</span>
-                      <input v-model="max_date" type="date" class="form-control form-control-sm"
-                        placeholder="Maximum date..." @change="date_range_change()" />
-                    </div>
-                  </div> -->
                 </div>
                 <div class="d-flex justify-content-between">
                   <div class="d-flex justify-content-start px-3 pt-3 pb-0">
@@ -288,10 +275,10 @@ const fetchInterventions = async (url = '/interventions') => {
       Date_debut: intervention.date_debut, 
       Date_fin: intervention.date_fin, 
       Quantité_main_d_œuvre: intervention.quantite_mon, 
-      Quantité_chaise: intervention.quantite_cha, 
-      Quantité_salon: intervention.quantite_salon, 
+      Quantité_ch: intervention.quantite_cha, 
+      Quantité_sa: intervention.quantite_salon, 
       Quantité_matériel_de_nettoyage: intervention.quantite_mcp, 
-      Quantité_salle: intervention.quantite_salle, 
+      Quantité_sl: intervention.quantite_salle, 
       Montant: intervention.montant, 
       Quantité_totale: intervention.quantite_total, 
       Motif: intervention.motif, 
@@ -446,10 +433,10 @@ const columns = ref([
   'Date_debut', // date_debut
   'Date_fin', // date_fin
   'Quantité_main_d_œuvre', // quantite_mon
-  'Quantité_chaise', // quantite_cha
-  'Quantité_salon', // quantite_salon
+  'Quantité_ch', // quantite_cha
+  'Quantité_sa', // quantite_salon
   'Quantité_matériel_de_nettoyage', // quantite_mcp
-  'Quantité_salle', // quantite_salle
+  'Quantité_sl', // quantite_salle
   'Montant', // montant
   'Quantité_totale', // quantite_total
   'Motif', // motif
@@ -477,18 +464,18 @@ const table_option = ref({
 const calculateFilteredTotal = () => {
   const filteredTotals = {
     Quantité_main_d_œuvre: 0,
-    Quantité_chaise: 0,
-    Quantité_salon: 0,
+    Quantité_ch: 0,
+    Quantité_sa: 0,
     Quantité_matériel_de_nettoyage: 0,
-    Quantité_salle: 0,
+    Quantité_sl: 0,
   };
 
   for (const row of items.value) {
     filteredTotals.Quantité_main_d_œuvre += row.Quantité_main_d_œuvre;
-    filteredTotals.Quantité_chaise += row.Quantité_chaise;
-    filteredTotals.Quantité_salon += row.Quantité_salon;
+    filteredTotals.Quantité_ch += row.Quantité_ch;
+    filteredTotals.Quantité_sa += row.Quantité_sa;
     filteredTotals.Quantité_matériel_de_nettoyage += row.Quantité_matériel_de_nettoyage;
-    filteredTotals.Quantité_salle += row.Quantité_salle;
+    filteredTotals.Quantité_sl += row.Quantité_sl;
   }
 
   return filteredTotals;
@@ -497,18 +484,18 @@ const calculateFilteredTotal = () => {
 const calculateFilteredTotals = (items) => {
       const filteredTotals = {
         Quantité_main_d_œuvre: 0,
-        Quantité_chaise: 0,
-        Quantité_salon: 0,
+        Quantité_ch: 0,
+        Quantité_sa: 0,
         Quantité_matériel_de_nettoyage: 0,
-        Quantité_salle: 0,
+        Quantité_sl: 0,
       };
 
       for (const row of items) {
         filteredTotals.Quantité_main_d_œuvre += row.Quantité_main_d_œuvre || 0;
-        filteredTotals.Quantité_chaise += row.Quantité_chaise || 0;
-        filteredTotals.Quantité_salon += row.Quantité_salon || 0;
+        filteredTotals.Quantité_ch += row.Quantité_ch || 0;
+        filteredTotals.Quantité_sa += row.Quantité_sa || 0;
         filteredTotals.Quantité_matériel_de_nettoyage += row.Quantité_matériel_de_nettoyage || 0;
-        filteredTotals.Quantité_salle += row.Quantité_salle || 0;
+        filteredTotals.Quantité_sl += row.Quantité_sl || 0;
       }
 
       return filteredTotals;
@@ -529,26 +516,46 @@ const filter_customer = ref('');
 
 
 const date_range_change = () => {
+  // let dt = items_all.value;
+
+  // console.log('min_date.value',min_date.value);
+  
+  // const targetDate = new Date(min_date.value); // Set a target date
+  // const previousDay = new Date(targetDate.setDate(targetDate.getDate() - 1));
+
+  // const minDateObj = min_date.value ? new Date(previousDay) : null;
+  // const maxDateObj = max_date.value ? new Date(max_date.value) : null;
+  // console.log('minDateObj',minDateObj);
+
+  // // Filter based on both min and max date (if set)
+  // if (minDateObj) {
+  //   dt = dt.filter((d) => new Date(d.Date_debut) >= minDateObj); 
+  //   console.log('min date',dt);  
+  // }
+  // if (maxDateObj) {
+  //   dt = dt.filter((d) => new Date(d.Date_fin) <= maxDateObj);
+  // }
+  // items.value = dt;
+
   let dt = items_all.value;
 
-  console.log('dt',dt);
-  console.log('min_date.value',min_date.value);
-  const targetDate = new Date(min_date.value); // Set a target date
-  const previousDay = new Date(targetDate.setDate(targetDate.getDate() - 1));
+console.log('min_date.value', min_date.value);
 
-  const minDateObj = min_date.value ? new Date(min_date.value) : null;
-  const maxDateObj = max_date.value ? new Date(max_date.value) : null;
-  console.log('minDateObj',minDateObj);
+const targetDate = new Date(min_date.value);
+const previousDay = new Date(targetDate.setDate(targetDate.getDate() - 1));
 
-  // Filter based on both min and max date (if set)
-  if (minDateObj) {
-    dt = dt.filter((d) => new Date(d.Date_debut) >= minDateObj); 
-    
-  }
-  if (maxDateObj) {
-    dt = dt.filter((d) => new Date(d.Date_fin) <= maxDateObj);
-  }
-  items.value = dt;
+const minDateObj = min_date.value ? new Date(min_date.value) : null;
+const maxDateObj = max_date.value ? new Date(max_date.value) : null;
+
+// Combined filter logic
+if (minDateObj) {
+  dt = dt.filter(
+    (d) =>
+      new Date(d.Date_debut) >= minDateObj &&
+      (!maxDateObj || new Date(d.Date_fin) <= maxDateObj)
+  );
+}
+items.value = dt;
 };
 
 

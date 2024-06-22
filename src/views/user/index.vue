@@ -194,7 +194,7 @@ onMounted(() => {
 
 <template>
   <div class="container mb-5">
-    <div class="container mb-5">
+    <div class="mb-5">
 
       <div v-if="isLoading" class="d-flex justify-content-center">
         <div class="spinner-border text-primary" role="status" aria-hidden="true">
@@ -202,7 +202,7 @@ onMounted(() => {
       </div>
 
       <div v-else v-scroll-spy class="row">
-        <div id="chartDonut" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing mb-2">
+        <div id="chartDonut" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing mb-4">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
@@ -217,7 +217,7 @@ onMounted(() => {
           </div>
         </div>
 
-        <div id="" v-if="customerinvoices && customerinvoices.length> 0"  class="col-xl-6 col-md-6 col-lg-6 col-sm-12 col-xs-12 layout-spacing mb-2">
+        <div id="" v-if="customerinvoices && customerinvoices.length> 0"  class="col-xl-6 col-md-6 col-lg-6 col-sm-12 col-xs-12 layout-spacing mb-4">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
@@ -246,7 +246,7 @@ onMounted(() => {
           </div>
         </div>
 
-        <div id="" v-if="customerdraft && customerdraft.length > 0 " class="col-xl-6 col-md-6 col-lg-6 col-sm-12 col-xs-12 layout-spacing mb-2">
+        <div id="" v-if="customerdraft && customerdraft.length > 0 " class="col-xl-6 col-md-6 col-lg-6 col-sm-12 col-xs-12 layout-spacing mb-4">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
@@ -276,7 +276,7 @@ onMounted(() => {
         </div>
 
 
-        <div id="" v-if="customeropen && customeropen.length>0 " class="col-xl-6 col-md-6 col-lg-6 col-sm-12 col-xs-12 layout-spacing mb-2">
+        <div id="" v-if="customeropen && customeropen.length>0 " class="col-xl-6 col-md-6 col-lg-6 col-sm-12 col-xs-12 layout-spacing mb-4">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
@@ -305,7 +305,7 @@ onMounted(() => {
           </div>
         </div>
 
-        <div id="" v-if="customersigned && customersigned.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing mb-2">
+        <div id="" v-if="customersigned && customersigned.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing mb-4">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">

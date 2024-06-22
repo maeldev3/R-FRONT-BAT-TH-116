@@ -30,7 +30,8 @@
     "vue3-apexcharts": "^1.5.3",
     "vue3-json-excel": "^1.0.10-alpha",
     "vue3-nouislider": "^1.0.0",
-    "vuex": "^4.0.0"
+    "vuex": "^4.0.0",
+    "file-upload-with-preview": "^4.2.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.0.4",
