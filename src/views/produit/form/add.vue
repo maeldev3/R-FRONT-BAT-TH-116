@@ -1,7 +1,7 @@
 <template>
-    <div class="container mt-5">
+    <div class="">
       <h1 class="mb-4">Ajouter un produit</h1>
-      <form @submit.prevent="addProduct" class="needs-validation" novalidate>
+      <form @submit.prevent="addProduct" class="needs-validation mb-5" novalidate>
         <div class="mb-3">
           <label for="numeros_series" class="form-label">Numéros de série</label>
           <input type="text" class="form-control" id="numeros_series" v-model="product.numeros_series" required>

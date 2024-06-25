@@ -4,7 +4,7 @@
             <Header></Header>
             <!-- <Sidebar></Sidebar> -->
             <div class="content-wrapper">
-                <div id="content" class="main-content ml-5 mr-5 mb-5" style="padding-top:70px ;">
+                <div id="content" class="main-content ml-5 mr-5 mb-5" style="padding-top:70px ;padding-bottom:70px">
                         <router-view />
                 </div>
             </div>
