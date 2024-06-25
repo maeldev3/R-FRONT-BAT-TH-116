@@ -23,7 +23,7 @@ apiClient.interceptors.request.use(config => {
   return Promise.reject(error);
 });
 
-
+//<img src="@/assets/dist/img/logo-electro.png" class="img-circle elevation-2" alt="User Image">
 
 
 
