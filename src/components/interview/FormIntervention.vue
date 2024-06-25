@@ -1,6 +1,6 @@
 
 <template>
-    <div class="ml-5 mr-5 mb-5">
+    <div class="">
     <h1>Attribuer une Tâche</h1>
   
     <div v-if="isLoading" class="d-flex justify-content-center">

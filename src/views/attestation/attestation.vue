@@ -1,6 +1,6 @@
 
 <template>
-  <div class="container">
+  <div class="">
     <div class="row mb-4">
       <div class="col-md-6">
         <h6>Liste des attestations sur l'honneur</h6>

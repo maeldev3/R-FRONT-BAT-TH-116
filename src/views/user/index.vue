@@ -193,7 +193,7 @@ onMounted(() => {
 
 
 <template>
-  <div class="ml-5 mr-5 mb-5">
+  <div class="">
     <div class="mb-5">
 
       <div v-if="isLoading" class="d-flex justify-content-center">

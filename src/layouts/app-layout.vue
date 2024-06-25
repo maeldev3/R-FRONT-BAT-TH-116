@@ -2,10 +2,10 @@
     <div>
         <div v-if="shouldShowLayout">
             <Header></Header>
-            <Sidebar></Sidebar>
+            <!-- <Sidebar></Sidebar> -->
             <div class="content-wrapper">
-                <div id="content" class="main-content" style="padding-top:70px ;">
-                    <router-view />
+                <div id="content" class="main-content ml-5 mr-5 mb-5" style="padding-top:70px ;">
+                        <router-view />
                 </div>
             </div>
             <Footer></Footer>

@@ -223,7 +223,6 @@ import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
 import Swal from 'sweetalert2';  // Import SweetAlert2
 import "@/assets/css/interview/interview.css";
-// import '@/assets/sass/tables/table-custom.scss';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 

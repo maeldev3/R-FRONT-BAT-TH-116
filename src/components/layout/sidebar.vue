@@ -50,7 +50,7 @@
 
                 <li class="nav-item">
                   <router-link to="/commercial/ouvert" class="nav-link"> <i class="fas fa-folder-open mr-1 ml-3"></i>
-                    <p>Ouvert</p>
+                    <p>En cours</p>
                   </router-link>
                 </li>
 
@@ -117,31 +117,31 @@
               </router-link>
               <ul class="nav nav-treeview" v-show="isMobileMenuOpen">
                 <li class="nav-item">
-                  <router-link to="/user/form/add" class="nav-link">
+                  <router-link to="/produit" class="nav-link">
                     <i class="fas fa-list nav-icon mr-1 ml-3"></i>
                     <p>Liste</p>
                   </router-link>
                 </li>
                 <li class="nav-item">
-                  <router-link to="/user/form/add" class="nav-link">
+                  <router-link to="/produit/stock" class="nav-link">
                     <i class="fas fa-warehouse nav-icon mr-1 ml-3"></i>
                     <p>Stock</p>
                   </router-link>
                 </li>
                 <li class="nav-item">
-                  <router-link to="/user/form/add" class="nav-link">
+                  <router-link to="/produit/stocklotserie" class="nav-link">
                     <i class="fas fa-boxes nav-icon mr-1 ml-3"></i>
                     <p>Stock/Lot/Série</p>
                   </router-link>
                 </li>
                 <li class="nav-item">
-                  <router-link to="/user/form/add" class="nav-link">
+                  <router-link to="/produit/attributvariable" class="nav-link">
                     <i class="fas fa-cog nav-icon mr-1 ml-3"></i>
                     <p>Attribut de variable</p>
                   </router-link>
                 </li>
                 <li class="nav-item">
-                  <router-link to="/user/form/add" class="nav-link">
+                  <router-link to="/produit/statistique" class="nav-link">
                     <i class="fas fa-chart-bar nav-icon mr-1 ml-3"></i>
                     <p>Statistiques</p>
                   </router-link>
@@ -149,33 +149,6 @@
               </ul>
             </li>
 
-            <li class="nav-item">
-              <router-link to="#"  class="nav-link">
-                <i class="fas fa-handshake nav-icon"></i>
-                <p>Services <i class="fas fa-angle-left right"></i><span class="right badge badge-info"></span></p>
-              </router-link>
-              <ul class="nav nav-treeview" v-show="isMobileMenuOpen">
-                <li class="nav-item">
-                  <router-link to="/user/form/add" class="nav-link">
-                    <i class="fas fa-plus nav-icon mr-1 ml-3"></i>
-                    <p>Nouveau</p>
-                  </router-link>
-                </li>
-                <li class="nav-item">
-                  <router-link to="/user/form/add" class="nav-link">
-                    <i class="fas fa-list nav-icon mr-1 ml-3"></i>
-                    <p>Liste</p>
-                  </router-link>
-                </li>
-                <li class="nav-item">
-                  <router-link to="/user/form/add" class="nav-link">
-                    <i class="fas fa-chart-bar nav-icon mr-1 ml-3"></i>
-                    <p>Statistiques</p>
-                  </router-link>
-                </li>
-              </ul>
-            </li>
- 
             <li class="nav-item">
               <router-link to="#"  class="nav-link">
                 <i class="fas fa-warehouse nav-icon"></i>
@@ -184,28 +157,28 @@
               <ul class="nav nav-treeview" v-show="isMobileMenuOpen">
 
                 <li class="nav-item">
-                  <router-link to="/user/form/add" class="nav-link">
+                  <router-link to="/entrepot/add" class="nav-link">
                     <i class="fas fa-plus-circle nav-icon mr-1 ml-3"></i>
                     <p>Nouvel Entrepôt</p>
                   </router-link>
                 </li>
 
                 <li class="nav-item">
-                  <router-link to="/user/form/add" class="nav-link">
+                  <router-link to="/entrepot/mouvement" class="nav-link">
                     <i class="fas fa-exchange-alt nav-icon mr-1 ml-3"></i>
                     <p>Mouvements</p>
                   </router-link>
                 </li>
 
                 <li class="nav-item">
-                  <router-link to="/user/form/add" class="nav-link">
+                  <router-link to="/entrepot/transfert" class="nav-link">
                     <i class="fas fa-exchange-alt nav-icon mr-1 ml-3"></i>
                     <p>Transfert de stock</p>
                   </router-link>
                 </li>
 
                 <li class="nav-item">
-                  <router-link to="/user/form/add" class="nav-link">
+                  <router-link to="/entrepot/stockdate" class="nav-link">
                     <i class="fas fa-calendar-alt nav-icon mr-1 ml-3"></i>
                     <p>Stock à date</p>
                   </router-link>
@@ -213,7 +186,6 @@
               </ul>
             </li>
 
-           
 
             <li class="nav-item">
               <router-link to="#" class="nav-link">
@@ -247,6 +219,39 @@
                 </li>
               </ul>
             </li>
+
+            <li class="nav-item">
+              <router-link to="#"  class="nav-link">
+                <i class="fas fa-handshake nav-icon"></i>
+                <p>Services <i class="fas fa-angle-left right"></i><span class="right badge badge-info"></span></p>
+              </router-link>
+              <ul class="nav nav-treeview" v-show="isMobileMenuOpen">
+                <li class="nav-item">
+                  <router-link to="/user/form/add" class="nav-link">
+                    <i class="fas fa-plus nav-icon mr-1 ml-3"></i>
+                    <p>Nouveau</p>
+                  </router-link>
+                </li>
+                <li class="nav-item">
+                  <router-link to="/user/form/add" class="nav-link">
+                    <i class="fas fa-list nav-icon mr-1 ml-3"></i>
+                    <p>Liste</p>
+                  </router-link>
+                </li>
+                <li class="nav-item">
+                  <router-link to="/user/form/add" class="nav-link">
+                    <i class="fas fa-chart-bar nav-icon mr-1 ml-3"></i>
+                    <p>Statistiques</p>
+                  </router-link>
+                </li>
+              </ul>
+            </li>
+ 
+          
+
+           
+
+            
 
           </ul>
         </nav>

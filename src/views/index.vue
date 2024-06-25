@@ -355,8 +355,8 @@ const deleteIntervention = async (interventionId) => {
 
 
 <template>
-  <div class="container mb-5">
-    <div class="container">
+  <div class="">
+    <div class="">
       <div v-if="isLoading" class="d-flex justify-content-center">
         <div class="spinner-border text-primary" role="status" aria-hidden="true">
         </div>
@@ -595,7 +595,9 @@ import { apiClient } from "@/config/api.config";
 import apexchart from 'vue3-apexcharts';
 import { useStore } from 'vuex';
 import { useMeta } from '@/composables/use-meta';
-useMeta({ title: 'Tableau de bord' });
+useMeta({ title: 'Acceuil' });
+import Shimmer from "vue3-loading-shimmer";
+
 
 // import '@/assets/sass/scrollspyNav.scss';
 // import highlight from '@/components/plugins/highlight.vue';
@@ -919,4 +921,12 @@ const getInvoices = async () => {
   display: block; /* Display tooltip on hover */
 }
 
+</style>
+<style>
+// you must manually enter its width and height and other properties because we want to give you full control
+.whatever {
+  height: 200px;
+  width: 200px;
+  border-radius: 0.5rem;
+}
 </style>

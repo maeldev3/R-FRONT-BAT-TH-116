@@ -117,8 +117,7 @@
   
 
 <template>
-  <div class="">
-      <div class="ml-5 mr-5">
+      <div class="">
         <div v-if="isLoading" class="d-flex justify-content-center">
         <div class="spinner-border text-primary" role="status" aria-hidden="true">
         </div>
@@ -157,7 +156,6 @@
         
             </div>
       </div>
-  </div>
 </template>
 
 <script setup>

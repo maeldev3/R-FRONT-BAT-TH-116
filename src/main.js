@@ -10,7 +10,7 @@ import '/public/assets/plugins/fontawesome-free/css/all.min.css';
 // import '/public/assets/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css';
 // import '/public/assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css';
 
-import '/public/assets/css/adminlte.min.css';
+// import '/public/assets/css/adminlte.min.css';
 
 
 
@@ -62,6 +62,9 @@ import vue3JsonExcel from 'vue3-json-excel';
 import { createHead } from '@vueuse/head';
 const head = createHead();
 
+import vue3LoadingShimmer from "vue3-loading-shimmer";
+
+
 
 
 createApp(App)
@@ -69,5 +72,6 @@ createApp(App)
 .use(store)
 .use(head)
 .use(ClientTable)
+// .use(vue3LoadingShimmer)
 .use(vue3JsonExcel)
 .mount('#app')

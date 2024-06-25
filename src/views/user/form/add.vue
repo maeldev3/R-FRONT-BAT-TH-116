@@ -218,7 +218,7 @@ const handleSubmit = async () => {
 
 
 <template>
-  <div class="d-flex justify-content-center mr-5 ml-5 mb-5">
+  <div class="ml-5 mr-5">
     <form @submit.prevent="handleSubmit" class="mb-5">
     <div v-scroll-spy class="">
       <div class="row">

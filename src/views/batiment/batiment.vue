@@ -1,5 +1,5 @@
 <template>
-  <div class="ml-5 mr-5">
+  <div class="">
     <div class="row mb-4 bt-info-iformation">
   <div class="col-12 d-flex flex-column align-items-center">
     <h4 class="building-list-title">

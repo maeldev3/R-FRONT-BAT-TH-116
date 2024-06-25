@@ -1,71 +1,282 @@
-
 <template>
-  <div>
-    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
-      <ul class="navbar-nav">
-        <li class="nav-item d-none d-sm-inline-block">
-          <router-link to="/user" class="nav-link">Commercial</router-link>
-        </li>
-        <li class="nav-item d-none d-sm-inline-block">
-          <router-link to="/interview" class="nav-link">Intervention</router-link>
-        </li>
-        <li class="nav-item d-none d-md-inline-block">
-          <router-link to="/attestation" class="nav-link">Attestation sur l'honneur</router-link>
-        </li>
-        <li class="nav-item d-md-none dropdown mobile-menu-item">
-            <a data-v-b6b49adf="" class="nav-link dropdown-toggle" href="#" id="mobileDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <i data-v-b6b49adf="" class="fas fa-chevron-down"></i>
-          </a>
-          <div class="dropdown-menu dropdown-menu-center" aria-labelledby="mobileDropdown">
-            <router-link to="/user" class="dropdown-item">Commercial</router-link>
-            <router-link to="/interview" class="dropdown-item">Intervention</router-link>
-            <router-link to="/attestation" class="dropdown-item">Attestation sur l'honneur</router-link>
-            <router-link to="/invoice" class="dropdown-item">Facture</router-link>
-            <router-link to="/building" class="dropdown-item">Bâtiment</router-link>
-          </div>
-        </li>
-        <li class="nav-item d-none d-md-inline-block">
-          <router-link to="/invoice" class="nav-link">Facture</router-link>
-        </li>
-        <li class="nav-item d-none d-md-inline-block">
-          <router-link to="/building" class="nav-link">Bâtiment</router-link>
-        </li>
-      </ul>
+  <nav class="main-header navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
 
-      <ul class="navbar-nav ml-auto">
-        
-        <li class="nav-item dropdown">
-          <a class="nav-link" data-toggle="dropdown" href="#">
-            <i class="far fa-bell"></i>
-            <span class="badge badge-info navbar-badge">1</span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-            <span class="dropdown-item dropdown-header">1 Notifications</span>
-            <div class="dropdown-divider"></div>
-            <a href="#" class="dropdown-item">
-              <i class="fas fa-envelope mr-2"></i> 4 Nouvelle Bâtiment
-              <span class="float-right text-muted text-sm">3 mins</span>
-            </a>
+      <!-- Navbar Brand -->
+      <div class="navbar-brand d-flex align-items-center">
+        <div class="user-panel d-flex align-items-center mr-5">
+          <div class="image">
+            <img src="@/assets/dist/img/logo-electro.png" class="img-circle elevation-2" alt="User Image">
           </div>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="userDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <i class="fas fa-user"></i>
-            <span v-if="currentUser">{{ currentUser.name || currentUser.email }}</span>
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
-            <a class="dropdown-item" @click="logout">
-              <i class="fas fa-sign-out-alt"></i> Déconnexion
-            </a>
+          <div class="info ml-2">
+            <a href="#" class="d-block">Tram Energie</a>
           </div>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
-        </li>
-      </ul>
-    </nav>
-  </div>
+        </div>
+      </div>
+      
+      <!-- Navbar Links -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item">
+            <router-link to="/" class="nav-link">Accueil</router-link>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="commercialDropdown" role="button" data-toggle="dropdown">
+              Commercial
+            </a>
+            <div class="dropdown-menu" aria-labelledby="commercialDropdown">
+                <router-link to="/user/form/add" class="dropdown-item">
+              <i class="fas fa-file-alt"></i> Nouvelle Proposition
+            </router-link>
+            <router-link to="/commercial/brouillon" class="dropdown-item">
+              <i class="fas fa-edit"></i> Brouillons
+            </router-link>
+            <router-link to="/commercial/ouvert" class="dropdown-item">
+              <i class="fas fa-folder-open"></i> En cours
+            </router-link>
+            <router-link to="/commercial/signe" class="dropdown-item">
+              <i class="fas fa-check-circle"></i> Signé
+            </router-link>
+            <router-link to="/commercial/nonsigne" class="dropdown-item">
+              <i class="fas fa-times-circle"></i> Non Signé
+            </router-link>
+            <router-link to="/commercial/facture" class="dropdown-item">
+              <i class="fas fa-file-invoice"></i> Facturé
+            </router-link>
+            <router-link to="/user" class="dropdown-item">
+              <i class="fas fa-chart-bar"></i> Statistiques
+            </router-link>
+
+            </div>
+          </li>
+          <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="interventionDropdown" data-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">
+                   
+                    Intervention
+                </a>
+                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="interventionDropdown">
+                    <router-link to="/interview/form" class="dropdown-item">
+                        <i class="fas fa-plus nav-icon"></i> Nouvelle Intervention
+                    </router-link>
+                    <router-link to="/interview" class="dropdown-item">
+                        <i class="fas fa-list nav-icon"></i> Liste
+                    </router-link>
+                    <router-link to="/interview/statistique" class="dropdown-item">
+                        <i class="fas fa-chart-bar nav-icon"></i> Statistiques
+                    </router-link>
+                </div>
+            </li>
+
+
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="produitDropdown" data-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">
+                    
+                    Produit
+                </a>
+                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="produitDropdown">
+                    <router-link to="/produit/add" class="dropdown-item">
+                        <i class="fas fa-plus nav-icon"></i> Nouveau Produit
+                    </router-link>
+
+                    <router-link to="/produit" class="dropdown-item">
+                        <i class="fas fa-list nav-icon"></i> Liste
+                    </router-link>
+                    <router-link to="/produit/stock" class="dropdown-item">
+                        <i class="fas fa-warehouse nav-icon"></i> Stock
+                    </router-link>
+                    <router-link to="/produit/stocklotserie" class="dropdown-item">
+                        <i class="fas fa-boxes nav-icon"></i> Stock/Lot/Série
+                    </router-link>
+                    
+                    <router-link to="/produit/statistique" class="dropdown-item">
+                        <i class="fas fa-chart-bar nav-icon"></i> Statistiques
+                    </router-link>
+                </div>
+            </li>
+
+
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="entrepotDropdown" data-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">
+
+                    Entrepôt
+                </a>
+                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="entrepotDropdown">
+                    <router-link to="/entrepot/add" class="dropdown-item">
+                        <i class="fas fa-plus-circle nav-icon"></i> Nouvel Entrepôt
+                    </router-link>
+                    <router-link to="/entrepot/mouvement" class="dropdown-item">
+                        <i class="fas fa-exchange-alt nav-icon"></i> Mouvements
+                    </router-link>
+                    <router-link to="/entrepot/transfert" class="dropdown-item">
+                        <i class="fas fa-exchange-alt nav-icon"></i> Transfert de stock
+                    </router-link>
+                    <router-link to="/entrepot/stockdate" class="dropdown-item">
+                        <i class="fas fa-calendar-alt nav-icon"></i> Stock à date
+                    </router-link>
+                </div>
+            </li>
+
+
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="batimentsDropdown" data-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">
+                    
+                    Bâtiments
+                </a>
+                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="batimentsDropdown">
+                    <router-link to="/attestation" class="dropdown-item">
+                        <i class="fas fa-certificate"></i> Attestations
+                    </router-link>
+                    <router-link to="/invoice" class="dropdown-item">
+                        <i class="fas fa-file-invoice"></i> Factures
+                    </router-link>
+                    <router-link to="/building" class="dropdown-item">
+                        <i class="fas fa-building"></i> Bâtiments
+                    </router-link>
+                </div>
+            </li>
+
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" data-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">
+                    Services
+                </a>
+                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="servicesDropdown">
+                    <router-link to="/user/form/add" class="dropdown-item">
+                        <i class="fas fa-plus nav-icon"></i> Nouveau
+                    </router-link>
+                    <router-link to="/user/form/add" class="dropdown-item">
+                        <i class="fas fa-list nav-icon"></i> Liste
+                    </router-link>
+                    <router-link to="/user/form/add" class="dropdown-item">
+                        <i class="fas fa-chart-bar nav-icon"></i> Statistiques
+                    </router-link>
+                </div>
+            </li>
+      
+        </ul>
+
+        <!-- Right-aligned Menu -->
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown">
+              <i class="fas fa-user"></i>
+              <span v-if="currentUser">{{ currentUser.name || currentUser.email }}</span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+              <a class="dropdown-item" @click="logout">
+                <i class="fas fa-sign-out-alt"></i> Déconnexion
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+      
+    </div>
+  </nav>
 </template>
+
+
+<style scoped>
+.navbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #007bff !important;
+  background-color: #f8f9fa !important;
+}
+
+.dropdown-item {
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.dropdown-item:hover {
+  color: #007bff !important;
+  background-color: #f8f9fa !important;
+}
+
+.user-panel .image img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+}
+
+.user-panel .info a {
+  color: #333;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.user-panel .info a:hover {
+  color: #007bff;
+}
+
+/* Show dropdown menu on hover */
+.nav-item.dropdown:hover .dropdown-menu {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+}
+
+.dropdown-menu {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+</style>
+
+
+
+<!-- <style scoped>
+.navbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #007bff !important;
+  background-color: #f8f9fa !important;
+}
+
+.dropdown-item {
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.dropdown-item:hover {
+  color: #007bff !important;
+  background-color: #f8f9fa !important;
+}
+
+.user-panel .image img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+}
+
+.user-panel .info a {
+  color: #333;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.user-panel .info a:hover {
+  color: #007bff;
+}
+</style> -->
 
 <script setup>
 import { ref, computed } from 'vue';
@@ -84,80 +295,3 @@ const logout = async () => {
   router.push('/login');
 };
 </script>
-
-<style scoped>
-
-.nav-link.dropdown-toggle {
-  position: relative; /* Enable positioning for the indicator */
-}
-
-.nav-link.dropdown-toggle:after {
-  content: ""; /* Empty content to create an element */
-  position: absolute;
-  top: 50%; /* Center the indicator vertically */
-  right: 10px; /* Position the indicator to the right */
-  transform: translateY(-50%); /* Align with the text */
-  border-width: 0 3px 3px 0; /* Create a triangle shape */
-  border-style: solid;
-  border-color: #ccc; /* Adjust color as needed */
-}
-
-.nav-link.dropdown-toggle.show:after {
-  /* Style the indicator when the dropdown is open */
-  transform: translateY(-50%) rotate(180deg); /* Rotate the triangle down */
-}
-
-
-.navbar-nav {
-  flex-direction: row;
-}
-
-.navbar-nav .nav-item {
-  margin-left: 0.5rem;
-}
-
-.nav-item .dropdown-menu {
-  min-width: 10rem;
-}
-
-@media (max-width: 768px) {
-  
-  .navbar-nav.ml-auto {
-    flex-direction: row;
-  }
-
-  .navbar-nav.ml-auto .nav-item {
-    margin-left: 0;
-  }
-
-
-  .dropdown-menu-center {
-    left: 248% !important;
-    transform: translateX(-50%) !important;
-  }
-  .dropdown-item {
-    max-width: 200px; /* Adjust as needed */
-    white-space: nowrap; /* Prevent wrapping initially */
-    overflow: hidden; /* Hide excess content */
-    text-overflow: ellipsis; /* Add ellipsis (...) for overflow */
-  }
-
-  .dropdown-menu.dropdown-menu-right {
-    font-size: 0.8rem; /* Adjust font size for mobile */
-    padding: 0.5rem 1rem; /* Reduce padding for compactness */
-  }
-
-  .dropdown-menu.dropdown-menu-right .dropdown-item .fas.fa-sign-out-alt {
-    font-size: 0.7rem; /* Adjust icon size (optional) */
-  }
-
- 
-}
-
-.bars_pushmenu {
-  order: -1; /* Move the push menu icon to the start on mobile */
-}
-
-
-
-</style>

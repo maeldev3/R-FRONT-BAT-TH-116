@@ -262,6 +262,64 @@ const routes = [
     component: () => import('@/views/commercial/ouvert.vue'),
   },
 
+
+
+  {
+    path: '/produit',
+    name: 'produit_list',
+    component: () => import('@/views/produit/list.vue'),
+  },
+  {
+    path: '/produit/attributvariable',
+    name: 'produit_attribut_variable',
+    component: () => import('@/views/produit/attribut_variable.vue'),
+  },
+  {
+    path: '/produit/statistique',
+    name: 'produit_statistique',
+    component: () => import('@/views/produit/statistique.vue'),
+  },
+  {
+    path: '/produit/stock',
+    name: 'produit_stock',
+    component: () => import('@/views/produit/stock.vue'),
+  },
+  {
+    path: '/produit/stocklotserie',
+    name: 'produit_stock_lot_serie',
+    component: () => import('@/views/produit/stock_lot_serie.vue'),
+  },
+  
+  {
+    path: '/produit/add',
+    name: 'produit_add',
+    component: () => import('@/views/produit/form/add.vue'),
+  },
+
+
+  {
+    path: '/entrepot/add',
+    name: 'entrepot_add',
+    component: () => import('@/views/entrepot/form/add.vue'),
+  },
+
+  {
+    path: '/entrepot/mouvement',
+    name: 'entrepot_mouvement',
+    component: () => import('@/views/entrepot/mouvement.vue'),
+  },
+
+  {
+    path: '/entrepot/stockdate',
+    name: 'entrepot_stock_date',
+    component: () => import('@/views/entrepot/stock_date.vue'),
+  },
+  {
+    path: '/entrepot/transfert',
+    name: 'entrepot_transfert',
+    component: () => import('@/views/entrepot/transfert.vue'),
+  },
+
 ];
 
 const router = new createRouter({
