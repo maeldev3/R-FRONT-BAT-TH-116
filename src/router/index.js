@@ -269,11 +269,7 @@ const routes = [
     name: 'produit_list',
     component: () => import('@/views/produit/list.vue'),
   },
-  {
-    path: '/produit/attributvariable',
-    name: 'produit_attribut_variable',
-    component: () => import('@/views/produit/attribut_variable.vue'),
-  },
+  
   {
     path: '/produit/statistique',
     name: 'produit_statistique',

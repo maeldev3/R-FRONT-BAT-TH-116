@@ -1,7 +1,3 @@
-
-
-
-Copier le code
 <template>
   <div class="product-list">
     <h1>Produits triés par Stock, Lot et Série</h1>
