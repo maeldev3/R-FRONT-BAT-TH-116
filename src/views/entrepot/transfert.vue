@@ -5,11 +5,11 @@
 </template>
 
 <script>
-import { useMeta } from '@/composables/use-meta';
-useMeta({ title: 'Transfert de stock' });
+// import { useMeta } from '@/composables/use-meta';
+// useMeta({ title: 'Transfert de stock' });
 
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
 
 </style>

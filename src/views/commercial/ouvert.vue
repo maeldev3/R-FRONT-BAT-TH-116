@@ -4,7 +4,7 @@
             <div class="spinner-border text-primary" role="status" aria-hidden="true">
             </div>
         </div>
-        <div v-else></div>
+        <div v-else>
 <h3>Clients en cours</h3>
     <div class="layout-px-spacing">       
         <div class="row layout-top-spacing">
@@ -42,7 +42,7 @@
         </div>
     </div>
     </div>
-
+</div>
 </template>
 
 <script setup>
