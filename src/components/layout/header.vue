@@ -14,6 +14,11 @@
         </div>
       </div>
       
+      <!-- Navbar Toggler -->
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
       <!-- Navbar Links -->
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav mr-auto">
@@ -178,7 +183,6 @@
     </div>
   </nav>
 </template>
-
 
 <style scoped>
 .navbar-brand {

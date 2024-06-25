@@ -1,6 +1,5 @@
 <template>
     <div>
-
         <div v-if="isLoading" class="d-flex justify-content-center">
             <div class="spinner-border text-primary" role="status" aria-hidden="true">
             </div>
@@ -74,9 +73,7 @@ const table_option = ref({
     resizableColumns: false,
 });
 
-onMounted(() => {
-    bind_data();
-});
+
 
 const bind_data = async () => {
     isLoading.value = true;
@@ -93,6 +90,10 @@ const bind_data = async () => {
     isLoading.value = false;
 
 }
+
+onMounted(() => {
+    bind_data();
+});
 
 const delete_row = (item) => {
     if (confirm('Are you sure want to delete selected row ?')) {

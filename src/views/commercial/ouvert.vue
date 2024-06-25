@@ -81,9 +81,6 @@ const columns = ref([
   resizableColumns: false,
 });
 
-    onMounted(() => {
-        bind_data();
-    });
 
    const  bind_data = async()=>{
     isLoading.value = true;
@@ -100,7 +97,12 @@ const columns = ref([
     }));
     isLoading= false;
    }
-  
+
+   
+   onMounted(() => {
+        bind_data();
+    });
+    
     const delete_row = (item) => {
         if (confirm('Are you sure want to delete selected row ?')) {
             items.value = items.value.filter((d) => d.id != item.id);
