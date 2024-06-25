@@ -11,7 +11,7 @@
                         <div class="panel-heading">
                             <div class="row">
                                 <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                                    <h6>Statistique Intervention</h6>
+                                    <h6>Statistique Produit</h6>
                                 </div>
                             </div>
                         </div>
@@ -32,7 +32,7 @@
     import apexchart from 'vue3-apexcharts';
     import { useStore } from 'vuex';
     import { useMeta } from '@/composables/use-meta';
-    useMeta({ title: 'Statistique Intervention' });
+    useMeta({ title: 'Statistique Produit' });
   
     const store = useStore();
   
