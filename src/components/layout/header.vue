@@ -113,6 +113,9 @@
                     <router-link to="/entrepot/add" class="dropdown-item">
                         <i class="fas fa-plus-circle nav-icon"></i> Nouvel Entrepôt
                     </router-link>
+                    <router-link to="/entrepot/addproduit" class="dropdown-item">
+                        <i class="fas fa-plus-circle nav-icon"></i> Nouveau Produit                    </router-link>
+
                     <router-link to="/entrepot/mouvement" class="dropdown-item">
                         <i class="fas fa-exchange-alt nav-icon"></i> Mouvements
                     </router-link>

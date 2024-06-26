@@ -316,6 +316,12 @@ const routes = [
     component: () => import('@/views/entrepot/transfert.vue'),
   },
 
+  {
+    path: '/entrepot/addproduit',
+    name: 'entrepot_add_produit',
+    component: () => import('@/views/entrepot/form/addproduit.vue'),
+  },
+
 ];
 
 const router = new createRouter({

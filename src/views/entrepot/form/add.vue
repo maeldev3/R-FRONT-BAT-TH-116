@@ -18,7 +18,15 @@
           <label for="refsociete">Réf Société</label>
           <input type="text" v-model="form.refsociete" id="refsociete" />
         </div> -->
-        <button type="submit" class="btn btn-primary">Créer Entrepôt</button>
+        <!-- <button type="submit" class="btn btn-primary">Créer Entrepôt</button> -->
+        <button type="submit" class="btn btn-primary" :disabled="statusbtn">
+          <span v-if="!statusbtn">Créer Entrepôt</span>
+          <span v-else>
+            <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
+            Chargement...
+          </span>
+        </button>
+
       </form>
       <div v-if="message" :class="messageClass">{{ message }}</div>
     </div>
@@ -29,7 +37,8 @@
   import axios from 'axios';
   import { apiClient } from "@/config/api.config";
   import { useMeta } from '@/composables/use-meta';
-    useMeta({ title: 'Nouvel Entrêpot' });
+  useMeta({ title: 'Nouvel Entrêpot' });
+  const statusbtn = ref(false);
 
   
   const form = ref({
@@ -42,12 +51,15 @@
   const messageClass = ref('');
   
   const submitForm = async () => {
+    statusbtn.value = true;
     try {
       const response = await apiClient.post('/entrepots', form.value);
       message.value = 'Entrepôt créé avec succès!';
       messageClass.value = 'message-success';
+      statusbtn.value = false;
       resetForm();
     } catch (error) {
+      statusbtn.value = true;
       console.error('Erreur lors de la création de l\'entrepôt:', error);
       message.value = 'Erreur lors de la création de l\'entrepôt.';
       messageClass.value = 'message-error';

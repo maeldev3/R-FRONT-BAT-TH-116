@@ -1,41 +1,35 @@
 <template>
-    <div class="">
-      <h1 class="mb-4">Ajouter un produit</h1>
-      <form @submit.prevent="addProduct" class="needs-validation mb-5" novalidate>
-        <div class="mb-3">
-          <label for="numeros_series" class="form-label">Numéros de série</label>
-          <input type="text" class="form-control" id="numeros_series" v-model="product.numeros_series" required>
-          <div class="invalid-feedback">Le numéro de série est requis.</div>
-        </div>
-        <div class="mb-3">
-          <label for="image" class="form-label">Image URL</label>
-          <input type="text" class="form-control" id="image" v-model="product.image">
-        </div>
-        <div class="mb-3">
-          <label for="prix" class="form-label">Prix</label>
-          <input type="number" class="form-control" id="prix" v-model="product.prix" required>
-          <div class="invalid-feedback">Le prix est requis.</div>
-        </div>
-        <div class="mb-3">
-          <label for="ref" class="form-label">Référence</label>
-          <input type="text" class="form-control" id="ref" v-model="product.ref">
-        </div>
-        <div class="mb-3">
-          <label for="refsociete" class="form-label">Référence société</label>
-          <input type="text" class="form-control" id="refsociete" v-model="product.refsociete">
-        </div>
-        <div class="mb-3">
-          <label for="facture" class="form-label">Facture</label>
-          <input type="text" class="form-control" id="facture" v-model="product.facture">
-        </div>
-        <div class="mb-3">
-          <label for="status" class="form-label">Statut</label>
-          <input type="text" class="form-control" id="status" v-model="product.status">
-        </div>
-        <button type="submit" class="btn btn-primary">Ajouter Produit</button>
-      </form>
+  <div>
+     <div class="row justify-content-center"> <div class="col-md-6"> <h1 class="mb-4">Ajouter un produit</h1>
+        <form @submit.prevent="addProduct" class="needs-validation mb-5" novalidate>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="numeros_series" class="form-label">Numéros de série</label>
+              <input type="text" class="form-control" id="numeros_series" v-model="product.numeros_series" required>
+              <div class="invalid-feedback">Le numéro de série est requis.</div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="image" class="form-label">Image URL</label>
+              <input type="text" class="form-control" id="image" v-model="product.image">
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="prix" class="form-label">Prix</label>
+              <input type="number" class="form-control" id="prix" v-model="product.prix" required>
+              <div class="invalid-feedback">Le prix est requis.</div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="ref" class="form-label">Référence Societe</label>
+              <input type="text" class="form-control" id="ref" v-model="product.refsociete">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Ajouter Produit</button>
+        </form>
+      </div>
     </div>
-  </template>
+  </div>
+</template>
   
   <script setup>
   import { ref } from 'vue';
