@@ -7,7 +7,6 @@
         <div class="user-panel d-flex align-items-center mr-5">
           <div class="image">
             <img src="https://via.placeholder.com/150" class="img-circle elevation-2" alt="User Image">
-            <!-- <img src="@/assets/dist/img/logo-electro.png" class="img-circle elevation-2" alt="User Image"> -->
           </div>
           <div class="info ml-2">
             <a href="#" class="d-block">Tram Energie</a>
