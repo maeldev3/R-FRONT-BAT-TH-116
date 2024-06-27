@@ -813,42 +813,78 @@ const getMonthFromIsoString = (dateString) => {
 }
 
 
-
-
 const getInvoices = async () => {
   isLoading.value = true; // Set loading flag before request
 
   try {
     const invoiceResponse = await apiClient.get('/invoices');
-    console.log('invoiceResponse.data',invoiceResponse.data);
-    invoices.value =invoiceResponse.data.last_five_invoices;
-    customer_draft.value =invoiceResponse.data.last_five_customer_draft;
-    customer_invoices.value =invoiceResponse.data.ancienne_five_customer_invoice;
-    
-    
+    console.log('invoiceResponse.data', invoiceResponse.data);
+    invoices.value = invoiceResponse.data.last_five_invoices;
+    customer_draft.value = invoiceResponse.data.last_five_customer_draft;
+    customer_invoices.value = invoiceResponse.data.ancienne_five_customer_invoice;
+
     invoiceData.value = invoiceResponse.data.invoices.map(invoice => ({
       month: getMonthFromIsoString(invoice.created_at),
       amount: parseFloat(invoice.amount),
       cumac: parseFloat(invoice.cumac),
     }));
 
-
-
+    const amountsByMonth = Array(12).fill(0);
+    invoiceData.value.forEach(invoice => {
+      amountsByMonth[invoice.month] += invoice.amount;
+    });
 
     series_3.value = [
       {
         name: 'Factures',
-        data: invoiceData.value.map(invoice => invoice.amount)
+        data: amountsByMonth
       },
-      // { name: 'Cumac', data: invoiceData.value.map(invoice => invoice.cumac)  },
-    ]
+    ];
+
     console.log('invoiceData.value', invoiceData.value);
   } catch (error) {
     console.error('Error fetching invoices:', error);
-  }finally {
+  } finally {
     isLoading.value = false; // Set loading flag to false after request
   }
 };
+
+
+
+// const getInvoices = async () => {
+//   isLoading.value = true; // Set loading flag before request
+
+//   try {
+//     const invoiceResponse = await apiClient.get('/invoices');
+//     console.log('invoiceResponse.data',invoiceResponse.data);
+//     invoices.value =invoiceResponse.data.last_five_invoices;
+//     customer_draft.value =invoiceResponse.data.last_five_customer_draft;
+//     customer_invoices.value =invoiceResponse.data.ancienne_five_customer_invoice;
+    
+    
+//     invoiceData.value = invoiceResponse.data.invoices.map(invoice => ({
+//       month: getMonthFromIsoString(invoice.created_at),
+//       amount: parseFloat(invoice.amount),
+//       cumac: parseFloat(invoice.cumac),
+//     }));
+
+
+
+
+//     series_3.value = [
+//       {
+//         name: 'Factures',
+//         data: invoiceData.value.map(invoice => invoice.amount)
+//       },
+//       // { name: 'Cumac', data: invoiceData.value.map(invoice => invoice.cumac)  },
+//     ]
+//     console.log('invoiceData.value', invoiceData.value);
+//   } catch (error) {
+//     console.error('Error fetching invoices:', error);
+//   }finally {
+//     isLoading.value = false; // Set loading flag to false after request
+//   }
+// };
 
 
 
@@ -858,33 +894,58 @@ const getInvoices = async () => {
  });
 
  const options_3 = computed(() => {
-   const is_dark = store.state.is_dark_mode;
+  const is_dark = store.state.is_dark_mode;
 
-   return {
-     chart: { toolbar: { show: false } },
-     dataLabels: { enabled: false },
-     stroke: { show: true, width: 2, colors: ['transparent'] },
+  return {
+    chart: { toolbar: { show: false } },
+    dataLabels: { enabled: false },
+    stroke: { show: true, width: 2, colors: ['transparent'] },
     plotOptions: { bar: { horizontal: false, columnWidth: '55%', borderRadius: 8 } },
+    xaxis: {
+      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    },
+    yaxis: { title: { text: '$ (Montant)', style: { fontWeight: 'normal' } } },
+    grid: { borderColor: is_dark ? '#191e3a' : '#e0e6ed' },
+    fill: { opacity: 1 },
+    tooltip: {
+      theme: is_dark ? 'dark' : 'light',
+      y: {
+        formatter: function (val) {
+          return '$ ' + val + ' Montant';
+        },
+      },
+    },
+  };
+});
+
+//  const options_3 = computed(() => {
+//    const is_dark = store.state.is_dark_mode;
+
+//    return {
+//      chart: { toolbar: { show: false } },
+//      dataLabels: { enabled: false },
+//      stroke: { show: true, width: 2, colors: ['transparent'] },
+//     plotOptions: { bar: { horizontal: false, columnWidth: '55%', borderRadius: 8 } },
     
-     xaxis: {
-       categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-       // categories: invoiceData.value.map(invoice => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-       // [invoice.month]) 
-     },
+//      xaxis: {
+//        categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+//        // categories: invoiceData.value.map(invoice => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+//        // [invoice.month]) 
+//      },
     
-     yaxis: { title: { text: '$ (Montant)', style: { fontWeight: 'normal' } } },
-     grid: { borderColor: is_dark ? '#191e3a' : '#e0e6ed' },
-     fill: { opacity: 1 },
-     tooltip: {
-       theme: is_dark ? 'dark' : 'light',
-       y: {
-         formatter: function (val) {
-           return '$ ' + val + ' Montant';
-         },
-       },
-     },
-   };
- });
+//      yaxis: { title: { text: '$ (Montant)', style: { fontWeight: 'normal' } } },
+//      grid: { borderColor: is_dark ? '#191e3a' : '#e0e6ed' },
+//      fill: { opacity: 1 },
+//      tooltip: {
+//        theme: is_dark ? 'dark' : 'light',
+//        y: {
+//          formatter: function (val) {
+//            return '$ ' + val + ' Montant';
+//          },
+//        },
+//      },
+//    };
+//  });
  
 
 </script>
