@@ -33,7 +33,7 @@
           <button type="submit" class="btn btn-primary btn-block" :disabled="isLoading">
             <span v-if="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
             <span v-if="isLoading"> Veuillez patienter...</span>
-            <span v-else>Sign In</span>
+            <span v-else>Se Connecter</span>
           </button>
         </form>
 
