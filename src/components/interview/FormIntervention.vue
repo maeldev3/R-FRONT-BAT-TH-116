@@ -1,165 +1,163 @@
-
 <template>
-    <div class="">
+  <div class="">
     <h1>Intervention</h1>
-  
+
     <div v-if="isLoading" class="d-flex justify-content-center">
-        <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
-      </div>
-      <div v-else>
-    <form @submit.prevent="handleSubmit" class="task-form">
+      <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
+    </div>
+    <div v-else>
+      <form @submit.prevent="handleSubmit" class="task-form">
 
-      <div class="form-group">
-        <div class="d-flex">
+        <div class="form-row">
+            <div class="form-group col-md-3">
+              <label for="date">Date début :</label>
+              <input type="date" id="date" class="form-control" v-model="form.date_debut" required>
+            </div>
+            <div class="form-group col-md-3">
+              <label for="date">Date fin :</label>
+              <input type="date" id="date" class="form-control" v-model="form.date_fin" required>
+            </div>
+
+            <div class="form-group col-md-3">
+              <label for="name">Quantité main d'oeuvre : <span class="text-danger">*</span></label>
+              <input type="number" required min="1" id="name" class="form-control" v-model="form.qtt_main_doeuvre">
+            </div>
+
+            <div class="form-group col-md-3">
+              <label for="vehicle">Motif :</label>
+              <input type="text" id="vehicle" class="form-control" v-model="form.motif">
+            </div>
+          </div>
+
+   
+
+        <div class="form-row">
           <div class="form-group col-md-3">
-            <label for="date">Date début :</label>
-            <input type="date" id="date" class="form-control" v-model="form.date_debut" required>
+            <label for="assignedUser">Technicien Assigné :<span class="text-danger">*</span></label>
+            <select id="assignedUser" class="form-control form-select" v-model="form.user_id" required>
+              <option v-for="user in users" :key="user.id" :value="user.id">{{ user.name }}</option>
+            </select>
           </div>
           <div class="form-group col-md-3">
-            <label for="date">Date fin :</label>
-            <input type="date" id="date" class="form-control" v-model="form.date_fin" required>
+            <label for="client">Client : <span class="text-danger">*</span></label>
+            <select id="client" class="form-control form-select" v-model="form.customer_id" required>
+              <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
+            </select>
           </div>
 
           <div class="form-group col-md-3">
-          <label for="name">Quantité main d'oeuvre : <span class="text-danger">*</span></label>
-          <input type="number" required min="1" id="name" class="form-control" v-model="form.qtt_main_doeuvre">
+            <label for="vehicle">Montant :</label>
+            <input type="number" min="1" id="vehicle" class="form-control" v-model="form.montant">
+          </div>
+          <div class="form-group col-md-3">
+            <label for="vehicle">Quantité Total :</label>
+            <input type="number" min="1" id="vehicle" class="form-control" v-model="form.qtt_total">
+          </div>
+
         </div>
 
-        <div class="form-group col-md-3">
-          <label for="vehicle">Motif :</label>
-          <input type="text" id="vehicle" class="form-control" v-model="form.motif">
-        </div>
-        </div>
-        
-      </div>
-
-      <div class="form-row">
-        <div class="form-group col-md-3">
-          <label for="assignedUser">Technicien Assigné :<span class="text-danger">*</span></label>
-          <select id="assignedUser" class="form-control form-select" v-model="form.user_id" required>
-            <option v-for="user in users" :key="user.id" :value="user.id">{{ user.name }}</option>
-          </select>
-        </div>
-        <div class="form-group col-md-3">
-          <label for="client">Client : <span class="text-danger">*</span></label>
-          <select id="client" class="form-control form-select" v-model="form.customer_id" required>
-            <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
-          </select>
-        </div>
-
-        <div class="form-group col-md-3">
-          <label for="vehicle">Montant :</label>
-          <input type="number" min="1" id="vehicle" class="form-control" v-model="form.montant">
-        </div>
-        <div class="form-group col-md-3">
-          <label for="vehicle">Quantité Total :</label>
-          <input type="number" min="1" id="vehicle" class="form-control" v-model="form.qtt_total">
-        </div>
-
-      </div>
-
-      <!-- <div class="form-row">
+        <!-- <div class="form-row">
         <div class="form-group col-md-6">
           <label for="name">Cout Materiel : <span class="text-danger">*</span></label>
           <input type="text" id="name" class="form-control" v-model="form.cout_materiel" required>
         </div>
       </div> -->
-  
-     
-  
-      <button type="submit" class="btn btn-primary mb-5" :disabled="isSubmitting">
-        <span v-if="!isSubmitting">Créer</span>
-        <span v-else>
-          <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
-          Envoi en Cours...
-        </span>
-      </button>
-    </form>
+
+
+
+        <button type="submit" class="btn btn-primary mb-5" :disabled="isSubmitting">
+          <span v-if="!isSubmitting">Créer</span>
+          <span v-else>
+            <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
+            Envoi en Cours...
+          </span>
+        </button>
+      </form>
+    </div>
   </div>
-  </div>
-  
-  </template>
-  
-  <script setup>
-  import { ref, reactive, onMounted } from 'vue';
-  import { apiClient } from "@/config/api.config"; // Assuming apiClient is imported
-  import { useRouter } from 'vue-router'; // Import `useRouter`
-  import { useMeta } from '@/composables/use-meta';
-  useMeta({ title: 'Ajouter intervention' });
-  const router = useRouter(); 
-  const isLoading = ref(false); 
-  
-  
-  const form = ref({
-    motif: '',
-    cout_materiel: '',
-    date_debut: '',
-    date_fin: '',
-    qtt_main_doeuvre: null,
-    qtt_total: '',
+
+</template>
+
+<script setup>
+import { ref, reactive, onMounted } from 'vue';
+import { apiClient } from "@/config/api.config"; // Assuming apiClient is imported
+import { useRouter } from 'vue-router'; // Import `useRouter`
+import { useMeta } from '@/composables/use-meta';
+useMeta({ title: 'Ajouter intervention' });
+const router = useRouter();
+const isLoading = ref(false);
+
+
+const form = ref({
+  motif: '',
+  cout_materiel: '',
+  date_debut: '',
+  date_fin: '',
+  qtt_main_doeuvre: null,
+  qtt_total: '',
+  user_id: null,
+  customer_id: null,
+  produits: [],
+  montant: null
+});
+const users = ref([]);
+const customers = ref([]);
+const isSubmitting = ref(false);
+
+onMounted(async () => {
+  console.log('test');
+  isLoading.value = true // Set to true initially
+
+  const userResponse = await apiClient.get('/users');
+  users.value = userResponse.data;
+
+  const customerResponse = await apiClient.get('/customer/select');
+  customers.value = customerResponse.data;
+
+  isLoading.value = false // Set to true initially
+
+
+});
+
+const handleSubmit = async () => {
+  form.value.produits = [1, 2];
+  console.log('form.value', form.value);
+  // Validate date_debut before date_fin
+  const startDate = new Date(form.value.date_debut);
+  const endDate = new Date(form.value.date_fin);
+
+  if (startDate >= endDate) {
+    alert('Erreur : La date de début doit être antérieure à la date de fin');
+    return; // Prevent form submission if dates are invalid
+  }
+  isSubmitting.value = true;
+  try {
+    const response = await apiClient.post('/interventions', form.value);
+    console.log('Created interview:', response.data);
+    router.push('/interview');
+    resetForm();
+  } catch (error) {
+    console.error('Error creating interview:', error);
+  } finally {
+    isSubmitting.value = false; // Hide loading indicator
+  }
+};
+
+const resetForm = () => {
+  form.value = {
+    name: '',
+    vehicule: '',
+    name: '',
+    date: '',
+    autre: '',
+    materiel: '',
     user_id: null,
     customer_id: null,
-    produits:[],
-    montant:null
-  });
-  const users = ref([]);
-  const customers = ref([]);
-  const isSubmitting = ref(false);
-  
-  onMounted(async () => {
-    console.log('test');
-    isLoading.value = true // Set to true initially
-  
-    const userResponse = await apiClient.get('/users');
-    users.value = userResponse.data;
-  
-    const customerResponse = await apiClient.get('/customer/select');
-    customers.value = customerResponse.data;
-  
-     isLoading.value = false // Set to true initially
-  
-  
-  });
-  
-  const handleSubmit = async () => {
-    form.value.produits = [1,2];
-    console.log('form.value',form.value);
-     // Validate date_debut before date_fin
-    const startDate = new Date(form.value.date_debut);
-    const endDate = new Date(form.value.date_fin);
-
-    if (startDate >= endDate) {
-      alert('Erreur : La date de début doit être antérieure à la date de fin');
-      return; // Prevent form submission if dates are invalid
-    }
-    isSubmitting.value = true; 
-    try {
-      const response = await apiClient.post('/interventions', form.value);
-      console.log('Created interview:', response.data);
-      router.push('/interview');
-      resetForm(); 
-    } catch (error) {
-      console.error('Error creating interview:', error);
-    } finally {
-      isSubmitting.value = false; // Hide loading indicator
-    }
   };
-  
-  const resetForm = () => {
-    form.value = {
-      name:'',
-      vehicule: '',
-      name: '',
-      date: '',
-      autre: '',
-      materiel: '',
-      user_id: null,
-      customer_id: null,
-    };
-  };
-  </script>
-    <style scoped>
-    /* .container {
+};
+</script>
+<style scoped>
+/* .container {
       max-width: 800px;
       margin: 0 auto;
     }
@@ -182,11 +180,10 @@
     background-color: #007bff;
     border-color: #007bff;
   } */
-    
-    </style>
+</style>
 
 
-    <!-- <template>
+<!-- <template>
       <div class="intervention-form">
         <h1>Créer une Intervention</h1>
         <form @submit.prevent="handleSubmit">
