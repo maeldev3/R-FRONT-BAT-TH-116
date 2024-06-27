@@ -1,14 +1,14 @@
 <template>
   <div class="mb-5">
     <div v-if="isLoading" class="d-flex justify-content-center">
-        <div class="spinner-border text-primary" role="status" aria-hidden="true">
-        </div>
+      <div class="spinner-border text-primary" role="status" aria-hidden="true">
       </div>
-    
+    </div>
+
     <div v-else class="mb-5">
       <div class="layout-px-spacing mb-5">
         <div class="row layout-top-spacing">
-          
+
           <div class="col-xl-12 col-lg-12 col-sm-12 layout-spacing">
             <div class="panel br-6 p-0">
               <div class="custom-table">
@@ -24,71 +24,72 @@
                 </div>
                 <div class="d-flex justify-content-between">
                   <div class="d-flex justify-content-start px-3 pt-3 pb-0">
-                    <select id="client" class="form-control form-select mr-1" @change="filteredItemsCustomer" required v-model="selectedCustomer">
-                      <option value="">Sélectionner un tiers</option>  
+                    <select id="client" class="form-control form-select mr-1" @change="filteredItemsCustomer" required
+                      v-model="selectedCustomer">
+                      <option value="">Sélectionner un tiers</option>
                       <option v-for="customer in customers" :key="customer.id" :value="customer.name">
-                          {{ customer.name }}
-                        </option>
+                        {{ customer.name }}
+                      </option>
                     </select>
-                    <select id="assignedUser" class="ml-1 form-control form-select" @change="filteredItemsUser" v-model="selectedUser" required>
-                      <option value="">Sélectionner un Utilisateur</option>  
-                      <option v-for="user in users" :key="user.id" :value="user.name"><i class="far fa-user nav-icon"></i> {{ user.name }}</option>
+                    <select id="assignedUser" class="ml-1 form-control form-select" @change="filteredItemsUser"
+                      v-model="selectedUser" required>
+                      <option value="">Sélectionner un Utilisateur</option>
+                      <option v-for="user in users" :key="user.id" :value="user.name"><i
+                          class="far fa-user nav-icon"></i> {{ user.name }}</option>
                     </select>
 
                   </div>
                   <div class="d-flex flex-wrap justify-content-end">
-                    <div class="d-flex align-items-center flex-column flex-sm-row me-1">
+                    <div class="d-flex align-items-center flex-column flex-sm-row me-1 mr-2">
                       <span class="text-nowrap me-sm-2"></span>
-                      <input v-model="min_date" type="date" class="form-control form-control-sm"
+                      <input v-model="min_date" type="date" class="form-control"
                         placeholder="Minimum date..." @change="date_range_change()" />
                     </div>
-                    <div class="d-flex align-items-center flex-column flex-sm-row ms-1">
+                    <div class="d-flex align-items-center flex-column flex-sm-row ms-1 ml-2">
                       <span class="text-nowrap me-sm-2"></span>
-                      <input v-model="max_date" type="date" class="form-control form-control-sm"
+                      <input v-model="max_date" type="date" class="form-control"
                         placeholder="Maximum date..." @change="date_range_change()" />
                     </div>
                   </div>
                 </div>
-                
-                <v-client-table :data="items" :columns="columns" :options="table_option"    @pagination="handlePagination">
-                  <template #action="props" >
-                    <button class="btn btn-xs btn-warning close_itervation mb-3"
-                      @click="closeIntervation(props.row.id)">
-                      Terminé
-                    </button>
-                    <a href="javascript:;" class="cancel" @click="deleteIntervention(props.row.id)">
+
+                <v-client-table :data="items" :columns="columns" :options="table_option">
+                  <template #actions>
+                    <div class="d-flex align-items-center">
+                    
+                    <router-link to="#" class="cancel mr-1" @click="view_row(props.row)">
+                      <button type="button" class="btn btn-success btn-sm">Gérer</button>
+                    </router-link>
+
+                    <router-link href="javascript:void(0);" title="Edit" data-bs-toggle="tooltip" data-bs-placement="top">
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                        class="feather feather-trash-2 table-cancel">
-                        <polyline points="3 6 5 6 21 6"></polyline>
-                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                        <line x1="10" y1="11" x2="10" y2="17"></line>
-                        <line x1="14" y1="11" x2="14" y2="17"></line>
-                      </svg>
-                    </a>
-                    <router-link  :to="`/interview/form/edit/${props.row.id}`">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="feather feather-edit-2 s-task-edit">
-                        <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+                        class="feather feather-edit-2">
+                        <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z">
+                        </path>
                       </svg>
                     </router-link>
-                    <router-link
-                      :to="`/attestation/add/${props.row.id}`"
-                       class="btn btn-xs btn-success mb-3">
-                      Gerer
-                    </router-link>
-                  </template>
 
+                    <router-link href="javascript:void(0);" title="Delete" data-bs-toggle="tooltip" data-bs-placement="top">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        class="feather feather-trash">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                        </path>
+                      </svg>
+                    </router-link>
+                    
+                  </div>
+                  </template>
                 </v-client-table>
-                <!-- <template #customer="props"> {{ props.row.customer.name }} {{ props.row.customer.firstname }} </template> -->
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
- 
+
 
     <!-- <div class="container">
       
@@ -218,7 +219,7 @@
 
 
 <script setup>
-import { ref, onMounted, watch,computed } from 'vue';
+import { ref, onMounted, watch, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
 import Swal from 'sweetalert2';  // Import SweetAlert2
@@ -227,7 +228,7 @@ import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 
 import { useMeta } from '@/composables/use-meta';
-useMeta({ title: 'Interventions' });
+useMeta({ title: 'Liste Interventions' });
 
 // import VSkeletonLoading from 'vue-skeleton-loading'; 
 const interventions = ref([]);
@@ -265,28 +266,24 @@ const fetchInterventions = async (url = '/interventions') => {
         // end_date: endDate.value,
       },
     });
-    // interventions.value = response.data.interventions.data;
+    // items_all.value = items.value = response.data.interview;
     items_all.value = items.value = response.data.interview.map(intervention => ({
       Référence: intervention.ref,
-      Etat_du_devis: intervention.status,
-      Utilisateur: intervention.user.name || intervention.user.firstname, 
-      Tiers: intervention.customer.name || intervention.customer.firstname, 
-      Date_debut: intervention.date_debut, 
-      Date_fin: intervention.date_fin, 
-      Quantité_main_d_œuvre: intervention.quantite_mon, 
-      Quantité_ch: intervention.quantite_cha, 
-      Quantité_sa: intervention.quantite_salon, 
-      Quantité_matériel_de_nettoyage: intervention.quantite_mcp, 
-      Quantité_sl: intervention.quantite_salle, 
-      Montant: intervention.montant, 
-      Quantité_totale: intervention.quantite_total, 
-      Motif: intervention.motif, 
-      Action: '', 
-         }));
+      Etat_du_devis: intervention.status_attestation,
+      Utilisateur: intervention.user.name || intervention.user.firstname,
+      Tiers: intervention.customer.name || intervention.customer.firstname,
+      Date_debut: intervention.date_debut,
+      Date_fin: intervention.date_fin,
+      Quantité_main_d_œuvre: intervention.quantite_mon,
+      // Montant: intervention.montant, 
+      // Quantité_total: intervention.quantite_total, 
+      // Motif: intervention.motif,
+    }));
+
     customers.value = response.data.customers;
     users.value = response.data.users;
 
-    
+
     pagination.value = {
       // prev_page_url: interventions.value.prev_page_url,
       // next_page_url: interventions.value.next_page_url,
@@ -425,28 +422,26 @@ const closeIntervation = async (id) => {
 
 
 const columns = ref([
-  'Référence', // ref
-  'Etat_du_devis', // Status_devis
-  'Utilisateur', // utilisateur
-  'Tiers', // tiers
-  'Date_debut', // date_debut
-  'Date_fin', // date_fin
-  'Quantité_main_d_œuvre', // quantite_mon
-  'Quantité_ch', // quantite_cha
-  'Quantité_sa', // quantite_salon
-  'Quantité_matériel_de_nettoyage', // quantite_mcp
-  'Quantité_sl', // quantite_salle
-  'Montant', // montant
-  'Quantité_totale', // quantite_total
-  'Motif', // motif
-  'Action', // action
+  'Référence',
+  'Etat_du_devis',
+  'Utilisateur',
+  'Tiers',
+  'Date_debut',
+  'Date_fin',
+  'Quantité_main_d_œuvre',
+  // 'Montant', 
+  // 'Quantité_total',
+  // 'Motif', // motif
+  'actions'
 ]);
+
+
 
 const items_all = ref([]);
 const items = ref([]);
 const table_option = ref({
   perPage: 10,
-  perPageValues: [5, 10, 20, 50,100,200],
+  perPageValues: [5, 10, 20, 50, 100, 200],
   skin: 'table table-hover',
   columnsClasses: { action: 'actions text-center' },
   sortable: [],
@@ -481,31 +476,31 @@ const calculateFilteredTotal = () => {
 };
 
 const calculateFilteredTotals = (items) => {
-      const filteredTotals = {
-        Quantité_main_d_œuvre: 0,
-        Quantité_ch: 0,
-        Quantité_sa: 0,
-        Quantité_matériel_de_nettoyage: 0,
-        Quantité_sl: 0,
-      };
+  const filteredTotals = {
+    Quantité_main_d_œuvre: 0,
+    Quantité_ch: 0,
+    Quantité_sa: 0,
+    Quantité_matériel_de_nettoyage: 0,
+    Quantité_sl: 0,
+  };
 
-      for (const row of items) {
-        filteredTotals.Quantité_main_d_œuvre += row.Quantité_main_d_œuvre || 0;
-        filteredTotals.Quantité_ch += row.Quantité_ch || 0;
-        filteredTotals.Quantité_sa += row.Quantité_sa || 0;
-        filteredTotals.Quantité_matériel_de_nettoyage += row.Quantité_matériel_de_nettoyage || 0;
-        filteredTotals.Quantité_sl += row.Quantité_sl || 0;
-      }
-
-      return filteredTotals;
-    };
-
-
-const  handlePagination =(currentPage, limit) => {
-    console.log('currentPage',currentPage)
-    console.log('limit',limit);
-    //this.filteredTotals = this.calculateFilteredTotals(this.items.slice((currentPage - 1) * limit, currentPage * limit));
+  for (const row of items) {
+    filteredTotals.Quantité_main_d_œuvre += row.Quantité_main_d_œuvre || 0;
+    filteredTotals.Quantité_ch += row.Quantité_ch || 0;
+    filteredTotals.Quantité_sa += row.Quantité_sa || 0;
+    filteredTotals.Quantité_matériel_de_nettoyage += row.Quantité_matériel_de_nettoyage || 0;
+    filteredTotals.Quantité_sl += row.Quantité_sl || 0;
   }
+
+  return filteredTotals;
+};
+
+
+const handlePagination = (currentPage, limit) => {
+  console.log('currentPage', currentPage)
+  console.log('limit', limit);
+  //this.filteredTotals = this.calculateFilteredTotals(this.items.slice((currentPage - 1) * limit, currentPage * limit));
+}
 
 
 const min_date = ref('');
@@ -518,7 +513,7 @@ const date_range_change = () => {
   // let dt = items_all.value;
 
   // console.log('min_date.value',min_date.value);
-  
+
   // const targetDate = new Date(min_date.value); // Set a target date
   // const previousDay = new Date(targetDate.setDate(targetDate.getDate() - 1));
 
@@ -538,52 +533,52 @@ const date_range_change = () => {
 
   let dt = items_all.value;
 
-console.log('min_date.value', min_date.value);
+  console.log('min_date.value', min_date.value);
 
-const targetDate = new Date(min_date.value);
-const previousDay = new Date(targetDate.setDate(targetDate.getDate() - 1));
+  const targetDate = new Date(min_date.value);
+  const previousDay = new Date(targetDate.setDate(targetDate.getDate() - 1));
 
-const minDateObj = min_date.value ? new Date(min_date.value) : null;
-const maxDateObj = max_date.value ? new Date(max_date.value) : null;
+  const minDateObj = min_date.value ? new Date(min_date.value) : null;
+  const maxDateObj = max_date.value ? new Date(max_date.value) : null;
 
-// Combined filter logic
-if (minDateObj) {
-  dt = dt.filter(
-    (d) =>
-      new Date(d.Date_debut) >= minDateObj &&
-      (!maxDateObj || new Date(d.Date_fin) <= maxDateObj)
-  );
-}
-items.value = dt;
+  // Combined filter logic
+  if (minDateObj) {
+    dt = dt.filter(
+      (d) =>
+        new Date(d.Date_debut) >= minDateObj &&
+        (!maxDateObj || new Date(d.Date_fin) <= maxDateObj)
+    );
+  }
+  items.value = dt;
 };
 
 
 
 
 const filteredItemsCustomer = () => {
-  
-  if(selectedCustomer.value){
-    
+
+  if (selectedCustomer.value) {
+
     const dt = items_all.value;
     const filteredDt = dt.filter((item) => item.Tiers === selectedCustomer.value);
-    console.log('filteredDt',filteredDt);
+    console.log('filteredDt', filteredDt);
     items.value = filteredDt;
-  }else{
+  } else {
     items.value = items_all.value;
   }
 
-    
+
 }
 
 const filteredItemsUser = () => {
-  if(selectedUser.value){
+  if (selectedUser.value) {
     const dt = items_all.value;
-  const filteredDt = dt.filter((item) => item.Utilisateur === selectedUser.value);
-   items.value = filteredDt;
-  }else{
+    const filteredDt = dt.filter((item) => item.Utilisateur === selectedUser.value);
+    items.value = filteredDt;
+  } else {
     items.value = items_all.value;
   }
-  
+
 }
 
 
@@ -700,6 +695,4 @@ const capitalize = (text) => {
 
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

@@ -218,11 +218,11 @@ const handleSubmit = async () => {
 
 
 <template>
-  <div class="ml-5 mr-5 mb-5">
+  <div>
     <form @submit.prevent="handleSubmit" class="mb-5">
     <div v-scroll-spy class="">
       <div class="row">
-      <div id="fuSingleFile" class="col-lg-6 layout-spacing">
+      <div id="fuSingleFile" class="col-lg-4 layout-spacing">
         <div class="statbox panel box box-shadow">
           <div class="panel-heading">
             <div class="row">
@@ -247,7 +247,7 @@ const handleSubmit = async () => {
           </div>
         </div>
       </div>
-      <div class="col-lg-6 layout-spacing mt-4">
+      <div class="col-lg-8 layout-spacing">
         <div class="panel-heading mt-1">
             <div class="row">
               <div class="col-xl-12 col-md-12 col-sm-12 col-12">
@@ -318,40 +318,36 @@ const handleSubmit = async () => {
   </div>
       <h5 class="mb-3">Informations Supplémentaires</h5>
       <div class="row mb-3">
-        <div class="col-md-6">
+        <div class="col-md-4">
           <div class="form-group">
             <label for="lieu_habilitations">Lieu des Habilitations:</label>
             <input type="text" id="lieu_habilitations" v-model="formData.lieu_habilitations" class="form-control">
           </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4">
           <div class="form-group">
             <label for="nature_travaux">Nature des Travaux: <span class="text-danger">*</span></label>
             <input required type="text" id="nature_travaux" v-model="formData.nature_travaux" class="form-control">
           </div>
         </div>
-      </div>
-
-      <div class="row mb-3">
-        <div class="col-md-6">
+        <div class="col-md-4">
           <div class="form-group">
             <label for="superficie">Superficie: <span class="text-danger">*</span></label>
             <input required type="number" id="superficie" v-model="formData.superficie" class="form-control">
 
           </div>
         </div>
-
       </div>
 
       <div class="row mb-3">
-        <div class="col-md-6">
+        <div class="col-md-4">
           <div class="form-group">
             <label for="date_heure_intervation">Date et Heure d'Intervention: <span class="text-danger">*</span></label>
             <input required type="datetime-local" id="date_heure_intervation" v-model="formData.date_heure_intervation"
               class="form-control">
           </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4">
           <div class="form-group">
             <label for="type_agent">Type d'Agent: <span class="text-danger">*</span></label>
             <select required id="type_agent" v-model="formData.type_agent" class="form-control">
@@ -361,11 +357,7 @@ const handleSubmit = async () => {
 
           </div>
         </div>
-      </div>
-
-      <h5 class="mb-3">Compte Utilisateur</h5>
-      <div class="row mb-3">
-        <div class="col-md-6">
+        <div class="col-md-4">
           <div class="form-group">
             <label for="email">Email: <span class="text-danger">*</span></label>
             <div class="input-group">
@@ -379,7 +371,6 @@ const handleSubmit = async () => {
           </div>
         </div>
       </div>
-
       <div class="float-right">
         <button type="submit" class="btn btn-primary" :disabled="loading">
           <span v-if="!loading">Enregistre</span>
@@ -510,7 +501,8 @@ const handleSubmit = async () => {
           },
         });
     loading.value = false;
-    showMessage('Registration client succes.');
+    
+    showMessage('Enregistrement du client réussi');
     router.push(`/user`);
   } catch (error) {
     console.error('Error creating user:', error);
@@ -538,61 +530,5 @@ const handleSubmit = async () => {
 
 
 <style scoped>
-  .form-group {
-    margin-bottom: 1rem;
-  }
-  .input-group-text {
-    cursor: pointer;
-  }
-  /* Style the heading */
-h5.supplementary-info-heading {
-  text-align: center; /* Center the heading text */
-  margin-bottom: 2rem; /* Add some spacing below the heading */
-  font-weight: 600; /* Increase font weight for emphasis */
-  color: #333; /* Use a dark gray color for contrast */
-}
-
-/* Style the form group container */
-.form-group {
-  margin-bottom: 1.5rem; /* Add spacing between form groups */
-}
-
-/* Style the form labels */
-label {
-  display: block; /* Make labels block-level for better spacing */
-  margin-bottom: 0.5rem; /* Add some space between labels and inputs */
-  font-weight: 500; /* Increase font weight for labels */
-  color: #666; /* Use a lighter gray color for labels */
-}
-
-/* Style the form inputs */
-input[type="text"],
-input[type="number"],
-input[type="datetime-local"],
-select {
-  width: 100%; /* Make inputs span the full width */
-  padding: 0.8rem; /* Add some padding for better visual appearance */
-  border: 1px solid #ccc; /* Add a subtle border */
-  border-radius: 4px; /* Add rounded corners for a modern look */
-  box-sizing: border-box; /* Ensure padding and border are included in width calculation */
-}
-
-/* Style the required indicator (red asterisk) */
-.text-danger {
-  margin-left: 5px; /* Add some space to the left of the asterisk */
-}
-/* Style the custom dropdown arrow (replace with your desired arrow image) */
-select {
-  appearance: none; /* Remove default dropdown arrow */
-  padding-right: 0.8rem; /* Add space for the custom arrow */
-  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMCAxMCI+PGVsbCBkPSJNNSAybDIgMiBMMCA4IiBmaWxsPSIjYWFhIi8+PC9zdmc+"); /* Replace with your base64 encoded SVG image data */
-  background-repeat: no-repeat;
-  background-position: right 0.5rem center; /* Position the arrow at the right edge */
-  background-size: 12px; /* Adjust the size of the arrow image */
-}
-
-/* Style the select element on focus (optional) */
-select:focus {
-  outline: 1px solid #ccc; /* Add a light outline on focus */
-}
+ 
 </style>

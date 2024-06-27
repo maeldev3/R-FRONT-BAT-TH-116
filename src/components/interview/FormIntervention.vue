@@ -1,53 +1,71 @@
 
 <template>
     <div class="">
-    <h1>Attribuer une Tâche</h1>
+    <h1>Intervention</h1>
   
     <div v-if="isLoading" class="d-flex justify-content-center">
         <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
       </div>
       <div v-else>
     <form @submit.prevent="handleSubmit" class="task-form">
-      <div class="form-row">
-        <div class="form-group col-md-6">
-          <label for="name">Nom d'intervention : <span class="text-danger">*</span></label>
-          <input type="text" id="name" class="form-control" v-model="form.name" required>
-        </div>
-        <div class="form-group col-md-6">
-          <label for="vehicle">Véhicule :</label>
-          <input type="text" id="vehicle" class="form-control" v-model="form.vehicule">
-        </div>
-      </div>
-  
+
       <div class="form-group">
-        <label for="date">Date d'Intervention :</label>
-        <input type="date" id="date" class="form-control" v-model="form.date">
+        <div class="d-flex">
+          <div class="form-group col-md-3">
+            <label for="date">Date début :</label>
+            <input type="date" id="date" class="form-control" v-model="form.date_debut" required>
+          </div>
+          <div class="form-group col-md-3">
+            <label for="date">Date fin :</label>
+            <input type="date" id="date" class="form-control" v-model="form.date_fin" required>
+          </div>
+
+          <div class="form-group col-md-3">
+          <label for="name">Quantité main d'oeuvre : <span class="text-danger">*</span></label>
+          <input type="number" required min="1" id="name" class="form-control" v-model="form.qtt_main_doeuvre">
+        </div>
+
+        <div class="form-group col-md-3">
+          <label for="vehicle">Motif :</label>
+          <input type="text" id="vehicle" class="form-control" v-model="form.motif">
+        </div>
+        </div>
+        
       </div>
-  
-      <div class="form-group">
-        <label for="materiel">Matériel Requis :</label>
-        <textarea id="materiel" class="form-control" rows="3" v-model="form.materiel"></textarea>
-      </div>
-  
+
       <div class="form-row">
-        <div class="form-group col-md-6">
+        <div class="form-group col-md-3">
           <label for="assignedUser">Technicien Assigné :<span class="text-danger">*</span></label>
           <select id="assignedUser" class="form-control form-select" v-model="form.user_id" required>
             <option v-for="user in users" :key="user.id" :value="user.id">{{ user.name }}</option>
           </select>
         </div>
-        <div class="form-group col-md-6">
+        <div class="form-group col-md-3">
           <label for="client">Client : <span class="text-danger">*</span></label>
           <select id="client" class="form-control form-select" v-model="form.customer_id" required>
             <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
           </select>
         </div>
+
+        <div class="form-group col-md-3">
+          <label for="vehicle">Montant :</label>
+          <input type="number" min="1" id="vehicle" class="form-control" v-model="form.montant">
+        </div>
+        <div class="form-group col-md-3">
+          <label for="vehicle">Quantité Total :</label>
+          <input type="number" min="1" id="vehicle" class="form-control" v-model="form.qtt_total">
+        </div>
+
       </div>
+
+      <!-- <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="name">Cout Materiel : <span class="text-danger">*</span></label>
+          <input type="text" id="name" class="form-control" v-model="form.cout_materiel" required>
+        </div>
+      </div> -->
   
-      <div class="form-group">
-        <label for="autre">Informations Complémentaires :</label>
-        <textarea id="autre" class="form-control" rows="3" v-model="form.autre"></textarea>
-      </div>
+     
   
       <button type="submit" class="btn btn-primary mb-5" :disabled="isSubmitting">
         <span v-if="!isSubmitting">Créer</span>
@@ -73,13 +91,16 @@
   
   
   const form = ref({
-    vehicule: '',
-    name: '',
-    date: '',
-    autre: '',
-    materiel: '',
+    motif: '',
+    cout_materiel: '',
+    date_debut: '',
+    date_fin: '',
+    qtt_main_doeuvre: null,
+    qtt_total: '',
     user_id: null,
     customer_id: null,
+    produits:[],
+    montant:null
   });
   const users = ref([]);
   const customers = ref([]);
@@ -101,12 +122,22 @@
   });
   
   const handleSubmit = async () => {
-    isSubmitting.value = true; // Show loading indicator
+    form.value.produits = [1,2];
+    console.log('form.value',form.value);
+     // Validate date_debut before date_fin
+    const startDate = new Date(form.value.date_debut);
+    const endDate = new Date(form.value.date_fin);
+
+    if (startDate >= endDate) {
+      alert('Erreur : La date de début doit être antérieure à la date de fin');
+      return; // Prevent form submission if dates are invalid
+    }
+    isSubmitting.value = true; 
     try {
       const response = await apiClient.post('/interventions', form.value);
       console.log('Created interview:', response.data);
-      router.push('/interview'); // Redirect to success page
-      resetForm(); // Clear the form after submission
+      router.push('/interview');
+      resetForm(); 
     } catch (error) {
       console.error('Error creating interview:', error);
     } finally {
@@ -128,7 +159,7 @@
   };
   </script>
     <style scoped>
-    .container {
+    /* .container {
       max-width: 800px;
       margin: 0 auto;
     }
@@ -150,6 +181,102 @@
   .btn-primary {
     background-color: #007bff;
     border-color: #007bff;
-  }
+  } */
     
     </style>
+
+
+    <!-- <template>
+      <div class="intervention-form">
+        <h1>Créer une Intervention</h1>
+        <form @submit.prevent="handleSubmit">
+          <div>
+            <label for="ref">Référence:</label>
+            <input id="ref" v-model="intervention.ref" type="text" />
+          </div>
+          <div>
+            <label for="date_debut">Date de Début:</label>
+            <input id="date_debut" v-model="intervention.date_debut" type="date" />
+          </div>
+          <div>
+            <label for="date_fin">Date de Fin:</label>
+            <input id="date_fin" v-model="intervention.date_fin" type="date" />
+          </div>
+          <div>
+            <label for="cout_materiel">Coût Matériel:</label>
+            <input id="cout_materiel" v-model="intervention.cout_materiel" type="text" />
+          </div>
+          <div>
+            <label for="cumac">Cumac:</label>
+            <input id="cumac" class="form-control" v-model="intervention.cumac" type="number" step="0.01" />
+          </div>
+          <div>
+            <label for="montant">Montant:</label>
+            <input id="montant" v-model="intervention.montant" type="number" step="0.01" />
+          </div>
+          
+          <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="assignedUser">Technicien Assigné :<span class="text-danger">*</span></label>
+          <select id="assignedUser" class="form-control form-select" v-model="form.user_id" required>
+            <option v-for="user in users" :key="user.id" :value="user.id">{{ user.name }}</option>
+          </select>
+        </div>
+        <div class="form-group col-md-6">
+          <label for="client">Client : <span class="text-danger">*</span></label>
+          <select id="client" class="form-control form-select" v-model="form.customer_id" required>
+            <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
+          </select>
+        </div>
+      </div>
+
+          <div>
+            <label for="qtt_total">Quantité Totale:</label>
+            <input id="qtt_total" v-model="intervention.qtt_total" type="number" />
+          </div>
+          <div>
+            <label for="qtt_mon">Quantité Mon:</label>
+            <input id="qtt_mon" v-model="intervention.qtt_mon" type="number" />
+          </div>
+          <div>
+            <label for="motif">Motif:</label>
+            <input id="motif" v-model="intervention.motif" type="text" />
+          </div>
+          <div>
+            <label for="is_archived">Archivé:</label>
+            <input id="is_archived" v-model="intervention.is_archived" type="checkbox" />
+          </div>
+          <button type="submit">Créer</button>
+        </form>
+      </div>
+    </template>
+    
+    <script setup>
+    import { ref } from 'vue';
+    
+    const intervention = ref({
+      ref: '',
+      date_debut: '',
+      date_fin: '',
+      cout_materiel: '',
+      cumac: 0,
+      montant: 0,
+      qtt_total: 0,
+      qtt_mon: 0,
+      motif: '',
+      customer_id:null,
+      user_id:null,
+      produit:[],
+      is_archived: false,
+    });
+    
+    const handleSubmit = () => {
+      console.log('Intervention:', intervention.value);
+      // Envoyer les données au backend ici.
+    };
+    </script>
+    
+    <style scoped>
+    
+    </style>
+     -->

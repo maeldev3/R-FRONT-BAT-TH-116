@@ -13,28 +13,36 @@
                     <div class="custom-table">
                         <v-client-table :data="items" :columns="columns" :options="table_option">
                             <template #actions="props">
-                                <div class="actions text-center">
-                                    <a href="javascript:;" class="cancel" @click="delete_row(props.row)">
-                                        <svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            width="24"
-                                            height="24"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="1.5"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            class="feather feather-x-circle table-cancel"
-                                        >
-                                            <circle cx="12" cy="12" r="10"></circle>
-                                            <line x1="15" y1="9" x2="9" y2="15"></line>
-                                            <line x1="9" y1="9" x2="15" y2="15"></line>
-                                        </svg>
-                                    </a>
-                                </div>
-                            </template>
-                            <template #salary="props"> ${{ props.row.salary }} </template>
+                                        <div class="d-flex text-center">
+                                            <a href="javascript:;" class="cancel" @click="view_row(props.row)">
+                                                <button type="button" class="btn btn-primary btn-sm">View</button>
+                                            </a>
+
+                                            <a href="javascript:void(0);" title="Edit" data-bs-toggle="tooltip"
+                                                data-bs-placement="top">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                                    class="feather feather-edit-2">
+                                                    <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z">
+                                                    </path>
+                                                </svg>
+                                            </a>
+                                            <a href="javascript:void(0);" title="Delete" data-bs-toggle="tooltip"
+                                                data-bs-placement="top">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                                    class="feather feather-trash">
+                                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                                    <path
+                                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                                    </path>
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    </template>
+
                         </v-client-table>
                     </div>
                 </div>
@@ -62,7 +70,7 @@ const columns = ref([
   'Nature_Travaux',
   'Status',
   'Proffession',
-  'Action',
+  'actions',
 ]);
     const items = ref([]);
     const table_option = ref({
