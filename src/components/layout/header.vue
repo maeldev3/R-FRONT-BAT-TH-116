@@ -8,7 +8,7 @@
           <div class="image">
             <!-- <img src="https://via.placeholder.com/150" class="img-circle elevation-2" alt="User Image"> -->
             <!-- <img src="@/assets/dist/img/logo-electro.png" class="img-circle elevation-2" alt="User Image"> -->
-            <img src="../../../assets/dist/img/logo-electro.png" class="img-circle elevation-2" alt="User Image">
+            <img src="../../../assets/photos/profil/logo-electro.png" class="img-circle elevation-2" alt="User Image">
 
           </div>
           <div class="info ml-2">
