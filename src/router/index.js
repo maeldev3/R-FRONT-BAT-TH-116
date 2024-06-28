@@ -322,6 +322,22 @@ const routes = [
     component: () => import('@/views/entrepot/form/addproduit.vue'),
   },
 
+  {
+    path: '/services/user',
+    name: 'services_user',
+    component: () => import('@/views/services/form/add.vue'),
+  },
+
+  {
+    path: '/services/list',
+    name: 'services_list',
+    component: () => import('@/views/services/liste.vue'),
+  },
+  {
+    path: '/services/statistique',
+    name: 'services_add',
+    component: () => import('@/views/services/statistique.vue'),
+  },
 ];
 
 const router = new createRouter({

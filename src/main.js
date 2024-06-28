@@ -6,7 +6,7 @@
 // import '@/assets/dist/css/adminlte.min.css'
 
 // MyComponent.vue
-import '/public/assets/plugins/fontawesome-free/css/all.min.css';
+// import '/public/assets/plugins/fontawesome-free/css/all.min.css';
 // import '/public/assets/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css';
 // import '/public/assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css';
 
@@ -27,6 +27,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router';
 import store from './store';
+
 
 
 import Swal from 'sweetalert2';
@@ -51,9 +52,7 @@ window.Swal = Swal;
 //     forceTLS: true
 // });
 
-// import * as bootstrap from 'bootstrap';
-// window.bootstrap = bootstrap;
-
+import '@/assets/sass/components/custom-modal.scss';
 
 
 import { ClientTable } from 'v-tables-3';
@@ -64,6 +63,8 @@ const head = createHead();
 
 import vue3LoadingShimmer from "vue3-loading-shimmer";
 
+import * as bootstrap from 'bootstrap';
+window.bootstrap = bootstrap;
 
 
 
@@ -72,6 +73,8 @@ createApp(App)
 .use(store)
 .use(head)
 .use(ClientTable)
+
 // .use(vue3LoadingShimmer)
 .use(vue3JsonExcel)
 .mount('#app')
+

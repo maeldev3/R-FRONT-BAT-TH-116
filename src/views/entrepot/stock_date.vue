@@ -8,7 +8,7 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
               <h3>Stock à une Date Spécifique</h3>
               <div class="d-flex align-items-center">
-                  <div class="me-3">
+                  <div class="me-3 mr-5">
                       <label for="entrepot-select" class="form-label me-2">Choix entrepôt</label>
                       <select id="entrepot-select" class="form-control" v-model="choix_entrepot" @change="fetchStockAtDate">
                           <option :value="item.id" v-for="item in entrepot" :key="item.id">{{ item.nom }}</option>

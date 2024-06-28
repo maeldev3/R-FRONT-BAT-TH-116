@@ -3,12 +3,21 @@
         <div v-if="shouldShowLayout">
             <Header></Header>
             <!-- <Sidebar></Sidebar> -->
-            <div class="content-wrapper">
+            <!-- <div class="content-wrapper">
                 <div id="content" class="main-content ml-5 mr-5 mb-5" style="padding-top:70px ;padding-bottom:70px">
                         <router-view />
                 </div>
+            </div> -->
+            <div  class="ml-3 mr-3">
+                <div id="" class="" style="padding-top:70px ;padding-bottom:70px">
+                    <router-view />
+                </div>
             </div>
-            <Footer></Footer>
+           
+            
+          
+              <Footer></Footer>
+          
         </div>
         <div v-else>
             <router-view />
