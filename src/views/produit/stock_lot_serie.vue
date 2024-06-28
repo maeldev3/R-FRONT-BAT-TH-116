@@ -1,7 +1,10 @@
 <template>
   <div class="product-list">
     <h1>Produits triés par Stock, Lot et Série</h1>
-    <div v-if="isLoading" class="loading">Chargement en cours...</div>
+    <div v-if="isLoading" class="loading">
+      <div class="spinner-grow text-secondary align-self-center">Loading...</div>
+
+    </div>
 
     <div v-else>
       <div class="row">

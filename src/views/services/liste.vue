@@ -1,20 +1,5 @@
 <template>
   <div class="layout-px-spacing app-contacts">
-      <teleport to="#breadcrumb">
-          <ul class="navbar-nav flex-row">
-              <li>
-                  <div class="page-header">
-                      <nav class="breadcrumb-one" aria-label="breadcrumb">
-                          <ol class="breadcrumb">
-                              <li class="breadcrumb-item"><a href="javascript:;">Apps</a></li>
-                              <li class="breadcrumb-item active" aria-current="page"><span>Contacts</span></li>
-                          </ol>
-                      </nav>
-                  </div>
-              </li>
-          </ul>
-      </teleport>
-
       <div class="row layout-spacing layout-top-spacing" id="cancel-row">
           <div class="col-lg-12">
               <div class="panel-body searchable-container" :class="[grid_type]">

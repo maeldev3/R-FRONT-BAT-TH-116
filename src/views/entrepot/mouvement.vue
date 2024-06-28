@@ -1,13 +1,16 @@
 <template>
     <div>
         <div v-if="isLoading" class="d-flex justify-content-center my-5">
-          <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
+            <div class="loader multi-loader mx-auto"></div>
+
         </div>
         <div v-else>
           
             <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="ml-3">
               <h3>Mouvements de Stock</h3>
-              <div class="d-flex align-items-center">
+            </div>
+              <div class="d-flex align-items-center mr-1">
                   <div class="me-3">
                       <label for="entrepot-select" class="form-label me-2">Choix entrepôt</label>
                       <select id="entrepot-select" class="form-select form-control" v-model="choix_entrepot" @change="fetchStockAtDate">

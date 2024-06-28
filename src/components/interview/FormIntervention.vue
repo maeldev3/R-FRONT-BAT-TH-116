@@ -3,7 +3,7 @@
     <h1>Intervention</h1>
 
     <div v-if="isLoading" class="d-flex justify-content-center">
-      <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
+      <div class="loader mx-auto"></div>
     </div>
     <div v-else>
       <form @submit.prevent="handleSubmit" class="task-form">

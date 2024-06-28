@@ -1,8 +1,8 @@
 <template>
     <div>
         <div v-if="isLoading" class="d-flex justify-content-center">
-            <div class="spinner-border text-primary" role="status" aria-hidden="true">
-            </div>
+            <div class="loader dual-loader mx-auto"></div>
+
         </div>
         <div v-else>
 <h3>Clients en cours</h3>

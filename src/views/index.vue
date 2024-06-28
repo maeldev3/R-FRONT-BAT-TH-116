@@ -358,8 +358,7 @@ const deleteIntervention = async (interventionId) => {
   <div class="">
     <div class="">
       <div v-if="isLoading" class="d-flex justify-content-center">
-        <div class="spinner-border text-primary" role="status" aria-hidden="true">
-        </div>
+        <div class="loader multi-loader mx-auto"></div>
       </div>
       <div v-else v-scroll-spy class="row">
 

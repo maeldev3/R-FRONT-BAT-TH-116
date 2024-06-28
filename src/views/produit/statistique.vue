@@ -2,8 +2,7 @@
     <div class="">
         <div class="">
             <div v-if="isLoading" class="d-flex justify-content-center">
-        <div class="spinner-border text-primary" role="status" aria-hidden="true">
-        </div>
+                <div class="spinner-grow text-danger align-self-center">Loading...</div>
       </div>
             <div v-else v-scroll-spy class="row">
                 <div id="chartDonut" class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12  layout-spacing mb-5">

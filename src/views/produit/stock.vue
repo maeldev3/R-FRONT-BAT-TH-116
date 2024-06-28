@@ -3,8 +3,7 @@
     <h1>Produits triés par Stock</h1>
     
     <div v-if="isLoading" class="loading d-flex justify-content-center">
-        <div class="spinner-border text-primary" role="status" aria-hidden="true">
-        </div>
+      <div class="spinner-grow text-warning align-self-center">Loading...</div>
       </div>
     <div v-else>
       <div class="row">

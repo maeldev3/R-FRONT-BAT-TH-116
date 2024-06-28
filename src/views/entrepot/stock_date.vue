@@ -2,20 +2,23 @@
   <div>
       
     <div v-if="isLoading" class="d-flex justify-content-center my-5">
-          <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
+      <div class="loader dual-loader mx-auto"></div>
       </div>
       <div v-else>
         <div class="d-flex justify-content-between align-items-center mb-4">
-              <h3>Stock à une Date Spécifique</h3>
-              <div class="d-flex align-items-center">
-                  <div class="me-3 mr-5">
-                      <label for="entrepot-select" class="form-label me-2">Choix entrepôt</label>
+          <div class="ml-3">
+            <h3 >Stock à une Date Spécifique</h3>
+
+          </div>
+              <div class="d-flex align-items-center mr-4">
+                  <div class="me-3 mr-2">
+                      <label for="entrepot-select" class="form-label">Choix entrepôt</label>
                       <select id="entrepot-select" class="form-control" v-model="choix_entrepot" @change="fetchStockAtDate">
                           <option :value="item.id" v-for="item in entrepot" :key="item.id">{{ item.nom }}</option>
                       </select>
                   </div>
                   <div>
-                      <label for="date-select" class="form-label me-2">Date</label>
+                      <label for="date-select" class="form-label">Date</label>
                       <input type="date" id="date-select" class="form-control" v-model="date" @change="fetchStockAtDate">
                   </div>
               </div>
