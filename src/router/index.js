@@ -257,9 +257,29 @@ const routes = [
     component: () => import('@/views/commercial/nonsigne.vue'),
   },
   {
-    path: '/commercial/ouvert',
-    name: 'commercial_ouvert',
-    component: () => import('@/views/commercial/ouvert.vue'),
+    path: '/commercial/en_attente',
+    name: 'commercial_en_attente',
+    component: () => import('@/views/commercial/en_attente.vue'),
+  },
+  {
+    path: '/commercial/installer',
+    name: 'commercial_installer',
+    component: () => import('@/views/commercial/installer.vue'),
+  },
+  {
+    path: '/commercial/planifier',
+    name: 'commercial_planifier',
+    component: () => import('@/views/commercial/planifier.vue'),
+  },
+  {
+    path: '/commercial/factureEncours',
+    name: 'commercial_facture_encours',
+    component: () => import('@/views/commercial/facture_en_cours.vue'),
+  },
+  {
+    path: '/commercial/anomalie',
+    name: 'commercial_anomalie',
+    component: () => import('@/views/commercial/anomalie.vue'),
   },
 
 

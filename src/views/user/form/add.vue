@@ -294,23 +294,32 @@ const handleSubmit = async () => {
             </div>
           </div>
 
-          <div class="row mb-3">
+        <div class="row mb-3">
         <div class="col-md-6">
           <div class="form-group">
             <label for="phone">Téléphone: <span class="text-danger">*</span></label>
-            <input required type="tel" id="phone" v-model="formData.phone" class="form-control">
+            <input required type="number" id="phone" v-model="formData.phone" class="form-control">
           </div>
         </div>
         <div class="col-md-6">
           <div class="form-group">
             <label for="type_logement">Type de Logement: <span class="text-danger">*</span></label>
-            <select required id="type_logement" v-model="formData.type_logement" class="form-control">
+           <!-- <select required id="type_logement" v-model="formData.type_logement" class="form-control">
               <option value="Maison individuelle">Maison individuelle</option>
               <option value="Appartement">Appartement</option>
             </select>
+            -->
+            <multiselect v-model="formData.type_logement" :options="options2" :searchable="true" placeholder="Choisir..." selected-label="" select-label="" deselect-label=""></multiselect>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="phone">Contact: <span class="text-danger">*</span></label>
+            <input required type="number" id="phone" v-model="formData.contact" class="form-control">
           </div>
         </div>
       </div>
+      
 
         
       </div>
@@ -332,8 +341,9 @@ const handleSubmit = async () => {
         </div>
         <div class="col-md-4">
           <div class="form-group">
-            <label for="superficie">Superficie: <span class="text-danger">*</span></label>
-            <input required type="number" id="superficie" v-model="formData.superficie" class="form-control">
+            <label for="superficie">Taille du chauffe-eau : <span class="text-danger">*</span></label>
+           <!-- <input required type="number" id="superficie" v-model="formData.superficie" class="form-control"> -->
+            <multiselect v-model="formData.superficie" :options="options3" :searchable="true" placeholder="Choisir..." selected-label="" select-label="" deselect-label=""></multiselect>
 
           </div>
         </div>
@@ -350,10 +360,13 @@ const handleSubmit = async () => {
         <div class="col-md-4">
           <div class="form-group">
             <label for="type_agent">Type d'Agent: <span class="text-danger">*</span></label>
-            <select required id="type_agent" v-model="formData.type_agent" class="form-control">
+            <!--<select required id="type_agent" v-model="formData.type_agent" class="form-control">
               <option value="locataire">Locataire</option>
               <option value="proprietaire">Proprietaire</option>
             </select>
+          -->
+            <multiselect v-model="formData.type_agent" :options="options1" :searchable="true" placeholder="Choisir..." selected-label="" select-label="" deselect-label=""></multiselect>
+
 
           </div>
         </div>
@@ -361,12 +374,8 @@ const handleSubmit = async () => {
           <div class="form-group">
             <label for="email">Email: <span class="text-danger">*</span></label>
             <div class="input-group">
+            <span class="input-group-text" id="basic-addon1">@</span>
               <input v-model="formData.email" type="email" id="email" class="form-control" placeholder="Email" required>
-              <div class="input-group-append">
-                <div class="input-group-text">
-                  <span class="fas fa-envelope"></span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -386,6 +395,8 @@ const handleSubmit = async () => {
 
 <script setup>
 import { onMounted, ref } from 'vue';
+import Multiselect from '@suadelabs/vue3-multiselect';
+import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
 
 import '@/assets/sass/scrollspyNav.scss';
 import '@/assets/sass/forms/file-upload-with-preview.min.css';
@@ -403,8 +414,9 @@ const router = useRouter();
 const errors = ref({}); // Array or object for storing specific field errors
 const showPassword = ref(false);
 const loading = ref(false); // Flag to indicate loading state
-
-
+const options1 = ref(['Locataire', 'Proprietaire']);
+const options2 = ref(['Maison individuelle', 'Appartement']);
+const options3 = ref(['10-150L', '>150L']);
 const code_arr = ref([]);
 
 onMounted(() => {
@@ -452,7 +464,8 @@ const formData = ref({
   email: '',
   password: '',
   passwordConfirmation: '',
-  file:null
+  file:null,
+  contact:'',
 });
 
 const showMessage = (msg = '', type = 'success') => {
@@ -530,5 +543,27 @@ const handleSubmit = async () => {
 
 
 <style scoped>
- 
+ .select2 .multiselect__option--highlight {
+        background: #fff;
+        color: #4361ee;
+    }
+    .select2 .multiselect__option--selected {
+        background-color: rgba(27, 85, 226, 0.23921568627450981);
+        color: #4361ee;
+        font-weight: normal;
+    }
+    .select2 .multiselect__option--disabled {
+        background: inherit !important;
+    }
+    .select2 .multiselect__tag {
+        color: #000;
+        background: #e4e4e4;
+    }
+    .select2 .multiselect__tag-icon:after {
+        color: #000 !important;
+    }
+    .select2 .multiselect__tag-icon:focus,
+    .select2 .multiselect__tag-icon:hover {
+        background: inherit;
+    }
 </style>

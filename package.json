@@ -32,7 +32,11 @@
     "vue3-json-excel": "^1.0.10-alpha",
     "vue3-loading-shimmer": "^1.0.0",
     "vue3-nouislider": "^1.0.0",
-    "vuex": "^4.0.0"
+    "vuex": "^4.0.0",
+    "@suadelabs/vue3-multiselect": "^1.0.2"
+
+
+
     
   },
   "devDependencies": {

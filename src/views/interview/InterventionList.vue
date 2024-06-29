@@ -22,7 +22,7 @@
                     <button variant="primary" class="btn btn-primary m-1" @click="export_table('pdf')">PDF</button>
                   </div>
                 </div>
-                <div class="d-flex justify-content-between mr-3">
+                <div class="d-flex justify-content-between mr-3 pr-1">
                   <div class="d-flex justify-content-start px-3 pt-3 pb-0">
                     <select id="client" class="form-control form-select mr-1" @change="filteredItemsCustomer" required
                       v-model="selectedCustomer">
@@ -42,45 +42,91 @@
                   <div class="d-flex flex-wrap justify-content-end">
                     <div class="d-flex align-items-center flex-column flex-sm-row me-1 mr-2">
                       <span class="text-nowrap me-sm-2"></span>
-                      <input v-model="min_date" type="date" class="form-control"
-                        placeholder="Minimum date..." @change="date_range_change()" />
+                      <input v-model="min_date" type="date" class="form-control" placeholder="Minimum date..."
+                        @change="date_range_change()" />
                     </div>
                     <div class="d-flex align-items-center flex-column flex-sm-row ms-1 ml-2">
                       <span class="text-nowrap me-sm-2"></span>
-                      <input v-model="max_date" type="date" class="form-control"
-                        placeholder="Maximum date..." @change="date_range_change()" />
+                      <input v-model="max_date" type="date" class="form-control" placeholder="Maximum date..."
+                        @change="date_range_change()" />
                     </div>
                   </div>
                 </div>
+                 <!-- <router-link to="#" class="cancel mr-1" @click="view_row(props.row)">
+                      <button type="button" class="btn btn-success btn-sm">Gérer</button>
+                    </router-link> -->
+
+                    <!--  -->
 
                 <v-client-table :data="items" :columns="columns" :options="table_option">
-                  <template #actions>
+                  <template #actions={row}>
                     <div class="d-flex align-items-center">
-                    
-                    <router-link to="#" class="cancel mr-1" @click="view_row(props.row)">
-                      <button type="button" class="btn btn-success btn-sm">Gérer</button>
-                    </router-link>
 
-                    <router-link href="javascript:void(0);" title="Edit" data-bs-toggle="tooltip" data-bs-placement="top">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                        class="feather feather-edit-2">
-                        <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z">
-                        </path>
-                      </svg>
-                    </router-link>
+                     
+                      <div class="custom-dropdown dropdown btn-group" v-if="row.Etat_du_devis!=='Installé' && row.Etat_du_devis!=='Validée' && row.Etat_du_devis!=='Anomalie'">
+                        <div class="btn-group" href="#" role="button" id="pendingTask" data-bs-toggle="dropdown"
+                          aria-haspopup="true" aria-expanded="false">
+                          <button type="button" class="btn btn-sm btn-dark">Gérer</button>
+                          <div role="group" class="btn-group">
+                            <div class="dropdown b-dropdown custom-dropdown show btn-group">
+                              <a class="btn dropdown-toggle btn-dark"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                  height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                  stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-down">
+                                  <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li>
+                            <router-link role="button" v-if="row.Etat_du_devis!=='Anomalie' && row.Etat_du_devis!=='Facture en cours' && row.Etat_du_devis!=='Planifiée'" to="#" @click="closeIntervation(row.Id)" class="dropdown-item">Términer</router-link>
+                          </li>
+                          <li>
+                            <router-link @click="anomalieIntervention(row.Id)" v-if="row.Etat_du_devis!=='Facture en cours' && row.Etat_du_devis!=='Planifiée'" to="#" role="button" class="dropdown-item">Anomalie</router-link>
+                          </li>
 
-                    <router-link href="javascript:void(0);" title="Delete" data-bs-toggle="tooltip" data-bs-placement="top">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                        class="feather feather-trash">
-                        <polyline points="3 6 5 6 21 6"></polyline>
-                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
-                        </path>
-                      </svg>
-                    </router-link>
-                    
-                  </div>
+                          <li v-if="row.Etat_du_devis==='Facture en cours' && row.Etat_du_devis!=='Installé' && row.Etat_du_devis!=='Validée'">
+                            <router-link :to="`attestation/add/${row.Id}`" class="dropdown-item">Planifiée</router-link>
+                          </li>
+
+                          <li v-if="row.Etat_du_devis!=='Facture en cours' && row.Etat_du_devis ==='Planifiée'">
+                            <router-link :to="{ path: '/interview/detail/' + row.Id }" class="dropdown-item">Validée</router-link>
+                          </li>
+
+
+                          <!-- <li role="presentation"><hr role="separator" aria-orientation="horizontal" class="dropdown-divider" /></li>
+                                        <li>
+                                            <a href="javascript:void(0);" class="dropdown-item"> Planifiée </a>
+                                        </li> -->
+                        </ul>
+                      </div>
+
+                      <router-link :to="`/interview/form/edit/${row.Id}`" v-if="row.Etat_du_devis==='Brouillon'"  href="javascript:void(0);" title="Edit" data-bs-toggle="tooltip"
+                        data-bs-placement="top">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                          class="feather feather-edit-2">
+                          <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z">
+                          </path>
+                        </svg>
+                      </router-link>
+
+                      <router-link role="button"  @click="deleteIntervention(row.Id)" v-if="row.Etat_du_devis === 'Brouillon'" to="#" title="Delete" data-bs-toggle="tooltip"
+                        data-bs-placement="top">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                          class="feather feather-trash">
+                          <polyline points="3 6 5 6 21 6"></polyline>
+                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                          </path>
+                        </svg>
+                      </router-link>
+
+                    </div>
+
+
+
                   </template>
                 </v-client-table>
               </div>
@@ -275,6 +321,7 @@ const fetchInterventions = async (url = '/interventions') => {
       Date_debut: intervention.date_debut,
       Date_fin: intervention.date_fin,
       Quantité_main_d_œuvre: intervention.quantite_mon,
+      Id: intervention.id,
       // Montant: intervention.montant, 
       // Quantité_total: intervention.quantite_total, 
       // Motif: intervention.motif,
@@ -333,11 +380,8 @@ const deleteIntervention = async (interventionId) => {
 
       const response = await apiClient.delete(`/interventions/${interventionId}`);
       if (response.status === 200) {
-        // Intervention supprimée avec succès (French for "deleted successfully")
-        const updatedInterventions = interventions.value.filter(intervention => intervention.id !== interventionId);
-        // items.value = updatedInterventions;
-        interventions.value = updatedInterventions;
-        // items_all.value = updatedInterventions;
+        const updatedInterventions = items.value.filter(intervention => intervention.id !== interventionId);
+        items.value = updatedInterventions;
         console.log(`Intervention ${interventionId} supprimée avec succès.`);
         items.value = items.value.filter((d) => d.id != interventionId);
       } else {
@@ -350,10 +394,50 @@ const deleteIntervention = async (interventionId) => {
 };
 
 
+const anomalieIntervention = async (interventionId) => {
+
+const swalResult = await Swal.fire({
+  title: 'Confirmation requise',  // Title in French
+  text: `Êtes-vous sûr de vouloir anomalie l'intervention ${interventionId} ? Cette action est irréversible.`,  // Text in French
+  icon: 'warning',
+  showCancelButton: true,
+  confirmButtonColor: '#3085d6',
+  cancelButtonColor: '#d33',
+  confirmButtonAriaLabel: 'Archiver',  // Confirmation button aria-label (French)
+  cancelButtonAriaLabel: 'Annuler',  // Cancel button aria-label (French)
+  customClass: {
+    popup: 'swal-popup-modified',  // Add your custom class for popup styling
+    title: 'swal-title-modified',  // Add class for title styling
+    text: 'swal-text-modified',  // Add class for text styling
+    confirmButton: 'swal-confirm-modified',  // Add class for confirm button styling
+    cancelButton: 'swal-cancel-modified',  // Add class for cancel button styling
+  }
+});
+
+
+if (swalResult.isConfirmed) {
+  try {
+
+    const response = await apiClient.put(`/interventions/anomalie/${interventionId}`);
+    if (response.status === 200) {
+      const updatedInterventions = items.value.filter(intervention => intervention.id !== interventionId);
+      items.value = updatedInterventions;
+      console.log(`Intervention ${interventionId} supprimée avec succès.`);
+      items.value = items.value.filter((d) => d.id != interventionId);
+    } else {
+      console.error(`Erreur lors de la suppression de l'intervention ${interventionId} :`, response);
+    }
+  } catch (error) {
+    console.error(`Erreur lors de la suppression de l'intervention ${interventionId} :`, error);
+  }
+}
+};
+
+
 
 
 const closeIntervation = async (id) => {
-  // Confirmation prompt using a modern library like SweetAlert2 (https://sweetalert2.github.io/)
+  
   const confirmation = await Swal.fire({
     title: 'Fermer l\'intervention ?', // Clear and concise title
     text: "Êtes-vous sûr(e) de vouloir fermer cette intervention ? Cette action est irréversible.", // Informative and action-oriented text
@@ -422,6 +506,7 @@ const closeIntervation = async (id) => {
 
 
 const columns = ref([
+  'Id',
   'Référence',
   'Etat_du_devis',
   'Utilisateur',
@@ -429,9 +514,6 @@ const columns = ref([
   'Date_debut',
   'Date_fin',
   'Quantité_main_d_œuvre',
-  // 'Montant', 
-  // 'Quantité_total',
-  // 'Motif', // motif
   'actions'
 ]);
 

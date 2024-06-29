@@ -18,14 +18,14 @@
             </span>
           </p>
           <ul class="list-group list-group-flush">
-            <li class="list-group-item">User ID: {{ intervention.user_id }}</li>
-            <li class="list-group-item">Customer ID: {{ intervention.customer_id }}</li>
-            <li class="list-group-item">Materiel: {{ intervention.materiel }}</li>
-            <li class="list-group-item">Superficie: {{ intervention.superficie }}</li>
-            <li class="list-group-item">Date: {{ intervention.date_heure_intervation }}</li>
-            <li class="list-group-item">Address: {{ intervention.address }}</li>
+            <li class="list-group-item">Réference : {{ intervention.ref }}</li>
+            <li class="list-group-item">Client: {{ intervention.customer ? intervention.customer.name :'' }}</li>
+            <li class="list-group-item">Montant: {{ intervention.montant }}</li>
+            <li class="list-group-item">Quantité main d'oeuvre: {{ intervention.qtt_main_doeuvre }}</li>
+            <li class="list-group-item">Date début: {{ intervention.date_debut }}</li>
+            <li class="list-group-item">cumac: {{ intervention.cumac }}</li>
             <li v-if="intervention.email" class="list-group-item">Email: {{ intervention.email }}</li>
-            <li class="list-group-item">Nature of Work: {{ intervention.nature_travaux }}</li>
+            <li class="list-group-item">Status : {{ intervention.status_attestation }}</li>
           </ul>
         </div>
         <div class="card-footer d-flex justify-content-between align-items-center">
@@ -55,6 +55,7 @@ const fetchIntervention = async () => {
 
   try {
     const response = await apiClient.get(`/interventions/${id}`);
+    console.log('response',response.data);
     intervention.value = response.data;
   } catch (error) {
     console.error("Error fetching intervention:", error);

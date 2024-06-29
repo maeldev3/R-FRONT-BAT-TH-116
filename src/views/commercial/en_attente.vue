@@ -6,7 +6,7 @@
         </div>
         <div v-else>
             <div class="layout-px-spacing">       
-        <h3>Clients en cours</h3>
+        <h3>Clients en attente</h3>
         <div class="row layout-top-spacing">
             <div class="col-xl-12 col-lg-12 col-sm-12 layout-spacing">
                 <div class="panel br-6 p-0">

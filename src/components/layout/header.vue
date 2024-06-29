@@ -331,9 +331,22 @@ const logout = async () => {
                                     <router-link to="/commercial/brouillon" class="dropdown-item">
                                         <i class="fas fa-edit"></i> Brouillons
                                     </router-link>
-                                    <router-link to="/commercial/ouvert" class="dropdown-item">
-                                        <i class="fas fa-folder-open"></i> En cours
+                                    <router-link to="/commercial/en_attente" class="dropdown-item">
+                                        <i class="fas fa-folder-open"></i> En attente
                                     </router-link>
+
+                                    <router-link to="/commercial/planifier" class="dropdown-item">
+                                        <i class="fas fa-folder-open"></i> Planifier
+                                    </router-link>
+
+                                    <router-link to="/commercial/installer" class="dropdown-item">
+                                        <i class="fas fa-folder-open"></i> Installer
+                                    </router-link>
+
+                                    <router-link to="/commercial/factureEncours" class="dropdown-item">
+                                        <i class="fas fa-folder-open"></i> Facture en cours
+                                    </router-link>
+
                                     <router-link to="/commercial/signe" class="dropdown-item">
                                         <i class="fas fa-check-circle"></i> Signé
                                     </router-link>
@@ -343,6 +356,11 @@ const logout = async () => {
                                     <router-link to="/commercial/facture" class="dropdown-item">
                                         <i class="fas fa-file-invoice"></i> Facturé
                                     </router-link>
+
+                                    <router-link to="/commercial/anomalie" class="dropdown-item">
+                                        <i class="fas fa-folder-open"></i>Anomalie
+                                    </router-link>
+
                                     <router-link to="/user" class="dropdown-item">
                                         <i class="fas fa-chart-bar"></i> Statistiques
                                     </router-link>
