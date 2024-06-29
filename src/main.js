@@ -52,20 +52,18 @@ window.Swal = Swal;
 //     forceTLS: true
 // });
 
-import '@/assets/sass/components/custom-modal.scss';
 
 
 import { ClientTable } from 'v-tables-3';
 import vue3JsonExcel from 'vue3-json-excel';
-
 import { createHead } from '@vueuse/head';
 const head = createHead();
-
 import vue3LoadingShimmer from "vue3-loading-shimmer";
 
 import * as bootstrap from 'bootstrap';
 window.bootstrap = bootstrap;
 
+import '@/assets/sass/components/custom-modal.scss';
 
 
 createApp(App)
@@ -73,8 +71,6 @@ createApp(App)
 .use(store)
 .use(head)
 .use(ClientTable)
-
-// .use(vue3LoadingShimmer)
 .use(vue3JsonExcel)
 .mount('#app')
 

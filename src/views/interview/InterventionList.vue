@@ -22,7 +22,7 @@
                     <button variant="primary" class="btn btn-primary m-1" @click="export_table('pdf')">PDF</button>
                   </div>
                 </div>
-                <div class="d-flex justify-content-between">
+                <div class="d-flex justify-content-between mr-3">
                   <div class="d-flex justify-content-start px-3 pt-3 pb-0">
                     <select id="client" class="form-control form-select mr-1" @change="filteredItemsCustomer" required
                       v-model="selectedCustomer">

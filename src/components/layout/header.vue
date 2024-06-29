@@ -269,8 +269,8 @@ const logout = async () => {
 
 <template>
     <div>
-        <!--  BEGIN NAVBAR  -->
-        <div class="header-container fixed-top">
+        
+        <div class="header-container fixed-top"> 
             <header class="header navbar navbar-expand-sm">
                 <ul class="navbar-item theme-brand flex-row text-center">
                     <li class="nav-item theme-logo">
@@ -591,14 +591,14 @@ const logout = async () => {
                         </a>
                         <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="ddluser">
                             <li role="presentation">
-                                <router-link to="/users/profile" class="dropdown-item">
+                                <router-link to="/services/profile" class="dropdown-item">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                         stroke-linejoin="round" class="feather feather-user">
                                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                                         <circle cx="12" cy="7" r="4"></circle>
                                     </svg>
-                                    Profile
+                                    Profil
                                 </router-link>
                             </li>
 
@@ -621,6 +621,162 @@ const logout = async () => {
 
             </header>
         </div>
+
+        <!-- <div class="sub-header-container">
+            <header class="header navbar navbar-expand-sm">
+                <a href="javascript:void(0);" class="sidebarCollapse" data-placement="bottom" @click="$store.commit('toggleSideBar', !$store.state.is_show_sidebar)">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="feather feather-menu"
+                    >
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </a>
+                <div id="breadcrumb" class="vue-portal-target"></div>
+            </header>
+        </div> -->
+
+        <!-- <div class="topbar-nav header navbar" role="banner">
+            <nav class="topbar">
+                <ul class="list-unstyled menu-categories" id="topAccordion">
+                    <li class="menu single-menu">
+                        <a href="javascript:;" class="dropdown-toggle autodroprown">
+                            <div class="">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="feather feather-home"
+                                >
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                </svg>
+                                <span>dashboard</span>
+                            </div>
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="feather feather-chevron-down"
+                            >
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </a>
+                        <ul class="collapse submenu list-unstyled">
+                            <li>
+                                <router-link to="/">sales </router-link>
+                            </li>
+                            <li>
+                                <router-link to="/index2">analytics</router-link>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="menu single-menu">
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <div class="">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="feather feather-cpu"
+                                >
+                                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                                    <rect x="9" y="9" width="6" height="6"></rect>
+                                    <line x1="9" y1="1" x2="9" y2="4"></line>
+                                    <line x1="15" y1="1" x2="15" y2="4"></line>
+                                    <line x1="9" y1="20" x2="9" y2="23"></line>
+                                    <line x1="15" y1="20" x2="15" y2="23"></line>
+                                    <line x1="20" y1="9" x2="23" y2="9"></line>
+                                    <line x1="20" y1="14" x2="23" y2="14"></line>
+                                    <line x1="1" y1="9" x2="4" y2="9"></line>
+                                    <line x1="1" y1="14" x2="4" y2="14"></line>
+                                </svg>
+                                <span>apps</span>
+                            </div>
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="feather feather-chevron-down"
+                            >
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </a>
+                        <ul class="collapse submenu list-unstyled">
+                            <li><router-link to="/apps/chat">Chat</router-link></li>
+                            <li><router-link to="/apps/mailbox">Mailbox</router-link></li>
+                            <li><router-link to="/apps/todo-list">Todo List</router-link></li>
+                            <li><router-link to="/apps/notes">Notes</router-link></li>
+                            <li><router-link to="/apps/scrumboard">Scrumboard</router-link></li>
+                            <li><router-link to="/apps/contacts">Contacts</router-link></li>
+
+                            <li class="sub-sub-submenu-list">
+                                <a href="javascript:;">
+                                    Invoice
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="24"
+                                        height="24"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="feather feather-chevron-right"
+                                    >
+                                        <polyline points="9 18 15 12 9 6"></polyline>
+                                    </svg>
+                                </a>
+                                <ul class="collapse list-unstyled sub-submenu">
+                                    <li><router-link to="/apps/invoice/list">List</router-link></li>
+                                    <li><router-link to="/apps/invoice/preview">Preview</router-link></li>
+                                    <li><router-link to="/apps/invoice/add">Add</router-link></li>
+                                    <li><router-link to="/apps/invoice/edit">Edit</router-link></li>
+                                </ul>
+                            </li>
+                            <li><router-link to="/apps/calendar">Calendar</router-link></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div> -->
+
     </div>
 </template>
 
@@ -629,7 +785,7 @@ import { onMounted, ref,computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStore } from 'vuex';
 const store = useStore();
-import electroImg from '../../../public/assets/photos/profil/electro.png';
+import electroImg from '../../../public/assets/photos/profil/tram-energie.jpg';
 import perso from '../../../public/assets/photos/profil/profile-16.jpeg';
 
 //   const selectedLang = ref(null);

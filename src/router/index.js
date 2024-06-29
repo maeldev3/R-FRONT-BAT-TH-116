@@ -338,6 +338,12 @@ const routes = [
     name: 'services_add',
     component: () => import('@/views/services/statistique.vue'),
   },
+
+  {
+    path: '/services/profile',
+    name: 'services_profile',
+    component: () => import('@/views/services/profile.vue'),
+  },
 ];
 
 const router = new createRouter({

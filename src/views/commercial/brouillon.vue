@@ -8,8 +8,8 @@
 
 
 
-            <h3>Clients en brouillon</h3>
             <div class="layout-px-spacing">
+                <h3>Clients en brouillon</h3>
                 <div class="row layout-top-spacing">
                     <div class="col-xl-12 col-lg-12 col-sm-12 layout-spacing">
                         <div class="panel br-6 p-0">
@@ -18,7 +18,7 @@
                                     <template #actions="props">
                                         <div class="d-flex text-center">
                                             <a href="javascript:;" class="cancel" @click="view_row(props.row)">
-                                                <button type="button" class="btn btn-primary btn-sm">View</button>
+                                                <button type="button" class="btn btn-primary btn-sm">Voir</button>
                                             </a>
 
                                             <a href="javascript:void(0);" title="Edit" data-bs-toggle="tooltip"
@@ -69,10 +69,10 @@ const isLoading = ref(false);
 const columns = ref([
     'Référence', // ref
     'Nom', // Status_devis
-    'Addres', // utilisateur
+    'Adresse', // utilisateur
     'Nature_Travaux',
-    'Status',
-    'Proffession',
+    'Statut',
+    'Profession',
     'actions',
 ]);
 const items = ref([]);
@@ -100,10 +100,10 @@ const bind_data = async () => {
     items.value = customerResponse.data.map(item => ({
         Référence: item.ref,
         Nom: item.name,
-        Addres: item.address,
+        Adresse: item.address,
         Nature_Travaux: item.nature_travaux,
-        Status: item.status,
-        Proffession: item.profession,
+        Statut: item.status,
+        Profession: item.profession,
 
     }));
     isLoading.value = false;

@@ -249,7 +249,7 @@ const login = async () => {
                                   <div class="d-sm-flex justify-content-between">
                                       <div class="field-wrapper">
                                           <button type="submit" class="btn btn-primary" :disabled="isLoading">
-                                            <span v-if="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                            <span v-if="isLoading" class="spinner-border spinner-border-sm mr-3" role="status" aria-hidden="true"></span>
                                             <span v-if="isLoading"> Veuillez patienter...</span>
                                             <span v-else>Se Connecter</span>
                                           </button>
