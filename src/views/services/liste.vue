@@ -22,7 +22,7 @@
                                       <circle cx="11" cy="11" r="8"></circle>
                                       <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                                   </svg>
-                                  <input type="text" v-model.trim="search_user" class="product-search form-control" v-on:keyup="search_contacts()" placeholder="Search Contacts..." />
+                                  <input type="text" v-model.trim="search_user" class="product-search form-control" v-on:keyup="search_contacts()" placeholder="Rechercher des contacts..." />
                               </div>
                           </form>
                       </div>
@@ -107,16 +107,16 @@
                                       <label class="custom-control-label" for="chkALl"> </label>
                                   </div>
 
-                                  <h4>Name</h4>
+                                  <h4>Nom</h4>
                               </div>
                               <div class="user-email">
-                                  <h4>Email</h4>
+                                  <h4>E-mail</h4>
                               </div>
                               <div class="user-location">
-                                  <h4 style="margin-left: 0">Location</h4>
+                                  <h4 style="margin-left: 0">Localisation</h4>
                               </div>
                               <div class="user-phone">
-                                  <h4 style="margin-left: 3px">Phone</h4>
+                                  <h4 style="margin-left: 3px">Téléphone</h4>
                               </div>
                               <div class="action-btn">
                                   <a href="javascript:;" @click="delete_selected()">
@@ -158,11 +158,11 @@
                                   </div>
                               </div>
                               <div class="user-email">
-                                  <p class="info-title">Email:</p>
+                                  <p class="info-title">E-mail:</p>
                                   <p class="usr-email-addr">{{ user.email }}</p>
                               </div>
                               <div class="user-location">
-                                  <p class="info-title">Location:</p>
+                                  <p class="info-title">Localisation:</p>
                                   <p class="usr-location">{{ user.location }}</p>
                               </div>
                               <div class="user-phone">
@@ -214,7 +214,7 @@
                       <div class="modal-dialog modal-md modal-dialog-centered">
                           <div class="modal-content mailbox-popup">
                               <div class="modal-header">
-                                  <h5 class="modal-title">{{ params.id ? 'Update User' : 'Add User' }}</h5>
+                                  <h5 class="modal-title">{{ params.id ? 'Modifier Utilisateur' : 'Ajouter Utilisateur' }}</h5>
                                   <button type="button" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close" class="btn-close"></button>
                               </div>
                               <div class="modal-body">
@@ -224,14 +224,14 @@
                                               <div class="row">
                                                   <div class="col-md-6">
                                                       <div class="form-group mb-4">
-                                                          <label>Name</label>
-                                                          <input type="text" v-model="params.name" class="form-control" placeholder="Name" />
+                                                          <label>Nom</label>
+                                                          <input type="text" v-model="params.name" class="form-control" placeholder="Nom" />
                                                       </div>
                                                   </div>
                                                   <div class="col-md-6">
                                                       <div class="form-group mb-4">
-                                                          <label>Email</label>
-                                                          <input type="text" v-model="params.email" class="form-control" placeholder="Email" />
+                                                          <label>E-mail</label>
+                                                          <input type="text" v-model="params.email" class="form-control" placeholder="E-mail" />
                                                       </div>
                                                   </div>
                                               </div>
@@ -239,15 +239,15 @@
                                               <div class="row">
                                                   <div class="col-md-6">
                                                       <div class="form-group mb-4">
-                                                          <label>Occupation</label>
-                                                          <input type="text" v-model="params.role" class="form-control" placeholder="Occupation" />
+                                                          <label>Rôle</label>
+                                                          <input type="text" v-model="params.role" class="form-control" placeholder="Role" />
                                                       </div>
                                                   </div>
 
                                                   <div class="col-md-6">
                                                       <div class="form-group mb-4">
-                                                          <label>Phone</label>
-                                                          <input type="text" v-model="params.phone" class="form-control" placeholder="Phone" />
+                                                          <label>Téléphone</label>
+                                                          <input type="text" v-model="params.phone" class="form-control" placeholder="Téléphone" />
                                                       </div>
                                                   </div>
                                               </div>
@@ -255,8 +255,8 @@
                                               <div class="row">
                                                   <div class="col-md-12">
                                                       <div class="form-group mb-0">
-                                                          <label>Location</label>
-                                                          <input type="text" v-model="params.location" class="form-control" placeholder="Location" />
+                                                          <label>Localisation</label>
+                                                          <input type="text" v-model="params.location" class="form-control" placeholder="Localisation" />
                                                       </div>
                                                   </div>
                                               </div>
@@ -266,7 +266,7 @@
                               </div>
                               <div class="modal-footer">
                                   <button type="button" class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal"><i class="flaticon-cancel-12"></i> Discard</button>
-                                  <button type="button" class="btn btn-primary" @click="save_user()">{{ params.id ? 'Update' : 'Add' }}</button>
+                                  <button type="button" class="btn btn-primary" @click="save_user()">{{ params.id ? 'Modifier' : 'Ajouter' }}</button>
                               </div>
                           </div>
                       </div>

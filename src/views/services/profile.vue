@@ -8,7 +8,7 @@
                     <div class="panel">
                         <div class="panel-body">
                             <div class="d-flex justify-content-between">
-                                <h3 class="">Profile</h3>
+                                <h3 class="">Profil</h3>
                                 <router-link to="/services/user" class="mt-2 edit-profile">
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
