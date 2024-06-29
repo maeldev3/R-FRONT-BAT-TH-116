@@ -466,7 +466,7 @@ const logout = async () => {
                     </div>
 
 
-                    <div class="dropdown nav-item notification-dropdown btn-group">
+                    <!-- <div class="dropdown nav-item notification-dropdown btn-group">
                         <a href="javascript:;" id="ddlnotify" data-bs-toggle="dropdown" aria-expanded="false"
                             class="btn dropdown-toggle btn-icon-only nav-link">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -582,7 +582,7 @@ const logout = async () => {
                                 </a>
                             </li>
                         </ul>
-                    </div>
+                    </div> -->
 
                     <div class="dropdown nav-item user-profile-dropdown btn-group">
                         <a href="javascript:;" id="ddluser" data-bs-toggle="dropdown" aria-expanded="false"
