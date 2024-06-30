@@ -413,7 +413,7 @@ const deleteIntervention = async (interventionId) => {
             <div class="panel-heading">
               <div class="row">
                 <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                  <h6>Liste des 5 derniers brouillons en attente de validation</h6>
+                  <h6>Liste des 3 derniers brouillons en attente de validation</h6>
                   </div>
               </div>
             </div>
@@ -443,7 +443,7 @@ const deleteIntervention = async (interventionId) => {
             <div class="panel-heading">
               <div class="row">
                 <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                  <h6>Les 5 plus anciennes factures client impayées</h6>
+                  <h6>Les 3 plus anciennes factures client impayées</h6>
                   </div>
               </div>
             </div>

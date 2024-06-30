@@ -1,5 +1,5 @@
 
-<template>
+<!-- <template>
   <div class="ml-5 mr-5">
   <h1>Attribuer une Tâche</h1>
 
@@ -55,7 +55,88 @@
   </form>
 </div>
 
+</template> -->
+
+<template>
+  <div class="">
+    <h1>Modifier Intervention</h1>
+
+    <div v-if="isLoading" class="d-flex justify-content-center">
+      <div class="loader mx-auto"></div>
+    </div>
+    <div v-else>
+      <form @submit.prevent="handleSubmit" class="task-form">
+
+        <div class="form-row">
+            <div class="form-group col-md-3">
+              <label for="date">Date début :</label>
+              <input type="date" id="date" class="form-control" v-model="form.date_debut" required>
+            </div>
+            <div class="form-group col-md-3">
+              <label for="date">Date fin :</label>
+              <input type="date" id="date" class="form-control" v-model="form.date_fin" required>
+            </div>
+
+            <div class="form-group col-md-3">
+              <label for="name">Quantité main d'oeuvre : <span class="text-danger">*</span></label>
+              <input type="number" required min="1" id="name" class="form-control" v-model="form.qtt_main_doeuvre">
+            </div>
+
+            <div class="form-group col-md-3">
+              <label for="vehicle">Motif :</label>
+              <input type="text" id="vehicle" class="form-control" v-model="form.motif">
+            </div>
+          </div>
+
+   
+
+        <div class="form-row">
+          <div class="form-group col-md-3">
+            <label for="assignedUser">Technicien Assigné :<span class="text-danger">*</span></label>
+            <select id="assignedUser" class="form-control form-select" v-model="form.user_id" required>
+              <option v-for="user in users" :key="user.id" :value="user.id">{{ user.name }}</option>
+            </select>
+          </div>
+          <div class="form-group col-md-3">
+            <label for="client">Client : <span class="text-danger">*</span></label>
+            <select id="client" class="form-control form-select" v-model="form.customer_id" required>
+              <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
+            </select>
+          </div>
+
+          <div class="form-group col-md-3">
+            <label for="vehicle">Montant :</label>
+            <input type="number" min="1" id="vehicle" class="form-control" v-model="form.montant">
+          </div>
+          <div class="form-group col-md-3">
+            <label for="vehicle">Quantité Total :</label>
+            <input type="number" min="1" id="vehicle" class="form-control" v-model="form.qtt_total">
+          </div>
+
+        </div>
+
+        <!-- <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="name">Cout Materiel : <span class="text-danger">*</span></label>
+          <input type="text" id="name" class="form-control" v-model="form.cout_materiel" required>
+        </div>
+      </div> -->
+
+
+
+        <button type="submit" class="btn btn-primary mb-5" :disabled="isSubmitting">
+          <span v-if="!isSubmitting">Modifier</span>
+          <span v-else>
+            <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
+            Envoi en Cours...
+          </span>
+        </button>
+      </form>
+    </div>
+  </div>
+
 </template>
+
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
@@ -68,15 +149,19 @@ useMeta({ title: 'Modifier Intervention' });
   const route = useRoute();
 
 
-const form = ref({
-  vehicule: '',
-  name: '',
-  date: '',
-  autre: '',
-  materiel: '',
+  const form = ref({
+  motif: '',
+  cout_materiel: '',
+  date_debut: '',
+  date_fin: '',
+  qtt_main_doeuvre: null,
+  qtt_total: '',
   user_id: null,
   customer_id: null,
+  produits: [],
+  montant: null
 });
+
 const users = ref([]);
 const customers = ref([]);
 const isSubmitting = ref(false);
@@ -90,6 +175,7 @@ onMounted(async () => {
 
   const interventionResponse = await apiClient.get(`/interventions/${route.params.id}`);
 
+  console.log('interventionResponse.data;',interventionResponse.data)
    form.value = interventionResponse.data;
 });
 

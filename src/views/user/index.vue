@@ -197,8 +197,7 @@ onMounted(() => {
     <div class="mb-5">
 
       <div v-if="isLoading" class="d-flex justify-content-center">
-        <div class="spinner-border text-primary" role="status" aria-hidden="true">
-        </div>
+        <div class="loader dual-loader mx-auto"></div>
       </div>
 
       <div v-else v-scroll-spy class="row">
@@ -384,13 +383,35 @@ const series_8 = ref([44, 55, 67, 83]);
 
 //Donut
 const options_7 = computed(() => {
+  const store = useStore();
   const is_dark = store.state.is_dark_mode;
-  const labels = ['Brouillon', 'Signe', 'Ouvert', 'Non Signe'];
+  const labels = ['Brouillon', 'Signe', 'Non Signe', 'Facture', 'Anomalie', 'Facture en cours', 'Installer', 'Planifier', 'En attente'];
+
+  // Define a unique color for each label
+  const colors = ['#FF5733', '#33FF57', '#3357FF', '#FF33A5', '#A533FF', '#FF9933', '#33FFF2', '#F233FF', '#33FF99'];
+
   return {
-    chart: { toolbar: { show: false } },
-    stroke: { colors: is_dark ? '#191e3a' : 'transparent' },
-    responsive: [{ breakpoint: 480, options: { chart: { width: 200 }, legend: { position: 'bottom' } } }],
+    chart: {
+      toolbar: { show: false }
+    },
+    stroke: {
+      colors: [is_dark ? '#191e3a' : 'transparent']
+    },
+    responsive: [
+      {
+        breakpoint: 480,
+        options: {
+          chart: {
+            width: 200
+          },
+          legend: {
+            position: 'bottom'
+          }
+        }
+      }
+    ],
     labels: labels,
+    colors: colors, // Add the colors array here
   };
 });
 
@@ -427,13 +448,21 @@ const fectClient = async () => {
     customersigned.value = customerResponse.data.customersigned;
     customerdraft.value = customerResponse.data.customerdraft;
     
-    let brouillon = customerResponse.data.statistics.Brouillon;
-    let signe = customerResponse.data.statistics.Signe;
-    let ouvert = customerResponse.data.statistics.Ouver;
-    let nonsigne = customerResponse.data.statistics.NonSigne;
-    let facture = customerResponse.data.statistics.Facture;
+    let statistics = customerResponse.data.statistics;
 
-    series_7.value = [brouillon, signe, nonsigne, facture];
+
+    let brouillon =statistics.Brouillon> 0 ? statistics.Brouillon  : 0;
+    let signe = statistics.Signe >0? statistics.Signe : 0;
+    let nonsigne = statistics['Non Signe'] > 0? statistics['Non Signe'] : 0 ;
+    let facture = statistics.Facture > 0 ? statistics.Facture : 0;
+    let anomalie = statistics.Anomalie > 0 ? statistics.Anomalie : 0;
+    let facture_en_cours = statistics['Facture en cours'] > 0 ?  statistics['Facture en cours'] : 0;
+    let installer = statistics.Installer >0 ? statistics.Installer : 0;
+    let planifier = statistics.Planifier > 0 ? statistics.Planifier : 0;
+    let en_attente = statistics['En attente'] > 0 ? statistics['En attente'] :0;
+    
+
+    series_7.value = [brouillon, signe, nonsigne, facture,anomalie,facture_en_cours,installer,planifier,en_attente];
 
   } catch (error) {
     console.error('Error fetching invoices:', error);

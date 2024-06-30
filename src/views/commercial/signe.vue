@@ -14,12 +14,12 @@
                                 <v-client-table :data="items" :columns="columns" :options="table_option">
                                     <template #actions="props">
                                         <div class="d-flex text-center">
-                                            <a href="javascript:;" class="cancel" @click="view_row(props.row)">
+                                            <router-link :to="`/client/detail/${props.row.id}`" class="cancel" >
                                                 <button type="button" class="btn btn-primary btn-sm">Voir</button>
-                                            </a>
+                                            </router-link>
 
-                                            <a href="javascript:void(0);" title="Edit" data-bs-toggle="tooltip"
-                                                data-bs-placement="top">
+                                            <router-link :to="`/user/form/edit/${props.row.id}`" title="Modifier"
+                                                data-bs-toggle="tooltip" data-bs-placement="top">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                                     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
@@ -27,9 +27,9 @@
                                                     <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z">
                                                     </path>
                                                 </svg>
-                                            </a>
-                                            <a href="javascript:void(0);" title="Delete" data-bs-toggle="tooltip"
-                                                data-bs-placement="top">
+                                            </router-link>
+                                            <router-link to="#" @click="delete_row(props.row.id)" role="button"
+                                                title="Supprimer" data-bs-toggle="tooltip" data-bs-placement="top">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                                     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
@@ -39,7 +39,7 @@
                                                         d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
                                                     </path>
                                                 </svg>
-                                            </a>
+                                            </router-link>
                                         </div>
                                     </template>
 
@@ -58,7 +58,7 @@
 import { ref, onMounted, watch, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
-
+import { confirm } from '@/services/swal';
 import { useMeta } from '@/composables/use-meta';
 useMeta({ title: 'Clients signés' });
 const isLoading = ref(false);
@@ -96,6 +96,7 @@ const bind_data = async () => {
     const customerResponse = await apiClient.get('/customer/signe');
     console.log('customerResponse', customerResponse);
     items.value = customerResponse.data.map(item => ({
+        id:item.id,
         Référence: item.ref,
         Nom: item.name,
         Profession: item.profession,
@@ -112,9 +113,12 @@ onMounted(() => {
 });
 
 
-const delete_row = (item) => {
-    if (confirm('Are you sure want to delete selected row ?')) {
-        items.value = items.value.filter((d) => d.id != item.id);
+const delete_row = async (item) => {
+    const confirmed = await confirm();
+    if (confirmed) {
+        items.value = items.value.filter((d) => d.id !== item);
+        await apiClient.delete(`/customer/${item}`);
+        showMessage('Client a été bien supprimé.', 'success');
     }
 };
 </script>

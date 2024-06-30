@@ -397,14 +397,13 @@ const handleSubmit = async () => {
 import { onMounted, ref } from 'vue';
 import Multiselect from '@suadelabs/vue3-multiselect';
 import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
-
 import '@/assets/sass/scrollspyNav.scss';
 import '@/assets/sass/forms/file-upload-with-preview.min.css';
 import FileUploadWithPreview from 'file-upload-with-preview';
 import { useMeta } from '@/composables/use-meta';
-useMeta({ title: 'Formulaire Client' });
 import { useRouter } from 'vue-router';
 import { apiLogin, apiClient } from '@/config/api.config';
+useMeta({ title: 'Formulaire Client' });
 
 
 

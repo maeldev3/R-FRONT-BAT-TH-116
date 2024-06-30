@@ -161,6 +161,11 @@ const routes = [
     name: 'EditUser',
     component: () => import('@/components/client/EditUserForm.vue'),
   },
+  {
+    path: '/client/detail/:id',
+    name: 'client_detail',
+    component: () => import('@/views/user/detail/index.vue'),
+  },
   
 
   
