@@ -438,7 +438,7 @@ const deleteIntervention = async (interventionId) => {
           </div>
         </div>
 
-        <div id="chartColumn" v-if="customer_invoices && customer_invoices.length > 0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
+        <div id="chartColumn" v-if="oldest_customer_invoices && oldest_customer_invoices.length > 0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
@@ -453,7 +453,7 @@ const deleteIntervention = async (interventionId) => {
                   <div class="table-responsive">
                     <table class="improved-table"> 
                       <tbody>
-                        <tr v-for="invoice in customer_invoices" :key="invoice.id">
+                        <tr v-for="invoice in oldest_customer_invoices" :key="invoice.id">
                           <td v-if="invoice.name">{{invoice.name}}</td>
                           <td v-if="invoice.firstname">{{invoice.firstname}}</td>
                           <td v-if="invoice.amount">{{invoice.amount}} $</td>
@@ -830,7 +830,7 @@ const invoiceData = ref([]);
 const series_3 = ref([]);
 const invoices = ref([]);
 const customer_draft = ref([]);
-const customer_invoices = ref([]);
+const oldest_customer_invoices = ref([]);
 const isLoading = ref(false);
 
 
@@ -1045,7 +1045,8 @@ const getInvoices = async () => {
     console.log('invoiceResponse.data', invoiceResponse.data);
     invoices.value = invoiceResponse.data.last_five_invoices;
     customer_draft.value = invoiceResponse.data.last_five_customer_draft;
-    customer_invoices.value = invoiceResponse.data.ancienne_five_customer_invoice;
+    oldest_customer_invoices.value = invoiceResponse.data.oldest_five_customer_invoice;
+    console.log('oldest_customer_invoices',oldest_customer_invoices.value);
 
     invoiceData.value = invoiceResponse.data.invoices.map(invoice => ({
       month: getMonthFromIsoString(invoice.created_at),
@@ -1072,43 +1073,6 @@ const getInvoices = async () => {
     isLoading.value = false; // Set loading flag to false after request
   }
 };
-
-
-
-// const getInvoices = async () => {
-//   isLoading.value = true; // Set loading flag before request
-
-//   try {
-//     const invoiceResponse = await apiClient.get('/invoices');
-//     console.log('invoiceResponse.data',invoiceResponse.data);
-//     invoices.value =invoiceResponse.data.last_five_invoices;
-//     customer_draft.value =invoiceResponse.data.last_five_customer_draft;
-//     customer_invoices.value =invoiceResponse.data.ancienne_five_customer_invoice;
-    
-    
-//     invoiceData.value = invoiceResponse.data.invoices.map(invoice => ({
-//       month: getMonthFromIsoString(invoice.created_at),
-//       amount: parseFloat(invoice.amount),
-//       cumac: parseFloat(invoice.cumac),
-//     }));
-
-
-
-
-//     series_3.value = [
-//       {
-//         name: 'Factures',
-//         data: invoiceData.value.map(invoice => invoice.amount)
-//       },
-//       // { name: 'Cumac', data: invoiceData.value.map(invoice => invoice.cumac)  },
-//     ]
-//     console.log('invoiceData.value', invoiceData.value);
-//   } catch (error) {
-//     console.error('Error fetching invoices:', error);
-//   }finally {
-//     isLoading.value = false; // Set loading flag to false after request
-//   }
-// };
 
 
 

@@ -189,6 +189,28 @@ const routes = [
 
   
   {
+    path: "/building/produit",
+    name: "build_produit",
+    component: () =>
+      import("../views/batiment/produit/list.vue"),
+  },
+  
+  
+  {
+    path: "/building/appartement",
+    name: "build_apartement",
+    component: () =>
+      import("../views/batiment/client/appartement.vue"),
+  },
+  
+  {
+    path: "/building/maison/individuelle",
+    name: "build_maison_individuelle",
+    component: () =>
+      import("../views/batiment/client/maison_individuelle.vue"),
+  },
+
+  {
     path: '/interview/form/edit/:id',
     name: 'EditInterview',
     component: () => import('@/components/interview/InterventionEdit.vue'),

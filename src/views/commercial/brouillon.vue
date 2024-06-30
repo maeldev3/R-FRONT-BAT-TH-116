@@ -2,7 +2,6 @@
     <div>
         <div v-if="isLoading" class="d-flex justify-content-center">
             <div class="loader dual-loader mx-auto"></div>
-
         </div>
         <div v-else>
 
