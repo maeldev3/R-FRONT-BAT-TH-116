@@ -479,7 +479,7 @@ const logout = async () => {
                                         <i class="fas fa-certificate"></i> Appartement
                                     </router-link>
 
-                                    <router-link to="/attestation" class="dropdown-item">
+                                    <!-- <router-link to="/attestation" class="dropdown-item">
                                         <i class="fas fa-certificate"></i> Attestations
                                     </router-link>
                                     <router-link to="/invoice" class="dropdown-item">
@@ -487,7 +487,7 @@ const logout = async () => {
                                     </router-link>
                                     <router-link to="/building" class="dropdown-item">
                                         <i class="fas fa-building"></i> Bâtiments
-                                    </router-link>
+                                    </router-link> -->
                                 </div>
                             </li>
 
