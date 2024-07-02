@@ -711,6 +711,7 @@ import perso from '../../../public/assets/photos/profil/drag-1.jpeg';
 
 
 const token = ref(localStorage.getItem('auth_token')); 
+const user = ref(JSON.parse(localStorage.getItem('user'))); 
 const router = useRouter();
 
 const currentUser = computed(() => store.getters['auth/currentUser']); 
@@ -721,6 +722,8 @@ const logout = async () => {
 };
 
 onMounted(() => {
+    // console.log('user header',user.value);
+
     //   selectedLang.value = window.$appSetting.toggleLanguage();
     //   toggleMode();
 });

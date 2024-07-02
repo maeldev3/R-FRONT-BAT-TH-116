@@ -367,6 +367,7 @@ const login = async () => {
       password: password.value,
       remember: remember.value,
     });
+    console.log('response.data',response.data);
     const { user, token } = response.data;
     // store.commit('setToken', token);  // Use the appropriate mutation
     showMessage('Vous êtes connecté !');
@@ -374,6 +375,14 @@ const login = async () => {
     // commit('auth/setToken', token);  
     // Store the token in localStorage or cookie
     localStorage.setItem('auth_token', token);
+
+    let userStingify = JSON.stringify(user)
+    let userParse = JSON.parse(userStingify);
+    // console.log('userStingify',userStingify);
+    // console.log('userParse',userParse);
+
+    localStorage.setItem('user',userStingify);
+
     // Commit the user to the Vuex store
     store.commit('setUser', user);
     // Redirect to the dashboard or home page

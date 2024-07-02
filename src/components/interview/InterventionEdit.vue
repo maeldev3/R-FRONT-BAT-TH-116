@@ -68,61 +68,57 @@
       <form @submit.prevent="handleSubmit" class="task-form">
 
         <div class="form-row">
-            <div class="form-group col-md-3">
+            <div class="form-group col-md-4">
               <label for="date">Date début :</label>
               <input type="date" id="date" class="form-control" v-model="form.date_debut" required>
             </div>
-            <div class="form-group col-md-3">
+            <div class="form-group col-md-4">
               <label for="date">Date fin :</label>
               <input type="date" id="date" class="form-control" v-model="form.date_fin" required>
             </div>
 
-            <div class="form-group col-md-3">
+            <div class="form-group col-md-4">
               <label for="name">Quantité main d'oeuvre : <span class="text-danger">*</span></label>
               <input type="number" required min="1" id="name" class="form-control" v-model="form.qtt_main_doeuvre">
             </div>
 
-            <div class="form-group col-md-3">
-              <label for="vehicle">Motif :</label>
-              <input type="text" id="vehicle" class="form-control" v-model="form.motif">
-            </div>
+            
           </div>
 
    
 
         <div class="form-row">
-          <div class="form-group col-md-3">
+          <div class="form-group col-md-4">
             <label for="assignedUser">Technicien Assigné :<span class="text-danger">*</span></label>
             <select id="assignedUser" class="form-control form-select" v-model="form.user_id" required>
               <option v-for="user in users" :key="user.id" :value="user.id">{{ user.name }}</option>
             </select>
           </div>
-          <div class="form-group col-md-3">
+          <div class="form-group col-md-4">
             <label for="client">Client : <span class="text-danger">*</span></label>
             <select id="client" class="form-control form-select" v-model="form.customer_id" required>
               <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
             </select>
           </div>
-
-          <div class="form-group col-md-3">
-            <label for="vehicle">Montant :</label>
-            <input type="number" min="1" id="vehicle" class="form-control" v-model="form.montant">
-          </div>
-          <div class="form-group col-md-3">
+          <div class="form-group col-md-4">
+            <label for="client">Produit : <span class="text-danger">*</span></label>
+           <multiselect v-model="form.produits" :options="produits" :multiple="true" :taggable="true" :searchable="true" placeholder="Choisir..." selected-label="" select-label="" deselect-label="" @tag="addTag"></multiselect>
+         </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-md-4">
+              <label for="vehicle">Motif :</label>
+              <input type="text" id="vehicle" class="form-control" v-model="form.motif">
+            </div>
+            <div class="form-group col-md-4">
             <label for="vehicle">Quantité Total :</label>
             <input type="number" min="1" id="vehicle" class="form-control" v-model="form.qtt_total">
           </div>
-
-        </div>
-
-        <!-- <div class="form-row">
-        <div class="form-group col-md-6">
-          <label for="name">Cout Materiel : <span class="text-danger">*</span></label>
-          <input type="text" id="name" class="form-control" v-model="form.cout_materiel" required>
-        </div>
-      </div> -->
-
-
+          <div class="form-group col-md-4">
+            <label for="vehicle">Montant :</label>
+            <input type="number" min="1" id="vehicle" class="form-control" v-model="form.montant">
+          </div>
+          </div>
 
         <button type="submit" class="btn btn-primary mb-5" :disabled="isSubmitting">
           <span v-if="!isSubmitting">Modifier</span>
@@ -143,11 +139,13 @@ import { ref, reactive, onMounted } from 'vue';
 import { apiClient } from "@/config/api.config"; // Assuming apiClient is imported
 import { useRouter, useRoute } from 'vue-router';
 import { useMeta } from '@/composables/use-meta';
+import Multiselect from '@suadelabs/vue3-multiselect';
+import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
 useMeta({ title: 'Modifier Intervention' });
   
   const router = useRouter();
   const route = useRoute();
-
+  const produits = ref([]);
 
   const form = ref({
   motif: '',
@@ -165,18 +163,31 @@ useMeta({ title: 'Modifier Intervention' });
 const users = ref([]);
 const customers = ref([]);
 const isSubmitting = ref(false);
+const isLoading =ref(false);
 
 onMounted(async () => {
-  const userResponse = await apiClient.get('/users');
-  users.value = userResponse.data;
+  // const userResponse = await apiClient.get('/users');
+  // users.value = userResponse.data;
 
-  const customerResponse = await apiClient.get('/customer/select');
-  customers.value = customerResponse.data;
+  // const customerResponse = await apiClient.get('/customer/select');
+  // customers.value = customerResponse.data;
 
+  
+  isLoading.value =true;
+  const response = await apiClient.get('/interventions/produitcustomerusers');
+  console.log('response',response);
+  customers.value = response.data.customers;
+  users.value = response.data.users;
+  produits.value = response.data.produits.map(produit => (produit.numeros_series));
   const interventionResponse = await apiClient.get(`/interventions/${route.params.id}`);
+  console.log('interventionResponse',interventionResponse.data);
+  form.value.customer_id = interventionResponse.data.customer.id;
+  form.value.user_id = interventionResponse.data.user.id;
+  form.value = interventionResponse.data;
+  
 
-  console.log('interventionResponse.data;',interventionResponse.data)
-   form.value = interventionResponse.data;
+  isLoading.value = false // Set to true initially
+
 });
 
 const handleSubmit = async () => {

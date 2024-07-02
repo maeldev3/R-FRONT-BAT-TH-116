@@ -19,18 +19,96 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
+                <div class="widget widget-recent-orders">
+                    <div class="widget-heading">
+                        <h5>Liste des 3 derniers brouillons interventions</h5>
+                    </div>
+                    <div class="widget-content table-responsive">
+                        <table class="table" >
+                            <thead>
+                                <tr>
+                                    <th><div class="th-content">Client</div></th>
+                                    <th><div class="th-content">Quantité Main d'oeuvre</div></th>
+                                    <th><div class="th-content">Date début</div></th>
+                                    <th><div class="th-content th-heading">Prix</div></th>
+                                    <th><div class="th-content">Statut</div></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="item of intervention_valide" :key="item.id">
+                                    <td>
+                                        <div class="td-content">
+                                            <img :src="perso" alt="avatar" />
+                                            <span>{{ item.customer.name }}</span></div>
+                                    </td>
+                                    <td><div class="td-content text-primary">{{ item.qtt_main_doeuvre }}</div></td>
+                                    <td><div class="td-content">{{ item.date_debut }}</div></td>
+                                    <td>
+                                        <div class="td-content"><span>{{item.montant}}</span></div>
+                                    </td>
+                                    <td>
+                                        <div class="td-content"><span class="badge badge-success">{{item.status}}</span></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                </div>
+
+            
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
+                <div class="widget widget-recent-orders">
+                    <div class="widget-heading">
+                        <h5>Liste des 5 derniers Valide interventions</h5>
+                    </div>
+                    <div class="widget-content table-responsive">
+                        <table class="table" >
+                            <thead>
+                                <tr>
+                                    <th><div class="th-content">Client</div></th>
+                                    <th><div class="th-content">Quantité Main d'oeuvre</div></th>
+                                    <th><div class="th-content">Date début</div></th>
+                                    <th><div class="th-content th-heading">Prix</div></th>
+                                    <th><div class="th-content">Statut</div></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="item of intervention_brouillon" :key="item.id">
+                                    <td>
+                                        <div class="td-content"><img :src="perso" alt="avatar" /><span>{{ item.customer.name }}</span></div>
+                                    </td>
+                                    <td><div class="td-content text-primary">{{ item.qtt_main_doeuvre }}</div></td>
+                                    <td><div class="td-content">{{ item.date_debut }}</div></td>
+                                    <td>
+                                        <div class="td-content"><span>{{item.montant}}</span></div>
+                                    </td>
+                                    <td>
+                                        <div class="td-content"><span class="badge badge-danger">{{item.status}}</span></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                </div>
+
    </div>
         </div>
     </div>
   </template>
   
   <script setup>
+    import '@/assets/sass/widgets/widgets.scss';
     import { computed, ref,onMounted } from 'vue';
     import { useRouter } from 'vue-router';
     import { apiClient } from "@/config/api.config";
     import apexchart from 'vue3-apexcharts';
     import { useStore } from 'vuex';
     import { useMeta } from '@/composables/use-meta';
+    import perso from '../../../public/assets/photos/profil/drag-1.jpeg';
     useMeta({ title: 'Statistique Intervention' });
   
     const store = useStore();
@@ -38,6 +116,8 @@
     const code_arr = ref([]);
     const series_7 = ref([])
     const isLoading = ref(false);
+    const intervention_valide = ref([]);
+    const intervention_brouillon = ref([]);
     // const series_7 = ref([44, 55, 41, 17]);
   
     //Radial
@@ -78,14 +158,17 @@
         };
     });
   
-    const getInvoices = async () => {
+    const Statistique = async () => {
         isLoading.value = true; // Set loading flag before request
 
     try {
       const invoiceResponse = await apiClient.get('/interventions/statistique');
       console.log('invoiceResponse',invoiceResponse.data);
+      
        let draft = invoiceResponse.data.draft > 0 ? invoiceResponse.data.draft : 0;
        let valide = invoiceResponse.data.valide > 0 ? invoiceResponse.data.valide:0;
+       intervention_valide.value = invoiceResponse.data.listValide;
+       intervention_brouillon.value = invoiceResponse.data.listDraft;
       series_7.value = [draft,valide];
     } catch (error) {
       console.error('Error fetching invoices:', error);
@@ -94,8 +177,9 @@
   }
   };
   
-    onMounted(()=>{
-      getInvoices();
+    onMounted( async ()=>{
+        Statistique();
+        
     })
   
   </script>

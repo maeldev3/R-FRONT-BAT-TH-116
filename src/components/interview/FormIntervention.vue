@@ -9,52 +9,62 @@
       <form @submit.prevent="handleSubmit" class="task-form">
 
         <div class="form-row">
-            <div class="form-group col-md-3">
+            <div class="form-group col-md-4">
               <label for="date">Date début :</label>
               <input type="date" id="date" class="form-control" v-model="form.date_debut" required>
             </div>
-            <div class="form-group col-md-3">
+            <div class="form-group col-md-4">
               <label for="date">Date fin :</label>
               <input type="date" id="date" class="form-control" v-model="form.date_fin" required>
             </div>
 
-            <div class="form-group col-md-3">
+            <div class="form-group col-md-4">
               <label for="name">Quantité main d'oeuvre : <span class="text-danger">*</span></label>
               <input type="number" required min="1" id="name" class="form-control" v-model="form.qtt_main_doeuvre">
             </div>
 
-            <div class="form-group col-md-3">
-              <label for="vehicle">Motif :</label>
-              <input type="text" id="vehicle" class="form-control" v-model="form.motif">
-            </div>
+            
           </div>
 
    
 
         <div class="form-row">
-          <div class="form-group col-md-3">
+          <div class="form-group col-md-4">
             <label for="assignedUser">Technicien Assigné :<span class="text-danger">*</span></label>
             <select id="assignedUser" class="form-control form-select" v-model="form.user_id" required>
               <option v-for="user in users" :key="user.id" :value="user.id">{{ user.name }}</option>
             </select>
           </div>
-          <div class="form-group col-md-3">
+          <div class="form-group col-md-4">
             <label for="client">Client : <span class="text-danger">*</span></label>
             <select id="client" class="form-control form-select" v-model="form.customer_id" required>
               <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
             </select>
           </div>
+          <div class="form-group col-md-4">
+            <label for="client">Produit : <span class="text-danger">*</span></label>
+           <multiselect v-model="form.produits" :options="produits" :multiple="true" :taggable="true" :searchable="true" placeholder="Choisir..." selected-label="" select-label="" deselect-label="" @tag="addTag"></multiselect>
+         </div>
+          
+        </div>
 
-          <div class="form-group col-md-3">
-            <label for="vehicle">Montant :</label>
-            <input type="number" min="1" id="vehicle" class="form-control" v-model="form.montant">
-          </div>
-          <div class="form-group col-md-3">
+
+        <div class="form-row">
+            <div class="form-group col-md-4">
+              <label for="vehicle">Motif :</label>
+              <input type="text" id="vehicle" class="form-control" v-model="form.motif">
+            </div>
+            <div class="form-group col-md-4">
             <label for="vehicle">Quantité Total :</label>
             <input type="number" min="1" id="vehicle" class="form-control" v-model="form.qtt_total">
           </div>
+          <div class="form-group col-md-4">
+            <label for="vehicle">Montant :</label>
+            <input type="number" min="1" id="vehicle" class="form-control" v-model="form.montant">
+          </div>
 
-        </div>
+          </div>
+
 
         <!-- <div class="form-row">
         <div class="form-group col-md-6">
@@ -80,12 +90,16 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
+import Multiselect from '@suadelabs/vue3-multiselect';
+import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
+
 import { apiClient } from "@/config/api.config"; // Assuming apiClient is imported
 import { useRouter } from 'vue-router'; // Import `useRouter`
 import { useMeta } from '@/composables/use-meta';
 useMeta({ title: 'Ajouter intervention' });
 const router = useRouter();
 const isLoading = ref(false);
+//const options4 = ref(['produit1', 'produit2']);
 
 
 const form = ref({
@@ -103,26 +117,44 @@ const form = ref({
 const users = ref([]);
 const customers = ref([]);
 const isSubmitting = ref(false);
-
+const produits = ref([]);
 onMounted(async () => {
   console.log('test');
   isLoading.value = true // Set to true initially
 
-  const userResponse = await apiClient.get('/users');
-  users.value = userResponse.data;
+  // const userResponse = await apiClient.get('/users');
+  // users.value = userResponse.data;
+  // console.log('users',users.value);
 
-  const customerResponse = await apiClient.get('/customer/select');
-  customers.value = customerResponse.data;
+  // const customerResponse = await apiClient.get('/customer/select');
+  // customers.value = customerResponse.data;
+
+  const response = await apiClient.get('/interventions/produitcustomerusers');
+  console.log('response',response);
+  customers.value = response.data.customers;
+  users.value = response.data.users;
+
+    // produits.value = response.data.produits.map(produit => ({
+    //       id: produit.id,
+    //       displayName: produit.refsociete + ' ' + produit.numeros_series
+    //     }));
+
+    produits.value = response.data.produits.map(produit => (produit.numeros_series));
+    console.log('produit',produits.value);
 
   isLoading.value = false // Set to true initially
 
 
 });
+const addTag = (newTag) => {
+        produits.value.push(newTag);
+        form.value.produits.push(newTag);
+    };
 
 const handleSubmit = async () => {
-  form.value.produits = [1, 2];
+  // form.value.produits = [1, 2];
   console.log('form.value', form.value);
-  // Validate date_debut before date_fin
+  
   const startDate = new Date(form.value.date_debut);
   const endDate = new Date(form.value.date_fin);
 
@@ -156,31 +188,6 @@ const resetForm = () => {
   };
 };
 </script>
-<style scoped>
-/* .container {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    
-    .task-form {
-    border: 1px solid #ddd;
-    padding: 20px;
-    border-radius: 4px;
-  }
-  
-  .form-group {
-    margin-bottom: 15px;
-  }
-  
-  .form-control {
-    border-color: #ccc;
-  }
-  
-  .btn-primary {
-    background-color: #007bff;
-    border-color: #007bff;
-  } */
-</style>
 
 
 <!-- <template>

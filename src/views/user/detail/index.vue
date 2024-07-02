@@ -44,7 +44,7 @@
   import { useRouter, useRoute } from 'vue-router';
   import { apiClient } from '@/config/api.config';
   import { useMeta } from '@/composables/use-meta';
-  useMeta({ title: 'Detail Client' });
+  useMeta({ title: 'Détail Client' });
   const router = useRouter();
   const route = useRoute();
   const isLoading = ref(false);

@@ -28,14 +28,13 @@
                                 </router-link>
                             </div>
                             <div class="text-center user-info">
-                                <!-- <img src="@/assets/images/profile-3.jpeg" alt="avatar" /> -->
                                 <img :src="mael" width="100px" height="100px" class="" alt="avatar" />
-                                <p class="">Rabemiafiara Ismael</p>
+                                <p class="">{{user.name ?? user.name}} {{ user.firstname ?? user.firstname }}</p>
                             </div>
                             <div class="user-info-list">
                                 <div class="">
                                     <ul class="contacts-block list-unstyled">
-                                        <li class="contacts-block__item">
+                                        <li v-if="user.profession" class="contacts-block__item">
                                             <svg
                                                 xmlns="http://www.w3.org/2000/svg"
                                                 width="24"
@@ -54,9 +53,9 @@
                                                 <line x1="10" y1="1" x2="10" y2="4"></line>
                                                 <line x1="14" y1="1" x2="14" y2="4"></line>
                                             </svg>
-                                            Développeur Informatique
+                                            {{user.profession ?? user.profession}}
                                         </li>
-                                        <li class="contacts-block__item">
+                                        <!-- <li class="contacts-block__item">
                                             <svg
                                                 xmlns="http://www.w3.org/2000/svg"
                                                 width="24"
@@ -74,8 +73,8 @@
                                                 <line x1="8" y1="2" x2="8" y2="6"></line>
                                                 <line x1="3" y1="10" x2="21" y2="10"></line></svg
                                             >Juillet 05, 1995
-                                        </li>
-                                        <li class="contacts-block__item">
+                                        </li> -->
+                                        <li v-if="user.adresse" class="contacts-block__item">
                                             <svg
                                                 xmlns="http://www.w3.org/2000/svg"
                                                 width="24"
@@ -90,10 +89,10 @@
                                             >
                                                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                                                 <circle cx="12" cy="10" r="3"></circle></svg
-                                            >Tananarivo, Madagascar
+                                            >  {{user.adresse ?? user.adresse}}
                                         </li>
                                         <li class="contacts-block__item">
-                                            <a href="mailto:example@mail.com"
+                                            <a href="maelrbm3@gmail.com"
                                                 ><svg
                                                     xmlns="http://www.w3.org/2000/svg"
                                                     width="24"
@@ -111,7 +110,7 @@
                                                 >maelrbm3@gmail.com</a
                                             >
                                         </li>
-                                        <li class="contacts-block__item">
+                                        <li v-if="user.telephone" class="contacts-block__item">
                                             <svg
                                                 xmlns="http://www.w3.org/2000/svg"
                                                 width="24"
@@ -128,7 +127,7 @@
                                                     d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
                                                 ></path>
                                             </svg>
-                                            0346895851
+                                            {{user.telephone ?? user.telephone}}
                                         </li>
                                         <li class="contacts-block__item">
                                             <ul class="list-inline">
@@ -282,91 +281,58 @@
                     </div>
                 </div> -->
             </div>
-
-            <div class="col-xl-8 col-lg-6 col-md-7 col-sm-12 layout-top-spacing">
-                <div class="skills layout-spacing">
-                    <div class="panel">
-                        <div class="panel-body">
-                            <h3 class="">Interventions</h3>
-
-                            <div class="progress br-30" min="0">
-                                <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" class="progress-bar bg-primary" style="width: 25%">
-                                    <div class="progress-title"><span>Produit</span><span>25%</span></div>
-                                </div>
-                            </div>
-                            <div class="progress br-30" min="0">
-                                <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" class="progress-bar bg-primary" style="width: 50%">
-                                    <div class="progress-title"><span>Vente</span><span>50%</span></div>
-                                </div>
-                            </div>
-                            <div class="progress br-30" min="0">
-                                <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" class="progress-bar bg-primary" style="width: 70%">
-                                    <div class="progress-title"><span>Tâche</span><span>70%</span></div>
-                                </div>
-                            </div>
-                            <div class="progress br-30" min="0">
-                                <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" class="progress-bar bg-primary" style="width: 60%">
-                                    <div class="progress-title"><span>Statistiques</span><span>60%</span></div>
-                                </div>
-                            </div>
+            <div class="col-xl-4 col-lg-6 col-md-5 col-sm-12 layout-top-spacing">
+                <h6 class="mb-4">Produits Vendus par l'Utilisateur</h6>
+                <div v-if="produitsVendus && produitsVendus.length>0">
+                <div class="row">
+                    <div v-for="produit in produitsVendus" :key="produit.id" class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            
+                        <h5 class="card-title">{{ produit.produit? produit.produit.refsociete :''}}</h5>
+                        <p class="card-text">{{ produit.produit ? produit.produit.numeros_series : ''}}</p>
+                        <p class="card-text"><small class="text-muted">Prix: {{ produit.produit ? produit.produit.prix : '' }} €</small></p>
+                        <!-- <p class="card-text"> <small class="text-muted">Quantité Vendue: {{ produit.total_quantity_sold }}</small> </p>
+                        <p class="card-text"><small class="text-muted">Stock Quantité: {{ produit.stock_quantity }}</small> </p>
+                        <p class="card-text"><small class="text-muted">Stock Disponible: {{ produit.available_stock }}</small> </p> -->
                         </div>
                     </div>
+                    </div>
                 </div>
-
-               
-            </div>
-
-            
-        <!-- <div id="chartColumnStacked" class="col-xl-12 layout-spacing">
-          <div class="statbox panel box box-shadow">
-            <div class="panel-heading">
-              <div class="row">
-                <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                  <h4>Facture client Par Mois</h4>
                 </div>
-              </div>
-            </div>
-            <div class="panel-body">
-              <apexchart v-if="options_4" height="350" type="bar" :options="options_4" :series="series_4"></apexchart>
-            </div>
-          </div>
-        </div> -->
+                <div v-else class="alert alert-info">Aucun produit vendu.</div>
+            </div>   
 
+            <!-- <div id="chartRadial" class="col-xl-12 layout-spacing">
+                  <div class="statbox panel box box-shadow">
+                      <div class="panel-heading">
+                          <div class="row">
+                              <div class="col-xl-12 col-md-12 col-sm-12 col-12">
+                                  <h4>Tâche utilisateur</h4>
+                              </div>
+                          </div>
+                      </div>
+                      <div class="panel-body">
+                          <apexchart v-if="options_8" height="350" type="radialBar" :options="options_8" :series="series_8"></apexchart>
+                      </div>
+                  </div>
+            </div> -->
 
-        <!-- <div id="chartBar" class="col-xl-12 layout-spacing">
-          <div class="statbox panel box box-shadow">
-            <div class="panel-heading">
-              <div class="row">
-                <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                  <h4>Simple Bar</h4>
+            <div id="chartBar" class="col-xl-12 layout-spacing">
+                <div class="statbox panel box box-shadow">
+                    <div class="panel-heading">
+                    <div class="row">
+                        <div class="col-xl-12 col-md-12 col-sm-12 col-12">
+                        <h4>Tâche utilisateur</h4>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="panel-body">
+                    <apexchart v-if="options_5" height="350" type="bar" :options="options_5" :series="series_5"></apexchart>
+                    </div>
                 </div>
-              </div>
-            </div>
-            <div class="panel-body">
-              <apexchart v-if="options_5" height="350" type="bar" :options="options_5" :series="series_5"></apexchart>
-            </div>
-          </div>
-        </div>  -->
-
- 
-        <div id="chartMixed" class="col-xl-12 layout-spacing">
-          <div class="statbox panel box box-shadow">
-            <div class="panel-heading">
-              <div class="row">
-                <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                  <h4>Mixed</h4>
                 </div>
-              </div>
             </div>
-            <div class="panel-body">
-              <apexchart v-if="options_6" height="350" type="line" :options="options_6" :series="series_6"></apexchart>
-            </div>
-          </div>
-        </div>
-
-       
-    
-        </div>
     </div>
 </template>
 
@@ -375,197 +341,135 @@ import { computed, ref, onMounted } from 'vue';
 import apexchart from 'vue3-apexcharts';
 import { useStore } from 'vuex';
 const store = useStore();
+import '@/assets/sass/widgets/widgets.scss';
+import { useRouter, useRoute } from 'vue-router';
+import { apiClient } from "@/config/api.config";
+import '@/assets/sass/scrollspyNav.scss';
+import '@/assets/sass/users/user-profile.scss';
+import { useMeta } from '@/composables/use-meta';
+useMeta({ title: 'Profile ' });
+import mael from '../../../public/assets/photos/profil/drag-1.jpeg';
+const route = useRoute();
 
-    import '@/assets/sass/scrollspyNav.scss';
-    import '@/assets/sass/users/user-profile.scss';
 
-    import { useMeta } from '@/composables/use-meta';
-    useMeta({ title: 'Profile ' });
-    import mael from '../../../public/assets/photos/profil/mael.jpg';
+const produitsVendus =ref([]);
 
+const series_8 = ref([]);
+const totalIntervention = ref({});
+const user = ref(JSON.parse(localStorage.getItem('user'))); 
+const series_5 =ref([]);
 
-    
-//Simple Line
-const series_1 = ref([{ name: 'Desktops', data: [10, 41, 35, 51, 49, 62, 69, 91, 148] }]);
-
-//Simple Area
-const series_2 = ref([
-  { name: 'series1', data: [31, 40, 28, 51, 42, 109, 100] },
-  { name: 'series2', data: [11, 32, 45, 32, 34, 52, 41] },
-]);
-
-//Simple Column
-/* const series_3 = ref([
-     { name: 'Net Profit', data: [44, 55, 57, 56, 61, 58, 63, 60, 66] },
-     { name: 'Revenue', data: [76, 85, 101, 98, 87, 105, 91, 114, 94] },
- ]);
-*/
-//Simple Column Stacked
-const series_4 = [
-  { name: 'PRODUCT A', data: [44, 55, 41, 67, 22, 43] },
-  { name: 'PRODUCT B', data: [13, 23, 20, 8, 13, 27] },
-  { name: 'PRODUCT C', data: [11, 17, 15, 15, 21, 14] },
-  { name: 'PRODUCT D', data: [21, 7, 25, 13, 22, 8] },
-];
-
-//Simple Bar
-const series_5 = ref([{ data: [400, 430, 448, 470, 540, 580, 690, 1100, 1200, 1380] }]);
-
-//Mixed
-const series_6 = ref([
-  { name: 'Website Blog', type: 'column', data: [440, 505, 414, 671, 227, 413, 201, 352, 752, 320, 257, 160] },
-  { name: 'Social Media', type: 'line', data: [23, 42, 35, 27, 43, 22, 17, 31, 22, 22, 12, 16] },
-]);
-
-//Donut
-const series_7 = ref([44, 55, 41, 17]);
-
-//Radial
-const series_8 = ref([44, 55, 67, 83]);
-
-//Simple Line
-const options_1 = computed(() => {
-  const is_dark = store.state.is_dark_mode;
-  return {
-    chart: { toolbar: { show: false }, zoom: { enabled: false } },
-    dataLabels: { enabled: false },
-    stroke: { curve: 'straight' },
-    title: { text: 'Product Trends by Month', align: 'left', style: { fontWeight: 'normal' } },
-    grid: { row: { colors: [is_dark ? '#3b3f5c' : '#f1f2f3', 'transparent'], opacity: 0.5 }, borderColor: is_dark ? '#191e3a' : '#e0e6ed' },
-    xaxis: { categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'] },
-    tooltip: { theme: is_dark ? 'dark' : 'light' },
-  };
-});
-
-//Simple Area
-const options_2 = computed(() => {
-  const is_dark = store.state.is_dark_mode;
-  return {
-    chart: { toolbar: { show: false } },
-    dataLabels: { enabled: false },
-    stroke: { curve: 'smooth' },
-    xaxis: {
-      type: 'datetime',
-      categories: ['2018-09-19T00:00:00', '2018-09-19T01:30:00', '2018-09-19T02:30:00', '2018-09-19T03:30:00', '2018-09-19T04:30:00', '2018-09-19T05:30:00', '2018-09-19T06:30:00'],
-    },
-    grid: { borderColor: is_dark ? '#191e3a' : '#e0e6ed' },
-    tooltip: { theme: is_dark ? 'dark' : 'light', x: { format: 'dd/MM/yy HH:mm' } },
-  };
-});
-
-//Simple Column
-// const options_3 = computed(() => {
-//     const is_dark = store.state.is_dark_mode;
-//     return {
-//         chart: { toolbar: { show: false } },
-//         dataLabels: { enabled: false },
-//         stroke: { show: true, width: 2, colors: ['transparent'] },
-//         plotOptions: { bar: { horizontal: false, columnWidth: '55%', borderRadius: 8 } },
-//         xaxis: { categories: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'] },
-//         yaxis: { title: { text: '$ (thousands)', style: { fontWeight: 'normal' } } },
-//         grid: { borderColor: is_dark ? '#191e3a' : '#e0e6ed' },
-//         fill: { opacity: 1 },
-//         tooltip: {
-//             theme: is_dark ? 'dark' : 'light',
-//             y: {
-//                 formatter: function (val) {
-//                     return '$ ' + val + ' thousands';
-//                 },
-//             },
-//         },
-//     };
-// });
-
-//Simple Column Stacked
-const options_4 = computed(() => {
-  const is_dark = store.state.is_dark_mode;
-  return {
-    chart: { stacked: true, toolbar: { show: false } },
-    responsive: [{ breakpoint: 480, options: { legend: { position: 'bottom', offsetX: -10, offsetY: 5 } } }],
-    plotOptions: { bar: { horizontal: false } },
-    xaxis: { type: 'datetime', categories: ['01/01/2011 GMT', '01/02/2011 GMT', '01/03/2011 GMT', '01/04/2011 GMT', '01/05/2011 GMT', '01/06/2011 GMT'] },
-    grid: { borderColor: is_dark ? '#191e3a' : '#e0e6ed' },
-    fill: { opacity: 1 },
-    legend: { position: 'right', offsetY: 40 },
-    tooltip: { theme: is_dark ? 'dark' : 'light' },
-  };
-});
-
-//Simple Bar
 const options_5 = computed(() => {
   const is_dark = store.state.is_dark_mode;
   return {
-    chart: { toolbar: { show: false } },
-    dataLabels: { enabled: false },
-    plotOptions: { bar: { horizontal: true } },
-    xaxis: { categories: ['South Korea', 'Canada', 'United Kingdom', 'Netherlands', 'Italy', 'France', 'Japan', 'United States', 'China', 'Germany'] },
-    grid: { borderColor: is_dark ? '#191e3a' : '#e0e6ed' },
-    tooltip: { theme: is_dark ? 'dark' : 'light' },
+    chart: {
+      toolbar: { show: false },
+      animations: {
+        enabled: true,
+        easing: 'easeinout',
+        speed: 800,
+        animateGradually: {
+          enabled: true,
+          delay: 150
+        },
+        dynamicAnimation: {
+          enabled: true,
+          speed: 350
+        }
+      }
+    },
+    dataLabels: {
+      enabled: true,
+      style: {
+        colors: ['#fff']
+      }
+    },
+    plotOptions: {
+      bar: {
+        horizontal: true,
+        dataLabels: {
+          position: 'top'
+        }
+      }
+    },
+    colors: ['#008FFB', '#00E396', '#FEB019', '#FF4560', '#775DD0', '#3F51B5', '#4CAF50'],
+    xaxis: {
+      categories: ['Validée', 'Facture en cours', 'Planifiée', 'Anomalie', 'Installée', 'Brouillon', 'Total Interventions'],
+      labels: {
+        style: {
+          colors: is_dark ? ['#f5f5f5'] : ['#333'],
+          fontSize: '12px'
+        }
+      }
+    },
+    grid: {
+      borderColor: is_dark ? '#191e3a' : '#e0e6ed',
+    },
+    tooltip: {
+      theme: is_dark ? 'dark' : 'light',
+    }
   };
 });
 
-//Mixed
-const options_6 = computed(() => {
-  const is_dark = store.state.is_dark_mode;
-  return {
-    chart: { toolbar: { show: false } },
-    dataLabels: { enabled: false },
-    stroke: { width: [0, 4] },
-    title: { text: 'Traffic Sources', align: 'left', style: { fontWeight: 'normal' } },
-    labels: [
-      '01 Jan 2001',
-      '02 Jan 2001',
-      '03 Jan 2001',
-      '04 Jan 2001',
-      '05 Jan 2001',
-      '06 Jan 2001',
-      '07 Jan 2001',
-      '08 Jan 2001',
-      '09 Jan 2001',
-      '10 Jan 2001',
-      '11 Jan 2001',
-      '12 Jan 2001',
-    ],
-    xaxis: { type: 'datetime' },
-    yaxis: [
-      { title: { text: 'Website Blog' }, style: { fontWeight: 'normal' } },
-      { opposite: true, title: { text: 'Social Media' } },
-    ],
-    grid: { borderColor: is_dark ? '#191e3a' : '#e0e6ed' },
-    tooltip: { theme: is_dark ? 'dark' : 'light' },
-  };
-});
 
-//Donut
-const options_7 = computed(() => {
-  const is_dark = store.state.is_dark_mode;
-  return {
-    chart: { toolbar: { show: false } },
-    stroke: { colors: is_dark ? '#191e3a' : 'transparent' },
-    responsive: [{ breakpoint: 480, options: { chart: { width: 200 }, legend: { position: 'bottom' } } }],
-  };
-});
+
+const fetchProduitsVendus = async () => {
+  try {
+    if(user.value){
+    const response = await apiClient.get(`/users/${user.value.id}/produits-vendus`);
+    console.log('response.data',response.data);
+    produitsVendus.value = response.data.produitsVendus;
+    console.log('produitsVendus',produitsVendus.value);
+    const data =response.data;
+    totalIntervention.value = response.data.totalInterventions;
+    series_5.value = [{ data: [
+        data.completedTasks,
+        data.ongoingTasks,
+        data.plannedTasks,
+        data.anomalyTasks,
+        data.installedTasks,
+        data.draftTasks,
+        data.totalInterventions
+        ]}];
+    //series_8.value = [data.completedTasks,data.ongoingTasks,data.plannedTasks,data.anomalyTasks,data.installedTasks,data.draftTasks];
+    }
+    
+  } catch (err) {
+    
+  } finally {
+    
+  }
+};
+onMounted(async()=>{
+    fetchProduitsVendus();
+})
 
 //Radial
 const options_8 = computed(() => {
   return {
-    chart: { toolbar: { show: false } },
-    plotOptions: {
-      radialBar: {
-        dataLabels: {
-          total: {
-            show: true,
-            fontSize: '24px',
-            fontWeight: 'normal',
-            label: 'Total',
-            formatter: function () {
-              return 249;
+    chart: {
+        type: 'radialBar',
+      },
+      plotOptions: {
+        radialBar: {
+          dataLabels: {
+            name: {
+              fontSize: '22px',
+            },
+            value: {
+              fontSize: '16px',
+            },
+            total: {
+              show: true,
+              label: 'Total',
+              formatter: () => totalIntervention.value,
             },
           },
         },
       },
-    },
-    labels: ['Apples', 'Oranges', 'Bananas', 'Berries'],
+      labels: ['Validée', 'Facture en cours', 'Planifiée', 'Anomalie', 'Installée', 'Brouillon'],
   };
 });
+
+
 </script>
