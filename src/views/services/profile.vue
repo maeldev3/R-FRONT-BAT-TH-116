@@ -28,7 +28,10 @@
                                 </router-link> -->
                             </div>
                             <div class="text-center user-info">
-                                <img :src="mael" width="100px" height="100px" class="" alt="avatar" />
+                                <!-- <img :src="mael" width="100px" height="100px" class="" alt="avatar" /> -->
+                                <div class="avatar avatar-xl avatar-success me-1">
+                                    <span class="avatar-title rounded-circle">{{ sbstrname }}</span>
+                                </div>
                                 <p class="">{{user.name ?? user.name}} {{ user.firstname ?? user.firstname }}</p>
                             </div>
                             <div class="user-info-list">
@@ -339,6 +342,8 @@
 <script setup>
 import { computed, ref, onMounted } from 'vue';
 import apexchart from 'vue3-apexcharts';
+import '@/assets/sass/scrollspyNav.scss';
+import '@/assets/sass/elements/avatar.scss';
 import { useStore } from 'vuex';
 const store = useStore();
 import '@/assets/sass/widgets/widgets.scss';
@@ -353,7 +358,7 @@ const route = useRoute();
 
 
 const produitsVendus =ref([]);
-
+const sbstrname = ref({});
 const series_8 = ref([]);
 const totalIntervention = ref({});
 const user = ref(JSON.parse(localStorage.getItem('user'))); 
@@ -442,6 +447,7 @@ const fetchProduitsVendus = async () => {
 };
 onMounted(async()=>{
     fetchProduitsVendus();
+    sbstrname.value  = user.value.name[0] + user.value.firstname[0];
 })
 
 //Radial

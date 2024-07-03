@@ -966,10 +966,16 @@ const changeLanguage = (item) => {
 
                 <div class="navbar-item flex-row ms-md-auto">
                     <div class="dropdown nav-item user-profile-dropdown btn-group">
-                        <a href="javascript:;" id="ddluser" data-bs-toggle="dropdown" aria-expanded="false"
+
+                        <!-- <a href="javascript:;" id="ddluser" data-bs-toggle="dropdown" aria-expanded="false"
                             class="btn dropdown-toggle btn-icon-only user nav-link">
                             <img :src="perso" alt="avatar" />
-                        </a>
+                        </a> -->
+
+                        <div  id="ddluser" data-bs-toggle="dropdown" aria-expanded="false"
+                          class="avatar avatar-sm  avatar-success btn dropdown-toggle btn-icon-only user nav-link">
+                            <span class="avatar-title rounded-circle">{{sbstrname}}</span>
+                        </div>
                         
                         <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="ddluser">
                             <li role="presentation">
@@ -1411,9 +1417,16 @@ import { onMounted, ref,computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStore } from 'vuex';
 const store = useStore();
+import '@/assets/sass/scrollspyNav.scss';
+import '@/assets/sass/elements/avatar.scss';
 import electroImg from '../../../public/assets/photos/profil/tram-energie.jpg';
 import perso from '../../../public/assets/photos/profil/drag-1.jpeg';
 // import { useI18n } from 'vue-i18n';
+const token = ref(localStorage.getItem('auth_token')); 
+const user = ref(JSON.parse(localStorage.getItem('user'))); 
+const router = useRouter();
+const currentUser = computed(() => store.getters['auth/currentUser']); 
+const sbstrname = ref({});
 
 
 
@@ -1423,6 +1436,10 @@ import perso from '../../../public/assets/photos/profil/drag-1.jpeg';
 // const i18n = useI18n();
 
 onMounted(() => {
+    console.log('user',user.value);
+    sbstrname.value  = user.value.name[0] + user.value.firstname[0];
+    console.log(sbstrname.value);
+
     // selectedLang.value = window.$appSetting.toggleLanguage();
     toggleMode();
 });
@@ -1438,11 +1455,6 @@ const changeLanguage = (item) => {
     // i18n.locale.value = item.code;
 };
 
-const token = ref(localStorage.getItem('auth_token')); 
-const user = ref(JSON.parse(localStorage.getItem('user'))); 
-const router = useRouter();
-
-const currentUser = computed(() => store.getters['auth/currentUser']); 
 
 const logout = async () => {
   localStorage.removeItem('auth_token'); 

@@ -506,7 +506,7 @@ const closeIntervation = async (id) => {
 
 
 const columns = ref([
-  'Id',
+  //'Id',
   'Référence',
   'Etat_du_devis',
   'Utilisateur',
