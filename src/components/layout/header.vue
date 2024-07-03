@@ -968,7 +968,7 @@ const changeLanguage = (item) => {
                     <div class="dropdown nav-item user-profile-dropdown btn-group">
                         <a href="javascript:;" id="ddluser" data-bs-toggle="dropdown" aria-expanded="false"
                             class="btn dropdown-toggle btn-icon-only user nav-link">
-                            <img src="@/assets/images/profile-16.jpeg" alt="avatar" />
+                            <img :src="perso" alt="avatar" />
                         </a>
                         
                         <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="ddluser">
