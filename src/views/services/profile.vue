@@ -8,8 +8,8 @@
                     <div class="panel">
                         <div class="panel-body">
                             <div class="d-flex justify-content-between">
-                                <h3 class="">Profil</h3>
-                                <router-link to="/services/user" class="mt-2 edit-profile">
+                                <h6 class="">Profil</h6>
+                                <!-- <router-link to="/services/user" class="mt-2 edit-profile">
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
                                         width="24"
@@ -25,7 +25,7 @@
                                         <path d="M12 20h9"></path>
                                         <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
                                     </svg>
-                                </router-link>
+                                </router-link> -->
                             </div>
                             <div class="text-center user-info">
                                 <img :src="mael" width="100px" height="100px" class="" alt="avatar" />
@@ -281,7 +281,7 @@
                     </div>
                 </div> -->
             </div>
-            <div class="col-xl-4 col-lg-6 col-md-5 col-sm-12 layout-top-spacing">
+            <div class="col-xl-8 col-lg-6 col-md-6 col-sm-12 layout-top-spacing">
                 <h6 class="mb-4">Produits Vendus par l'Utilisateur</h6>
                 <div v-if="produitsVendus && produitsVendus.length>0">
                 <div class="row">

@@ -1,27 +1,4 @@
 
-
-// import '@/assets/plugins/fontawesome-free/css/all.min.css'
-// import './assets/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css'
-// import './assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css'
-// import '@/assets/dist/css/adminlte.min.css'
-
-// MyComponent.vue
-// import '/public/assets/plugins/fontawesome-free/css/all.min.css';
-// import '/public/assets/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css';
-// import '/public/assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css';
-
-// import '/public/assets/css/adminlte.min.css';
-
-
-
-
-// import './assets/plugins/jqvmap/jqvmap.min.css'
-// import './assets/plugins/overlayScrollbars/css/OverlayScrollbars.min.css'
-// import './assets/plugins/daterangepicker/daterangepicker.css'
-// import './assets/plugins/summernote/summernote-bs4.min.css'
-
-
-
 // import moment from 'moment';
 import { createApp } from 'vue'
 import App from './App.vue'
@@ -62,8 +39,16 @@ import vue3LoadingShimmer from "vue3-loading-shimmer";
 
 import * as bootstrap from 'bootstrap';
 window.bootstrap = bootstrap;
+import i18n from './i18n';
 
 import '@/assets/sass/components/custom-modal.scss';
+
+// import { registerScrollSpy } from 'vue3-scroll-spy/dist/index';
+// registerScrollSpy(app, { offset: 118 });
+
+// import appSetting from './app-setting';
+// window.$appSetting = appSetting;
+// window.$appSetting.init();
 
 
 createApp(App)
@@ -72,5 +57,6 @@ createApp(App)
 .use(head)
 .use(ClientTable)
 .use(vue3JsonExcel)
+.use(i18n)
 .mount('#app')
 
