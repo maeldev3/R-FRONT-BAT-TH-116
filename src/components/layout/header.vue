@@ -1413,14 +1413,14 @@ import { useStore } from 'vuex';
 const store = useStore();
 import electroImg from '../../../public/assets/photos/profil/tram-energie.jpg';
 import perso from '../../../public/assets/photos/profil/drag-1.jpeg';
-import { useI18n } from 'vue-i18n';
+// import { useI18n } from 'vue-i18n';
 
 
 
-const selectedLang = ref(null);
-const countryList = ref(store.state.countryList);
+// const selectedLang = ref(null);
+// const countryList = ref(store.state.countryList);
 
-const i18n = useI18n();
+// const i18n = useI18n();
 
 onMounted(() => {
     // selectedLang.value = window.$appSetting.toggleLanguage();
@@ -1432,10 +1432,10 @@ const toggleMode = (mode) => {
 };
 
 const changeLanguage = (item) => {
-    selectedLang.value = item;
+    // selectedLang.value = item;
     // window.$appSetting.toggleLanguage(item);
 
-    i18n.locale.value = item.code;
+    // i18n.locale.value = item.code;
 };
 
 const token = ref(localStorage.getItem('auth_token')); 

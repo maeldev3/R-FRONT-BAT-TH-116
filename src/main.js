@@ -39,7 +39,7 @@ import vue3LoadingShimmer from "vue3-loading-shimmer";
 
 import * as bootstrap from 'bootstrap';
 window.bootstrap = bootstrap;
-import i18n from './i18n';
+// import i18n from './i18n';
 
 import '@/assets/sass/components/custom-modal.scss';
 
@@ -57,6 +57,6 @@ createApp(App)
 .use(head)
 .use(ClientTable)
 .use(vue3JsonExcel)
-.use(i18n)
+// .use(i18n)
 .mount('#app')
 
