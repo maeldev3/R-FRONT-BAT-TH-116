@@ -34,6 +34,16 @@ window.Swal = Swal;
 import { ClientTable } from 'v-tables-3';
 import vue3JsonExcel from 'vue3-json-excel';
 import { createHead } from '@vueuse/head';
+// import { quillEditor,Quill } from 'vue3-quill'
+
+// import customQuillModule from 'customQuillModule'
+
+// import 'quill/dist/quill.snow.css' 
+// import Quill from 'quill/dist/quill.js'
+
+
+// Quill.register('modules/customQuillModule', customQuillModule)
+
 const head = createHead();
 import vue3LoadingShimmer from "vue3-loading-shimmer";
 
@@ -51,12 +61,14 @@ import '@/assets/sass/components/custom-modal.scss';
 // window.$appSetting.init();
 
 
+
+
 createApp(App)
 .use(router)
 .use(store)
 .use(head)
 .use(ClientTable)
 .use(vue3JsonExcel)
-// .use(i18n)
+// .use(quillEditor)
 .mount('#app')
 

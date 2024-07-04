@@ -1,23 +1,22 @@
    <template>
-    <div class="ml-5 mr-5">
+    <div>
         <div class="">
             <div v-if="isLoading" class="d-flex justify-content-center">
                 <div class="loader mx-auto"></div>
       </div>
             <div v-else v-scroll-spy class="row">
-                <div id="chartDonut" class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12  layout-spacing mb-5">
+                <div id="chartDonut" class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12  layout-spacing mb-5">
                     <div class="statbox panel box box-shadow">
                         <div class="panel-heading">
                             <div class="row">
                                 <div class="col-xl-12 col-md-12 col-sm-12 col-12">
                                     <h6>Statistique Intervention
                                     </h6>
-                                    <!-- <button type="button" data-bs-toggle="popover" data-bs-trigger="hover" data-bs-content="On Hover" class="btn btn-primary">add</button> -->
+                                     <!-- <button type="button" data-bs-toggle="popover" data-bs-trigger="hover" data-bs-content="On Hover" class="btn btn-primary">add</button>  -->
                                 </div>
                             </div>
                         </div>
                         <div class="panel-body">
-
                             <apexchart v-if="options_7" height="350" type="donut" :options="options_7" :series="series_7"></apexchart>
                         </div>
                     </div>
@@ -42,24 +41,40 @@
                             <tbody>
                                 <tr v-for="item of intervention_valide" :key="item.id">
                                     <td>
+                                        <router-link :to="{ name: 'information_interventions', params: { id: item.id } }">
                                         <div class="td-content">
                                             <!-- <img :src="perso" alt="avatar" />
                                             <span>{{ item.customer.name }}</span> -->
-
                                             <div class="avatar avatar-sm avatar-success me-1">
                                                 <span class="avatar-title rounded-circle">
                                                     {{  item.customer.name[0]}}{{item.customer.firstname[0]}} 
                                                 </span>
                                             </div>
                                         </div>
+                                       </router-link>
+
                                     </td>
                                     <td>
-                                        <div class="td-content"><span>{{item.customer.name}}
+                                        
+                                        <div class="td-content">
+                                        <router-link :to="{ name: 'information_interventions', params: { id: item.id } }">
+                                                <span>{{item.customer.name}}
+                                            </span>
+                                        </router-link>
+                                    </div>
                                             
-                                        </span></div>
                                     </td>
-                                    <td><div class="td-content text-primary">{{ item.qtt_main_doeuvre }}</div></td>
-                                    <td><div class="td-content">{{ item.date_debut }}</div></td>
+                                    <td>
+                                        <router-link :to="{ name: 'information_interventions', params: { id: item.id } }">
+                                            <div class="td-content text-primary">{{ item.qtt_main_doeuvre }}</div>
+                                        </router-link>
+                                    </td>
+                                    <td>
+                                        <router-link :to="{ name: 'information_interventions', params: { id: item.id } }">
+
+                                            <div class="td-content">{{ item.date_debut }}</div>
+                                        </router-link>
+                                    </td>
                                     <td>
                                         <div class="td-content"><span class="badge badge-success">{{item.status}}</span></div>
                                     </td>
@@ -89,6 +104,7 @@
                             <tbody>
                                 <tr v-for="item of intervention_brouillon" :key="item.id">
                                     <td>
+                                        <router-link :to="{ name: 'information_interventions', params: { id: item.id } }">
                                         <div class="td-content">
                                             <div class="avatar avatar-sm avatar-info me-1">
                                                 <span class="avatar-title rounded-circle">
@@ -96,12 +112,27 @@
                                                 </span>
                                             </div>
                                         </div>
+                                        </router-link>
                                     </td>
                                     <td>
-                                        <div class="td-content"><span>{{item.customer.name}}</span></div>
+                                        <router-link :to="{ name: 'information_interventions', params: { id: item.id } }">
+
+                                        <div class="td-content"><span>{{item.customer.name}}</span>
+
+                                        </div>
+                                    </router-link>
                                     </td>
-                                    <td><div class="td-content text-primary">{{ item.qtt_main_doeuvre }}</div></td>
-                                    <td><div class="td-content">{{ item.date_debut }}</div></td>
+                                    <td>
+                                        <router-link :to="{ name: 'information_interventions', params: { id: item.id } }">
+                                        <div class="td-content text-primary">{{ item.qtt_main_doeuvre }}</div>
+                                    </router-link>
+                                    </td>
+                                    <td>
+                                        <router-link :to="{ name: 'information_interventions', params: { id: item.id } }">
+                                        <div class="td-content">{{ item.date_debut }}</div>
+                                    </router-link>
+                                    </td>
+
                                     <td>
                                         <div class="td-content"><span class="badge badge-warning">{{item.status}}</span></div>
                                     </td>

@@ -222,6 +222,11 @@ const routes = [
   },
 
   {
+    path: '/interview/information/:id',
+    name: 'information_interventions',
+    component: () => import('@/views/interview/information.vue'),
+  },
+  {
     path: '/interview/form',
     name: 'Formterview',
     component: () => import('@/components/interview/FormIntervention.vue'),

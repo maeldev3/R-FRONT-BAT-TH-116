@@ -261,9 +261,6 @@
   </div>
 </template>
 
-
-
-
 <script setup>
 import { ref, onMounted, watch, computed } from 'vue';
 import { useRouter } from 'vue-router';
