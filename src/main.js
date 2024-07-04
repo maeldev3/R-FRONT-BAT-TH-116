@@ -63,12 +63,13 @@ import '@/assets/sass/components/custom-modal.scss';
 
 
 
+
 createApp(App)
 .use(router)
 .use(store)
 .use(head)
 .use(ClientTable)
 .use(vue3JsonExcel)
-// .use(quillEditor)
+
 .mount('#app')
 
