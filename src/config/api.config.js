@@ -22,16 +22,6 @@ apiClient.interceptors.request.use(config => {
   }
   return config;
 }, error => {
-  if (!error.response) {
-    console.error('Network Error:', error);
-    Swal.fire({
-      icon: 'error',
-      title: 'Erreur Réseau',
-      text: 'Erreur de réseau, veuillez réessayer plus tard.'
-    });
-  } else if (error.response.status === 401) {
-    router.push('/login'); 
-  }
   return Promise.reject(error);
 });
 
@@ -55,19 +45,54 @@ apiClient.interceptors.request.use(config => {
 //   }
 //   return config;
 // }, error => {
-//   if (!error.response) {
-//     console.error('Network Error:', error);
-//     Swal.fire({
-//       icon: 'error',
-//       title: 'Erreur Réseau',
-//       text: 'Erreur de réseau, veuillez réessayer plus tard.'
-//     });
-//   } else if (error.response.status === 401) {
-//     router.push('/login'); 
-//   }
+//   console.log('error global',error)
+  // if (!error.response) {
+  //   console.error('Network Error:', error);
+  //   Swal.fire({
+  //     icon: 'error',
+  //     title: 'Erreur Réseau',
+  //     text: 'Erreur de réseau, veuillez réessayer plus tard.'
+  //   });
+  // } else if (error.response.status === 401) {
+  //   router.push('/login'); 
+  // }
 //   return Promise.reject(error);
 // });
 
+
+apiClient.interceptors.response.use(response => {
+  return response;
+}, error => {
+  if (!error.response) {
+    console.error('Network Error:', error);
+    Swal.fire({
+      icon: 'error',
+      title: 'Erreur Réseau',
+      text: 'Erreur de réseau, veuillez réessayer plus tard.'
+    });
+  } else if (error.response.status === 401) {
+    Swal.fire({
+      icon: 'error',
+      title: 'Non Autorisé',
+      text: 'Votre session a expiré. Veuillez vous reconnecter.'
+    }).then(() => {
+      router.push('/login');
+    });
+  } else if (error.response.status === 403) {
+    Swal.fire({
+      icon: 'error',
+      title: 'Accès Refusé',
+      text: 'Vous n\'avez pas les permissions nécessaires pour accéder à cette ressource.'
+    });
+  } else {
+    Swal.fire({
+      icon: 'error',
+      title: 'Erreur',
+      text: error.response.data.message || 'Une erreur est survenue. Veuillez réessayer plus tard.'
+    });
+  }
+  return Promise.reject(error);
+});
 
 
 
