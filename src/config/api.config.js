@@ -9,16 +9,12 @@ import Swal from 'sweetalert2';
 export const apiLogin = axios.create({
   baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
 });
-
-
 export const apiClient = axios.create({
   baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
   headers: {
     'Content-Type': 'application/json',
   }
 });
-
-// Ajouter un intercepteur pour inclure le token dans chaque requête
 apiClient.interceptors.request.use(config => {
   const token = localStorage.getItem('auth_token');
   if (token) {
@@ -26,6 +22,16 @@ apiClient.interceptors.request.use(config => {
   }
   return config;
 }, error => {
+  if (!error.response) {
+    console.error('Network Error:', error);
+    Swal.fire({
+      icon: 'error',
+      title: 'Erreur Réseau',
+      text: 'Erreur de réseau, veuillez réessayer plus tard.'
+    });
+  } else if (error.response.status === 401) {
+    router.push('/login'); 
+  }
   return Promise.reject(error);
 });
 
@@ -36,19 +42,12 @@ apiClient.interceptors.request.use(config => {
 // export const apiLogin = axios.create({
 //   baseURL: 'http://localhost:8000/api/',
 // });
-
-
-// import axios from 'axios';
-
-
 // export const apiClient = axios.create({
 //   baseURL: 'http://localhost:8000/api/',
 //   headers: {
 //     'Content-Type': 'application/json',
 //   }
 // });
-
-// // Ajouter un intercepteur pour inclure le token dans chaque requête
 // apiClient.interceptors.request.use(config => {
 //   const token = localStorage.getItem('auth_token');
 //   if (token) {
@@ -56,8 +55,30 @@ apiClient.interceptors.request.use(config => {
 //   }
 //   return config;
 // }, error => {
+//   if (!error.response) {
+//     console.error('Network Error:', error);
+//     Swal.fire({
+//       icon: 'error',
+//       title: 'Erreur Réseau',
+//       text: 'Erreur de réseau, veuillez réessayer plus tard.'
+//     });
+//   } else if (error.response.status === 401) {
+//     router.push('/login'); 
+//   }
 //   return Promise.reject(error);
 // });
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -84,18 +105,18 @@ apiClient.interceptors.request.use(config => {
 // apiClient.interceptors.response.use(response => {
 //   return response;
 // }, error => {
-//   if (!error.response) {
-//     console.error('Network Error:', error);
-//     Swal.fire({
-//       icon: 'error',
-//       title: 'Erreur Réseau',
-//       text: 'Erreur de réseau, veuillez réessayer plus tard.'
-//     });
+  // if (!error.response) {
+  //   console.error('Network Error:', error);
+  //   Swal.fire({
+  //     icon: 'error',
+  //     title: 'Erreur Réseau',
+  //     text: 'Erreur de réseau, veuillez réessayer plus tard.'
+  //   });
     
     
-//   } else if (error.response.status === 401) {
-//     router.push('/login'); 
-//   }
+  // } else if (error.response.status === 401) {
+  //   router.push('/login'); 
+  // }
 
 //   return Promise.reject(error);
 // });

@@ -1,26 +1,17 @@
 import axios from "axios";
 import { api } from "../config/route.config";
 
-let token = localStorage.getItem("token");
-const headers = {
-  "Content-Type": "application/json",
-  "Authorization": "Bearer " + token,
-};
 
 export  const sbstrname = (user) => {
   let initials = '';
-
-  // Check for name and extract first letter (if it exists)
   if (user.name) {
     initials += user.name[0].toUpperCase();
   }
-
-  // Check for firstname and extract first letter (if it exists)
   if (user.firstname) {
     initials += user.firstname[0].toUpperCase();
   }
 
-  return initials || ''; // Return empty string if initials is still empty
+  return initials || ''; 
 };
 
 export const loginService = (data) => {

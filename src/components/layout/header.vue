@@ -1043,6 +1043,9 @@ import '@/assets/sass/scrollspyNav.scss';
 import '@/assets/sass/elements/avatar.scss';
 import electroImg from '../../../public/assets/photos/profil/tram-energie.jpg';
 import perso from '../../../public/assets/photos/profil/drag-1.jpeg';
+import { encryptData, decryptData } from '@/services/encryptionService';
+
+
 
 const token = ref(localStorage.getItem('auth_token')); 
 const user = ref(JSON.parse(localStorage.getItem('user'))); 
@@ -1053,6 +1056,9 @@ onMounted(() => {
     // console.log('user',user.value);
     sbstrname.value = user.value?.name?.[0]?.toUpperCase() || user.value?.firstname?.[0]?.toUpperCase() || '';
     // console.log(sbstrname.value);
+    // const currentUser = getUserFromStorage();
+    // console.log('currentUser',currentUser);
+
 
 });
 
@@ -1067,8 +1073,31 @@ const changeLanguage = (item) => {
 
 const logout = async () => {
   localStorage.removeItem('auth_token'); 
+  localStorage.removeItem('user');
   router.push('/login');
+  
 };
+
+
+const getUserFromStorage = () => {
+  const encryptedUser = localStorage.getItem('user');
+  console.log('encryptedUser',encryptedUser);
+  if (encryptedUser) {
+    try {
+      return decryptData(encryptedUser);
+    } catch (err) {
+      console.error('Decryption failed:', err);
+      return null;
+    }
+  }
+  return null;
+};
+
+
+// const user = getUserFromStorage();
+// if (user) {
+//   store.commit('setUser', user);
+// }
 
 </script>
 <style scoped>
