@@ -3,28 +3,28 @@ import axios from 'axios';
 const router = useRouter();
 
 
-// export const apiLogin = axios.create({
-//   baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
-// });
+export const apiLogin = axios.create({
+  baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
+});
 
 
-// export const apiClient = axios.create({
-//   baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
-//   headers: {
-//     'Content-Type': 'application/json',
-//   }
-// });
+export const apiClient = axios.create({
+  baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
+  headers: {
+    'Content-Type': 'application/json',
+  }
+});
 
-// // Ajouter un intercepteur pour inclure le token dans chaque requête
-// apiClient.interceptors.request.use(config => {
-//   const token = localStorage.getItem('auth_token');
-//   if (token) {
-//     config.headers['Authorization'] = `Bearer ${token}`;
-//   }
-//   return config;
-// }, error => {
-//   return Promise.reject(error);
-// });
+// Ajouter un intercepteur pour inclure le token dans chaque requête
+apiClient.interceptors.request.use(config => {
+  const token = localStorage.getItem('auth_token');
+  if (token) {
+    config.headers['Authorization'] = `Bearer ${token}`;
+  }
+  return config;
+}, error => {
+  return Promise.reject(error);
+});
 
 
 
@@ -117,28 +117,31 @@ const router = useRouter();
 
 
 
-export const apiLogin = axios.create({
-  baseURL: 'https://bakendbibliotheque.vercel.app/api/api/', // Assuming login endpoint
-});
+// export const apiLogin = axios.create({
+//   baseURL: 'https://bakendbibliotheque.vercel.app/api/api/', // Assuming login endpoint
+// });
 
-export const apiClient = axios.create({
-  baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
+// export const apiClient = axios.create({
+//   baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
+//   headers: {
+//     'Content-Type': 'application/json',
+//   },
+// });
 
-// Improved interceptor for authorization and error handling
-apiClient.interceptors.response.use(response => {
-  // Handle successful responses (optional)
-  return response;
-}, error => {
-  console.log('error global',error);  
+// // Improved interceptor for authorization and error handling
+// apiClient.interceptors.response.use(response => {
+//   // Handle successful responses (optional)
+//   return response;
+// }, error => {
+//   if (!error.response) {
+//     // Gérer les erreurs de réseau
+//     console.error('Network Error:', error);
+//     // Afficher une alerte ou rediriger vers une page d'erreur spécifique
+//     alert('Network error, please try again later.');
+//   } else if (error.response.status === 401) {
+//     // Rediriger vers la page de login pour les erreurs 401
+//     router.push('/login'); // Assurez-vous que la route '/login' existe dans votre routeur
+//   }
   
-  if (error.response && error.response.status === 401) {
-    router.push('/login'); 
-    console.error('Unauthorized access!'); // Log the error for debugging
-    
-  }
-  return Promise.reject(error);
-});
+//   return Promise.reject(error);
+// });
