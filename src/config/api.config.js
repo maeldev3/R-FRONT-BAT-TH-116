@@ -1,6 +1,9 @@
 import { useRouter } from 'vue-router';
 import axios from 'axios';
-const router = useRouter();
+// const router = useRouter();
+import router from '@/router/index.js'; 
+import Swal from 'sweetalert2';
+
 
 
 export const apiLogin = axios.create({
@@ -62,25 +65,12 @@ apiClient.interceptors.request.use(config => {
 // export const apiLogin = axios.create({
 //   baseURL: 'http://localhost:8000/api/',
 // });
-
-
-
-
-
-
-
-
-
-
-
 // export const apiClient = axios.create({
 //   baseURL: 'http://localhost:8000/api/',
 //   headers: {
 //     'Content-Type': 'application/json',
 //   },
 // });
-
-// Improved interceptor for authorization and error handling
 // apiClient.interceptors.request.use(config => {
 //   const token = localStorage.getItem('auth_token');
 //   if (token) {
@@ -92,20 +82,21 @@ apiClient.interceptors.request.use(config => {
 // });
 
 // apiClient.interceptors.response.use(response => {
-//   // Handle successful responses (optional)
 //   return response;
 // }, error => {
-//   console.log('error global',error);
-  
-//   if (error.response && error.response.status === 401) {
+//   if (!error.response) {
+//     console.error('Network Error:', error);
+//     Swal.fire({
+//       icon: 'error',
+//       title: 'Erreur Réseau',
+//       text: 'Erreur de réseau, veuillez réessayer plus tard.'
+//     });
+    
+    
+//   } else if (error.response.status === 401) {
 //     router.push('/login'); 
-//     console.error('Unauthorized access!'); // Log the error for debugging
-//     // (Example using Vuetify's v-snackbar component)
-//     // this.$snackbar.open({
-//     //   text: 'You are not authorized to perform this action.',
-//     //   color: 'error',
-//     // });
 //   }
+
 //   return Promise.reject(error);
 // });
 
@@ -128,20 +119,20 @@ apiClient.interceptors.request.use(config => {
 //   },
 // });
 
-// // Improved interceptor for authorization and error handling
+
 // apiClient.interceptors.response.use(response => {
-//   // Handle successful responses (optional)
 //   return response;
 // }, error => {
 //   if (!error.response) {
-//     // Gérer les erreurs de réseau
 //     console.error('Network Error:', error);
-//     // Afficher une alerte ou rediriger vers une page d'erreur spécifique
-//     alert('Network error, please try again later.');
+//     Swal.fire({
+//       icon: 'error',
+//       title: 'Erreur Réseau',
+//       text: 'Erreur de réseau, veuillez réessayer plus tard.'
+//     });
+    
 //   } else if (error.response.status === 401) {
-//     // Rediriger vers la page de login pour les erreurs 401
-//     router.push('/login'); // Assurez-vous que la route '/login' existe dans votre routeur
+//     router.push('/login'); 
 //   }
-  
 //   return Promise.reject(error);
 // });
