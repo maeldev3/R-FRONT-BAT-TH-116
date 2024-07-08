@@ -525,13 +525,13 @@ const deleteIntervention = async (interventionId) => {
                     </div>
 
                     <div class="widget-content">
-                        <div class="chart-title">Total Facture<span class="text-primary ms-1">50</span></div>
+                        <!-- <div class="chart-title">Total Facture<span class="text-primary ms-1">50</span></div> -->
                         <apexchart v-if="revenue_options" height="325" type="area" :options="revenue_options" :series="revenue_series"></apexchart>
                     </div>
                 </div>
             </div>
 
-            <!-- <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing" v-if="invoices && invoices.length>0">
+            <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing" v-if="invoices && invoices.length>0">
                 <div class="widget widget-recent-orders">
                     <div class="widget-heading">
                         <h5>Détail des 3 dernières factures émises</h5>
@@ -541,9 +541,8 @@ const deleteIntervention = async (interventionId) => {
                             <thead>
                                 <tr>
                                     <th><div class="th-content">Réference</div></th>
-                                    <th><div class="th-content">Date</div></th>
-                                    <th><div class="th-content">Invoice</div></th>
                                     <th><div class="th-content th-heading">Prix</div></th>
+                                    <th><div class="th-content">Date</div></th>
                                     <th><div class="th-content">Status</div></th>
                                 </tr>
                             </thead>
@@ -552,22 +551,22 @@ const deleteIntervention = async (interventionId) => {
                                     <td>
                                         <div class="td-content">{{invoice.invoiceNumber}}</div>
                                     </td>
-                                    <td><div class="td-content text-primary">{{invoice.created_at_raw}}</div></td>
-                                    <td><div class="td-content">#46894</div></td>
+                                    
                                     <td>
-                                        <div class="td-content"><span>{{invoice.amount}} €</span></div>
+                                      <div class="td-content"><span>{{invoice.amount}} €</span></div>
                                     </td>
+                                    <td><div class="td-content text-primary">{{invoice.created_at_raw}}</div></td>
                                     <td>
-                                        <div class="td-content"><span class="badge badge-success">{{invoice.status}}</span></div>
+                                      <div class="td-content"><span class="badge badge-success">{{invoice.status}}</span></div>
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
-            </div> -->
+            </div>
 
-            <div  v-if="invoices && invoices.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
+            <!-- <div  v-if="invoices && invoices.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
               <div class="statbox panel box box-shadow">
                 <div class="panel-heading">
                   <div class="row">
@@ -595,13 +594,59 @@ const deleteIntervention = async (interventionId) => {
                   </div>
                 </div>
               </div>
+            </div> -->
+
+
+            <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing" v-if="customer_draft && customer_draft.length>0">
+                <div class="widget widget-recent-orders">
+                    <div class="widget-heading">
+                        <h5>Liste des 3 derniers brouillons en attente de validation</h5>
+                    </div>
+                    <div class="widget-content table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                  <th><div class="th-content th-heading">Image</div></th>
+                                  <th><div class="th-content th-heading">Nom</div></th>
+                                    <th><div class="th-content">Réference</div></th>
+                                    <th><div class="th-content">Date</div></th>
+                                    <th><div class="th-content">Eau</div></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="invoice in customer_draft" :key="invoice.id" >
+                                  
+                                    <td>
+                                  
+                                        <div class="td-content">
+                                                    <div class="avatar avatar-sm avatar-info me-1">
+                                                        <span class="avatar-title rounded-circle">
+                                                            {{ invoice.name ? invoice.name[0] :''}}{{  invoice.firstname ? invoice.firstname[0] :'' }}
+                                                        </span>
+                                                    </div>
+                                                  </div>
+                                    </td>
+                                    <td>
+                                      <div class="td-content">{{ invoice.name }}</div>
+                                    </td>
+                                    <td>
+                                            <div class="td-content">{{invoice.ref}}</div>
+                                    </td>
+
+                                    
+                                    
+                                    <td><div class="td-content text-primary">{{invoice.created_at_row}}</div></td>
+                                    <td>
+                                      <div class="td-content"><span class="">{{invoice.superficie}}</span></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
 
-            
-            
-            
-
-        <div id="chartColumn" v-if="customer_draft && customer_draft.length > 0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
+           <!-- <div id="chartColumn" v-if="customer_draft && customer_draft.length > 0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
@@ -629,9 +674,59 @@ const deleteIntervention = async (interventionId) => {
               </div>
             </div>
           </div>
-        </div>
+        </div> -->
 
-        <div id="chartColumn" v-if="oldest_customer_invoices && oldest_customer_invoices.length > 0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
+
+            <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing" v-if="oldest_customer_invoices && oldest_customer_invoices.length>0">
+                <div class="widget widget-recent-orders">
+                    <div class="widget-heading">
+                        <h5>Liste des 3 derniers brouillons en attente de validation</h5>
+                    </div>
+                    <div class="widget-content table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                  <th><div class="th-content th-heading">Image</div></th>
+                                  <th><div class="th-content th-heading">Nom</div></th>
+                                    <th><div class="th-content">Prenom</div></th>
+                                    <th><div class="th-content">Date</div></th>
+                                    <th><div class="th-content">Eau</div></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="invoice in oldest_customer_invoices" :key="invoice.id" >
+                                  
+                                    <td>
+                                  
+                                        <div class="td-content">
+                                                    <div class="avatar avatar-sm avatar-info me-1">
+                                                        <span class="avatar-title rounded-circle">
+                                                            {{ invoice.name ? invoice.name[0] :''}}{{  invoice.firstname ? invoice.firstname[0] :'' }}
+                                                        </span>
+                                                    </div>
+                                                  </div>
+                                    </td>
+                                    <td>
+                                      <div class="td-content">{{ invoice.name }}</div>
+                                    </td>
+                                    <td>
+                                            <div class="td-content">{{invoice.firstname}}</div>
+                                    </td>
+
+                                    
+                                    
+                                    <td><div class="td-content text-primary">{{invoice.created_at_row}}</div></td>
+                                    <td>
+                                      <div class="td-content"><span class="">{{invoice.superficie}}</span></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+           </div>
+            
+         <!-- <div id="chartColumn" v-if="oldest_customer_invoices && oldest_customer_invoices.length > 0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
@@ -659,8 +754,8 @@ const deleteIntervention = async (interventionId) => {
               </div>
             </div>
           </div>
+        </div> -->
         </div>
-      </div>
 
 
        <!-- <div id="chartColumnStacked" class="col-xl-12 layout-spacing">
@@ -782,6 +877,7 @@ const deleteIntervention = async (interventionId) => {
 </template>
 
 <script setup>
+import '@/assets/sass/elements/avatar.scss';
 import '@/assets/sass/widgets/widgets.scss';
 import { computed, ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
@@ -791,6 +887,7 @@ import { useStore } from 'vuex';
 import { useMeta } from '@/composables/use-meta';
 useMeta({ title: 'Acceuil' });
 import Shimmer from "vue3-loading-shimmer";
+const revenue_series = ref([]);
 
 // import '@/assets/sass/scrollspyNav.scss';
 // import highlight from '@/components/plugins/highlight.vue';
@@ -875,29 +972,6 @@ const options_2 = computed(() => {
   };
 });
 
-//Simple Column
-// const options_3 = computed(() => {
-//     const is_dark = store.state.is_dark_mode;
-//     return {
-//         chart: { toolbar: { show: false } },
-//         dataLabels: { enabled: false },
-//         stroke: { show: true, width: 2, colors: ['transparent'] },
-//         plotOptions: { bar: { horizontal: false, columnWidth: '55%', borderRadius: 8 } },
-//         xaxis: { categories: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'] },
-//         yaxis: { title: { text: '$ (thousands)', style: { fontWeight: 'normal' } } },
-//         grid: { borderColor: is_dark ? '#191e3a' : '#e0e6ed' },
-//         fill: { opacity: 1 },
-//         tooltip: {
-//             theme: is_dark ? 'dark' : 'light',
-//             y: {
-//                 formatter: function (val) {
-//                     return '$ ' + val + ' thousands';
-//                 },
-//             },
-//         },
-//     };
-// });
-
 //Simple Column Stacked
 const options_4 = computed(() => {
   const is_dark = store.state.is_dark_mode;
@@ -959,10 +1033,10 @@ const options_6 = computed(() => {
 });
 
 //Revenue
-const revenue_series = ref([
-        { name: 'Facture', data: [16800, 16800, 15500, 17800, 15500, 17000, 19000, 16000, 15000, 17000, 14000, 17000] },
+// const revenue_series = ref([
+        // { name: 'Facture', data: [16800, 16800, 15500, 17800, 15500, 17000, 19000, 16000, 15000, 17000, 14000, 17000] },
         //{ name: 'Expenses', data: [16500, 17500, 16200, 17300, 16000, 19500, 16000, 17000, 16000, 19000, 18000, 19000] },
-    ]);
+    // ]);
 
 //Donut
 const options_7 = computed(() => {
@@ -1027,10 +1101,22 @@ const getInvoices = async () => {
       amountsByMonth[invoice.month] += invoice.amount;
     });
 
+    const countsByMonth = Array(12).fill(0);
+    invoiceData.value.forEach(invoice => {
+      countsByMonth[invoice.month] += 1;
+    });
+
     series_3.value = [
       {
         name: 'Factures',
         data: amountsByMonth
+      },
+    ];
+
+    revenue_series.value = [
+      {
+        name: 'Factures',
+        data: countsByMonth
       },
     ];
 
@@ -1041,8 +1127,6 @@ const getInvoices = async () => {
     isLoading.value = false; // Set loading flag to false after request
   }
 };
-
-
 
 
  onMounted(async () => {
@@ -1074,73 +1158,142 @@ const getInvoices = async () => {
   };
 });
 
- //Revenue
- const revenue_options = computed(() => {
-        const is_dark = store.state.is_dark_mode;
-        return {
-            chart: {
-                fontFamily: 'Nunito, sans-serif',
-                zoom: { enabled: false },
-                toolbar: { show: false },
-            },
-            dataLabels: { enabled: false },
-            stroke: { show: true, curve: 'smooth', width: 2, lineCap: 'square' },
-            dropShadow: { enabled: false, opacity: 0.2, blur: 10, left: -7, top: 22 },
-            colors: is_dark ? ['#2196f3', '#e7515a'] : ['#1b55e2', '#e7515a'],
-            markers: {
-                discrete: [
-                    { seriesIndex: 0, dataPointIndex: 6, fillColor: '#1b55e2', strokeColor: '#fff', size: 7 },
-                    { seriesIndex: 1, dataPointIndex: 5, fillColor: '#e7515a', strokeColor: '#fff', size: 7 },
-                ],
-            },
-            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-            xaxis: {
-                axisBorder: { show: false },
-                axisTicks: { show: false },
-                crosshairs: { show: true },
-                labels: { offsetX: 0, offsetY: 5, style: { fontSize: '12px', fontFamily: 'Nunito, sans-serif', cssClass: 'apexcharts-xaxis-title' } },
-            },
-            yaxis: {
-                tickAmount: 7,
-                labels: {
-                    formatter: function (value) {
-                        return value / 1000 + 'M';
-                    },
-                    offsetX: -10,
-                    offsetY: 0,
-                    style: { fontSize: '12px', fontFamily: 'Nunito, sans-serif', cssClass: 'apexcharts-yaxis-title' },
-                },
-            },
-            grid: {
-                borderColor: is_dark ? '#191e3a' : '#e0e6ed',
-                strokeDashArray: 5,
-                xaxis: { lines: { show: true } },
-                yaxis: { lines: { show: false } },
-                padding: { top: 0, right: 0, bottom: 0, left: 0 },
-            },
-            legend: {
-                position: 'top',
-                horizontalAlign: 'right',
-                offsetY: 0,
-                fontSize: '16px',
-                fontFamily: 'Nunito, sans-serif',
-                markers: { width: 10, height: 10, strokeWidth: 0, strokeColor: '#fff', fillColors: undefined, radius: 12, onClick: undefined, offsetX: 0, offsetY: 0 },
-                itemMargin: { horizontal: 20, vertical: 5 },
-            },
-            tooltip: { theme: 'dark', marker: { show: true }, x: { show: false } },
-            fill: {
-                type: 'gradient',
-                gradient: {
-                    type: 'vertical',
-                    shadeIntensity: 1,
-                    inverseColors: !1,
-                    opacityFrom: is_dark ? 0.19 : 0.28,
-                    opacityTo: 0.05,
-                    stops: is_dark ? [100, 100] : [45, 100],
-                },
-            },
-        };
-    });
+//  //Revenue
+//  const revenue_options = computed(() => {
+//         const is_dark = store.state.is_dark_mode;
+//         return {
+//             chart: {
+//                 fontFamily: 'Nunito, sans-serif',
+//                 zoom: { enabled: false },
+//                 toolbar: { show: false },
+//             },
+//             dataLabels: { enabled: false },
+//             stroke: { show: true, curve: 'smooth', width: 2, lineCap: 'square' },
+//             dropShadow: { enabled: false, opacity: 0.2, blur: 10, left: -7, top: 22 },
+//             colors: is_dark ? ['#2196f3', '#e7515a'] : ['#1b55e2', '#e7515a'],
+//             markers: {
+//                 discrete: [
+//                     { seriesIndex: 0, dataPointIndex: 6, fillColor: '#1b55e2', strokeColor: '#fff', size: 7 },
+//                     { seriesIndex: 1, dataPointIndex: 5, fillColor: '#e7515a', strokeColor: '#fff', size: 7 },
+//                 ],
+//             },
+//             labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+//             xaxis: {
+//                 axisBorder: { show: false },
+//                 axisTicks: { show: false },
+//                 crosshairs: { show: true },
+//                 labels: { offsetX: 0, offsetY: 5, style: { fontSize: '12px', fontFamily: 'Nunito, sans-serif', cssClass: 'apexcharts-xaxis-title' } },
+//             },
+//             yaxis: {
+//                 tickAmount: 7,
+//                 labels: {
+//                     formatter: function (value) {
+//                         return value / 1000 + 'M';
+//                     },
+//                     offsetX: -10,
+//                     offsetY: 0,
+//                     style: { fontSize: '12px', fontFamily: 'Nunito, sans-serif', cssClass: 'apexcharts-yaxis-title' },
+//                 },
+//             },
+//             grid: {
+//                 borderColor: is_dark ? '#191e3a' : '#e0e6ed',
+//                 strokeDashArray: 5,
+//                 xaxis: { lines: { show: true } },
+//                 yaxis: { lines: { show: false } },
+//                 padding: { top: 0, right: 0, bottom: 0, left: 0 },
+//             },
+//             legend: {
+//                 position: 'top',
+//                 horizontalAlign: 'right',
+//                 offsetY: 0,
+//                 fontSize: '16px',
+//                 fontFamily: 'Nunito, sans-serif',
+//                 markers: { width: 10, height: 10, strokeWidth: 0, strokeColor: '#fff', fillColors: undefined, radius: 12, onClick: undefined, offsetX: 0, offsetY: 0 },
+//                 itemMargin: { horizontal: 20, vertical: 5 },
+//             },
+//             tooltip: { theme: 'dark', marker: { show: true }, x: { show: false } },
+//             fill: {
+//                 type: 'gradient',
+//                 gradient: {
+//                     type: 'vertical',
+//                     shadeIntensity: 1,
+//                     inverseColors: !1,
+//                     opacityFrom: is_dark ? 0.19 : 0.28,
+//                     opacityTo: 0.05,
+//                     stops: is_dark ? [100, 100] : [45, 100],
+//                 },
+//             },
+//         };
+//     });
+
+
+// ApexCharts options
+const revenue_options = computed(() => {
+  const is_dark = store.state.is_dark_mode;
+  return {
+    chart: {
+      fontFamily: 'Nunito, sans-serif',
+      zoom: { enabled: false },
+      toolbar: { show: false },
+    },
+    dataLabels: { enabled: false },
+    stroke: { show: true, curve: 'smooth', width: 2, lineCap: 'square' },
+    dropShadow: { enabled: false, opacity: 0.2, blur: 10, left: -7, top: 22 },
+    colors: is_dark ? ['#2196f3', '#e7515a'] : ['#1b55e2', '#e7515a'],
+    markers: {
+      discrete: [
+        { seriesIndex: 0, dataPointIndex: 6, fillColor: '#1b55e2', strokeColor: '#fff', size: 7 },
+        { seriesIndex: 1, dataPointIndex: 5, fillColor: '#e7515a', strokeColor: '#fff', size: 7 },
+      ],
+    },
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    xaxis: {
+      axisBorder: { show: false },
+      axisTicks: { show: false },
+      crosshairs: { show: true },
+      labels: { offsetX: 0, offsetY: 5, style: { fontSize: '12px', fontFamily: 'Nunito, sans-serif', cssClass: 'apexcharts-xaxis-title' } },
+    },
+    yaxis: {
+      tickAmount: 7,
+      labels: {
+        formatter: function (value) {
+          return value;
+        },
+        offsetX: -10,
+        offsetY: 0,
+        style: { fontSize: '12px', fontFamily: 'Nunito, sans-serif', cssClass: 'apexcharts-yaxis-title' },
+      },
+    },
+    grid: {
+      borderColor: is_dark ? '#191e3a' : '#e0e6ed',
+      strokeDashArray: 5,
+      xaxis: { lines: { show: true } },
+      yaxis: { lines: { show: false } },
+      padding: { top: 0, right: 0, bottom: 0, left: 0 },
+    },
+    legend: {
+      position: 'top',
+      horizontalAlign: 'right',
+      offsetY: 0,
+      fontSize: '16px',
+      fontFamily: 'Nunito, sans-serif',
+      markers: { width: 10, height: 10, strokeWidth: 0, strokeColor: '#fff', fillColors: undefined, radius: 12, onClick: undefined, offsetX: 0, offsetY: 0 },
+      itemMargin: { horizontal: 20, vertical: 5 },
+    },
+    tooltip: { theme: 'dark', marker: { show: true }, x: { show: false } },
+    fill: {
+      type: 'gradient',
+      gradient: {
+        type: 'vertical',
+        shadeIntensity: 1,
+        inverseColors: !1,
+        opacityFrom: is_dark ? 0.19 : 0.28,
+        opacityTo: 0.05,
+        stops: is_dark ? [100, 100] : [45, 100],
+      },
+    },
+  };
+});
 
 
 </script>

@@ -46,18 +46,13 @@ apiClient.interceptors.request.use(config => {
 //   return config;
 // }, error => {
 //   console.log('error global',error)
-  // if (!error.response) {
-  //   console.error('Network Error:', error);
-  //   Swal.fire({
-  //     icon: 'error',
-  //     title: 'Erreur Réseau',
-  //     text: 'Erreur de réseau, veuillez réessayer plus tard.'
-  //   });
-  // } else if (error.response.status === 401) {
-  //   router.push('/login'); 
-  // }
 //   return Promise.reject(error);
 // });
+
+
+
+
+
 
 
 apiClient.interceptors.response.use(response => {
