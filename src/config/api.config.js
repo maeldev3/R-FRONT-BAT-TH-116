@@ -1,27 +1,30 @@
+import { useRouter } from 'vue-router';
 import axios from 'axios';
-
-export const apiLogin = axios.create({
-  baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
-});
+const router = useRouter();
 
 
-export const apiClient = axios.create({
-  baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
-  headers: {
-    'Content-Type': 'application/json',
-  }
-});
+// export const apiLogin = axios.create({
+//   baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
+// });
 
-// Ajouter un intercepteur pour inclure le token dans chaque requête
-apiClient.interceptors.request.use(config => {
-  const token = localStorage.getItem('auth_token');
-  if (token) {
-    config.headers['Authorization'] = `Bearer ${token}`;
-  }
-  return config;
-}, error => {
-  return Promise.reject(error);
-});
+
+// export const apiClient = axios.create({
+//   baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
+//   headers: {
+//     'Content-Type': 'application/json',
+//   }
+// });
+
+// // Ajouter un intercepteur pour inclure le token dans chaque requête
+// apiClient.interceptors.request.use(config => {
+//   const token = localStorage.getItem('auth_token');
+//   if (token) {
+//     config.headers['Authorization'] = `Bearer ${token}`;
+//   }
+//   return config;
+// }, error => {
+//   return Promise.reject(error);
+// });
 
 
 
@@ -60,7 +63,15 @@ apiClient.interceptors.request.use(config => {
 //   baseURL: 'http://localhost:8000/api/',
 // });
 
-// import axios from 'axios';
+
+
+
+
+
+
+
+
+
 
 // export const apiClient = axios.create({
 //   baseURL: 'http://localhost:8000/api/',
@@ -69,7 +80,7 @@ apiClient.interceptors.request.use(config => {
 //   },
 // });
 
-// // Improved interceptor for authorization and error handling
+// Improved interceptor for authorization and error handling
 // apiClient.interceptors.request.use(config => {
 //   const token = localStorage.getItem('auth_token');
 //   if (token) {
@@ -85,11 +96,10 @@ apiClient.interceptors.request.use(config => {
 //   return response;
 // }, error => {
 //   console.log('error global',error);
-//   // Handle errors, including unauthorized access
+  
 //   if (error.response && error.response.status === 401) {
-//     // Show a Vue.js 3 pop-up notification (using a library like Vuetify or custom implementation)
+//     router.push('/login'); 
 //     console.error('Unauthorized access!'); // Log the error for debugging
-//     // Display a pop-up notification using your preferred library or method
 //     // (Example using Vuetify's v-snackbar component)
 //     // this.$snackbar.open({
 //     //   text: 'You are not authorized to perform this action.',
@@ -105,32 +115,30 @@ apiClient.interceptors.request.use(config => {
 
 
 
-// import axios from 'axios';
 
-// export const apiLogin = axios.create({
-//   baseURL: 'https://bakendbibliotheque.vercel.app/api/api/', // Assuming login endpoint
-// });
 
-// export const apiClient = axios.create({
-//   baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
-//   headers: {
-//     'Content-Type': 'application/json',
-//   },
-// });
+export const apiLogin = axios.create({
+  baseURL: 'https://bakendbibliotheque.vercel.app/api/api/', // Assuming login endpoint
+});
 
-// // Improved interceptor for authorization and error handling
-// apiClient.interceptors.response.use(response => {
-//   // Handle successful responses (optional)
-//   return response;
-// }, error => {
-//   console.log('error global',error);  
-//   // Handle errors, including unauthorized access
-//   if (error.response && error.response.status === 401) {
-//     // Show a Vue.js 3 pop-up notification (using a library or custom implementation)
-//     console.error('Unauthorized access!'); // Log the error for debugging
-//     // Display a pop-up notification using your preferred library or method
-//     // (Example using Vuetify's v-snackbar component)
-   
-//   }
-//   return Promise.reject(error);
-// });
+export const apiClient = axios.create({
+  baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+// Improved interceptor for authorization and error handling
+apiClient.interceptors.response.use(response => {
+  // Handle successful responses (optional)
+  return response;
+}, error => {
+  console.log('error global',error);  
+  
+  if (error.response && error.response.status === 401) {
+    router.push('/login'); 
+    console.error('Unauthorized access!'); // Log the error for debugging
+    
+  }
+  return Promise.reject(error);
+});

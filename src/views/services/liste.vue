@@ -121,7 +121,7 @@
                                 <div class="user-phone">
                                     <h4 style="margin-left: 3px">Téléphone</h4>
                                 </div>
-                                <div class="action-btn" v-if="user.role.name === 'super admin'">
+                                <div class="action-btn" v-if="currentUser.role.name === 'super admin'">
                                     <a href="javascript:;" @click="delete_selected()">
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -175,9 +175,9 @@
                                 </div>
                                 <div class="user-phone">
                                     <p class="info-title">Phone:</p>
-                                    <p class="usr-ph-no">{{ user.telephone }}</p>
+                                    <p class="usr-ph-no">{{ user.telephone }} </p>
                                 </div>
-                                <div class="action-btn" v-if="user.role.name === 'super admin'">
+                                <div class="action-btn" v-if="currentUser.role.name === 'super admin'">
                                     <a href="javascript:;" class="me-1" @click="edit_user(user)">
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -397,7 +397,7 @@
   useMeta({ title: 'Liste Utilisateur' });
   import { apiClient } from "@/config/api.config";
   import { imageService } from '@/services/image.service';
-  const user = ref(JSON.parse(localStorage.getItem('user'))); 
+  const currentUser = ref(JSON.parse(localStorage.getItem('user'))); 
 
 
 //   import { sbstrname } from "@/services/user.service";
@@ -419,7 +419,7 @@
   onMounted(async() => {
       initPopup();
       contacts();
-      console.log('user',user);
+      console.log('currentUser',currentUser);
   });
 
   const check_all_checkbox = computed(() => {
