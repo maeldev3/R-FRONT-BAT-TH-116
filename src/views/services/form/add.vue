@@ -18,9 +18,9 @@
                                                       <input ref="fl_profile" type="file" class="d-none" accept="image/*" @change="change_file" />
 
                                                      
+                                                      <!-- :src="selected_file ? selected_file : avatardefault"      -->
 
                                                       <img
-                                                      :src="selected_file ? selected_file : avatardefault"     
                                                           alt="profile"
                                                           class="profile-preview"
                                                           @click="$refs.fl_profile.click()"
