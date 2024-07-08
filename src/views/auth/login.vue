@@ -204,7 +204,7 @@ const login = async () => {
                                           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                                           <circle cx="12" cy="7" r="4"></circle>
                                       </svg>
-                                      <input type="email" v-model="email" class="form-control" placeholder="e.g maeldev3@gmail.com" />
+                                      <input type="email" v-model="email" class="form-control" placeholder="e.x maeldev3@gmail.com" />
                                   </div>
 
                                   <div id="password-field" class="field-wrapper input mb-2">

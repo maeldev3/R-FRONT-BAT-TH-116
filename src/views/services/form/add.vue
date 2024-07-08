@@ -17,10 +17,10 @@
                                                   <div class="upload mt-4 pe-md-4">
                                                       <input ref="fl_profile" type="file" class="d-none" accept="image/*" @change="change_file" />
 
-                                                     <!-- :src="selected_file ? selected_file : require('@/assets/images/user-profile.jpeg')" -->
+                                                     
 
                                                       <img
-                                                          
+                                                      :src="selected_file ? selected_file : avatardefault"     
                                                           alt="profile"
                                                           class="profile-preview"
                                                           @click="$refs.fl_profile.click()"
@@ -256,8 +256,8 @@
 
           <div class="account-settings-footer">
               <div class="as-footer-container">
-                  <button type="button" class="btn btn-primary">Reset All</button>
-                  <button type="button" class="btn btn-success" @click="save()">Save Changes</button>
+                  <button type="button" class="btn btn-primary">Effacer</button>
+                  <button type="button" class="btn btn-success" @click="save()">Modifier</button>
               </div>
           </div>
       </div>
@@ -268,6 +268,7 @@
   import { ref } from 'vue';
   import '@/assets/sass/scrollspyNav.scss';
   import '@/assets/sass/users/account-setting.scss';
+  import avatardefault from '../../../public/assets/photos/profil/user-profile.jpeg';
 
   import { useMeta } from '@/composables/use-meta';
   useMeta({ title: 'Ajouter utilisateur' });

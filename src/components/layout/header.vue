@@ -937,9 +937,9 @@ const changeLanguage = (item) => {
                             </router-link>
 
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="servicesDropdown">
-                                <router-link to="/services/user" class="dropdown-item">
+                                <!-- <router-link to="/services/user" class="dropdown-item">
                                     <i class="fas fa-plus nav-icon"></i> Nouveau
-                                </router-link>
+                                </router-link> -->
                                 <router-link to="/services/list" class="dropdown-item">
                                     <i class="fas fa-list nav-icon"></i> Liste
                                 </router-link>
@@ -969,7 +969,7 @@ const changeLanguage = (item) => {
                                     <i class="fas fa-certificate"></i> Appartement
                                 </router-link>
 
-                                <router-link to="/attestation" class="dropdown-item">
+                                <!-- <router-link to="/attestation" class="dropdown-item">
                                     <i class="fas fa-certificate"></i> Attestations
                                 </router-link>
                                 <router-link to="/invoice" class="dropdown-item">
@@ -977,7 +977,7 @@ const changeLanguage = (item) => {
                                 </router-link>
                                 <router-link to="/building" class="dropdown-item">
                                     <i class="fas fa-building"></i> Bâtiments
-                                </router-link>
+                                </router-link> -->
                             </div>
                         </li>
 
@@ -1050,9 +1050,9 @@ const router = useRouter();
 const currentUser = computed(() => store.getters['auth/currentUser']); 
 const sbstrname = ref({});
 onMounted(() => {
-    console.log('user',user.value);
+    // console.log('user',user.value);
     sbstrname.value = user.value?.name?.[0]?.toUpperCase() || user.value?.firstname?.[0]?.toUpperCase() || '';
-    console.log(sbstrname.value);
+    // console.log(sbstrname.value);
 
 });
 

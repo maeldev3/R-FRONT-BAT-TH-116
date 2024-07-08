@@ -66,14 +66,6 @@
           </div>
 
 
-        <!-- <div class="form-row">
-        <div class="form-group col-md-6">
-          <label for="name">Cout Materiel : <span class="text-danger">*</span></label>
-          <input type="text" id="name" class="form-control" v-model="form.cout_materiel" required>
-        </div>
-      </div> -->
-
-
 
         <button type="submit" class="btn btn-primary mb-5" :disabled="isSubmitting">
           <span v-if="!isSubmitting">Créer</span>

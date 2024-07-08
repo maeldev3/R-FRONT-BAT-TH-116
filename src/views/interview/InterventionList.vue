@@ -63,7 +63,7 @@
                     <div class="d-flex align-items-center">
 
                      
-                      <div class="custom-dropdown dropdown btn-group" v-if="row.Etat_du_devis!=='Installé' && row.Etat_du_devis!=='Validée' && row.Etat_du_devis!=='Anomalie'">
+                      <!-- <div class="custom-dropdown dropdown btn-group" v-if="row.Etat_du_devis!=='Installé' && row.Etat_du_devis!=='Validée' && row.Etat_du_devis!=='Anomalie'">
                         <div class="btn-group" href="#" role="button" id="pendingTask" data-bs-toggle="dropdown"
                           aria-haspopup="true" aria-expanded="false">
                           <button type="button" class="btn btn-sm btn-dark">Gérer</button>
@@ -93,14 +93,8 @@
                           <li v-if="row.Etat_du_devis!=='Facture en cours' && row.Etat_du_devis ==='Planifiée'">
                             <router-link :to="{ path: '/interview/detail/' + row.Id }" class="dropdown-item">Validée</router-link>
                           </li>
-
-
-                          <!-- <li role="presentation"><hr role="separator" aria-orientation="horizontal" class="dropdown-divider" /></li>
-                                        <li>
-                                            <a href="javascript:void(0);" class="dropdown-item"> Planifiée </a>
-                                        </li> -->
                         </ul>
-                      </div>
+                      </div> -->
 
                       <router-link :to="`/interview/form/edit/${row.Id}`" v-if="row.Etat_du_devis==='Brouillon'"  href="javascript:void(0);" title="Edit" data-bs-toggle="tooltip"
                         data-bs-placement="top">

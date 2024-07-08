@@ -362,52 +362,245 @@ const deleteIntervention = async (interventionId) => {
       </div>
       <div v-else v-scroll-spy class="row">
 
-        <div id="chartColumn" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
-          <div class="statbox panel box box-shadow">
-            <div class="panel-heading">
-              <div class="row">
-                <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                  <h6>Montant de facture par mois</h6>
+        <div class="row layout-top-spacing">
+           <div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
+                <div class="widget widget-statistics">
+                    <div class="widget-heading">
+                        <h5>Statistique</h5>
+                        <div class="task-action">
+                            <div class="dropdown btn-group">
+                                <a href="javascript:;" id="ddlStatistics" class="btn dropdown-toggle btn-icon-only" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="24"
+                                        height="24"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="feather feather-more-horizontal"
+                                    >
+                                        <circle cx="12" cy="12" r="1"></circle>
+                                        <circle cx="19" cy="12" r="1"></circle>
+                                        <circle cx="5" cy="12" r="1"></circle>
+                                    </svg>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="ddlStatistics">
+                                    <li><a href="javascript:;" class="dropdown-item">Voir</a></li>
+                                    <li><a href="javascript:;" class="dropdown-item">Telecharger</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="widget-content">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="w-detail">
+                                    <p class="w-title">Visites totales</p>
+                                    <p class="w-stats">423,964</p>
+                                </div>
+                                <apexchart v-if="total_visit_options" height="58" type="line" :options="total_visit_options" :series="total_visit_series"></apexchart>
+                            </div>
+                            <div class="col-6">
+                                <div class="w-detail">
+                                    <p class="w-title">Visites payées</p>
+                                    <p class="w-stats">7,929</p>
+                                </div>
+                                <apexchart v-if="paid_visit_options" height="58" type="line" :options="paid_visit_options" :series="paid_visit_series"></apexchart>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-12 layout-spacing">
+                <div class="widget widget-expenses">
+                    <div class="widget-heading">
+                        <h5>Produit</h5>
+                        <div class="task-action">
+                            <div class="dropdown btn-group">
+                                <a href="javascript:;" id="ddlExpenses" class="btn dropdown-toggle btn-icon-only" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="24"
+                                        height="24"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="feather feather-more-horizontal"
+                                    >
+                                        <circle cx="12" cy="12" r="1"></circle>
+                                        <circle cx="19" cy="12" r="1"></circle>
+                                        <circle cx="5" cy="12" r="1"></circle>
+                                    </svg>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="ddlExpenses">
+                                    <li><a href="javascript:;" class="dropdown-item">Cette semaine</a></li>
+                                    <li><a href="javascript:;" class="dropdown-item">La semaine dernière</a></li>
+                                    <li><a href="javascript:;" class="dropdown-item">le mois dernier</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget-content">
+                        <p class="value">
+                            $ 45,141
+                            <span>Cette semaine </span>
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="feather feather-trending-up"
+                            >
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                <polyline points="17 6 23 6 23 12"></polyline>
+                            </svg>
+                        </p>
+                        <div class="w-progress-stats">
+                            <div class="progress">
+                                <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="57" class="progress-bar bg-gradient-secondary" style="width: 57%"></div>
+                            </div>
+                            <div class="w-icon">57%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="chartColumn" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
+              <div class="statbox panel box box-shadow">
+                <div class="panel-heading">
+                  <div class="row">
+                    <div class="col-xl-12 col-md-12 col-sm-12 col-12">
+                      <h6>Montant de facture par mois</h6>
+                    </div>
+                  </div>
+                </div>
+                <div class="panel-body">
+                  <apexchart v-if="options_3" height="350" type="bar" :options="options_3" :series="series_3"></apexchart>
+                </div>
+              </div>
+             </div>
+
+             <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
+                <div class="widget widget-revenue">
+                    <div class="widget-heading">
+                        <h5>Nombre facture par mois</h5>
+                        <div class="dropdown btn-group">
+                            <a href="javascript:;" id="ddlRevenue" class="btn dropdown-toggle btn-icon-only" data-bs-toggle="dropdown" aria-expanded="false">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="feather feather-more-horizontal"
+                                >
+                                    <circle cx="12" cy="12" r="1"></circle>
+                                    <circle cx="19" cy="12" r="1"></circle>
+                                    <circle cx="5" cy="12" r="1"></circle>
+                                </svg>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="ddlRevenue">
+                                <li><a href="javascript:;" class="dropdown-item">Hebdomadaire</a></li>
+                                <li><a href="javascript:;" class="dropdown-item">Mensuel</a></li>
+                                <li><a href="javascript:;" class="dropdown-item">Annuel</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="widget-content">
+                        <div class="chart-title">Total Facture<span class="text-primary ms-1">50</span></div>
+                        <apexchart v-if="revenue_options" height="325" type="area" :options="revenue_options" :series="revenue_series"></apexchart>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing" v-if="invoices && invoices.length>0">
+                <div class="widget widget-recent-orders">
+                    <div class="widget-heading">
+                        <h5>Détail des 3 dernières factures émises</h5>
+                    </div>
+                    <div class="widget-content table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th><div class="th-content">Réference</div></th>
+                                    <th><div class="th-content">Date</div></th>
+                                    <th><div class="th-content">Invoice</div></th>
+                                    <th><div class="th-content th-heading">Prix</div></th>
+                                    <th><div class="th-content">Status</div></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="invoice in invoices" :key="invoice.id" >
+                                    <td>
+                                        <div class="td-content">{{invoice.invoiceNumber}}</div>
+                                    </td>
+                                    <td><div class="td-content text-primary">{{invoice.created_at_raw}}</div></td>
+                                    <td><div class="td-content">#46894</div></td>
+                                    <td>
+                                        <div class="td-content"><span>{{invoice.amount}} €</span></div>
+                                    </td>
+                                    <td>
+                                        <div class="td-content"><span class="badge badge-success">{{invoice.status}}</span></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div> -->
+
+            <div  v-if="invoices && invoices.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
+              <div class="statbox panel box box-shadow">
+                <div class="panel-heading">
+                  <div class="row">
+                    <div class="col-xl-12 col-md-12 col-sm-12 col-12">
+                      <h6>Détail des 3 dernières factures émises</h6>
+                      </div>
+                  </div>
+                </div>
+                <div class="panel br-6 p-0">
+                  <div class="custom-table">
+                    <div class="">
+                      <div class="table-responsive">
+                        <table class="improved-table"> 
+                          <tbody>
+                            <tr v-for="invoice in invoices" :key="invoice.id">
+                              <td>{{invoice.invoiceNumber}}</td>
+                              <td v-if="invoice.amount">{{invoice.amount}} €</td>
+                              <td>{{invoice.created_at_raw}}</td>
+                            </tr>
+                            
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="panel-body">
-              <apexchart v-if="options_3" height="350" type="bar" :options="options_3" :series="series_3"></apexchart>
-            </div>
-          </div>
-        </div>
 
-        <div id="chartColumn" v-if="invoices && invoices.length>0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
-          <div class="statbox panel box box-shadow">
-            <div class="panel-heading">
-              <div class="row">
-                <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                  <h6>Détail des 3 dernières factures émises</h6>
-                  </div>
-              </div>
-            </div>
-            <div class="panel br-6 p-0">
-              <div class="custom-table">
-                <div class="">
-                  <div class="table-responsive">
-                    <table class="improved-table"> 
-                      <tbody>
-                        <tr v-for="invoice in invoices" :key="invoice.id">
-                          <td>{{invoice.invoiceNumber}}</td>
-                          <td v-if="invoice.amount">{{invoice.amount}} €</td>
-                          <td>{{invoice.created_at_raw}}</td>
-                        </tr>
-                        
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+            
+            
+            
 
-        
         <div id="chartColumn" v-if="customer_draft && customer_draft.length > 0" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
@@ -467,234 +660,10 @@ const deleteIntervention = async (interventionId) => {
             </div>
           </div>
         </div>
-
-        <!-- <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
-                <div class="widget widget-top-selling-products">
-                    <div class="widget-heading">
-                        <h5>Top Selling Product</h5>
-                    </div>
-
-                    <div class="widget-content table-responsive">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th><div class="th-content">Product</div></th>
-                                    <th><div class="th-content th-heading">Price</div></th>
-                                    <th><div class="th-content th-heading">Discount</div></th>
-                                    <th><div class="th-content">Sold</div></th>
-                                    <th><div class="th-content">Source</div></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        <div class="td-content d-flex">
-                                            <img src="@/assets/images/product-headphones.jpg" alt="product" />
-                                            <div class="align-self-center">
-                                                <p class="prd-name">Headphone</p>
-                                                <p class="prd-category text-primary">Digital</p>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="pricing">$168.09</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="discount-pricing">$60.09</span></div>
-                                    </td>
-                                    <td><div class="td-content">170</div></td>
-                                    <td>
-                                        <div class="td-content">
-                                            <a href="javascript:void(0);" class="text-danger"
-                                                ><svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    width="24"
-                                                    height="24"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    class="feather feather-chevrons-right"
-                                                >
-                                                    <polyline points="13 17 18 12 13 7"></polyline>
-                                                    <polyline points="6 17 11 12 6 7"></polyline>
-                                                </svg>
-                                                Direct</a
-                                            >
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="td-content d-flex">
-                                            <img src="@/assets/images/product-shoes.jpg" alt="product" />
-                                            <div class="align-self-center">
-                                                <p class="prd-name">Shoes</p>
-                                                <p class="prd-category text-warning">Faishon</p>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="pricing">$108.09</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="discount-pricing">$47.09</span></div>
-                                    </td>
-                                    <td><div class="td-content">130</div></td>
-                                    <td>
-                                        <div class="td-content">
-                                            <a href="javascript:void(0);" class="text-primary"
-                                                ><svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    width="24"
-                                                    height="24"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    class="feather feather-chevrons-right"
-                                                >
-                                                    <polyline points="13 17 18 12 13 7"></polyline>
-                                                    <polyline points="6 17 11 12 6 7"></polyline>
-                                                </svg>
-                                                Google</a
-                                            >
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="td-content d-flex">
-                                            <img src="@/assets/images/product-watch.jpg" alt="product" />
-                                            <div class="align-self-center">
-                                                <p class="prd-name">Watch</p>
-                                                <p class="prd-category text-danger">Accessories</p>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="pricing">$88.00</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="discount-pricing">$20.00</span></div>
-                                    </td>
-                                    <td><div class="td-content">66</div></td>
-                                    <td>
-                                        <div class="td-content">
-                                            <a href="javascript:void(0);" class="text-warning"
-                                                ><svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    width="24"
-                                                    height="24"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    class="feather feather-chevrons-right"
-                                                >
-                                                    <polyline points="13 17 18 12 13 7"></polyline>
-                                                    <polyline points="6 17 11 12 6 7"></polyline>
-                                                </svg>
-                                                Ads</a
-                                            >
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="td-content d-flex">
-                                            <img src="@/assets/images/product-laptop.jpg" alt="product" />
-                                            <div class="align-self-center">
-                                                <p class="prd-name">Laptop</p>
-                                                <p class="prd-category text-primary">Digital</p>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="pricing">$110.00</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="discount-pricing">$33.00</span></div>
-                                    </td>
-                                    <td><div class="td-content">35</div></td>
-                                    <td>
-                                        <div class="td-content">
-                                            <a href="javascript:void(0);" class="text-info"
-                                                ><svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    width="24"
-                                                    height="24"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    class="feather feather-chevrons-right"
-                                                >
-                                                    <polyline points="13 17 18 12 13 7"></polyline>
-                                                    <polyline points="6 17 11 12 6 7"></polyline>
-                                                </svg>
-                                                Email</a
-                                            >
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="td-content d-flex">
-                                            <img src="@/assets/images/product-camera.jpg" alt="product" />
-                                            <div class="align-self-center">
-                                                <p class="prd-name">Camera</p>
-                                                <p class="prd-category text-primary">Digital</p>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="pricing">$126.04</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="discount-pricing">$26.04</span></div>
-                                    </td>
-                                    <td><div class="td-content">30</div></td>
-                                    <td>
-                                        <div class="td-content">
-                                            <a href="javascript:void(0);" class="text-secondary"
-                                                ><svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    width="24"
-                                                    height="24"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    class="feather feather-chevrons-right"
-                                                >
-                                                    <polyline points="13 17 18 12 13 7"></polyline>
-                                                    <polyline points="6 17 11 12 6 7"></polyline>
-                                                </svg>
-                                                Referral</a
-                                            >
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-        </div> -->
-        
+      </div>
 
 
-        <!-- <div id="chartColumnStacked" class="col-xl-12 layout-spacing">
+       <!-- <div id="chartColumnStacked" class="col-xl-12 layout-spacing">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
@@ -989,6 +958,12 @@ const options_6 = computed(() => {
   };
 });
 
+//Revenue
+const revenue_series = ref([
+        { name: 'Facture', data: [16800, 16800, 15500, 17800, 15500, 17000, 19000, 16000, 15000, 17000, 14000, 17000] },
+        //{ name: 'Expenses', data: [16500, 17500, 16200, 17300, 16000, 19500, 16000, 17000, 16000, 19000, 18000, 19000] },
+    ]);
+
 //Donut
 const options_7 = computed(() => {
   const is_dark = store.state.is_dark_mode;
@@ -1022,13 +997,6 @@ const options_8 = computed(() => {
   };
 });
 
-const toggleCode = (name) => {
-  if (code_arr.value.includes(name)) {
-    code_arr.value = code_arr.value.filter((d) => d != name);
-  } else {
-    code_arr.value.push(name);
-  }
-};
 
 const getMonthFromIsoString = (dateString) => {
   const date = new Date(dateString);
@@ -1106,35 +1074,74 @@ const getInvoices = async () => {
   };
 });
 
-//  const options_3 = computed(() => {
-//    const is_dark = store.state.is_dark_mode;
+ //Revenue
+ const revenue_options = computed(() => {
+        const is_dark = store.state.is_dark_mode;
+        return {
+            chart: {
+                fontFamily: 'Nunito, sans-serif',
+                zoom: { enabled: false },
+                toolbar: { show: false },
+            },
+            dataLabels: { enabled: false },
+            stroke: { show: true, curve: 'smooth', width: 2, lineCap: 'square' },
+            dropShadow: { enabled: false, opacity: 0.2, blur: 10, left: -7, top: 22 },
+            colors: is_dark ? ['#2196f3', '#e7515a'] : ['#1b55e2', '#e7515a'],
+            markers: {
+                discrete: [
+                    { seriesIndex: 0, dataPointIndex: 6, fillColor: '#1b55e2', strokeColor: '#fff', size: 7 },
+                    { seriesIndex: 1, dataPointIndex: 5, fillColor: '#e7515a', strokeColor: '#fff', size: 7 },
+                ],
+            },
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            xaxis: {
+                axisBorder: { show: false },
+                axisTicks: { show: false },
+                crosshairs: { show: true },
+                labels: { offsetX: 0, offsetY: 5, style: { fontSize: '12px', fontFamily: 'Nunito, sans-serif', cssClass: 'apexcharts-xaxis-title' } },
+            },
+            yaxis: {
+                tickAmount: 7,
+                labels: {
+                    formatter: function (value) {
+                        return value / 1000 + 'M';
+                    },
+                    offsetX: -10,
+                    offsetY: 0,
+                    style: { fontSize: '12px', fontFamily: 'Nunito, sans-serif', cssClass: 'apexcharts-yaxis-title' },
+                },
+            },
+            grid: {
+                borderColor: is_dark ? '#191e3a' : '#e0e6ed',
+                strokeDashArray: 5,
+                xaxis: { lines: { show: true } },
+                yaxis: { lines: { show: false } },
+                padding: { top: 0, right: 0, bottom: 0, left: 0 },
+            },
+            legend: {
+                position: 'top',
+                horizontalAlign: 'right',
+                offsetY: 0,
+                fontSize: '16px',
+                fontFamily: 'Nunito, sans-serif',
+                markers: { width: 10, height: 10, strokeWidth: 0, strokeColor: '#fff', fillColors: undefined, radius: 12, onClick: undefined, offsetX: 0, offsetY: 0 },
+                itemMargin: { horizontal: 20, vertical: 5 },
+            },
+            tooltip: { theme: 'dark', marker: { show: true }, x: { show: false } },
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    type: 'vertical',
+                    shadeIntensity: 1,
+                    inverseColors: !1,
+                    opacityFrom: is_dark ? 0.19 : 0.28,
+                    opacityTo: 0.05,
+                    stops: is_dark ? [100, 100] : [45, 100],
+                },
+            },
+        };
+    });
 
-//    return {
-//      chart: { toolbar: { show: false } },
-//      dataLabels: { enabled: false },
-//      stroke: { show: true, width: 2, colors: ['transparent'] },
-//     plotOptions: { bar: { horizontal: false, columnWidth: '55%', borderRadius: 8 } },
-    
-//      xaxis: {
-//        categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-//        // categories: invoiceData.value.map(invoice => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-//        // [invoice.month]) 
-//      },
-    
-//      yaxis: { title: { text: '$ (Montant)', style: { fontWeight: 'normal' } } },
-//      grid: { borderColor: is_dark ? '#191e3a' : '#e0e6ed' },
-//      fill: { opacity: 1 },
-//      tooltip: {
-//        theme: is_dark ? 'dark' : 'light',
-//        y: {
-//          formatter: function (val) {
-//            return '$ ' + val + ' Montant';
-//          },
-//        },
-//      },
-//    };
-//  });
- 
 
 </script>
 <style scoped>
@@ -1170,12 +1177,4 @@ const getInvoices = async () => {
   display: block; /* Display tooltip on hover */
 }
 
-</style>
-<style>
-// you must manually enter its width and height and other properties because we want to give you full control
-.whatever {
-  height: 200px;
-  width: 200px;
-  border-radius: 0.5rem;
-}
 </style>

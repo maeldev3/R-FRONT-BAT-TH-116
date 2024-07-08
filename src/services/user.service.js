@@ -7,6 +7,22 @@ const headers = {
   "Authorization": "Bearer " + token,
 };
 
+export  const sbstrname = (user) => {
+  let initials = '';
+
+  // Check for name and extract first letter (if it exists)
+  if (user.name) {
+    initials += user.name[0].toUpperCase();
+  }
+
+  // Check for firstname and extract first letter (if it exists)
+  if (user.firstname) {
+    initials += user.firstname[0].toUpperCase();
+  }
+
+  return initials || ''; // Return empty string if initials is still empty
+};
+
 export const loginService = (data) => {
   return axios
     .post(api.login, data)
