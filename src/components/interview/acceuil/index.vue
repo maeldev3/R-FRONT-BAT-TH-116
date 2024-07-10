@@ -31,9 +31,9 @@
                                                 <quill-editor v-model="motif" :options="options1">
 
                                                 </quill-editor>
-                                                <div v-if="intervention.status !== 'Installer' && intervention.status !== 'Anomalie'"
+                                                <div 
                                                     class="d-flex float-right mt-2 mb-2">
-                                                    <button
+                                                    <!-- <button
                                                         v-if="intervention.status === 'Facture en cours' && intervention.status !== 'Installer' && intervention.status !== 'Valider'"
                                                         class="btn btn-info mr-2"
                                                         @click="status('Planifier')">Planifier</button>
@@ -46,7 +46,34 @@
                                                     <button
                                                         v-if="intervention.status !== 'Facture en cours' && intervention.status !== 'Planifier'"
                                                         class="btn btn-info mr-2"
-                                                        @click="status('Anomalie')">Anomalie</button>
+                                                        @click="status('Anomalie')">Anomalie</button> -->
+
+                                                        <button type="button" v-if="intervention.status === 'Brouillon'" class="btn btn-sm btn-dark" @click="changeStatus(intervention.id,'Installer')">Installer</button>
+                      
+                                                        <button type="button" v-if="intervention.status==='Installer'" class="btn btn-sm btn-dark" @click="closeIntervation(intervention.id)">Valider</button>
+
+                                                        <button type="button" v-if="intervention.status==='Valider'" class="btn btn-sm btn-dark" @click="facture(intervention.id,'Facture en cours')">
+                                                            Factures en cours
+                                                        </button>
+
+                                                        
+
+                                                        <router-link type="button" :to="`attestation/add/${intervention.id}`" v-if="intervention.status==='Facture en cours'" class="btn btn-sm btn-dark">
+                                                            Facturé
+                                                        </router-link>
+
+                                                        <button type="button" v-if="intervention.status==='Facture'" class="btn btn-sm btn-dark" @click="signer(intervention.id,'Signer')">
+                                                            Signé
+                                                        </button>
+
+
+                                                        <span class="badge badge-success" v-if="intervention.status==='Signer'" >Signé</span>
+                                                        <span class="badge badge-danger" v-if="intervention.status==='Annuler'" >Annuler</span>
+                                                        <span class="badge badge-warning" v-if="intervention.status==='Anomalies'" >anomalies</span>
+
+                                                        <button type="button" v-if="intervention.status==='Signer'" class="badge" @click="changeStatus(intervention.id,'Signer')">
+                                                        </button>
+
                                                 </div>
                                             </div>
                                         </div>
@@ -236,7 +263,7 @@ import perso from '../../../../public/assets/photos/profil/profile-32.jpeg';
 import cameras from '../../../../public/assets/photos/profil/product-camera.jpg';
 import masonry from '../../../../public/assets/photos/profil/masonry-blog-style-3.jpeg';
 import Swal from 'sweetalert2'; 
-import { confirm } from '@/services/swal';
+import { confirm,confirmstatus,showMessage } from '@/services/swal';
 
 // import Quill from 'quill'; 
 import { quillEditor } from 'vue3-quill';
@@ -305,88 +332,165 @@ const initTooltip = () => {
     });
 };
 
-const status = async (status) => {
-    console.log('status', status);
-    let form = {
+
+const changeStatus= async(id,status)=>{
+    const confirmed = await confirmstatus(status);
+    if (confirmed) {
+      let form = {
         status: status,
-        intervention_id: intervention_id.value,
-        motif: motif.value,
+        intervention_id: id,
     }
-    console.log('form', form);
     const response = await apiClient.post('interventions/changestatus', form);
     console.log('response', response);
-    intervention.value = response.data;
+    
+            if (response.status === 200) {
+            // Check if intervention.value is an object
+            if (typeof intervention.value === 'object' && intervention.value !== null) {
+                // Check if the intervention with the given ID exists
+                if (intervention.value.hasOwnProperty(id)) {
+                    if (response.data && response.data.status) {
+                        intervention.value[id].status = response.data.status;
+                    }
+                } else {
+                    console.warn(`Intervention with ID ${id} not found.`);
+                }
+            } else {
+                console.error('intervention.value is not an object.');
+            }
+        } else {
+            console.error('API request failed with status:', response.status);
+        }
+
+    showMessage(`Le statut de l\'intervention a été modifié en ${status} avec succès`, 'success');
+    }
+    
+    
+} 
+
+const facture = async(id,status)=>{
+  const confirmed = await confirmstatus(status);
+    if (confirmed) {
+      let form = {
+        status: status,
+        id: id,
+    }
+    const response = await apiClient.post('interventions/facture', form);
+    console.log('response', response);
+    
+    if (typeof intervention.value === 'object' && intervention.value !== null) {
+                // Check if the intervention with the given ID exists
+                if (intervention.value.hasOwnProperty(id)) {
+                    if (response.data && response.data.status) {
+                        intervention.value[id].status = response.data.status;
+                    }
+                } else {
+                    console.warn(`Intervention with ID ${id} not found.`);
+                }
+            } else {
+                console.error('intervention.value is not an object.');
+            }
+    showMessage(`Le statut de l\'intervention a été modifié en ${status} avec succès`, 'success');
+    
+    }
+}
+
+const signer = async(id,status)=>{
+  const confirmed = await confirmstatus(status);
+    if (confirmed) {
+      let form = {
+        status: status,
+        id: id,
+    }
+    const response = await apiClient.post('interventions/signer', form);
+    console.log('response', response);
+    
+    if (response.status === 200) {
+    const updatedInterventionIndex = intervention.value.findIndex(intervention => intervention.id === id);
+
+    if (updatedInterventionIndex !== -1) {
+        if (response.data && response.data.status) {
+        intervention.value[updatedInterventionIndex].status = response.data.status;
+        }
+    } else {
+        console.warn(`Intervention with ID ${id} not found.`);
+    }
+    } else {
+    console.error('API request failed with status:', response.status);
+    }
+    
+  
+    showMessage(`Le statut de l\'intervention a été modifié en ${status} avec succès`, 'success');
+    }
+
+    
 }
 
 const closeIntervation = async (id) => {
+  const confirmation = await Swal.fire({
+    title: 'Valider l\'intervention ?', // Clear and concise title
+    text: "Êtes-vous sûr(e) de vouloir valider cette intervention ? Cette action est irréversible.", // Informative and action-oriented text
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6', 
+    cancelButtonColor: '#d33',     
+    confirmButtonText: 'Oui, fermer', 
+    cancelButtonText: 'Annuler',
+  });
 
-    const confirmation = await Swal.fire({
-        title: 'Fermer l\'intervention ?', // Clear and concise title
-        text: "Êtes-vous sûr(e) de vouloir valider cette intervention ? Cette action est irréversible.", // Informative and action-oriented text
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6', // Customizable color (blue)
-        cancelButtonColor: '#d33',     // Customizable color (red)
-        confirmButtonText: 'Oui, fermer', // Clear and direct confirmation text
-        cancelButtonText: 'Annuler',
-    });
+  if (!confirmation.isConfirmed) {
+    return; // User canceled confirmation
+  }
 
-    if (!confirmation.isConfirmed) {
-        return; // User canceled confirmation
-    }
+  try {
+      let form_valider = {id:id,motif:''}
+    const responseCloseIntervention = await apiClient.post(`/interventions/valider`,form_valider);
+    console.log('responseCloseIntervention:', responseCloseIntervention);
 
-    try {
-        const responseCloseIntervention = await apiClient.post(`/interventions/${id}/close`);
-        console.log('responseCloseIntervention:', responseCloseIntervention);
-
-        if (responseCloseIntervention.status === 200) {
-            //   const updatedInterventions = interventions.value.map(intervention => {
-            //     if (intervention.id === id) {
-            //       // Check if 'status' is present in the response data
-            //       if (responseCloseIntervention.data && responseCloseIntervention.data.status
-            //         && responseCloseIntervention.data.status_attestation
-            //       ) {
-            //         intervention.status = responseCloseIntervention.data.status; // Update status
-            //         intervention.status_attestation = responseCloseIntervention.data.status_attestation;
-
-            //       }
-            //     }
-            //     return intervention;
-            //   });
-
-
-            if (responseCloseIntervention.data && responseCloseIntervention.data.status) {
-                intervention.status = responseCloseIntervention.data.status;
+    if (responseCloseIntervention.status === 200) {
+            // Check if intervention.value is an object
+            if (typeof intervention.value === 'object' && intervention.value !== null) {
+                // Check if the intervention with the given ID exists
+                if (intervention.value.hasOwnProperty(id)) {
+                    if (response.data && response.data.status) {
+                        intervention.value[id].status = response.data.status;
+                    }
+                } else {
+                    console.warn(`Intervention with ID ${id} not found.`);
+                }
+            } else {
+                console.error('intervention.value is not an object.');
             }
-
-            // Optionally, display a success message using a notification library
-            Swal.fire({
-                position: 'top-end',
-                icon: 'success',
-                title: 'Intervention Terminée avec succès !',
-                showConfirmButton: false,
-                timer: 1500 // Auto-close after 1.5 seconds
-            });
-        } else {
-            // Handle non-200 status codes (e.g., display an error message)
-            Swal.fire({
-                icon: 'error',
-                title: 'Erreur lors de la fermeture de l\'intervention',
-                text: `Une erreur est survenue (statut : ${responseFermetureIntervention.status})`,
-                showConfirmButton: true
-            });
-        }
-    } catch (error) {
-        console.error('Error closing intervention:', error);
-        // Handle errors during API call (e.g., network errors)
-        Swal.fire({
-            icon: 'error',
-            title: 'Erreur lors de la fermeture de l\'intervention',
-            text: 'Une erreur inattendue est survenue. Veuillez réessayer plus tard.',
-            showConfirmButton: true
-        });
+       
+      Swal.fire({
+        position: 'top-end',
+        icon: 'success',
+        title: 'Intervention Terminée avec succès !',
+        showConfirmButton: false,
+        timer: 1500 // Auto-close after 1.5 seconds
+      });
+    } else {
+      // Handle non-200 status codes (e.g., display an error message)
+      Swal.fire({
+        icon: 'error',
+        title: 'Erreur lors de la fermeture de l\'intervention',
+        text: `Une erreur est survenue (statut : ${responseFermetureIntervention.status})`,
+        showConfirmButton: true
+      });
     }
+  } catch (error) {
+    console.error('Error closing intervention:', error);
+    // Handle errors during API call (e.g., network errors)
+    Swal.fire({
+      icon: 'error',
+      title: 'Erreur lors de la fermeture de l\'intervention',
+      text: 'Une erreur inattendue est survenue. Veuillez réessayer plus tard.',
+      showConfirmButton: true
+    });
+  }
 };
+
+
+
 
 const delete_intervention = async (item) => {
     const confirmed = await confirm();

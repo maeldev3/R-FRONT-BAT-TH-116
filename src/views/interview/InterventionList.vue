@@ -122,11 +122,6 @@
                         </ul>
                       </div>
                       
-                      
-
-                      
-
-                      
               
 
                       <button type="button" v-if="row.Etat_du_devis === 'Planifier'" class="btn btn-sm btn-dark" @click="changeStatus(row.Id,'Brouillon')">Planifier</button>
@@ -548,8 +543,6 @@ const signer = async(id,status)=>{
     
     }
 }
-
-
 
 const closeIntervation = async (id) => {
   const confirmation = await Swal.fire({
