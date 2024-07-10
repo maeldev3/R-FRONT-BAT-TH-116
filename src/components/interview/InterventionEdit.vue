@@ -102,7 +102,7 @@
           </div>
           <div class="form-group col-md-4">
             <label for="client">Produit : <span class="text-danger">*</span></label>
-           <multiselect v-model="form.produits" :options="produits" :multiple="true" :taggable="true" :searchable="true" placeholder="Choisir..." selected-label="" select-label="" deselect-label="" @tag="addTag"></multiselect>
+           <multiselect :required="true"  v-model="form.produits" :options="produits" :multiple="true" :taggable="true" :searchable="true" placeholder="Choisir..." selected-label="" select-label="" deselect-label="" @tag="addTag"></multiselect>
          </div>
         </div>
         <div class="form-row">
