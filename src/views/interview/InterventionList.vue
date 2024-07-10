@@ -52,11 +52,7 @@
                     </div>
                   </div>
                 </div>
-                 <!-- <router-link to="#" class="cancel mr-1" @click="view_row(props.row)">
-                      <button type="button" class="btn btn-success btn-sm">Gérer</button>
-                    </router-link> -->
-
-                    <!--  -->
+                 
 
                 <v-client-table :data="items" :columns="columns" :options="table_option">
                   <template #actions={row}>
@@ -96,7 +92,80 @@
                         </ul>
                       </div> -->
 
-                      <router-link :to="`/interview/form/edit/${row.Id}`" v-if="row.Etat_du_devis==='Brouillon'"  href="javascript:void(0);" title="Edit" data-bs-toggle="tooltip"
+
+                      <div class="custom-dropdown dropdown btn-group" v-if="row.Etat_du_devis==='A Planifier'">
+                        <div class="btn-group" href="#" role="button" id="pendingTask" data-bs-toggle="dropdown"
+                          aria-haspopup="true" aria-expanded="false">
+                          <button type="button" class="btn btn-sm btn-dark">Gérer</button>
+                          <div role="group" class="btn-group">
+                            <div class="dropdown b-dropdown custom-dropdown show btn-group">
+                              <a class="btn dropdown-toggle btn-dark"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                  height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                  stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-down">
+                                  <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li>
+                            <router-link role="button"  to="#" @click="changeStatus(row.Id,'Planifier')" class="dropdown-item">Planifier</router-link>
+                          </li>
+                          <li>
+                            <router-link @click="changeStatus(row.Id,'Anomalies')"   to="#" role="button" class="dropdown-item">Anomalies</router-link>
+                          </li>
+
+                          <li>
+                            <router-link  @click="changeStatus(row.Id,'Annuler')" to="#" class="dropdown-item">Annuler</router-link>
+                          </li>
+                        </ul>
+                      </div>
+                      
+                      
+
+                      
+
+                      
+              
+
+                      <button type="button" v-if="row.Etat_du_devis === 'Planifier'" class="btn btn-sm btn-dark" @click="changeStatus(row.Id,'Brouillon')">Planifier</button>
+
+                      <button type="button" v-if="row.Etat_du_devis === 'Brouillon'" class="btn btn-sm btn-dark" @click="changeStatus(row.Id,'Installer')">Installer</button>
+                      
+                      <button type="button" v-if="row.Etat_du_devis==='Installer'" class="btn btn-sm btn-dark" @click="closeIntervation(row.Id)">Valider</button>
+
+                      <button type="button" v-if="row.Etat_du_devis==='Valider'" class="btn btn-sm btn-dark" @click="facture(row.Id,'Facture en cours')">
+                        Factures en cours
+                      </button>
+
+                      <!-- <button type="button" v-if="row.Etat_du_devis==='Facture en cours'" class="btn btn-sm btn-dark" @click="changeStatus(row.Id,'Facture')">
+                        Facturé
+                      </button> -->
+
+                      <router-link type="button" :to="`attestation/add/${row.Id}`" v-if="row.Etat_du_devis==='Facture en cours'" class="btn btn-sm btn-dark">
+                        Facturé
+                      </router-link>
+
+                      <button type="button" v-if="row.Etat_du_devis==='Facture'" class="btn btn-sm btn-dark" @click="signer(row.Id,'Signer')">
+                        Signé
+                      </button>
+
+
+                      <span class="badge badge-success" v-if="row.Etat_du_devis==='Signer'" >Signé</span>
+                      <span class="badge badge-danger" v-if="row.Etat_du_devis==='Annuler'" >Annuler</span>
+                      <span class="badge badge-warning" v-if="row.Etat_du_devis==='Anomalies'" >anomalies</span>
+
+                      <button type="button" v-if="row.Etat_du_devis==='Signer'" class="badge" @click="changeStatus(row.Id,'Signer')">
+                        
+                      </button>
+
+             
+                      
+
+
+                      
+                      <router-link :to="`/interview/form/edit/${row.Id}`" v-if="row.Etat_du_devis==='A Planifier'"  href="javascript:void(0);" title="Edit" data-bs-toggle="tooltip"
                         data-bs-placement="top">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                           stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
@@ -106,7 +175,7 @@
                         </svg>
                       </router-link>
 
-                      <router-link role="button"  @click="deleteIntervention(row.Id)" v-if="row.Etat_du_devis === 'Brouillon'" to="#" title="Delete" data-bs-toggle="tooltip"
+                      <router-link role="button"  @click="deleteIntervention(row.Id)" v-if="row.Etat_du_devis === 'A Planifier'" to="#" title="Delete" data-bs-toggle="tooltip"
                         data-bs-placement="top">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                           stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
@@ -263,9 +332,30 @@ import Swal from 'sweetalert2';  // Import SweetAlert2
 import "@/assets/css/interview/interview.css";
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
+import { confirm,confirmstatus,showMessage } from '@/services/swal';
+
+showMessage
 
 import { useMeta } from '@/composables/use-meta';
 useMeta({ title: 'Liste Interventions' });
+
+const items_all = ref([]);
+const items = ref([]);
+const table_option = ref({
+  perPage: 10,
+  perPageValues: [5, 10, 20, 50, 100, 200],
+  skin: 'table table-hover',
+  columnsClasses: { action: 'actions text-center' },
+  sortable: [],
+  pagination: { nav: 'scroll', chunk: 5 },
+  texts: {
+    count: 'Affichage de {from} à {to} sur {count}',
+    filter: '',
+    filterPlaceholder: 'Rechercher...',
+    limit: 'Résultats:',
+  },
+  resizableColumns: false,
+});
 
 // import VSkeletonLoading from 'vue-skeleton-loading'; 
 const interventions = ref([]);
@@ -306,9 +396,9 @@ const fetchInterventions = async (url = '/interventions') => {
     // items_all.value = items.value = response.data.interview;
     items_all.value = items.value = response.data.interview.map(intervention => ({
       Référence: intervention.ref,
-      Etat_du_devis: intervention.status_attestation,
-      Utilisateur: intervention.user.name || intervention.user.firstname,
-      Tiers: intervention.customer.name || intervention.customer.firstname,
+      Etat_du_devis: intervention.status,
+      Utilisateur: intervention.user ? intervention.user.name :'' || intervention.user? intervention.user.firstname : '',
+      Tiers: intervention.customer ? intervention.customer.name :'' || intervention.customer? intervention.customer.firstname : '',
       Date_debut: intervention.date_debut,
       Date_fin: intervention.date_fin,
       Quantité_main_d_œuvre: intervention.quantite_mon,
@@ -338,6 +428,8 @@ onMounted(() => {
   fetchInterventions();
 
 });
+
+
 
 // Watch for changes in filters and refetch data
 watch([filterStatus, startDate, endDate], () => {
@@ -385,58 +477,89 @@ const deleteIntervention = async (interventionId) => {
 };
 
 
-const anomalieIntervention = async (interventionId) => {
-
-const swalResult = await Swal.fire({
-  title: 'Confirmation requise',  // Title in French
-  text: `Êtes-vous sûr de vouloir anomalie l'intervention ${interventionId} ? Cette action est irréversible.`,  // Text in French
-  icon: 'warning',
-  showCancelButton: true,
-  confirmButtonColor: '#3085d6',
-  cancelButtonColor: '#d33',
-  confirmButtonAriaLabel: 'Archiver',  // Confirmation button aria-label (French)
-  cancelButtonAriaLabel: 'Annuler',  // Cancel button aria-label (French)
-  customClass: {
-    popup: 'swal-popup-modified',  // Add your custom class for popup styling
-    title: 'swal-title-modified',  // Add class for title styling
-    text: 'swal-text-modified',  // Add class for text styling
-    confirmButton: 'swal-confirm-modified',  // Add class for confirm button styling
-    cancelButton: 'swal-cancel-modified',  // Add class for cancel button styling
-  }
-});
-
-
-if (swalResult.isConfirmed) {
-  try {
-
-    const response = await apiClient.put(`/interventions/anomalie/${interventionId}`);
-    if (response.status === 200) {
-      const updatedInterventions = items.value.filter(intervention => intervention.id !== interventionId);
-      items.value = updatedInterventions;
-      console.log(`Intervention ${interventionId} supprimée avec succès.`);
-      items.value = items.value.filter((d) => d.id != interventionId);
-    } else {
-      console.error(`Erreur lors de la suppression de l'intervention ${interventionId} :`, response);
+const changeStatus= async(id,status)=>{
+    const confirmed = await confirmstatus(status);
+    if (confirmed) {
+      let form = {
+        status: status,
+        intervention_id: id,
     }
-  } catch (error) {
-    console.error(`Erreur lors de la suppression de l'intervention ${interventionId} :`, error);
-  }
-}
-};
+    const response = await apiClient.post('interventions/changestatus', form);
+    console.log('response', response);
+    if(response.status===200){
+      items_all.value = items.value.forEach(intervention => {
+        console.log('intest',intervention)
+        if (intervention.Id === id) {
+          if (response.data && response.data.status) {
+            intervention.Etat_du_devis = response.data.status;
+          }
+        }
+      });
+    showMessage(`Le statut de l\'intervention a été modifié en ${status} avec succès`, 'success');
+    }
+    
+    }
+} 
 
+const facture = async(id,status)=>{
+  const confirmed = await confirmstatus(status);
+    if (confirmed) {
+      let form = {
+        status: status,
+        id: id,
+    }
+    const response = await apiClient.post('interventions/facture', form);
+    console.log('response', response);
+    if(response.status===200){
+      items_all.value = items.value.forEach(intervention => {
+        console.log('intest',intervention)
+        if (intervention.Id === id) {
+          if (response.data && response.data.status) {
+            intervention.Etat_du_devis = response.data.status;
+          }
+        }
+      });
+    showMessage(`Le statut de l\'intervention a été modifié en ${status} avec succès`, 'success');
+    }
+    
+    }
+}
+
+const signer = async(id,status)=>{
+  const confirmed = await confirmstatus(status);
+    if (confirmed) {
+      let form = {
+        status: status,
+        id: id,
+    }
+    const response = await apiClient.post('interventions/signer', form);
+    console.log('response', response);
+    if(response.status===200){
+      items_all.value = items.value.forEach(intervention => {
+        console.log('intest',intervention)
+        if (intervention.Id === id) {
+          if (response.data && response.data.status) {
+            intervention.Etat_du_devis = response.data.status;
+          }
+        }
+      });
+    showMessage(`Le statut de l\'intervention a été modifié en ${status} avec succès`, 'success');
+    }
+    
+    }
+}
 
 
 
 const closeIntervation = async (id) => {
-  
   const confirmation = await Swal.fire({
-    title: 'Fermer l\'intervention ?', // Clear and concise title
-    text: "Êtes-vous sûr(e) de vouloir fermer cette intervention ? Cette action est irréversible.", // Informative and action-oriented text
+    title: 'Valider l\'intervention ?', // Clear and concise title
+    text: "Êtes-vous sûr(e) de vouloir valider cette intervention ? Cette action est irréversible.", // Informative and action-oriented text
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonColor: '#3085d6', // Customizable color (blue)
-    cancelButtonColor: '#d33',     // Customizable color (red)
-    confirmButtonText: 'Oui, fermer', // Clear and direct confirmation text
+    confirmButtonColor: '#3085d6', 
+    cancelButtonColor: '#d33',     
+    confirmButtonText: 'Oui, fermer', 
     cancelButtonText: 'Annuler',
   });
 
@@ -445,27 +568,18 @@ const closeIntervation = async (id) => {
   }
 
   try {
-    const responseCloseIntervention = await apiClient.post(`/interventions/${id}/close`);
+      let form_valider = {id:id,motif:''}
+    const responseCloseIntervention = await apiClient.post(`/interventions/valider`,form_valider);
     console.log('responseCloseIntervention:', responseCloseIntervention);
 
     if (responseCloseIntervention.status === 200) {
-      const updatedInterventions = interventions.value.map(intervention => {
-        if (intervention.id === id) {
-          // Check if 'status' is present in the response data
-          if (responseCloseIntervention.data && responseCloseIntervention.data.status
-            && responseCloseIntervention.data.status_attestation
-          ) {
-            intervention.status = responseCloseIntervention.data.status; // Update status
-            intervention.status_attestation = responseCloseIntervention.data.status_attestation;
-
+      items.value.forEach(intervention => {
+        if (intervention.Id === id) {
+          if (responseCloseIntervention.data && responseCloseIntervention.data.status) {
+            intervention.Etat_du_devis = responseCloseIntervention.data.status;
           }
         }
-        return intervention;
       });
-      interventions.value = updatedInterventions;
-
-
-      // Optionally, display a success message using a notification library
       Swal.fire({
         position: 'top-end',
         icon: 'success',
@@ -510,23 +624,6 @@ const columns = ref([
 
 
 
-const items_all = ref([]);
-const items = ref([]);
-const table_option = ref({
-  perPage: 10,
-  perPageValues: [5, 10, 20, 50, 100, 200],
-  skin: 'table table-hover',
-  columnsClasses: { action: 'actions text-center' },
-  sortable: [],
-  pagination: { nav: 'scroll', chunk: 5 },
-  texts: {
-    count: 'Affichage de {from} à {to} sur {count}',
-    filter: '',
-    filterPlaceholder: 'Rechercher...',
-    limit: 'Résultats:',
-  },
-  resizableColumns: false,
-});
 
 const calculateFilteredTotal = () => {
   const filteredTotals = {
@@ -569,11 +666,7 @@ const calculateFilteredTotals = (items) => {
 };
 
 
-const handlePagination = (currentPage, limit) => {
-  console.log('currentPage', currentPage)
-  console.log('limit', limit);
-  //this.filteredTotals = this.calculateFilteredTotals(this.items.slice((currentPage - 1) * limit, currentPage * limit));
-}
+
 
 
 const min_date = ref('');
@@ -583,27 +676,6 @@ const filter_customer = ref('');
 
 
 const date_range_change = () => {
-  // let dt = items_all.value;
-
-  // console.log('min_date.value',min_date.value);
-
-  // const targetDate = new Date(min_date.value); // Set a target date
-  // const previousDay = new Date(targetDate.setDate(targetDate.getDate() - 1));
-
-  // const minDateObj = min_date.value ? new Date(previousDay) : null;
-  // const maxDateObj = max_date.value ? new Date(max_date.value) : null;
-  // console.log('minDateObj',minDateObj);
-
-  // // Filter based on both min and max date (if set)
-  // if (minDateObj) {
-  //   dt = dt.filter((d) => new Date(d.Date_debut) >= minDateObj); 
-  //   console.log('min date',dt);  
-  // }
-  // if (maxDateObj) {
-  //   dt = dt.filter((d) => new Date(d.Date_fin) <= maxDateObj);
-  // }
-  // items.value = dt;
-
   let dt = items_all.value;
 
   console.log('min_date.value', min_date.value);

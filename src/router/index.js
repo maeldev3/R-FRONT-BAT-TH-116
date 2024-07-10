@@ -304,6 +304,21 @@ const routes = [
     component: () => import('@/views/commercial/planifier.vue'),
   },
   {
+    path: '/commercial/aplanifier',
+    name: 'commercial_aplanifier',
+    component: () => import('@/views/commercial/aplanifier.vue'),
+  },
+  {
+    path: '/commercial/annuler',
+    name: 'commercial_annuler',
+    component: () => import('@/views/commercial/annuler.vue'),
+  },
+  {
+    path: '/commercial/valider',
+    name: 'commercial_valider',
+    component: () => import('@/views/commercial/valider.vue'),
+  },
+  {
     path: '/commercial/factureEncours',
     name: 'commercial_facture_encours',
     component: () => import('@/views/commercial/facture_en_cours.vue'),

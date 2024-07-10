@@ -333,7 +333,7 @@ const onSubmit = async () => {
 
     // Handle successful response
     isLoading.value = false; // Reset loading state on success
-    router.push('/invoice'); // Redirect to success page
+    router.push('/interview'); // Redirect to success page
 
     } catch (error) {
         console.error("Erreur de soumission du formulaire:", error);

@@ -821,40 +821,55 @@ const changeLanguage = (item) => {
                                     <i class="fas fa-file-alt"></i> Nouvelle Proposition
                                 </router-link>
                                 <router-link to="/commercial/brouillon" class="dropdown-item">
-                                    <i class="fas fa-edit"></i> Brouillons
+                                    <i class="fas fa-edit"></i> Brouillon
                                 </router-link>
-                                <router-link to="/commercial/en_attente" class="dropdown-item">
-                                    <i class="fas fa-folder-open"></i> En attente
+
+                                <router-link to="/commercial/valider" class="dropdown-item">
+                                    <i class="fas fa-edit"></i> Valider
+                                </router-link>
+
+                                <router-link to="/commercial/signe" class="dropdown-item">
+                                    <i class="fas fa-check-circle"></i> Signé
+                                </router-link>
+
+                               
+                                <router-link to="/commercial/aplanifier" class="dropdown-item">
+                                    <i class="fas fa-folder-open"></i> A Planifier
                                 </router-link>
 
                                 <router-link to="/commercial/planifier" class="dropdown-item">
                                     <i class="fas fa-folder-open"></i> Planifier
                                 </router-link>
 
+                                
+
                                 <router-link to="/commercial/installer" class="dropdown-item">
                                     <i class="fas fa-folder-open"></i> Installer
                                 </router-link>
 
                                 <router-link to="/commercial/factureEncours" class="dropdown-item">
-                                    <i class="fas fa-folder-open"></i> Facture en cours
+                                    <i class="fas fa-folder-open"></i> Facturation en cours
                                 </router-link>
 
-                                <router-link to="/commercial/signe" class="dropdown-item">
-                                    <i class="fas fa-check-circle"></i> Signé
-                                </router-link>
-                                <router-link to="/commercial/nonsigne" class="dropdown-item">
-                                    <i class="fas fa-times-circle"></i> Non Signé
-                                </router-link>
                                 <router-link to="/commercial/facture" class="dropdown-item">
                                     <i class="fas fa-file-invoice"></i> Facturé
                                 </router-link>
+                                
+                                <!-- <router-link to="/commercial/nonsigne" class="dropdown-item">
+                                    <i class="fas fa-times-circle"></i> Non Signé
+                                </router-link> -->
+
+                                <router-link to="/commercial/annuler" class="dropdown-item">
+                                    <i class="fas fa-times-circle"></i> Annuler
+                                </router-link>
+                                
 
                                 <router-link to="/commercial/anomalie" class="dropdown-item">
-                                    <i class="fas fa-folder-open"></i>Anomalie
+                                    <i class="fas fa-folder-open"></i>Anomalies
                                 </router-link>
 
                                 <router-link to="/user" class="dropdown-item">
-                                    <i class="fas fa-chart-bar"></i> Statistiques
+                                    <i class="fas fa-chart-bar"></i> Statistiques 
                                 </router-link>
 
                             </div>

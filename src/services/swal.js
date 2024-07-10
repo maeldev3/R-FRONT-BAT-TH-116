@@ -31,3 +31,25 @@ export const confirm = () => {
     });
   });
 };
+
+export const confirmstatus = (status) => {
+  return new Promise((resolve) => {
+    new window.Swal({
+      title: "Êtes-vous sûr ?",
+      text: `Souhaitez-vous modifier ${status} cette information d'intervention?`,
+      type: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Valider",
+      cancelButtonText: "Annuler",
+      padding: "2em",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        resolve(true);
+      } else {
+        resolve(false);
+      }
+    });
+  });
+};
+
+

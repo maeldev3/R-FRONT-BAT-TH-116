@@ -43,14 +43,14 @@
                             <div class="col-6">
                                 <div class="w-detail">
                                     <p class="w-title">Visites totales</p>
-                                    <p class="w-stats">423,964</p>
+                                    <p class="w-stats">15</p>
                                 </div>
                                 <apexchart v-if="total_visit_options" height="58" type="line" :options="total_visit_options" :series="total_visit_series"></apexchart>
                             </div>
                             <div class="col-6">
                                 <div class="w-detail">
                                     <p class="w-title">Visites payées</p>
-                                    <p class="w-stats">7,929</p>
+                                    <p class="w-stats">7</p>
                                 </div>
                                 <apexchart v-if="paid_visit_options" height="58" type="line" :options="paid_visit_options" :series="paid_visit_series"></apexchart>
                             </div>
@@ -94,7 +94,7 @@
 
                     <div class="widget-content">
                         <p class="value">
-                            $ 45,141
+                            $ 30
                             <span>Cette semaine </span>
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"

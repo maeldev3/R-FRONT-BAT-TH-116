@@ -26,7 +26,8 @@
                 <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
                     <div class="widget widget-recent-orders">
                         <div class="widget-heading">
-                            <h5>Liste des 5 derniers brouillons interventions</h5>
+                            
+                            <h5>Liste des 5 derniers Valide interventions</h5>
                         </div>
                         <div class="widget-content table-responsive">
                             <table class="table">
@@ -104,7 +105,7 @@
                 <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
                     <div class="widget widget-recent-orders">
                         <div class="widget-heading">
-                            <h5>Liste des 5 derniers Valide interventions</h5>
+                            <h5>Liste des 5 derniers brouillons interventions</h5>
                         </div>
                         <div class="widget-content table-responsive">
                             <table class="table">
