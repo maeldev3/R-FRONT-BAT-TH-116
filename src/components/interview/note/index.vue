@@ -52,7 +52,7 @@
                                                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                                                         <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                                                     </svg>
-                                                    All Notes
+                                                    Toutes les notes
                                                 </a>
                                             </li>
                                             <li class="nav-item">
@@ -71,7 +71,7 @@
                                                     >
                                                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                                                     </svg>
-                                                    Favourites
+                                                    Favoris
                                                 </a>
                                             </li>
                                         </ul>
@@ -94,15 +94,15 @@
                                                 <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
                                                 <line x1="7" y1="7" x2="7" y2="7"></line>
                                             </svg>
-                                            Tags
+                                            Etiquettes
                                         </p>
 
                                         <ul class="nav nav-pills d-block group-list" id="pills-tab" role="tablist">
                                             <li class="nav-item">
-                                                <a class="nav-link list-actions g-dot-primary" :class="{ active: selected_tab == 'personal' }" @click="tab_changed('personal')">Personal</a>
+                                                <a class="nav-link list-actions g-dot-primary" :class="{ active: selected_tab == 'personal' }" @click="tab_changed('personal')">Personnel</a>
                                             </li>
                                             <li class="nav-item">
-                                                <a class="nav-link list-actions g-dot-warning" :class="{ active: selected_tab == 'work' }" @click="tab_changed('work')">Work</a>
+                                                <a class="nav-link list-actions g-dot-warning" :class="{ active: selected_tab == 'work' }" @click="tab_changed('work')">Travail</a>
                                             </li>
                                             <li class="nav-item">
                                                 <a class="nav-link list-actions g-dot-success" :class="{ active: selected_tab == 'social' }" @click="tab_changed('social')">Social</a>
@@ -194,12 +194,12 @@
                                                             href="javascript:;"
                                                             class="dropdown-item note-personal label-group-item label-personal position-relative g-dot-personal"
                                                             @click="set_tag(note, 'personal')"
-                                                            >Personal</a
+                                                            >Personnel</a
                                                         >
                                                     </li>
                                                     <li>
                                                         <a href="javascript:;" class="dropdown-item note-work label-group-item label-work position-relative g-dot-work" @click="set_tag(note, 'work')"
-                                                            >Work</a
+                                                            >Travail</a
                                                         >
                                                     </li>
                                                     <li>
@@ -260,8 +260,8 @@
                                 </div>
 
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal">Discard</button>
-                                    <button type="button" class="btn btn-primary" @click="save_note()">{{ params.id ? 'Update' : 'Add' }}</button>
+                                    <button type="button" class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal">Annuler</button>
+                                    <button type="button" class="btn btn-primary" @click="save_note()">{{ params.id ? 'Modifier' : 'Ajouter' }}</button>
                                 </div>
                             </div>
                         </div>
@@ -297,21 +297,21 @@
 
     const bind_notes = () => {
         notes_list.value = [
-            { id: 1, title: 'Meeting with Kelly', description: 'Curabitur facilisis vel elit sed dapibus sodales purus rhoncus.', date: '11/01/2020', is_fav: false, tag: 'personal' },
-            { id: 2, title: 'Receive Package', description: 'Facilisis curabitur facilisis vel elit sed dapibus sodales purus.', date: '11/02/2020', is_fav: true, tag: '' },
-            { id: 3, title: 'Download Docs', description: 'Proin a dui malesuada, laoreet mi vel, imperdiet diam quam laoreet.', date: '11/04/2020', is_fav: false, tag: 'work' },
-            { id: 4, title: 'Meeting at 4:50pm', description: 'Excepteur sint occaecat cupidatat non proident, anim id est laborum.', date: '11/08/2020', is_fav: false, tag: '' },
-            { id: 5, title: 'Backup Files EOD', description: 'Maecenas condimentum neque mollis, egestas leo ut, gravida.', date: '11/09/2020', is_fav: false, tag: '' },
-            { id: 6, title: 'Download Server Logs', description: 'Suspendisse efficitur diam quis gravida. Nunc molestie est eros.', date: '11/09/2020', is_fav: false, tag: 'social' },
-            { id: 7, title: 'Team meet at Starbucks', description: 'Etiam a odio eget enim aliquet laoreet lobortis sed ornare nibh.', date: '11/10/2020', is_fav: false, tag: '' },
-            {
-                id: 8,
-                title: 'Create new users Profile',
-                description: 'Duis aute irure in nulla pariatur. Etiam a odio eget enim aliquet.',
-                date: '11/11/2020',
-                is_fav: false,
-                tag: 'important',
-            },
+            { id: 1, title: 'Appel video', description: 'Curabitur facilisis vel elit sed dapibus sodales purus rhoncus.', date: '11/01/2020', is_fav: false, tag: 'personal' },
+            // { id: 2, title: 'Receive Package', description: 'Facilisis curabitur facilisis vel elit sed dapibus sodales purus.', date: '11/02/2020', is_fav: true, tag: '' },
+            // { id: 3, title: 'Download Docs', description: 'Proin a dui malesuada, laoreet mi vel, imperdiet diam quam laoreet.', date: '11/04/2020', is_fav: false, tag: 'work' },
+            // { id: 4, title: 'Meeting at 4:50pm', description: 'Excepteur sint occaecat cupidatat non proident, anim id est laborum.', date: '11/08/2020', is_fav: false, tag: '' },
+            // { id: 5, title: 'Backup Files EOD', description: 'Maecenas condimentum neque mollis, egestas leo ut, gravida.', date: '11/09/2020', is_fav: false, tag: '' },
+            // { id: 6, title: 'Download Server Logs', description: 'Suspendisse efficitur diam quis gravida. Nunc molestie est eros.', date: '11/09/2020', is_fav: false, tag: 'social' },
+            // { id: 7, title: 'Team meet at Starbucks', description: 'Etiam a odio eget enim aliquet laoreet lobortis sed ornare nibh.', date: '11/10/2020', is_fav: false, tag: '' },
+            // {
+            //     id: 8,
+            //     title: 'Create new users Profile',
+            //     description: 'Duis aute irure in nulla pariatur. Etiam a odio eget enim aliquet.',
+            //     date: '11/11/2020',
+            //     is_fav: false,
+            //     tag: 'important',
+            // },
         ];
         search_notes();
     };
@@ -364,7 +364,7 @@
 
     const save_note = () => {
         if (!params.value.title) {
-            showMessage('Title is required.', 'error');
+            showMessage('Titre est requis.', 'error');
             return false;
         }
 
@@ -385,14 +385,14 @@
         notes_list.value.splice(0, 0, note);
         search_notes();
 
-        showMessage('Note saved successfully.');
+        showMessage('Note enregistrée avec succès.');
         notesMailModal.hide();
     };
 
     const delete_note = (note) => {
         notes_list.value = notes_list.value.filter((d) => d.id != note.id);
         search_notes();
-        showMessage('Note deleted successfully.');
+        showMessage('Note supprimée avec succès.');
     };
 
     const showMessage = (msg = '', type = 'success') => {

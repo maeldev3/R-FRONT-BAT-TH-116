@@ -5,14 +5,13 @@
                 <div class="loader mx-auto"></div>
             </div>
             <div v-else v-scroll-spy class="row">
-                <div id="chartDonut" class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12  layout-spacing mb-5">
+                <div id="chartDonut" v-if="hasSeries"  class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12  layout-spacing mb-5">
                     <div class="statbox panel box box-shadow">
                         <div class="panel-heading">
                             <div class="row">
                                 <div class="col-xl-12 col-md-12 col-sm-12 col-12">
                                     <h6>Statistique Intervention
                                     </h6>
-                                    <!-- <button type="button" data-bs-toggle="popover" data-bs-trigger="hover" data-bs-content="On Hover" class="btn btn-primary">add</button>  -->
                                 </div>
                             </div>
                         </div>
@@ -22,8 +21,12 @@
                         </div>
                     </div>
                 </div>
+                <div v-else >
+                    <p>Aucun statistiques</p>
 
-                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
+                </div>
+
+                <div v-if="intervention_valide && intervention_valide.length>0" class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
                     <div class="widget widget-recent-orders">
                         <div class="widget-heading">
                             
@@ -102,7 +105,7 @@
                     </div>
                 </div>
 
-                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
+                <div v-if="intervention_brouillon && intervention_brouillon.length>0" class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
                     <div class="widget widget-recent-orders">
                         <div class="widget-heading">
                             <h5>Liste des 5 derniers brouillons interventions</h5>
@@ -205,8 +208,6 @@ const intervention_valide = ref([]);
 const intervention_brouillon = ref([]);
 
 
-//Radial
-const series_8 = ref([44, 55, 67, 83]);
 
 //Donut
 const options_7 = computed(() => {
@@ -217,29 +218,6 @@ const options_7 = computed(() => {
         stroke: { colors: is_dark ? '#191e3a' : 'transparent' },
         responsive: [{ breakpoint: 480, options: { chart: { width: 200 }, legend: { position: 'bottom' } } }],
         labels: labels,
-    };
-});
-
-//Radial
-const options_8 = computed(() => {
-    return {
-        chart: { toolbar: { show: false } },
-        plotOptions: {
-            radialBar: {
-                dataLabels: {
-                    total: {
-                        show: true,
-                        fontSize: '24px',
-                        fontWeight: 'normal',
-                        label: 'Total',
-                        formatter: function () {
-                            return 249;
-                        },
-                    },
-                },
-            },
-        },
-        labels: ['Apples', 'Oranges', 'Bananas', 'Berries'],
     };
 });
 
@@ -255,12 +233,17 @@ const Statistique = async () => {
         intervention_valide.value = invoiceResponse.data.listValide;
         intervention_brouillon.value = invoiceResponse.data.listDraft;
         series_7.value = [draft, valide];
+        console.log('series_7',series_7.value);
     } catch (error) {
         console.error('Error fetching invoices:', error);
     } finally {
         isLoading.value = false; // Set loading flag to false after request
     }
 };
+
+ const hasSeries = computed(() => {
+      return series_7.value && series_7.value.length > 0 && series_7.value.some(val => val > 0);
+})
 
 onMounted(async () => {
     initPopover();

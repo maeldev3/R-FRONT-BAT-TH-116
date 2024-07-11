@@ -201,7 +201,7 @@ onMounted(() => {
       </div>
 
       <div v-else v-scroll-spy class="row">
-        <div id="chartDonut" class="col-xl-6 col-md-6 col-lg-6 col-sm-6 col-xs-12 layout-spacing mb-4">
+        <div id="chartDonut" class="col-xl-6 col-md-12 col-lg-6 col-sm-12 col-xs-12 layout-spacing">
           <div class="statbox panel box box-shadow">
             <div class="panel-heading">
               <div class="row">
@@ -385,10 +385,10 @@ const series_8 = ref([44, 55, 67, 83]);
 const options_7 = computed(() => {
   const store = useStore();
   const is_dark = store.state.is_dark_mode;
-  const labels = ['Brouillon', 'Signe', 'Non Signe', 'Facture', 'Anomalie', 'Facture en cours', 'Installer', 'Planifier', 'En attente'];
+  const labels = ['Brouillon', 'Signe', 'Annuler', 'Facture', 'Anomalie', 'Facture en cours', 'Installer', 'Planifier', 'Valider','A Planifier'];
 
   // Define a unique color for each label
-  const colors = ['#FF5733', '#33FF57', '#3357FF', '#FF33A5', '#A533FF', '#FF9933', '#33FFF2', '#F233FF', '#33FF99'];
+  const colors = ['#FF5733', '#33FF57', '#3357FF', '#FF33A5', '#A533FF', '#FF9933', '#33FFF2', '#F233FF', '#33FF99','#33FF10'];
 
   return {
     chart: {
@@ -453,17 +453,19 @@ const fectClient = async () => {
 
     let brouillon =statistics.Brouillon> 0 ? statistics.Brouillon  : 0;
     let signe = statistics.Signe >0? statistics.Signe : 0;
-    let nonsigne = statistics['Non Signe'] > 0? statistics['Non Signe'] : 0 ;
+    let annuler = statistics['Annuler'] > 0? statistics['Annuler'] : 0 ;
     let facture = statistics.Facture > 0 ? statistics.Facture : 0;
-    let anomalie = statistics.Anomalie > 0 ? statistics.Anomalie : 0;
+    let anomalie = statistics.Anomalies > 0 ? statistics.Anomalies : 0;
     let facture_en_cours = statistics['Facture en cours'] > 0 ?  statistics['Facture en cours'] : 0;
     let installer = statistics.Installer >0 ? statistics.Installer : 0;
     let planifier = statistics.Planifier > 0 ? statistics.Planifier : 0;
-    let en_attente = statistics['En attente'] > 0 ? statistics['En attente'] :0;
+    let valider = statistics['Valider'] > 0 ? statistics['Valider'] :0;
+    let a_planifier = statistics['A Planifier'] > 0 ?  statistics['A Planifier'] : 0;
     
 
-    series_7.value = [brouillon, signe, nonsigne, facture,anomalie,facture_en_cours,installer,planifier,en_attente];
+    series_7.value = [brouillon, signe, annuler, facture,anomalie,facture_en_cours,installer,planifier,valider,a_planifier];
 
+    
   } catch (error) {
     console.error('Error fetching invoices:', error);
   }finally {
