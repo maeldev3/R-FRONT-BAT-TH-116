@@ -403,20 +403,16 @@ import FileUploadWithPreview from 'file-upload-with-preview';
 import { useMeta } from '@/composables/use-meta';
 import { useRouter } from 'vue-router';
 import { apiLogin, apiClient } from '@/config/api.config';
-useMeta({ title: 'Formulaire Client' });
-
-
+useMeta({ title: 'Ajouter Client' });
+import { uploadFile } from '@/services/fileUploadService';
 
 
 const router = useRouter();
-
-const errors = ref({}); // Array or object for storing specific field errors
-const showPassword = ref(false);
 const loading = ref(false); // Flag to indicate loading state
 const options1 = ref(['Locataire', 'Proprietaire']);
 const options2 = ref(['Maison individuelle', 'Appartement']);
 const options3 = ref(['10-150L', '>150L']);
-const code_arr = ref([]);
+
 
 onMounted(() => {
   initTooltip();
@@ -439,12 +435,6 @@ const initTooltip = () => {
       return new window.bootstrap.Tooltip(tooltipTriggerEl);
     });
   });
-};
-
-
-
-const togglePasswordVisibility = () => {
-  showPassword.value = !showPassword.value;
 };
 
 
@@ -481,26 +471,21 @@ const showMessage = (msg = '', type = 'success') => {
   });
 };
 
-const handleFileUpload=(event)=> {
-    // Access the uploaded file object from the event
+const handleFileUpload= async(event)=> {
     const uploadedFile = event.target.files[0];
-
-    // Check if a file is selected
     if (!uploadedFile) {
       return; // Handle empty selection (optional)
     }
-
     // Validate file size (optional)
     if (uploadedFile.size > 10485760) { // Assuming the size limit is in bytes
       console.error('File size exceeds limit!');
       return; // Handle large files (optional)
     }
 
-    // Update `formData.file` with the uploaded file
-   formData.value.file = uploadedFile;
-
-    // Further processing (e.g., display preview, send to server)
-    // handleFileProcessing(uploadedFile); // Call a separate method for processing
+    
+    formData.value.file = uploadedFile;
+    // const directory = 'energie/photos/client'; // Dossier spécifique sur Vercel
+    // await uploadFile(uploadedFile,directory);
 }
 
 const handleSubmit = async () => {
@@ -513,6 +498,10 @@ const handleSubmit = async () => {
           },
         });
     loading.value = false;
+    console.log('response',response)
+    if(response.status===200){
+       await uploadFile(formData.value.file,'energie/photos/client');
+    }
     
     showMessage('Enregistrement du client réussi');
     router.push(`/user`);
@@ -525,10 +514,6 @@ const handleSubmit = async () => {
 
 
  const handleFileProcessing =(file) =>{
-    // Implement logic to display a preview, send to server, etc.
-    // You can use the FileReader API for preview or a library like Axios for server communication
-
-    // Example preview using FileReader (replace with your desired processing):
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = (e) => {

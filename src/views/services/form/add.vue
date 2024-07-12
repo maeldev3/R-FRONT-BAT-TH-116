@@ -269,6 +269,7 @@
   import '@/assets/sass/scrollspyNav.scss';
   import '@/assets/sass/users/account-setting.scss';
   //import avatardefault from '../../../public/assets/photos/profil/user-profile.jpeg';
+  
 
   import { useMeta } from '@/composables/use-meta';
   useMeta({ title: 'Ajouter utilisateur' });

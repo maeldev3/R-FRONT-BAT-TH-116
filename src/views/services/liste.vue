@@ -158,7 +158,8 @@
                                             {{sbstrname(user)}}
                                             </span>
                                         </div>
-                                        <img width="50px" height="50px" :src="getUserImageUrl(user?.images[0].filename)" v-if="user.images && user.images.length > 0" alt=""/>
+                                        <!-- <img width="50px" height="50px" :src="getUserImageUrl(user?.images[0].filename)" v-if="user.images && user.images.length > 0" alt=""/> -->
+                                        <img width="50px" height="50px" :src="user?.images[0].url" v-if="user.images && user.images.length > 0" alt=""/>
 
                                     <div class="user-meta-info">
                                         <p class="user-name">{{ user.name }} </p>
@@ -231,8 +232,14 @@
                                                 <div class="d-flex justify-content-center mb-4">
                                                     <div class="upload pe-md-4">
                                                         <input ref="fl_profile" type="file"  class="d-none" accept="image/*" @change="change_file" />
-                                                        <img
+                                                        <!-- <img
                                                         :src="selected_file ? selected_file :  ((params.images && params.images.length>0)? getUserImageUrl(params.images[0].filename): avatar)"     
+                                                            alt="profile"
+                                                            class="profile-preview"
+                                                            @click="$refs.fl_profile.click()"
+                                                        /> -->
+                                                        <img
+                                                        :src="selected_file ? selected_file :  ((params.images && params.images.length>0)? params.images[0].url: avatar)"     
                                                             alt="profile"
                                                             class="profile-preview"
                                                             @click="$refs.fl_profile.click()"
@@ -287,7 +294,7 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group mb-4">
                                                             <label>E-mail</label>
-                                                            <input type="email" v-model="params.email" class="form-control" placeholder="E-mail" />
+                                                            <input type="email" v-model="params.email" class="form-control" placeholder="E-mail"  required/>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -391,6 +398,7 @@
   import '@/assets/sass/elements/avatar.scss';
   //import Multiselect from '@suadelabs/vue3-multiselect';
   //import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
+  import { uploadFile } from '@/services/fileUploadService';
   
   import avatar from '../../../public/assets/photos/profil/file-preview.png';
   import { useMeta } from '@/composables/use-meta';
@@ -403,7 +411,7 @@
 //   import { sbstrname } from "@/services/user.service";
 
   let addContactModal = ref(null);
-  const params = ref({ id: null, name: '',prenom: '', email: '', role: null, phone: '', localisation: '' ,file:null,profession:'',confirme: '', password: ''});
+  const params = ref({ id: null, name: '',prenom: '', email: '', role: null, phone: '', localisation: '' ,file:null,profession:'',confirme: '', password: '',url:null});
   const contacts_list = ref([]);
   const filterd_contacts_list = ref([]);
   const search_user = ref('');
@@ -411,6 +419,7 @@
   const grid_type = ref('list');
   const roles = ref([]);
   const selected_file = ref(null);
+  const blob = ref();
   const pwd_type = ref('password');
   const isLoading = ref(false);
   const btnLoading = ref(false);
@@ -445,22 +454,25 @@
   }
 
 
-  const change_file = (event) => {
+  const change_file = async (event) => {
       params.value.file = event.target.files[0];
+      console.log('params.value.file',params.value.file)
       selected_file.value = URL.createObjectURL(event.target.files[0]);
   };
 
   const search_contacts = () => {
       filterd_contacts_list.value = contacts_list.value.filter((d) => d.name.toLowerCase().includes(search_user.value));
-    
+    console.log('filterd_contacts_list',filterd_contacts_list.value);
   };
 
   const edit_user = (user) => {
     //   params.value = { id: null, name: '', email: '', role: '', phone: '', location: '' };
-      params.value = { id: null, name: '', email: '', role_id: '', telephone: '', localisation: '',firstname: '', file:''};
+      params.value = { id: null, name: '', email: '', role_id: '', telephone: '', localisation: '',firstname: '', file:'',url:''};
       if (user) {
           params.value = JSON.parse(JSON.stringify(user));
       }
+      
+      console.log('params.value',params.value);
 
       addContactModal.show();
   };
@@ -475,6 +487,11 @@
           user.role_id = params.value.role_id;
           user.telephone = params.value.telephone;
           user.localisation = params.value.localisation;
+          let blob;
+          if(params.value.file){
+               blob = await uploadFile(params.value.file,'energie/photos/user');
+          }
+
           let form  ={
             name:params.value.name,
             firstname:params.value.firstname,
@@ -483,7 +500,8 @@
             role_id:params.value.role_id,
             email:params.value.email,
             file:params.value.file,
-            user_id:user.id
+            user_id:user.id,
+            blob:blob
           }
           btnLoading.value = true;
           const updateResponse = await apiClient.post(`/users/update/`,form,{headers: {'Content-Type': 'multipart/form-data'}});       
@@ -497,40 +515,48 @@
                 search_contacts();
             }
           }
+          btnLoading.value = false;
       } else {
+        try {
+        btnLoading.value = true;
         if (!params.value.name) {
           showMessage('Nom est requit.', 'error');
           return true;
-      }
-      if (!params.value.email) {
-          showMessage('E-mail est requit.', 'error');
-          return true;
-      }
-      if (!params.value.telephone) {
-          showMessage('Telephone est requit.', 'error');
-          return true;
-      }
-      if (!params.value.password) {
-          showMessage('Mot de passe est requit.', 'error');
-          return true;
-      }
-
-      if (!params.value.role_id) {
-          showMessage('Role est requit.', 'error');
-          return true;
-      }
-
-      if (params.value.password !== params.value.confirme) {
-            showMessage('Les mots de passe ne correspondent pas.', 'error');
+        }
+        if (!params.value.email) {
+            showMessage('E-mail est requit.', 'error');
+            return true;
+        }
+        if (!params.value.telephone) {
+            showMessage('Telephone est requit.', 'error');
+            return true;
+        }
+        if (!params.value.password) {
+            showMessage('Mot de passe est requit.', 'error');
             return true;
         }
 
-          //add user
+        if (!params.value.role_id) {
+            showMessage('Role est requit.', 'error');
+            return true;
+        }
+
+        if (params.value.password !== params.value.confirme) {
+                showMessage('Les mots de passe ne correspondent pas.', 'error');
+                return true;
+            }
+
+            //add user
           let max_user_id = contacts_list.value.reduce((max, character) => (character.id > max ? character.id : max), contacts_list.value[0].id);
           if (!max_user_id) {
               max_user_id = 0;
           }
-          let user = {
+          let blob;
+          if(params.value.file){
+               blob = await uploadFile(params.value.file,'energie/photos/user');
+          }
+          console.log('blob',blob);          
+            let user = {
               id: max_user_id + 1,
               path: 'profile-30.png',
               name: params.value.name,
@@ -541,23 +567,34 @@
               file:params.value.file,
               password:params.value.password,
               firstname:params.value.firstname,
+              blob:blob
           };
-          btnLoading.value = true;
-          const response = await apiClient.post('/users/store',user,{
-          headers: {
-            'Content-Type': 'multipart/form-data', 
-          }});
-          if(response.data){
+            const response = await apiClient.post('/users/store', user, {
+                headers: {
+                'Content-Type': 'multipart/form-data',
+                }
+            });
+            if(response.data){
             selected_file.value = null;
             contacts_list.value.splice(0, 0, response.data);
-            btnLoading.value = true;
+            btnLoading.value = false;
+            search_contacts();
+            btnLoading.value = false;
+            showMessage('Utilisateur enregistré avec succès.');
+            addContactModal.hide();
           }
-          search_contacts();
-          btnLoading.value = true;
-      }
+            } catch (error) {
+            // Handle errors
+            console.error(error);
+            btnLoading.value = false;
+            }
+          
+         
+          }
+          
+          
 
-      showMessage('Utilisateur enregistré avec succès.');
-      addContactModal.hide();
+      
   };
 
   const delete_user = async (user) => {
