@@ -480,9 +480,9 @@
   const save_user = async () => {
       
       if (params.value.id) {
+          btnLoading.value = true;
 
         try {
-            btnLoading.value = true;
           //update user
           let user = contacts_list.value.find((d) => d.id == params.value.id);
           user.name = params.value.name;
@@ -524,6 +524,7 @@
             console.error(error);
             btnLoading.value = false;
             }
+            addContactModal.hide();
       } else {
         try {
         btnLoading.value = true;
@@ -589,7 +590,6 @@
             search_contacts();
             btnLoading.value = false;
             showMessage('Utilisateur enregistré avec succès.');
-            addContactModal.hide();
           }
             } catch (error) {
             // Handle errors
@@ -597,6 +597,7 @@
             btnLoading.value = false;
             }
           
+            addContactModal.hide();
          
           }
           
