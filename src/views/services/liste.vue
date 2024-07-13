@@ -480,6 +480,9 @@
   const save_user = async () => {
       
       if (params.value.id) {
+
+        try {
+            btnLoading.value = true;
           //update user
           let user = contacts_list.value.find((d) => d.id == params.value.id);
           user.name = params.value.name;
@@ -503,11 +506,12 @@
             user_id:user.id,
             blob:blob
           }
-          btnLoading.value = true;
+          
           const updateResponse = await apiClient.post(`/users/update/`,form,{headers: {'Content-Type': 'multipart/form-data'}});       
           if(updateResponse.data){
-            selected_file.value = null;
             btnLoading.value = false;
+            selected_file.value = null;
+            
             let updatedUser = updateResponse.data;
             let index = contacts_list.value.findIndex((d) => d.id == updatedUser.id);
             if (index !== -1) {
@@ -515,7 +519,11 @@
                 search_contacts();
             }
           }
-          btnLoading.value = false;
+        } catch (error) {
+            // Handle errors
+            console.error(error);
+            btnLoading.value = false;
+            }
       } else {
         try {
         btnLoading.value = true;
