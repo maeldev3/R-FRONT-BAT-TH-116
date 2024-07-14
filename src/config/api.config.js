@@ -28,9 +28,6 @@ apiClient.interceptors.request.use(config => {
 
 
 
-
-
-
 // export const apiLogin = axios.create({
 //   baseURL: 'http://localhost:8000/api/',
 // });
@@ -89,92 +86,3 @@ apiClient.interceptors.response.use(response => {
   }
   return Promise.reject(error);
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// export const apiLogin = axios.create({
-//   baseURL: 'http://localhost:8000/api/',
-// });
-// export const apiClient = axios.create({
-//   baseURL: 'http://localhost:8000/api/',
-//   headers: {
-//     'Content-Type': 'application/json',
-//   },
-// });
-// apiClient.interceptors.request.use(config => {
-//   const token = localStorage.getItem('auth_token');
-//   if (token) {
-//     config.headers['Authorization'] = `Bearer ${token}`;
-//   }
-//   return config;
-// }, error => {
-//   return Promise.reject(error);
-// });
-
-// apiClient.interceptors.response.use(response => {
-//   return response;
-// }, error => {
-  // if (!error.response) {
-  //   console.error('Network Error:', error);
-  //   Swal.fire({
-  //     icon: 'error',
-  //     title: 'Erreur Réseau',
-  //     text: 'Erreur de réseau, veuillez réessayer plus tard.'
-  //   });
-    
-    
-  // } else if (error.response.status === 401) {
-  //   router.push('/login'); 
-  // }
-
-//   return Promise.reject(error);
-// });
-
-
-
-
-
-
-
-
-
-// export const apiLogin = axios.create({
-//   baseURL: 'https://bakendbibliotheque.vercel.app/api/api/', // Assuming login endpoint
-// });
-
-// export const apiClient = axios.create({
-//   baseURL: 'https://bakendbibliotheque.vercel.app/api/api/',
-//   headers: {
-//     'Content-Type': 'application/json',
-//   },
-// });
-
-
-// apiClient.interceptors.response.use(response => {
-//   return response;
-// }, error => {
-//   if (!error.response) {
-//     console.error('Network Error:', error);
-//     Swal.fire({
-//       icon: 'error',
-//       title: 'Erreur Réseau',
-//       text: 'Erreur de réseau, veuillez réessayer plus tard.'
-//     });
-    
-//   } else if (error.response.status === 401) {
-//     router.push('/login'); 
-//   }
-//   return Promise.reject(error);
-// });
