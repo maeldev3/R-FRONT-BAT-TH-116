@@ -1,222 +1,3 @@
-<!-- 
-<template>
-    <div class="d-flex justify-content-center mb-5">
-      <div class="col-md-8">
-        <div class="card ">
-          <h3 class="text-center mt-4 mb-4">Formulaire Ajouter Client</h3>
-          <div class="card-body">
-            <form @submit.prevent="handleSubmit">
-              <h5 class="mb-3">Informations Personnelles</h5>
-              <div class="row mb-3">
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="name">Nom: <span class="text-danger">*</span></label>
-                    <input type="text" id="name" v-model="formData.name" class="form-control" >
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="firstname">Prénom:</label>
-                    <input required type="text" id="firstname" v-model="formData.firstname" class="form-control">
-                  </div>
-                </div>
-              </div>
-              
-              <div class="row mb-3">
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="profession">Profession: <span class="text-danger">*</span></label>
-                    <input  type="text" id="profession" v-model="formData.profession" class="form-control">
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="address">Adresse:</label>
-                    <input type="text" id="address" v-model="formData.address" class="form-control">
-                  </div>
-                </div>
-              </div>
-  
-              <h5 class="mb-3">Contact et Logement</h5>
-              <div class="row mb-3">
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="phone">Téléphone: <span class="text-danger">*</span></label>
-                    <input required type="tel" id="phone" v-model="formData.phone" class="form-control">
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="type_logement">Type de Logement: <span class="text-danger">*</span></label>
-                    <select required id="type_logement" v-model="formData.type_logement" class="form-control">
-                      <option value="Maison individuelle">Maison individuelle</option>
-                      <option value="Appartement">Appartement</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-  
-              <h5 class="mb-3">Informations Supplémentaires</h5>
-              <div class="row mb-3">
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="lieu_habilitations">Lieu des Habilitations:</label>
-                    <input   type="text" id="lieu_habilitations" v-model="formData.lieu_habilitations" class="form-control">
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="nature_travaux">Nature des Travaux: <span class="text-danger">*</span></label>
-                    <input required type="text" id="nature_travaux" v-model="formData.nature_travaux" class="form-control">
-                  </div>
-                </div>
-              </div>
-  
-              <div class="row mb-3">
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="superficie">Superficie: <span class="text-danger">*</span></label>
-                    <input required type="number" id="superficie" v-model="formData.superficie" class="form-control">
-                   
-                  </div>
-                </div>
-                
-              </div>
-  
-              <div class="row mb-3">
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="date_heure_intervation">Date et Heure d'Intervention: <span class="text-danger">*</span></label>
-                    <input required type="datetime-local" id="date_heure_intervation" v-model="formData.date_heure_intervation" class="form-control">
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="type_agent">Type d'Agent: <span class="text-danger">*</span></label>
-                    <select required id="type_agent" v-model="formData.type_agent" class="form-control">
-                      <option value="locataire">Locataire</option>
-                      <option value="proprietaire">Proprietaire</option>
-                    </select>
-
-                  </div>
-                </div>
-              </div>
-  
-              <h5 class="mb-3">Compte Utilisateur</h5>
-              <div class="row mb-3">
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label for="email">Email: <span class="text-danger">*</span></label>
-                    <div class="input-group">
-                      <input v-model="formData.email" type="email" id="email" class="form-control" placeholder="Email" required>
-                      <div class="input-group-append">
-                        <div class="input-group-text">
-                          <span class="fas fa-envelope"></span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-  
-              <div class="float-right">
-              <button type="submit" class="btn btn-primary" :disabled="loading">
-                <span v-if="!loading">Enregistre</span>
-                <span v-else>
-                  <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
-                  Chargement...
-                </span>
-              </button>
-            </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </template>
-
-<script setup>
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
-import { apiLogin,apiClient } from '@/config/api.config';
-import { useMeta } from '@/composables/use-meta';
-useMeta({ title: 'Ajouter client' });
-
-
-const router = useRouter();
-
-const errors = ref({}); // Array or object for storing specific field errors
-const showPassword = ref(false);
-const loading = ref(false); // Flag to indicate loading state
-
-
-
-const togglePasswordVisibility = () => {
-    showPassword.value = !showPassword.value;
-};
-
-
-const formData = ref({
-    name: '',
-    firstname: '',
-    profession: '',
-    address: '',
-    phone: '',
-    type_logement: '',
-    lieu_habilitations: '',
-    nature_travaux: '',
-    superficie: '',
-    date_heure_intervation: '',
-    type_agent: '',
-    email: '',
-    password: '',
-    passwordConfirmation: ''
-});
-
-const showMessage = (msg = '', type = 'success') => {
-        const toast = window.Swal.mixin({
-            toast: true,
-            position: 'top',
-            showConfirmButton: false,
-            timer: 3000,
-        });
-        toast.fire({
-            icon: type,
-            title: msg,
-            padding: '10px 20px',
-        });
-    };
-
-const handleSubmit = async () => {
-  try {
-      loading.value = true; 
-
-        const response = await apiClient.post('/customer', formData.value);
-        loading.value = false; 
-        showMessage('Registration customer successful! Please login.');
-
-        router.push(`/user`);
-    } catch (error) {
-        console.error('Error creating user:', error);
-        // Handle creation error (e.g., show error message)
-        loading.value = false; // Set loading state to true on form submission
-
-    }
-};
-
-</script>
-
-<style scoped>
-  .form-group {
-    margin-bottom: 1rem;
-  }
-  .input-group-text {
-    cursor: pointer;
-  }
-</style> -->
-
-
-
 <template>
   <div>
     <form @submit.prevent="handleSubmit" class="mb-5">
@@ -407,6 +188,7 @@ useMeta({ title: 'Ajouter Client' });
 import { uploadFile } from '@/services/fileUploadService';
 
 
+
 const router = useRouter();
 const loading = ref(false); // Flag to indicate loading state
 const options1 = ref(['Locataire', 'Proprietaire']);
@@ -455,6 +237,7 @@ const formData = ref({
   passwordConfirmation: '',
   file:null,
   contact:'',
+  blob:null
 });
 
 const showMessage = (msg = '', type = 'success') => {
@@ -484,14 +267,18 @@ const handleFileUpload= async(event)=> {
 
     
     formData.value.file = uploadedFile;
-    // const directory = 'energie/photos/client'; // Dossier spécifique sur Vercel
-    // await uploadFile(uploadedFile,directory);
+    
+
+    
 }
 
 const handleSubmit = async () => {
   console.log('data',formData.value);
   try {
     loading.value = true;
+    if(formData.value.file){
+      formData.value.blob = await uploadFile(formData.value.file,'energie/photos/client');
+    }
     const response = await apiClient.post('/customer',formData.value,{
           headers: {
             'Content-Type': 'multipart/form-data', 
@@ -499,10 +286,6 @@ const handleSubmit = async () => {
         });
     loading.value = false;
     console.log('response',response)
-    if(response.status===200){
-       await uploadFile(formData.value.file,'energie/photos/client');
-    }
-    
     showMessage('Enregistrement du client réussi');
     router.push(`/user`);
   } catch (error) {
@@ -511,16 +294,6 @@ const handleSubmit = async () => {
 
   }
 };
-
-
- const handleFileProcessing =(file) =>{
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = (e) => {
-      const previewImage = document.querySelector('.custom-file-container__image-preview');
-      previewImage.style.backgroundImage = `url(${e.target.result})`; // Display preview image
-    };
-  }
 
 </script>
 

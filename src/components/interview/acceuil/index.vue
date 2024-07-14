@@ -89,14 +89,16 @@
                             <tbody>
                                 <tr v-for="image in intervention.customer.images" :key="image.id">
                                     <td>
+                                        
+                                            <a :href="image.url" target="_blank" rel="noopener noreferrer">
                                         <div class="td-content d-flex">
-                                            
                                             <img :src="image.url" alt="product" />
                                             <div class="align-self-center">
                                                 <p class="prd-name">{{ image.filename }}</p>
-                                                <p class="prd-category text-primary">Client</p>
+                                                <p class="prd-category text-primary"></p>
                                             </div>
                                         </div>
+                                    </a>
                                     </td>
                                     <td>
                                         <div class="td-content"><span class="pricing">{{image.size}}k</span></div>
@@ -134,13 +136,15 @@
                             <tbody>
                                 <tr v-for="document in intervention.customer.documents" :key="document.id">
                                     <td>
+                                        <a :href="document.url" target="_blank" rel="noopener noreferrer">
                                         <div class="td-content d-flex">
 
                                             <div class="align-self-center">
                                                 <p class="prd-name">{{ document.filename }}</p>
-                                                <p class="prd-category text-primary">Client</p>
+                                                <p class="prd-category text-primary"></p>
                                             </div>
                                         </div>
+                                         </a>
                                     </td>
                                     <td>
                                         <div class="td-content"><span class="pricing">{{ document.mime_type }}</span>
@@ -359,8 +363,6 @@ onMounted(async () => {
     intervention.value = response.data;
     form.customer_id = response.data.customer_id;
 });
-
-
 
 
 
