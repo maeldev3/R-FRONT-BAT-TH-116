@@ -453,6 +453,9 @@ import { useRouter, useRoute } from 'vue-router';
 import '@/assets/sass/widgets/widgets.scss';
 import '@/assets/sass/scrollspyNav.scss';
 import '@/assets/sass/components/tabs-accordian/custom-tabs.scss';
+import { quillEditor } from 'vue3-quill';
+import 'vue3-quill/lib/vue3-quill.css';
+import '@/assets/sass/apps/mailbox.scss';
 import { useMeta } from '@/composables/use-meta';
 useMeta({ title: 'Détail Information client intervention' });
 import perso from '../../../../public/assets/photos/profil/profile-32.jpeg';
@@ -464,9 +467,7 @@ import { confirm, confirmstatus, showMessage } from '@/services/swal';
 import { uploadFile } from '@/services/fileUploadService';
 
 // import Quill from 'quill'; 
-import { quillEditor } from 'vue3-quill';
-import 'vue3-quill/lib/vue3-quill.css';
-import '@/assets/sass/apps/mailbox.scss';
+
 
 const intervention = ref({});
 const router = useRouter();

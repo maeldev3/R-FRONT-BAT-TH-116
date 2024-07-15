@@ -6,8 +6,8 @@
         <div v-else>
             <div class="layout-px-spacing">
                 <h3>Liste Clients</h3>
-                <div class="d-flex justify-content-between">
-                    <div class="d-flex justify-content-start  pt-3 pb-0">
+                <!-- <div class="d-flex justify-content-between">
+                    <div class="d-flex justify-content-start col-md-7  pt-3 pb-0">
                         <select id="client" class="form-control form-select mr-1" @change="filteredItemsCustomer"
                             required v-model="selectedCustomer">
                             <option value="">Sélectionner un tiers</option>
@@ -22,6 +22,16 @@
                                     class="far fa-user nav-icon"></i> {{ user.name }}</option>
                         </select>
 
+                        
+                            <select id="assignedUser" class="ml-1 form-control form-select" @change="filteredItemsStatus"
+                            v-model="selectedStatus" required>
+                            <option value="">Sélectionner un Status</option>
+                            <option v-for="status in liststatus" :key="status" :value="status">{{ status }}</option>
+                        </select>
+                        
+                        
+
+
                     </div>
                     <div class="d-flex justify-content-end pt-3 pb-0">
                         <div class="d-flex align-items-center flex-column flex-sm-row me-1 mr-2">
@@ -35,7 +45,37 @@
                                 @change="date_range_change()" />
                         </div>
                     </div>
-                </div>
+                </div> -->
+                <div class="row">
+  <div class="col-md-7 col-sm-12">
+    <div class="d-flex flex-column">
+      <label for="client">Client</label>
+      <select id="client" class="form-select form-select-sm" @change="filteredItemsCustomer" required v-model="selectedCustomer">
+        <option value="">Sélectionner un tiers</option>
+        <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
+      </select>
+      <label for="assignedUser">Utilisateur</label>
+      <select id="assignedUser" class="form-select form-select-sm" @change="filteredItemsUser" required v-model="selectedUser">
+        <option value="">Sélectionner un Utilisateur</option>
+        <option v-for="user in users" :key="user.id" :value="user.id"><i class="far fa-user nav-icon"></i> {{ user.name }}</option>
+      </select>
+      <label for="assignedUser">Status</label>
+      <select id="assignedUser" class="form-select form-select-sm" @change="filteredItemsStatus" required v-model="selectedStatus">
+        <option value="">Sélectionner un Status</option>
+        <option v-for="status in liststatus" :key="status" :value="status">{{ status }}</option>
+      </select>
+    </div>
+  </div>
+  <div class="col-md-5 col-sm-12">
+    <div class="d-flex flex-column">
+      <label for="min_date">Date Min</label>
+      <input v-model="min_date" type="date" class="form-control form-control-sm" @change="date_range_change()" />
+      <label for="max_date">Date Max</label>
+      <input v-model="max_date" type="date" class="form-control form-control-sm" @change="date_range_change()" />
+    </div>
+  </div>
+</div>
+
 
                 <div class="row layout-top-spacing">
                     <div class="col-xl-12 col-lg-12 col-sm-12 layout-spacing">
@@ -99,6 +139,7 @@ const max_date = ref('');
 const items_all =ref([]);
 const selectedCustomer = ref('');
 const selectedUser = ref('');
+const selectedStatus=ref('');
 
 
 const columns = ref([
@@ -112,6 +153,18 @@ const columns = ref([
     'Date_Intervention',
     'actions',
 ]);
+const liststatus =ref([
+    'Brouillon',
+    'Signer',
+    'Facture',
+    'Planifier',
+    'Facture en cours',
+    'Installer',
+    'Anomalies',
+    'Valider',
+    'Annuler',
+    'A Planifier'
+])
 const items = ref([]);
 const table_option = ref({
     perPage: 10,
@@ -128,6 +181,14 @@ const table_option = ref({
     },
     resizableColumns: false,
 });
+const filteredItemsStatus=()=>{
+    let dt = items_all.value;
+    console.log('selectedStatus.value',selectedStatus.value);
+        if (selectedStatus.value != '' && selectedStatus.value != null) {
+            dt = dt.filter((d) => d.Statut >= selectedStatus.value);
+        }
+    items.value = dt;
+}
 
 
 const bind_data = async () => {
