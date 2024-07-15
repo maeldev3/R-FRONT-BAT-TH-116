@@ -882,7 +882,7 @@ const changeLanguage = (item) => {
 
                             </div>
                         </li>
-                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'tecnichien' || currentUser === 'user'">
+                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'tecnichien' || currentUser === 'user' || currentUser === 'commercial'">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Intervention
@@ -928,7 +928,7 @@ const changeLanguage = (item) => {
                         </li>
 
 
-                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'commercial' || currentUser === 'user'">
+                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'user'">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Entrepôt
@@ -953,7 +953,7 @@ const changeLanguage = (item) => {
                         </li>
 
 
-                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'commercial' || currentUser === 'user'">
+                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'user'">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Services
