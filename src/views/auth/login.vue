@@ -27,7 +27,7 @@
                                           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                                           <circle cx="12" cy="7" r="4"></circle>
                                       </svg>
-                                      <input type="email" v-model="email" class="form-control" placeholder="e.x maeldev3@gmail.com" />
+                                      <input type="email" v-model="email" class="form-control" placeholder="e.x maeldev3@gmail.com"  required/>
                                   </div>
 
                                   <div id="password-field" class="field-wrapper input mb-2">
@@ -50,7 +50,7 @@
                                           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                                           <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                                       </svg>
-                                      <input :type="pwd_type" v-model="password" class="form-control" placeholder="Mot de passe" />
+                                      <input :type="pwd_type" v-model="password" class="form-control" required placeholder="Mot de passe" />
                                       <svg
                                           @click="set_pwd_type"
                                           xmlns="http://www.w3.org/2000/svg"

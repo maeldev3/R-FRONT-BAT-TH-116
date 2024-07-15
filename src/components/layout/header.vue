@@ -811,15 +811,23 @@ const changeLanguage = (item) => {
                         <li class="nav-item">
                             <router-link to="/" class="nav-link">Accueil</router-link>
                         </li>
-                        <li class="nav-item dropdown">
+                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'commercial' || currentUser === 'user'">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Commercial
                             </router-link>
                             <div class="dropdown-menu" aria-labelledby="commercialDropdown">
+    
+                                
+
                                 <router-link to="/user/form/add" class="dropdown-item">
                                     <i class="fas fa-file-alt"></i> Nouvelle Proposition
                                 </router-link>
+
+                                <router-link to="/commercial/list" class="dropdown-item">
+                                    <i class="fas fa-file-alt"></i>Liste
+                                </router-link>
+
                                 <router-link to="/commercial/brouillon" class="dropdown-item">
                                     <i class="fas fa-edit"></i> Brouillon
                                 </router-link>
@@ -874,7 +882,7 @@ const changeLanguage = (item) => {
 
                             </div>
                         </li>
-                        <li class="nav-item dropdown">
+                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'tecnichien' || currentUser === 'user'">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Intervention
@@ -893,7 +901,7 @@ const changeLanguage = (item) => {
                         </li>
 
 
-                        <li class="nav-item dropdown">
+                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'commercial' || currentUser === 'user'">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Produit
@@ -920,7 +928,7 @@ const changeLanguage = (item) => {
                         </li>
 
 
-                        <li class="nav-item dropdown">
+                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'commercial' || currentUser === 'user'">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Entrepôt
@@ -945,7 +953,7 @@ const changeLanguage = (item) => {
                         </li>
 
 
-                        <li class="nav-item dropdown">
+                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'commercial' || currentUser === 'user'">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Services
@@ -965,7 +973,7 @@ const changeLanguage = (item) => {
                         </li>
 
 
-                        <li class="nav-item dropdown">
+                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'user'">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Bâtiments
@@ -1065,14 +1073,17 @@ import { encryptData, decryptData } from '@/services/encryptionService';
 const token = ref(localStorage.getItem('auth_token')); 
 const user = ref(JSON.parse(localStorage.getItem('user'))); 
 const router = useRouter();
-const currentUser = computed(() => store.getters['auth/currentUser']); 
+// const currentUser = computed(() => store.getters['auth/currentUser']); 
+const currentUser = ref('');
 const sbstrname = ref({});
 onMounted(() => {
-    // console.log('user',user.value);
+    console.log('user',user.value);
     sbstrname.value = user.value?.name?.[0]?.toUpperCase() || user.value?.firstname?.[0]?.toUpperCase() || '';
     // console.log(sbstrname.value);
     // const currentUser = getUserFromStorage();
     // console.log('currentUser',currentUser);
+    currentUser.value = user.value.role.name;
+    console.log('currentUser',currentUser.value);
 
 
 });

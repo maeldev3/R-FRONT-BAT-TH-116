@@ -274,6 +274,12 @@ const routes = [
     component: () => import('@/views/commercial/brouillon.vue'),
   },
   {
+    path: '/commercial/list',
+    name: 'commercial_list',
+    component: () => import('@/views/commercial/list.vue'),
+  },
+
+  {
     path: '/commercial/signe',
     name: 'commercial_signe',
     component: () => import('@/views/commercial/signe.vue'),
