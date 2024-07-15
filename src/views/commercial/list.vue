@@ -6,7 +6,7 @@
         <div v-else>
             <div class="layout-px-spacing">
                 <h3>Liste Clients</h3>
-                <!-- <div class="d-flex justify-content-between">
+                <div class="d-flex justify-content-between">
                     <div class="d-flex justify-content-start col-md-7  pt-3 pb-0">
                         <select id="client" class="form-control form-select mr-1" @change="filteredItemsCustomer"
                             required v-model="selectedCustomer">
@@ -45,36 +45,36 @@
                                 @change="date_range_change()" />
                         </div>
                     </div>
+                </div>
+                <!-- <div class="row">
+                <div class="col-md-7 col-sm-12">
+                    <div class="d-flex flex-column">
+                    <label for="client">Client</label>
+                    <select id="client" class="form-select form-select-sm" @change="filteredItemsCustomer" required v-model="selectedCustomer">
+                        <option value="">Sélectionner un tiers</option>
+                        <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
+                    </select>
+                    <label for="assignedUser">Utilisateur</label>
+                    <select id="assignedUser" class="form-select form-select-sm" @change="filteredItemsUser" required v-model="selectedUser">
+                        <option value="">Sélectionner un Utilisateur</option>
+                        <option v-for="user in users" :key="user.id" :value="user.id"><i class="far fa-user nav-icon"></i> {{ user.name }}</option>
+                    </select>
+                    <label for="assignedUser">Status</label>
+                    <select id="assignedUser" class="form-select form-select-sm" @change="filteredItemsStatus" required v-model="selectedStatus">
+                        <option value="">Sélectionner un Status</option>
+                        <option v-for="status in liststatus" :key="status" :value="status">{{ status }}</option>
+                    </select>
+                    </div>
+                </div>
+                <div class="col-md-5 col-sm-12">
+                    <div class="d-flex flex-column">
+                    <label for="min_date">Date Min</label>
+                    <input v-model="min_date" type="date" class="form-control form-control-sm" @change="date_range_change()" />
+                    <label for="max_date">Date Max</label>
+                    <input v-model="max_date" type="date" class="form-control form-control-sm" @change="date_range_change()" />
+                    </div>
+                </div>
                 </div> -->
-                <div class="row">
-  <div class="col-md-7 col-sm-12">
-    <div class="d-flex flex-column">
-      <label for="client">Client</label>
-      <select id="client" class="form-select form-select-sm" @change="filteredItemsCustomer" required v-model="selectedCustomer">
-        <option value="">Sélectionner un tiers</option>
-        <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
-      </select>
-      <label for="assignedUser">Utilisateur</label>
-      <select id="assignedUser" class="form-select form-select-sm" @change="filteredItemsUser" required v-model="selectedUser">
-        <option value="">Sélectionner un Utilisateur</option>
-        <option v-for="user in users" :key="user.id" :value="user.id"><i class="far fa-user nav-icon"></i> {{ user.name }}</option>
-      </select>
-      <label for="assignedUser">Status</label>
-      <select id="assignedUser" class="form-select form-select-sm" @change="filteredItemsStatus" required v-model="selectedStatus">
-        <option value="">Sélectionner un Status</option>
-        <option v-for="status in liststatus" :key="status" :value="status">{{ status }}</option>
-      </select>
-    </div>
-  </div>
-  <div class="col-md-5 col-sm-12">
-    <div class="d-flex flex-column">
-      <label for="min_date">Date Min</label>
-      <input v-model="min_date" type="date" class="form-control form-control-sm" @change="date_range_change()" />
-      <label for="max_date">Date Max</label>
-      <input v-model="max_date" type="date" class="form-control form-control-sm" @change="date_range_change()" />
-    </div>
-  </div>
-</div>
 
 
                 <div class="row layout-top-spacing">

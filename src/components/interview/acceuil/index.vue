@@ -1,5 +1,9 @@
 <template>
     <div>
+        <div v-if="isLoading" class="d-flex justify-content-center">
+                    <div class="loader dual-loader mx-auto"></div>
+                </div>
+                <div v-else>
         <div class="mb-5 float-right">
             <button id="btn-add-contact" @click="add_piece" type="button" class="btn btn-sm btn-info mr-2">Ajouter un
                 document</button>
@@ -18,7 +22,8 @@
             <p><strong>Quatité main d'oeuvre:</strong> {{ intervention.qtt_main_doeuvre }}</p>
         </div>
         <div class="row layout-top-spacing">
-            <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12">
+                    <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12">
+                        
                 <div id="tooltip" class="row layout-spacing">
                     <div class="statbox panel box box-shadow">
                         <div class="panel-heading">
@@ -75,6 +80,7 @@
                     </div>
 
                 </div>
+            
             </div>
 
             <div v-if="intervention.customer && intervention.customer.images.length>0" class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
@@ -441,8 +447,9 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+        </div>
 
+    </div>
     </div>
 </template>
 
@@ -481,6 +488,7 @@ const composeMailModal=ref(null);
 const default_data = { id: null, from: 'info@mail.com', to: '', cc: '', title: '', file: null, description: '' };
 const params = ref(default_data);
 const quillEditorObj = ref(null);
+const isLoading = ref(false);
 
 const form = {
     title:'',
@@ -495,6 +503,7 @@ const form = {
 
 
 onMounted(async () => {
+    isLoading.value = true;
     intervention_id.value = route.params.id;
     console.log('route.params.id', route.params.id);
     initTooltip();
@@ -503,6 +512,7 @@ onMounted(async () => {
     console.log('response', response.data);
     intervention.value = response.data;
     form.customer_id = response.data.customer_id;
+    isLoading.value = false;
 });
 
 

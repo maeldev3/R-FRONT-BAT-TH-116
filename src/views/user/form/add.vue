@@ -99,6 +99,12 @@
             <input required type="number" id="phone" v-model="formData.contact" class="form-control">
           </div>
         </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="phone">Numéros TVA: <span class="text-danger">*</span></label>
+            <input required type="number" id="phone" v-model="formData.numeros_tva" class="form-control">
+          </div>
+        </div>
       </div>
       
 
@@ -123,9 +129,7 @@
         <div class="col-md-4">
           <div class="form-group">
             <label for="superficie">Taille du chauffe-eau : <span class="text-danger">*</span></label>
-           <!-- <input required type="number" id="superficie" v-model="formData.superficie" class="form-control"> -->
             <multiselect v-model="formData.superficie" :options="options3" :searchable="true" placeholder="Choisir..." selected-label="" select-label="" deselect-label=""></multiselect>
-
           </div>
         </div>
       </div>
@@ -141,14 +145,7 @@
         <div class="col-md-4">
           <div class="form-group">
             <label for="type_agent">Type d'Agent: <span class="text-danger">*</span></label>
-            <!--<select required id="type_agent" v-model="formData.type_agent" class="form-control">
-              <option value="locataire">Locataire</option>
-              <option value="proprietaire">Proprietaire</option>
-            </select>
-          -->
             <multiselect v-model="formData.type_agent" :options="options1" :searchable="true" placeholder="Choisir..." selected-label="" select-label="" deselect-label=""></multiselect>
-
-
           </div>
         </div>
         <div class="col-md-4">
@@ -161,6 +158,61 @@
           </div>
         </div>
       </div>
+
+      <h5 class="mb-3">Informations fiscales</h5>
+      <div class="row mb-3">
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="lieu_habilitations">Numeros Fiscal</label>
+            <input type="number" id="lieu_habilitations" v-model="formData.numeros_fiscal" class="form-control">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="nature_travaux">Nombre de personnes: <span class="text-danger">*</span></label>
+            <input required type="number" id="nature_travaux" v-model="formData.nombre_persone" class="form-control">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="superficie">Revenu fiscal <span class="text-danger">*</span></label>
+           <input required type="number" id="superficie" v-model="formData.revenus_fiscal" class="form-control">
+          </div>
+        </div>
+      </div>
+
+      <h5 class="mb-3">Informations EDF</h5>
+      <div class="row mb-3">
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="lieu_habilitations">Numeros Contrat EDL</label>
+            <input type="number" id="lieu_habilitations" v-model="formData.numeros_contrat_edl" class="form-control">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="nature_travaux">Nombre Contrat EDF<span class="text-danger"></span></label>
+            <input  type="number" id="nature_travaux" v-model="formData.numeros_contrat_edf" class="form-control">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="superficie">Bénéficiaire <span class="text-danger"></span></label>
+           <input  type="number" id="superficie" v-model="formData.beneficiaire" class="form-control">
+          </div>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-4">
+          <div class="form-group">
+            <label for="lieu_habilitations">Observation</label>
+            <textarea v-model="formData.observation" id=""  class="form-control"></textarea>
+          </div>
+        </div>
+      </div>
+
+
+
       <div class="float-right">
         <button type="submit" class="btn btn-primary" :disabled="loading">
           <span v-if="!loading">Enregistre</span>
@@ -193,7 +245,7 @@ const router = useRouter();
 const loading = ref(false); // Flag to indicate loading state
 const options1 = ref(['Locataire', 'Proprietaire']);
 const options2 = ref(['Maison individuelle', 'Appartement']);
-const options3 = ref(['10-150L', '>150L']);
+const options3 = ref(['10-150L', '>150L','>200','>250','>300']);
 
 
 onMounted(() => {
@@ -237,7 +289,17 @@ const formData = ref({
   passwordConfirmation: '',
   file:null,
   contact:'',
-  blob:null
+  blob:null,
+
+  revenus_fiscal:'',
+  numeros_fiscal:'',
+  nombre_persone:'',
+  numeros_tva:'',
+  numeros_contrat_edf:'',
+  numeros_contrat_edl:'',
+  beneficiaire:'',
+  observation:''
+
 });
 
 const showMessage = (msg = '', type = 'success') => {
@@ -276,9 +338,9 @@ const handleSubmit = async () => {
   console.log('data',formData.value);
   try {
     loading.value = true;
-    if(formData.value.file){
-      formData.value.blob = await uploadFile(formData.value.file,'energie/photos/client');
-    }
+    // if(formData.value.file){
+    //   formData.value.blob = await uploadFile(formData.value.file,'energie/photos/client');
+    // }
     const response = await apiClient.post('/customer',formData.value,{
           headers: {
             'Content-Type': 'multipart/form-data', 

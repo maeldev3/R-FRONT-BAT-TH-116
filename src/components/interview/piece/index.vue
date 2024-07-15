@@ -1,7 +1,12 @@
 <template>
     <div>
-       
-       <div  v-if="intervention.customer && intervention.customer.documents.length>0" class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing mt-1">
+        <div v-if="isLoading" class="d-flex justify-content-center">
+            <div class="loader dual-loader mx-auto"></div>
+        </div>
+        <div v-else>
+
+            <div v-if="intervention.customer && intervention.customer.documents.length > 0"
+                class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing mt-1">
                 <div class="widget widget-top-selling-products">
                     <div class="widget-heading">
                         <h5>Pieces jointes</h5>
@@ -12,22 +17,23 @@
                             <tbody>
                                 <tr v-for="document in intervention.customer.documents" :key="document.id">
                                     <td>
-                                            <a :href="document.url" target="_blank" rel="noopener noreferrer">
-                                        <div class="td-content d-flex">
+                                        <a :href="document.url" target="_blank" rel="noopener noreferrer">
+                                            <div class="td-content d-flex">
 
-                                            <div class="align-self-center">
-                                                <p class="prd-name">{{ document.filename }}</p>
-                                                <p class="prd-category text-primary"></p>
+                                                <div class="align-self-center">
+                                                    <p class="prd-name">{{ document.filename }}</p>
+                                                    <p class="prd-category text-primary"></p>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </a>
+                                        </a>
                                     </td>
                                     <td>
                                         <div class="td-content"><span class="pricing">{{ document.mime_type }}</span>
                                         </div>
                                     </td>
                                     <td>
-                                        <div class="td-content"><span class="discount-pricing">{{ document.size }}k</span></div>
+                                        <div class="td-content"><span class="discount-pricing">{{ document.size
+                                                }}k</span></div>
                                     </td>
                                     <td>
                                         <div class="td-content">{{ document.created_at }}</div>
@@ -51,33 +57,32 @@
 
                                 <tr v-for="image in intervention.customer.images" :key="image.id">
                                     <td>
-                                        
+
                                         <a :href="image.url" target="_blank" rel="noopener noreferrer">
-                                        <div class="td-content d-flex">
-                                            <img :src="image.url" alt="product" />
-                                            <div class="align-self-center">
-                                                <p class="prd-name">{{ image.filename }}</p>
-                                                <p class="prd-category text-primary"></p>
+                                            <div class="td-content d-flex">
+                                                <img :src="image.url" alt="product" />
+                                                <div class="align-self-center">
+                                                    <p class="prd-name">{{ image.filename }}</p>
+                                                    <p class="prd-category text-primary"></p>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </a>
+                                        </a>
                                     </td>
                                     <td>
-                                        <a :href="image.url" target="_blank" rel="noopener noreferrer">
-                                            Visiter Example.com
-                                            </a>
-                                        <div class="td-content"><span class="pricing">{{image.size}}k</span></div>
+                                        
+                                        <div class="td-content"><span class="pricing">{{ image.size }}k</span></div>
                                     </td>
                                     <td>
-                                        <div class="td-content"><span class="discount-pricing">{{image.mime_type}}</span></div>
+                                        <div class="td-content"><span
+                                                class="discount-pricing">{{ image.mime_type }}</span></div>
                                     </td>
                                     <td>
-                                        <div class="td-content">{{image.updated_at}}</div>
+                                        <div class="td-content">{{ image.updated_at }}</div>
                                     </td>
                                     <td>
                                         <div class="td-content">
                                             <span class="badge badge-info">
-                                                {{image.status}}
+                                                {{ image.status }}
                                             </span>
                                         </div>
                                     </td>
@@ -92,6 +97,7 @@
 
                 </div>
             </div>
+        </div>
     </div>
 </template>
 
@@ -102,11 +108,13 @@ import { useRouter, useRoute } from 'vue-router';
 const intervention = ref({});
 const route = useRoute();
 onMounted(async () => {
-console.log('route.params.id',route.params.id);
+    console.log('route.params.id', route.params.id);
     // route.params.id = 14;
-    if(route.params.id){
-    const response = await apiClient.get(`/interventions/${route.params.id}`);
-    intervention.value = response.data;
+    if (route.params.id) {
+        isLoading.value=true;
+        const response = await apiClient.get(`/interventions/${route.params.id}`);
+        intervention.value = response.data;
+        isLoading.value=false;
     }
 });
 
@@ -114,8 +122,8 @@ console.log('route.params.id',route.params.id);
 
 // const url2 = 'https://batt116v38.app/https://5xqik6mwgmwxpzjp.public.blob.vercel-storage.com/energie/photos/client/tram-energie-vMkcvtuRGe2YCNRefXCobh1nGCat8I.jpg';
 // const url1 = 'http://localhost:5173/interview/information/https://5xqik6mwgmwxpzjp.public.blob.vercel-storage.com/energie/photos/client/tram-energie-vMkcvtuRGe2YCNRefXCobh1nGCat8I.jpg';
- 
-const  extractSecondUrl=(fullUrl) => {
+
+const extractSecondUrl = (fullUrl) => {
     const baseUrl = 'http://localhost:5173'; // Définir le baseURL que vous voulez enlever
     console.log('baseUrl', baseUrl);
 
