@@ -332,10 +332,8 @@
                                                         <div class="col-md-12">
                                                             <div class="d-flex mb-4 mail-form">
                                                                 <select v-model="params.from" class="form-select">
-                                                                    <option value="info@mail.com">Info &lt;maeldev3@gmail.com&gt;</option>
-                                                                    <option value="info@mail.com">Info &lt;maeldev2@mail.com&gt;</option>
-                                                                    <option value="shaun@mail.com">Tram Energie &lt;tramenergie@gmail.com&gt;</option>
-                                                                </select>
+                                                                    <option value="maeldev3@mail.com" selected>Info &lt;maeldev3@gmail.com&gt;</option>
+                                                                    </select>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -417,7 +415,7 @@
                                                     </div>
 
                                                     <div class="d-flex">
-                                                        <input type="file" multiple="multiple" accept="image/*,.zip,.pdf,.xls,.xlsx,.txt.doc,.docx" class="form-control-file" />
+                                                        <input type="file" @change="fileEmail" multiple="multiple" accept="image/*,.zip,.pdf,.xls,.xlsx,.txt.doc,.docx" class="form-control-file" />
                                                     </div>
 
                                                     <quill-editor
@@ -433,8 +431,8 @@
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close">Discard</button>
-                                        <button type="button" v-if="mail_popup_type == 'forward'" class="btn btn-success" @click="save_mail('save_forward')">Save Fwd</button>
-                                        <button type="button" v-if="mail_popup_type == 'add' || mail_popup_type == 'draft'" class="btn btn-primary" @click="save_mail('send')">Send</button>
+                                        <button type="button"  class="btn btn-success" @click="save_mail('save_forward')">Save Fwd</button>
+                                        <button type="button"  class="btn btn-primary" @click="save_mail('send')">Send</button>
                                         
 
                                         <!-- <button type="button" v-if="mail_popup_type == 'add' || mail_popup_type == 'draft'" class="btn btn-success" @click="save_mail('save')">Save</button>
@@ -485,10 +483,11 @@ let addPieceModal = ref(null);
 const  btnLoading = ref(false);
 const selected_file = ref(null);
 const composeMailModal=ref(null);
-const default_data = { id: null, from: 'info@mail.com', to: '', cc: '', title: '', file: null, description: '' };
+const default_data = { id: null, from: 'info@mail.com', to: '', cc: '', title: '', file: null, description: '',blob:null };
 const params = ref(default_data);
 const quillEditorObj = ref(null);
 const isLoading = ref(false);
+
 
 const form = {
     title:'',
@@ -514,7 +513,10 @@ onMounted(async () => {
     form.customer_id = response.data.customer_id;
     isLoading.value = false;
 });
-
+const fileEmail=(event)=>{
+console.log('event',event);
+params.value.file = event.target.files[0];
+}
 
 
 const change_file = async (event) => {
@@ -547,16 +549,32 @@ const add_piece = () => {
 const quillEditorReady = (quill) => {
         quillEditorObj.value = quill;
     };
-    const save_mail = (type) => {
-        if (!params.value.to) {
-            showMessage('To email address is required.', 'error');
-            return true;
+    const save_mail = async (type) => {
+    
+        // if (!params.value.to) {
+        //     showMessage('To email address is required.', 'error');
+        //     return true;
+        // }
+        // if (!params.value.title) {
+        //     showMessage('Subject is required.', 'error');
+        //     return true;
+        // }
+        
+        // const response = await apiClient.get(`/interventions/send-customer-email`);
+        // console.log('response',response)
+        if (params.value.file) {
+        const [blob] = await Promise.all([
+            uploadFile(params.value.file, 'energie/photos/email').catch(error => {
+            console.error('Error uploading file:', error);
+            return null; // Or handle error differently
+            }),
+        ]);
+        params.value.blob=blob;
         }
-        if (!params.value.title) {
-            showMessage('Subject is required.', 'error');
-            return true;
-        }
-        showMessage('Mail Sent Successfully.');
+        console.log('params',params.value);
+        const response = await apiClient.post(`/interventions/mailcustomer`,params.value);
+        console.log('response',response)
+        showMessage('Mail envoyée Succes.');
         composeMailModal.value.hide();
     };
 const send_mail = () => {

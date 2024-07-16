@@ -324,7 +324,7 @@
             <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing" v-if="oldest_customer_invoices && oldest_customer_invoices.length>0">
                 <div class="widget widget-recent-orders">
                     <div class="widget-heading">
-                        <h5>Liste des 3 derniers brouillons en attente de validation</h5>
+                        <h5>Les 3 plus anciennes factures client impayées</h5>
                     </div>
                     <div class="widget-content table-responsive">
                         <table class="table">
@@ -442,16 +442,16 @@ const getInvoices = async () => {
   isLoading.value = true; // Set loading flag before request
   try {
     const invoiceResponse = await apiClient.get('/invoices');
-    console.log('invoiceResponse.data', invoiceResponse.data);
+    // console.log('invoiceResponse.data', invoiceResponse.data);
     invoices.value = invoiceResponse.data.last_five_invoices;
     customer_draft.value = invoiceResponse.data.last_five_customer_draft;
     oldest_customer_invoices.value = invoiceResponse.data.oldest_five_customer_invoice;
-    console.log('oldest_customer_invoices',oldest_customer_invoices.value);
+    // console.log('oldest_customer_invoices',oldest_customer_invoices.value);
 
     invoiceData.value = invoiceResponse.data.invoices.map(invoice => ({
       month: getMonthFromIsoString(invoice.created_at),
-      amount: parseFloat(invoice.amount),
-      cumac: parseFloat(invoice.cumac),
+      amount: parseFloat(invoice.amount).toFixed(2),
+      cumac: parseFloat(invoice.cumac).toFixed(2),
     }));
 
     const amountsByMonth = Array(12).fill(0);
@@ -461,8 +461,10 @@ const getInvoices = async () => {
 
     const countsByMonth = Array(12).fill(0);
     invoiceData.value.forEach(invoice => {
+      
       countsByMonth[invoice.month] += 1;
     });
+    console.log('amountsByMonth',amountsByMonth);
 
     series_3.value = [
       {
