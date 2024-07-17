@@ -14,6 +14,27 @@
 
                     <div class="widget-content table-responsive">
                         <table class="table">
+                            <thead>
+                                <tr>
+                                        <th>
+                                            <div class="th-content">Nom</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">Type</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">Taille</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content th-heading">Date</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">Action</div>
+                                        </th>
+                                    </tr>
+                            
+
+                            </thead>
                             <tbody>
                                 <tr v-for="document in intervention.customer.documents" :key="document.id">
                                     <td>
@@ -60,7 +81,7 @@
 
                                         <a :href="image.url" target="_blank" rel="noopener noreferrer">
                                             <div class="td-content d-flex">
-                                                <img :src="image.url" alt="product" />
+                                                <!-- <img :src="image.url" alt="product" /> -->
                                                 <div class="align-self-center">
                                                     <p class="prd-name">{{ image.filename }}</p>
                                                     <p class="prd-category text-primary"></p>
@@ -81,9 +102,17 @@
                                     </td>
                                     <td>
                                         <div class="td-content">
-                                            <span class="badge badge-info">
-                                                {{ image.status }}
-                                            </span>
+                                            <a href="javascript:void(0);" class="text-danger">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                                    class="feather feather-trash">
+                                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                                    <path
+                                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                                    </path>
+                                                </svg>
+                                            </a>
                                         </div>
                                     </td>
                                 </tr>

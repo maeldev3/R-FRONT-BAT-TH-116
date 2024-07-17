@@ -1,468 +1,456 @@
 <template>
     <div>
         <div v-if="isLoading" class="d-flex justify-content-center">
-                    <div class="loader dual-loader mx-auto"></div>
-                </div>
-                <div v-else>
-        <div class="mb-5 float-right">
-            <button id="btn-add-contact" @click="add_piece" type="button" class="btn btn-sm btn-info mr-2">Ajouter un
-                document</button>
-            <button type="button" class="btn btn-sm btn-info mr-2">REOUVRIR</button>
-            <button type="button" @click="send_mail" class="btn btn-sm btn-info mr-2">ENVOYER EMAIL</button>
-            <button type="button" class="btn btn-sm btn-outline-danger"
-                @click="delete_intervention(intervention.id)">Supprimer</button>
+            <div class="loader dual-loader mx-auto"></div>
         </div>
-
-        <h4 class="mb-4">Détail Intervention</h4>
-
-        <div class="mb-4">
-            <p><strong>Motif:</strong> {{ intervention.motif }}</p>
-            <p><strong>Date début:</strong> {{ intervention.date_debut }}</p>
-            <p><strong>Date fin:</strong> {{ intervention.date_fin }}</p>
-            <p><strong>Quatité main d'oeuvre:</strong> {{ intervention.qtt_main_doeuvre }}</p>
-        </div>
-        <div class="row layout-top-spacing">
-                    <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12">
-                        
-                <div id="tooltip" class="row layout-spacing">
-                    <div class="statbox panel box box-shadow">
-                        <div class="panel-heading">
-                            <div class="row">
-                                <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                                    <h4>Description</h4>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="panel-body">
-                            <quill-editor v-model="motif" :options="options1">
-
-                            </quill-editor>
-                            <div class="d-flex float-right mt-2 mb-2">
-                                
-
-                                <button type="button" v-if="intervention.status === 'Brouillon'"
-                                    class="btn btn-sm btn-dark"
-                                    @click="changeStatus(intervention.id, 'Installer')">Installer</button>
-
-                                <button type="button" v-if="intervention.status === 'Installer'"
-                                    class="btn btn-sm btn-dark"
-                                    @click="closeIntervation(intervention.id)">Valider</button>
-
-                                <button type="button" v-if="intervention.status === 'Valider'" class="btn btn-sm btn-dark"
-                                    @click="facture(intervention.id, 'Facture en cours')">
-                                    Factures en cours
-                                </button>
-
-
-
-                                <router-link type="button" :to="`attestation/add/${intervention.id}`"
-                                    v-if="intervention.status === 'Facture en cours'" class="btn btn-sm btn-dark">
-                                    Facturé
-                                </router-link>
-
-                                <button type="button" v-if="intervention.status === 'Facture'" class="btn btn-sm btn-dark"
-                                    @click="signer(intervention.id, 'Signer')">
-                                    Signé
-                                </button>
-
-
-                                <span class="badge badge-success" v-if="intervention.status === 'Signer'">Signé</span>
-                                <span class="badge badge-danger" v-if="intervention.status === 'Annuler'">Annuler</span>
-                                <span class="badge badge-warning"
-                                    v-if="intervention.status === 'Anomalies'">anomalies</span>
-
-                                <button type="button" v-if="intervention.status === 'Signer'" class="badge"
-                                    @click="changeStatus(intervention.id, 'Signer')">
-                                </button>
-
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            
+        <div v-else>
+            <div class="mb-5 float-right">
+                <button id="btn-add-contact" @click="add_piece" type="button" class="btn btn-sm btn-info mr-2">Ajouter
+                    un
+                    document</button>
+                <button type="button" class="btn btn-sm btn-info mr-2">REOUVRIR</button>
+                <button type="button" @click="send_mail" class="btn btn-sm btn-info mr-2">ENVOYER EMAIL</button>
+                <button type="button" class="btn btn-sm btn-outline-danger"
+                    @click="delete_intervention(intervention.id)">Supprimer</button>
             </div>
 
-            <div v-if="intervention.customer && intervention.customer.images.length>0" class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
-                <div class="widget widget-top-selling-products">
-                    <div class="widget-heading">
-                        <h5>Objet liés</h5>
-                    </div>
+            <h4 class="mb-4">Détail Intervention</h4>
 
-                    <div class="widget-content table-responsive">
-                        <table class="table">
-
-                            <tbody>
-                                <tr v-for="image in intervention.customer.images" :key="image.id">
-                                    <td>
-                                        
-                                            <a :href="image.url" target="_blank" rel="noopener noreferrer">
-                                        <div class="td-content d-flex">
-                                            <img :src="image.url" alt="product" />
-                                            <div class="align-self-center">
-                                                <p class="prd-name">{{ image.filename }}</p>
-                                                <p class="prd-category text-primary"></p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="pricing">{{image.size}}k</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="discount-pricing">{{image.mime_type}}</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content">{{image.updated_at}}</div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content">
-                                            <span class="badge badge-info">
-                                                {{image.status}}
-                                            </span>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+            <div class="mb-4">
+                <p><strong>Motif:</strong> {{ intervention.motif }}</p>
+                <p><strong>Date début:</strong> {{ intervention.date_debut }}</p>
+                <p><strong>Date fin:</strong> {{ intervention.date_fin }}</p>
+                <p><strong>Quatité main d'oeuvre:</strong> {{ intervention.qtt_main_doeuvre }}</p>
             </div>
+            <div class="row layout-top-spacing">
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12">
 
-
-            <div  v-if="intervention.customer && intervention.customer.documents.length>0" class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
-                <div class="widget widget-top-selling-products">
-                    <div class="widget-heading">
-                        <h5>Fichier jointes</h5>
-                    </div>
-
-                    <div class="widget-content table-responsive">
-                        <!-- <h5>    Modèle de document Brasseur d'air </h5> -->
-                        <table class="table">
-                            <tbody>
-                                <tr v-for="document in intervention.customer.documents" :key="document.id">
-                                    <td>
-                                        <a :href="document.url" target="_blank" rel="noopener noreferrer">
-                                        <div class="td-content d-flex">
-
-                                            <div class="align-self-center">
-                                                <p class="prd-name">{{ document.filename }}</p>
-                                                <p class="prd-category text-primary"></p>
-                                            </div>
-                                        </div>
-                                         </a>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="pricing">{{ document.mime_type }}</span>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="discount-pricing">{{ document.size }}k</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content">{{ document.created_at }}</div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content">
-                                            <a href="javascript:void(0);" class="text-danger">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                                                    class="feather feather-trash">
-                                                    <polyline points="3 6 5 6 21 6"></polyline>
-                                                    <path
-                                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
-                                                    </path>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </td>
-                                </tr>
-
-                            </tbody>
-                        </table>
-                    </div>
-
-
-
-
-                </div>
-            </div>
-
-            <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
-                <div class="widget widget-recent-orders">
-                    <div class="widget-heading">
-                        <h5>Les 10 derniers évènements liés</h5>
-                    </div>
-                    <div class="widget-content table-responsive">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>
-                                        <div class="th-content">Ref</div>
-                                    </th>
-                                    <th>
-                                        <div class="th-content">Par</div>
-                                    </th>
-                                    <th>
-                                        <div class="th-content">Type</div>
-                                    </th>
-                                    <th>
-                                        <div class="th-content th-heading">Tiers</div>
-                                    </th>
-                                    <th>
-                                        <div class="th-content">Date</div>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        <div class="td-content">PR0945-8390</div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content text-primary">Headphone</div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content">Standart</div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span>type</span></div>
-                                    </td>
-                                    <td>
-                                        <div class="td-content"><span class="badge badge-success">20/09/2023</span>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-
-        </div>
-
-        <div id="addPieceModal" class="modal fade" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                        <div class="modal-dialog modal-md modal-dialog-centered">
-                            <div class="modal-content mailbox-popup">
-                                <div class="modal-header">
-                                    <h5 class="modal-title">Ajouter Document</h5>
-                                    <button type="button" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close" class="btn-close"></button>
-                                </div>
-                                <form @submit.prevent="savePiece()" class="task-form">
-
-                                <div class="modal-body">
-                                    <div class="add-contact-box">
-                                        <div class="add-contact-content">
-                                            <form id="addContactModalTitle">
-                                                <div class="d-flex justify-content-center mb-4">
-                                                    <div class="upload pe-md-4">
-                                                        <input ref="fl_profile" type="file"  class="d-none" accept="image/*" @change="filesPhotos" />
-                                                        
-                                                        <img
-                                                        :src="selected_file ? selected_file :   avatar"     
-                                                            alt="profile"
-                                                            class="profile-preview"
-                                                            @click="$refs.fl_profile.click()"
-                                                        />
-                                                        <p class="mt-2">Telecharge image{{selected_file}}</p>
-                                                    </div>
-                                                </div>
-
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group mb-4">
-                                                            <label>Titre</label>
-                                                            <input type="text"  v-model="form.title" class="form-control" placeholder="Titre" />
-                                                        </div>
-                                                    </div>
-                                                   
-                                                    <div class="col-md-6">
-                                                        <div class="form-group mb-4">
-                                                            <label>Contenu</label>
-                                                            <input type="text" v-model="form.content"   class="form-control" placeholder="contenu" />
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-
-                                                <div class="row">
-                                                    <div class="col-md-12">
-                                                        <div class="form-group mb-4">
-                                                            <label>Fichier</label>
-                                                            <!-- <input type="file"  @change="change_piece" class="form-control" placeholder="Nom" /> -->
-                                                            <div class="d-flex">
-                                                                <input type="file" @change="change_piece"  accept=".zip,.pdf,.xls,.xlsx,.txt.doc,.docx" class="form-control-file" />
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                              
-
-                                            </form>
-                                        </div>
+                    <div id="tooltip" class="row layout-spacing">
+                        <div class="statbox panel box box-shadow">
+                            <div class="panel-heading">
+                                <div class="row">
+                                    <div class="col-xl-12 col-md-12 col-sm-12 col-12">
+                                        <h4>Description</h4>
                                     </div>
-                                   </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal"><i class="flaticon-cancel-12"></i>Annuler</button>
-                                        <button type="submit" class="btn btn-primary" :disabled="btndocument">
-                                            <span v-if="!btndocument">Ajouter</span>
-                                            <span v-else>
-                                                <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
-                                                Envoi en Cours...
-                                            </span>
-                                            </button>
-                                            <!-- <button type="submit" class="btn btn-primary mb-5" :disabled="isSubmitting">
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <quill-editor v-model="motif" :options="options1">
+
+                                </quill-editor>
+                                <div class="d-flex float-right mt-2 mb-2">
+
+
+                                    <button type="button" v-if="intervention.status === 'Brouillon'"
+                                        class="btn btn-sm btn-dark"
+                                        @click="changeStatus(intervention.id, 'Installer')">Installer</button>
+
+                                    <button type="button" v-if="intervention.status === 'Installer'"
+                                        class="btn btn-sm btn-dark"
+                                        @click="closeIntervation(intervention.id)">Valider</button>
+
+                                    <button type="button" v-if="intervention.status === 'Valider'"
+                                        class="btn btn-sm btn-dark"
+                                        @click="facture(intervention.id, 'Facture en cours')">
+                                        Factures en cours
+                                    </button>
+
+
+
+                                    <router-link type="button" :to="`attestation/add/${intervention.id}`"
+                                        v-if="intervention.status === 'Facture en cours'" class="btn btn-sm btn-dark">
+                                        Facturé
+                                    </router-link>
+
+                                    <button type="button" v-if="intervention.status === 'Facture'"
+                                        class="btn btn-sm btn-dark" @click="signer(intervention.id, 'Signer')">
+                                        Signé
+                                    </button>
+
+
+                                    <span class="badge badge-success"
+                                        v-if="intervention.status === 'Signer'">Signé</span>
+                                    <span class="badge badge-danger"
+                                        v-if="intervention.status === 'Annuler'">Annuler</span>
+                                    <span class="badge badge-warning"
+                                        v-if="intervention.status === 'Anomalies'">anomalies</span>
+
+                                    <button type="button" v-if="intervention.status === 'Signer'" class="badge"
+                                        @click="changeStatus(intervention.id, 'Signer')">
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div v-if="intervention.customer && intervention.customer.images.length > 0"
+                    class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
+                    <div class="widget widget-top-selling-products">
+                        <div class="widget-heading">
+                            <h5>Objet liés</h5>
+                        </div>
+
+                        <div class="widget-content table-responsive">
+                            <table class="table">
+
+                                <tbody>
+                                    <tr v-for="image in intervention.customer.images" :key="image.id">
+                                        <td>
+
+                                            <a :href="image.url" target="_blank" rel="noopener noreferrer">
+                                                <div class="td-content d-flex">
+                                                    <img :src="image.url" alt="product" />
+                                                    <div class="align-self-center">
+                                                        <p class="prd-name">{{ image.filename }}</p>
+                                                        <p class="prd-category text-primary"></p>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <div class="td-content"><span class="pricing">{{ image.size }}k</span></div>
+                                        </td>
+                                        <td>
+                                            <div class="td-content"><span
+                                                    class="discount-pricing">{{ image.mime_type }}</span></div>
+                                        </td>
+                                        <td>
+                                            <div class="td-content">{{ image.updated_at }}</div>
+                                        </td>
+                                        <td>
+                                            <div class="td-content">
+                                                <span class="badge badge-info">
+                                                    {{ image.status }}
+                                                </span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div v-if="intervention.customer && intervention.customer.documents.length > 0"
+                    class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
+                    <div class="widget widget-top-selling-products">
+                        <div class="widget-heading">
+                            <h5>Fichier jointes</h5>
+                        </div>
+
+                        <div class="widget-content table-responsive">
+                            <!-- <h5>    Modèle de document Brasseur d'air </h5> -->
+                            <table class="table">
+                                <tbody>
+                                    <tr v-for="document in intervention.customer.documents" :key="document.id">
+                                        <td>
+                                            <a :href="document.url" target="_blank" rel="noopener noreferrer">
+                                                <div class="td-content d-flex">
+
+                                                    <div class="align-self-center">
+                                                        <p class="prd-name">{{ document.filename }}</p>
+                                                        <p class="prd-category text-primary"></p>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <div class="td-content"><span class="pricing">{{ document.mime_type
+                                                    }}</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="td-content"><span class="discount-pricing">{{ document.size
+                                                    }}k</span></div>
+                                        </td>
+                                        <td>
+                                            <div class="td-content">{{ document.created_at }}</div>
+                                        </td>
+                                        <td>
+                                            <div class="td-content">
+                                                <a href="javascript:void(0);" class="text-danger">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="1.5" stroke-linecap="round"
+                                                        stroke-linejoin="round" class="feather feather-trash">
+                                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                                        <path
+                                                            d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                                        </path>
+                                                    </svg>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
+                    <div class="widget widget-recent-orders">
+                        <div class="widget-heading">
+                            <h5>Les 10 derniers évènements liés</h5>
+                        </div>
+                        <div class="widget-content table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <div class="th-content">Ref</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">Par</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">Type</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content th-heading">Tiers</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">Date</div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="td-content">PR0945-8390</div>
+                                        </td>
+                                        <td>
+                                            <div class="td-content text-primary">Headphone</div>
+                                        </td>
+                                        <td>
+                                            <div class="td-content">Standart</div>
+                                        </td>
+                                        <td>
+                                            <div class="td-content"><span>type</span></div>
+                                        </td>
+                                        <td>
+                                            <div class="td-content"><span class="badge badge-success">20/09/2023</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div id="addPieceModal" class="modal fade" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-md modal-dialog-centered">
+                    <div class="modal-content mailbox-popup">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Ajouter Document</h5>
+                            <button type="button" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close"
+                                class="btn-close"></button>
+                        </div>
+                        <form @submit.prevent="savePiece()" class="task-form">
+
+                            <div class="modal-body">
+                                <div class="add-contact-box">
+                                    <div class="add-contact-content">
+                                        <form id="addContactModalTitle">
+                                            <div class="d-flex justify-content-center mb-4">
+                                                <div class="upload pe-md-4">
+                                                    <input ref="fl_profile" type="file" class="d-none" accept="image/*"
+                                                        @change="filesPhotos" />
+
+                                                    <img :src="selected_file ? selected_file : avatar" alt="profile"
+                                                        class="profile-preview" @click="$refs.fl_profile.click()" />
+                                                    <p class="mt-2">Telecharge image</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group mb-4">
+                                                        <label>Titre</label>
+                                                        <input type="text" v-model="form.title" class="form-control"
+                                                            placeholder="Titre" />
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6">
+                                                    <div class="form-group mb-4">
+                                                        <label>Contenu</label>
+                                                        <input type="text" v-model="form.content" class="form-control"
+                                                            placeholder="contenu" />
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div class="form-group mb-4">
+                                                        <label>Fichier</label>
+                                                        <!-- <input type="file"  @change="change_piece" class="form-control" placeholder="Nom" /> -->
+                                                        <div class="d-flex">
+                                                            <input type="file" @change="change_piece"
+                                                                accept=".zip,.pdf,.xls,.xlsx,.txt.doc,.docx"
+                                                                class="form-control-file" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-default" data-dismiss="modal"
+                                    data-bs-dismiss="modal"><i class="flaticon-cancel-12"></i>Annuler</button>
+                                <button type="submit" class="btn btn-primary" :disabled="btndocument">
+                                    <span v-if="!btndocument">Ajouter</span>
+                                    <span v-else>
+                                        <span class="spinner-border spinner-border-sm mr-2" role="status"
+                                            aria-hidden="true"></span>
+                                        Envoi en Cours...
+                                    </span>
+                                </button>
+                                <!-- <button type="submit" class="btn btn-primary mb-5" :disabled="isSubmitting">
                                                         <span v-if="!isSubmitting">Créer</span>
                                                         <span v-else>
                                                             <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
                                                             Envoi en Cours...
                                                         </span>
                                                         </button> -->
-                                    </div>
-                            </form>
                             </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="composeMailModal" class="modal fade" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-md modal-dialog-centered">
+                    <div class="modal-content mailbox-popup">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Message</h5>
+                            <button type="button" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close"
+                                class="btn-close"></button>
                         </div>
-        </div>
-
-        <div id="composeMailModal" class="modal fade" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                            <div class="modal-dialog modal-md modal-dialog-centered">
-                                <div class="modal-content mailbox-popup">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title">Message</h5>
-                                        <button type="button" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close" class="btn-close"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        <div class="compose-box">
-                                            <div class="compose-content">
-                                                <form>
-                                                    <div class="row">
-                                                        <div class="col-md-12">
-                                                            <div class="d-flex mb-4 mail-form">
-                                                                <select v-model="params.from" class="form-select">
-                                                                    <option value="maeldev3@mail.com" selected>Info &lt;maelrbm3@gmail.com&gt;</option>
-                                                                </select>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="row">
-                                                        <div class="col-md-6">
-                                                            <div class="d-flex mb-4 mail-to">
-                                                                <svg
-                                                                    xmlns="http://www.w3.org/2000/svg"
-                                                                    width="24"
-                                                                    height="24"
-                                                                    viewBox="0 0 24 24"
-                                                                    fill="none"
-                                                                    stroke="currentColor"
-                                                                    stroke-width="2"
-                                                                    stroke-linecap="round"
-                                                                    stroke-linejoin="round"
-                                                                    class="feather feather-user"
-                                                                >
-                                                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                                                    <circle cx="12" cy="7" r="4"></circle>
-                                                                </svg>
-                                                                <div class="flex-1">
-                                                                    <input v-model="params.to" type="email" class="form-control" placeholder="To" />
-                                                                    <span class="validation-text"></span>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="col-md-6">
-                                                            <div class="d-flex mb-4 mail-cc">
-                                                                <svg
-                                                                    xmlns="http://www.w3.org/2000/svg"
-                                                                    width="24"
-                                                                    height="24"
-                                                                    viewBox="0 0 24 24"
-                                                                    fill="none"
-                                                                    stroke="currentColor"
-                                                                    stroke-width="2"
-                                                                    stroke-linecap="round"
-                                                                    stroke-linejoin="round"
-                                                                    class="feather feather-list"
-                                                                >
-                                                                    <line x1="8" y1="6" x2="21" y2="6"></line>
-                                                                    <line x1="8" y1="12" x2="21" y2="12"></line>
-                                                                    <line x1="8" y1="18" x2="21" y2="18"></line>
-                                                                    <line x1="3" y1="6" x2="3" y2="6"></line>
-                                                                    <line x1="3" y1="12" x2="3" y2="12"></line>
-                                                                    <line x1="3" y1="18" x2="3" y2="18"></line>
-                                                                </svg>
-                                                                <div class="flex-1">
-                                                                    <input type="text" v-model="params.cc" class="form-control" placeholder="Cc" />
-                                                                    <span class="validation-text"></span>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="d-flex mb-4 mail-subject">
-                                                        <svg
-                                                            xmlns="http://www.w3.org/2000/svg"
-                                                            width="24"
-                                                            height="24"
-                                                            viewBox="0 0 24 24"
-                                                            fill="none"
-                                                            stroke="currentColor"
-                                                            stroke-width="2"
-                                                            stroke-linecap="round"
-                                                            stroke-linejoin="round"
-                                                            class="feather feather-mail"
-                                                        >
-                                                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                                                            <polyline points="22,6 12,13 2,6"></polyline>
-                                                        </svg>
-                                                        <div class="w-100">
-                                                            <input type="text" v-model="params.title" class="form-control" placeholder="Subject" />
-                                                            <span class="validation-text"></span>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="d-flex">
-                                                        <input type="file" @change="fileEmail" multiple="multiple" accept="image/*,.zip,.pdf,.xls,.xlsx,.txt.doc,.docx" class="form-control-file" />
-                                                    </div>
-
-                                                    <quill-editor
-                                                        ref="editor"
-                                                        v-model="params.description"
-                                                        :options="editor_options"
-                                                        style="min-height: 200px"
-                                                        @ready="quillEditorReady($event)"
-                                                    ></quill-editor>
-                                                </form>
+                        <div class="modal-body">
+                            <div class="compose-box">
+                                <div class="compose-content">
+                                    <form>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="d-flex mb-4 mail-form">
+                                                    <select v-model="params.from" class="form-select">
+                                                        <option value="maeldev3@mail.com" selected>Info
+                                                            &lt;maelrbm3@gmail.com&gt;</option>
+                                                    </select>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close">Annuler</button>
-                                        <!-- <button type="button"  class="btn btn-primary" @click="save_mail('send')">Envoyer</button> -->
-                                        
-                                        <button type="button" class="btn btn-primary" @click="save_mail('send')" :disabled="btnemail">
-                                        <span v-if="!btnemail">Envoyer</span>
-                                        <span v-else>
-                                            <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
-                                            Envoi en Cours...
-                                        </span>
-                                        </button>
 
-                                        <!-- <button type="button" v-if="mail_popup_type == 'add' || mail_popup_type == 'draft'" class="btn btn-success" @click="save_mail('save')">Save</button>
-                                        <button type="button" v-if="mail_popup_type == 'reply'" class="btn btn-success" @click="save_mail('save_reply')">Save Reply</button>
-                                        <button type="button" v-if="mail_popup_type == 'forward'" class="btn btn-success" @click="save_mail('save_forward')">Save Fwd</button>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="d-flex mb-4 mail-to">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                        class="feather feather-user">
+                                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                                        <circle cx="12" cy="7" r="4"></circle>
+                                                    </svg>
+                                                    <div class="flex-1">
+                                                        <input v-model="params.to" type="email" class="form-control"
+                                                            placeholder="To" />
+                                                        <span class="validation-text"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
 
-                                        <button type="button" v-if="mail_popup_type == 'reply'" class="btn btn-primary" @click="save_mail('reply')">Reply</button>
-                                        <button type="button" v-if="mail_popup_type == 'forward'" class="btn btn-primary" @click="save_mail('forward')">Forward</button>
-                                        <button type="button" v-if="mail_popup_type == 'add' || mail_popup_type == 'draft'" class="btn btn-primary" @click="save_mail('send')">Send</button> -->
-                                    </div>
+                                            <div class="col-md-6">
+                                                <div class="d-flex mb-4 mail-cc">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                        class="feather feather-list">
+                                                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                                                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                                                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                                                        <line x1="3" y1="6" x2="3" y2="6"></line>
+                                                        <line x1="3" y1="12" x2="3" y2="12"></line>
+                                                        <line x1="3" y1="18" x2="3" y2="18"></line>
+                                                    </svg>
+                                                    <div class="flex-1">
+                                                        <input type="text" v-model="params.cc" class="form-control"
+                                                            placeholder="Cc" />
+                                                        <span class="validation-text"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex mb-4 mail-subject">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="feather feather-mail">
+                                                <path
+                                                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                                </path>
+                                                <polyline points="22,6 12,13 2,6"></polyline>
+                                            </svg>
+                                            <div class="w-100">
+                                                <input type="text" v-model="params.title" class="form-control"
+                                                    placeholder="Subject" />
+                                                <span class="validation-text"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <input type="file" @change="fileEmail" multiple="multiple"
+                                                accept="image/*,.zip,.pdf,.xls,.xlsx,.txt.doc,.docx"
+                                                class="form-control-file" />
+                                        </div>
+
+                                        <quill-editor ref="editor" v-model="params.description"
+                                            :options="editor_options" style="min-height: 200px"
+                                            @ready="quillEditorReady($event)"></quill-editor>
+                                    </form>
                                 </div>
                             </div>
-        </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal"
+                                aria-label="Close">Annuler</button>
+                            x
+                            <button type="button" class="btn btn-primary" @click="save_mail('send')"
+                                :disabled="btnemail">
+                                <span v-if="!btnemail">Envoyer</span>
+                                <span v-else>
+                                    <span class="spinner-border spinner-border-sm mr-2" role="status"
+                                        aria-hidden="true"></span>
+                                    Envoi en Cours...
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    </div>
+        </div>
     </div>
 </template>
 
@@ -485,7 +473,7 @@ import masonry from '../../../../public/assets/photos/profil/masonry-blog-style-
 import Swal from 'sweetalert2';
 import { confirm, confirmstatus, showMessage } from '@/services/swal';
 import { uploadFile } from '@/services/fileUploadService';
-const btndocument=ref(false);
+const btndocument = ref(false);
 // import Quill from 'quill'; 
 
 
@@ -495,55 +483,54 @@ const route = useRoute();
 const intervention_id = ref({});
 const motif = ref('');
 let addPieceModal = ref(null);
-const  btnLoading = ref(false);
+const btnLoading = ref(false);
 const selected_file = ref(null);
-const composeMailModal=ref(null);
-const default_data = { id: null, from: 'info@mail.com', to: '', cc: '', title: '', file: null, description: '',blob:null };
+const composeMailModal = ref(null);
+const default_data = { id: null, from: 'info@mail.com', to: '', cc: '', title: '', file: null, description: '', blob: null };
 const params = ref(default_data);
 const quillEditorObj = ref(null);
 const isLoading = ref(false);
 const btnemail = ref(false);
 
 const form = {
-    title:'',
-    content:'',
-    image:null,
-    file:null,
-    customer_id:null,
-    blobFile:null,
-    blobImage:null
+    title: '',
+    content: '',
+    image: null,
+    file: null,
+    customer_id: null,
+    blobFile: null,
+    blobImage: null
 }
 
 
 
 onMounted(async () => {
-    isLoading.value = true;
+    // isLoading.value = true;
     intervention_id.value = route.params.id;
-    console.log('route.params.id', route.params.id);
     initTooltip();
     initPopup();
     const response = await apiClient.get(`/interventions/${route.params.id}`);
     console.log('response', response.data);
     intervention.value = response.data;
     form.customer_id = response.data.customer_id;
-    isLoading.value = false;
+    // isLoading.value = false;
 });
-const fileEmail=(event)=>{
-console.log('event',event);
-params.value.file = event.target.files[0];
+const fileEmail = (event) => {
+    console.log('event', event);
+    params.value.file = event.target.files[0];
 }
-const filesPhotos = async(event)=> {
-      form.image = event.target.files[0];
-    //   selected_file.value = URL.createObjectURL(event.target.files[0]);
-      selected_file.value = event.target.files[0];
-      console.log('selected_file',selected_file.value);
+const filesPhotos = async (event) => {
+    form.image = event.target.files[0];
+    selected_file.value = URL.createObjectURL(event.target.files[0]);
+    //   selected_file.value = event.target.files[0];
+    console.log('selected_file', selected_file.value);
 };
 
 const change_file = async (event) => {
-      form.image = event.target.files[0];
+    form.image = event.target.files[0];
 };
-const change_piece=(event)=>{
- form.file = event.target.files[0];
+const change_piece = (event) => {
+    form.file = event.target.files[0];
 }
 
 const initTooltip = () => {
@@ -564,10 +551,10 @@ const add_piece = () => {
 }
 
 const quillEditorReady = (quill) => {
-        quillEditorObj.value = quill;
-    };
+    quillEditorObj.value = quill;
+};
 const save_mail = async (type) => {
-    btnemail.value=true;
+    btnemail.value = true;
     if (!params.value.to) {
         showMessage('l\'adresse e-mail est requise', 'error');
         return true;
@@ -576,22 +563,22 @@ const save_mail = async (type) => {
         showMessage('L\'Objet est requis', 'error');
         return true;
     }
-    
+
     // const response = await apiClient.get(`/interventions/send-customer-email`);
     // console.log('response',response)
     if (params.value.file) {
-    const [blob] = await Promise.all([
-        uploadFile(params.value.file, 'energie/photos/email').catch(error => {
-        console.error('Error uploading file:', error);
-        return null; // Or handle error differently
-        }),
-    ]);
-    params.value.blob=blob;
+        const [blob] = await Promise.all([
+            uploadFile(params.value.file, 'energie/photos/email').catch(error => {
+                console.error('Error uploading file:', error);
+                return null; // Or handle error differently
+            }),
+        ]);
+        params.value.blob = blob;
     }
-    console.log('params',params.value);
-    const response = await apiClient.post(`/interventions/mailcustomer`,params.value);
-    console.log('response',response)
-    btnemail.value=false;
+    console.log('params', params.value);
+    const response = await apiClient.post(`/interventions/mailcustomer`, params.value);
+    console.log('response', response)
+    btnemail.value = false;
     showMessage('Mail envoyée Succes.');
     composeMailModal.value.hide();
 };
@@ -600,53 +587,53 @@ const send_mail = () => {
 }
 
 const editor_options = ref({
-        modules: {
-            toolbar: [[{ header: [1, 2, false] }], ['bold', 'italic', 'underline'], ['image', 'code-block']],
-        },
-        placeholder: 'Compose an epic...',
-    });
+    modules: {
+        toolbar: [[{ header: [1, 2, false] }], ['bold', 'italic', 'underline'], ['image', 'code-block']],
+    },
+    placeholder: 'Compose an epic...',
+});
 
 const savePiece = async () => {
     btndocument.value = true;
 
-  try {
-    // Check for files
-    if (form.file || form.image) {
-      const [blobFile,blobImage] = await Promise.all([
-        uploadFile(form.file, 'energie/photos/client').catch(error => {
-          console.error('Error uploading file:', error);
-          return null; // Or handle error differently
-        }),
-        uploadFile(form.image, 'energie/photos/client').catch(error => {
-          console.error('Error uploading image:', error);
-          return null; // Or handle error differently
-        }),
-      ]);    
-     console.log('blobFile',blobFile);
-     form.blobFile = blobFile;
-     form.blobImage =blobImage;
-      console.log('form',form);
-      const response = await apiClient.post('documents/', form, {
-        headers: {
-          'Content-Type': 'multipart/form-data', 
-        },
-      });
-      btnLoading.value = false;
-      if(response.status===200){
-        console.log('Piece saved successfully:', response.data); 
-        
-        intervention.value.customer.images.push(response.data.image);
-        intervention.value.customer.documents.push(response.data.document);
-        console.log('intervention.value',intervention.value);
-      }
-    btndocument.value=false;
+    try {
+        // Check for files
+        if (form.file || form.image) {
+            const [blobFile, blobImage] = await Promise.all([
+                uploadFile(form.file, 'energie/photos/client').catch(error => {
+                    console.error('Error uploading file:', error);
+                    return null; // Or handle error differently
+                }),
+                uploadFile(form.image, 'energie/photos/client').catch(error => {
+                    console.error('Error uploading image:', error);
+                    return null; // Or handle error differently
+                }),
+            ]);
+            console.log('blobFile', blobFile);
+            form.blobFile = blobFile;
+            form.blobImage = blobImage;
+            console.log('form', form);
+            const response = await apiClient.post('documents/', form, {
+                headers: {
+                    'Content-Type': 'multipart/form-data',
+                },
+            });
+            btnLoading.value = false;
+            if (response.status === 200) {
+                console.log('Piece saved successfully:', response.data);
+
+                intervention.value.customer.images.push(response.data.image);
+                intervention.value.customer.documents.push(response.data.document);
+                console.log('intervention.value', intervention.value);
+            }
+            btndocument.value = false;
+        }
+        addPieceModal.hide();
+    } catch (error) {
+        btndocument.value = false;
+        console.error('Error saving piece:', error);
+        // Handle error, e.g., notify user, retry, etc.
     }
-    addPieceModal.hide();
-  } catch (error) {
-    btndocument.value = false;
-    console.error('Error saving piece:', error);
-    // Handle error, e.g., notify user, retry, etc.
-  }
 };
 
 
