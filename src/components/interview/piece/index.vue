@@ -107,6 +107,7 @@ import { apiClient } from "@/config/api.config";
 import { useRouter, useRoute } from 'vue-router';
 const intervention = ref({});
 const route = useRoute();
+const isLoading =ref(false);
 onMounted(async () => {
     console.log('route.params.id', route.params.id);
     // route.params.id = 14;

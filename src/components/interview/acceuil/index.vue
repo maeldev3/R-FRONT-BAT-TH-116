@@ -250,13 +250,15 @@
                                     <h5 class="modal-title">Ajouter Document</h5>
                                     <button type="button" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close" class="btn-close"></button>
                                 </div>
+                                <form @submit.prevent="savePiece()" class="task-form">
+
                                 <div class="modal-body">
                                     <div class="add-contact-box">
                                         <div class="add-contact-content">
                                             <form id="addContactModalTitle">
                                                 <div class="d-flex justify-content-center mb-4">
                                                     <div class="upload pe-md-4">
-                                                        <input ref="fl_profile" type="file"  class="d-none" accept="image/*" @change="change_file" />
+                                                        <input ref="fl_profile" type="file"  class="d-none" accept="image/*" @change="filesPhotos" />
                                                         
                                                         <img
                                                         :src="selected_file ? selected_file :   avatar"     
@@ -264,7 +266,7 @@
                                                             class="profile-preview"
                                                             @click="$refs.fl_profile.click()"
                                                         />
-                                                        <p class="mt-2">Telecharge image</p>
+                                                        <p class="mt-2">Telecharge image{{selected_file}}</p>
                                                     </div>
                                                 </div>
 
@@ -301,18 +303,25 @@
                                             </form>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal"><i class="flaticon-cancel-12"></i>Annuler</button>
-                                    <!-- <button type="button" class="btn btn-primary" @click="save_user()">{{ params.id ? 'Modifier' : 'Ajouter' }}</button> -->
-                                    <button type="button" class="btn btn-primary" @click="savePiece()" :disabled="btnLoading">
-                                        <span v-if="!btnLoading">Ajouter</span>
-                                        <span v-else>
-                                            <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
-                                            Envoi en Cours...
-                                        </span>
-                                        </button>
-                                </div>
+                                   </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal"><i class="flaticon-cancel-12"></i>Annuler</button>
+                                        <button type="submit" class="btn btn-primary" :disabled="btndocument">
+                                            <span v-if="!btndocument">Ajouter</span>
+                                            <span v-else>
+                                                <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
+                                                Envoi en Cours...
+                                            </span>
+                                            </button>
+                                            <!-- <button type="submit" class="btn btn-primary mb-5" :disabled="isSubmitting">
+                                                        <span v-if="!isSubmitting">Créer</span>
+                                                        <span v-else>
+                                                            <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
+                                                            Envoi en Cours...
+                                                        </span>
+                                                        </button> -->
+                                    </div>
+                            </form>
                             </div>
                         </div>
         </div>
@@ -332,8 +341,8 @@
                                                         <div class="col-md-12">
                                                             <div class="d-flex mb-4 mail-form">
                                                                 <select v-model="params.from" class="form-select">
-                                                                    <option value="maeldev3@mail.com" selected>Info &lt;maeldev3@gmail.com&gt;</option>
-                                                                    </select>
+                                                                    <option value="maeldev3@mail.com" selected>Info &lt;maelrbm3@gmail.com&gt;</option>
+                                                                </select>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -430,10 +439,16 @@
                                         </div>
                                     </div>
                                     <div class="modal-footer">
-                                        <button type="button" class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close">Discard</button>
-                                        <button type="button"  class="btn btn-success" @click="save_mail('save_forward')">Save Fwd</button>
-                                        <button type="button"  class="btn btn-primary" @click="save_mail('send')">Send</button>
+                                        <button type="button" class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close">Annuler</button>
+                                        <!-- <button type="button"  class="btn btn-primary" @click="save_mail('send')">Envoyer</button> -->
                                         
+                                        <button type="button" class="btn btn-primary" @click="save_mail('send')" :disabled="btnemail">
+                                        <span v-if="!btnemail">Envoyer</span>
+                                        <span v-else>
+                                            <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
+                                            Envoi en Cours...
+                                        </span>
+                                        </button>
 
                                         <!-- <button type="button" v-if="mail_popup_type == 'add' || mail_popup_type == 'draft'" class="btn btn-success" @click="save_mail('save')">Save</button>
                                         <button type="button" v-if="mail_popup_type == 'reply'" class="btn btn-success" @click="save_mail('save_reply')">Save Reply</button>
@@ -470,7 +485,7 @@ import masonry from '../../../../public/assets/photos/profil/masonry-blog-style-
 import Swal from 'sweetalert2';
 import { confirm, confirmstatus, showMessage } from '@/services/swal';
 import { uploadFile } from '@/services/fileUploadService';
-
+const btndocument=ref(false);
 // import Quill from 'quill'; 
 
 
@@ -487,7 +502,7 @@ const default_data = { id: null, from: 'info@mail.com', to: '', cc: '', title: '
 const params = ref(default_data);
 const quillEditorObj = ref(null);
 const isLoading = ref(false);
-
+const btnemail = ref(false);
 
 const form = {
     title:'',
@@ -517,15 +532,17 @@ const fileEmail=(event)=>{
 console.log('event',event);
 params.value.file = event.target.files[0];
 }
-
+const filesPhotos = async(event)=> {
+      form.image = event.target.files[0];
+    //   selected_file.value = URL.createObjectURL(event.target.files[0]);
+      selected_file.value = event.target.files[0];
+      console.log('selected_file',selected_file.value);
+};
 
 const change_file = async (event) => {
-    //   params.value.file = event.target.files[0];
-      selected_file.value = URL.createObjectURL(event.target.files[0]);
       form.image = event.target.files[0];
 };
 const change_piece=(event)=>{
- console.log('event',event.target.files[0])
  form.file = event.target.files[0];
 }
 
@@ -549,34 +566,35 @@ const add_piece = () => {
 const quillEditorReady = (quill) => {
         quillEditorObj.value = quill;
     };
-    const save_mail = async (type) => {
+const save_mail = async (type) => {
+    btnemail.value=true;
+    if (!params.value.to) {
+        showMessage('l\'adresse e-mail est requise', 'error');
+        return true;
+    }
+    if (!params.value.title) {
+        showMessage('L\'Objet est requis', 'error');
+        return true;
+    }
     
-        // if (!params.value.to) {
-        //     showMessage('To email address is required.', 'error');
-        //     return true;
-        // }
-        // if (!params.value.title) {
-        //     showMessage('Subject is required.', 'error');
-        //     return true;
-        // }
-        
-        // const response = await apiClient.get(`/interventions/send-customer-email`);
-        // console.log('response',response)
-        if (params.value.file) {
-        const [blob] = await Promise.all([
-            uploadFile(params.value.file, 'energie/photos/email').catch(error => {
-            console.error('Error uploading file:', error);
-            return null; // Or handle error differently
-            }),
-        ]);
-        params.value.blob=blob;
-        }
-        console.log('params',params.value);
-        const response = await apiClient.post(`/interventions/mailcustomer`,params.value);
-        console.log('response',response)
-        showMessage('Mail envoyée Succes.');
-        composeMailModal.value.hide();
-    };
+    // const response = await apiClient.get(`/interventions/send-customer-email`);
+    // console.log('response',response)
+    if (params.value.file) {
+    const [blob] = await Promise.all([
+        uploadFile(params.value.file, 'energie/photos/email').catch(error => {
+        console.error('Error uploading file:', error);
+        return null; // Or handle error differently
+        }),
+    ]);
+    params.value.blob=blob;
+    }
+    console.log('params',params.value);
+    const response = await apiClient.post(`/interventions/mailcustomer`,params.value);
+    console.log('response',response)
+    btnemail.value=false;
+    showMessage('Mail envoyée Succes.');
+    composeMailModal.value.hide();
+};
 const send_mail = () => {
     composeMailModal.value.show();
 }
@@ -589,7 +607,7 @@ const editor_options = ref({
     });
 
 const savePiece = async () => {
-    btnLoading.value = true;
+    btndocument.value = true;
 
   try {
     // Check for files
@@ -620,15 +638,12 @@ const savePiece = async () => {
         intervention.value.customer.images.push(response.data.image);
         intervention.value.customer.documents.push(response.data.document);
         console.log('intervention.value',intervention.value);
-
       }
-
-
-      
+    btndocument.value=false;
     }
     addPieceModal.hide();
   } catch (error) {
-    btnLoading.value = false;
+    btndocument.value = false;
     console.error('Error saving piece:', error);
     // Handle error, e.g., notify user, retry, etc.
   }

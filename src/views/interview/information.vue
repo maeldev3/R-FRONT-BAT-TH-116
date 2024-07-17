@@ -61,10 +61,12 @@
 </template>
 
 <script setup>
+import { ref, onMounted } from 'vue';
 import { useMeta } from '@/composables/use-meta';
 useMeta({ title: 'Détail Information client intervention' });
 import contact from '@/components/interview/contact/index.vue';
 import note from '@/components/interview/note/index.vue';
 import piece from '@/components/interview/piece/index.vue';
 import home from '@/components/interview/acceuil/index.vue';
+const isLoading = ref(false);
 </script>
