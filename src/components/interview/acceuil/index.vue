@@ -8,6 +8,8 @@
                 <button id="btn-add-contact" @click="add_piece" type="button" class="btn btn-sm btn-info mr-2">Ajouter
                     un
                     document</button>
+                    <button id="btn-add-contact" @click="add_piece" type="button" class="btn btn-sm btn-info mr-2">Signature electronique</button>
+
                 <button type="button" class="btn btn-sm btn-info mr-2">REOUVRIR</button>
                 <button type="button" @click="send_mail" class="btn btn-sm btn-info mr-2">ENVOYER EMAIL</button>
                 <button type="button" class="btn btn-sm btn-outline-danger"
@@ -38,6 +40,8 @@
                                 <quill-editor v-model="motif" :options="options1">
 
                                 </quill-editor>
+                                
+
                                 <div class="d-flex float-right mt-2 mb-2">
 
 
@@ -326,13 +330,6 @@
                                         Envoi en Cours...
                                     </span>
                                 </button>
-                                <!-- <button type="submit" class="btn btn-primary mb-5" :disabled="isSubmitting">
-                                                        <span v-if="!isSubmitting">Créer</span>
-                                                        <span v-else>
-                                                            <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
-                                                            Envoi en Cours...
-                                                        </span>
-                                                        </button> -->
                             </div>
                         </form>
                     </div>
@@ -425,7 +422,7 @@
                                                 class="form-control-file" />
                                         </div>
 
-                                        <quill-editor ref="editor" v-model="params.description"
+                                        <quill-editor ref="editor" v-model:value="params.description"
                                             :options="editor_options" style="min-height: 200px"
                                             @ready="quillEditorReady($event)"></quill-editor>
                                     </form>
@@ -435,7 +432,7 @@
                         <div class="modal-footer">
                             <button type="button" class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal"
                                 aria-label="Close">Annuler</button>
-                            x
+                            
                             <button type="button" class="btn btn-primary" @click="save_mail('send')"
                                 :disabled="btnemail">
                                 <span v-if="!btnemail">Envoyer</span>
@@ -551,36 +548,45 @@ const add_piece = () => {
 }
 
 const quillEditorReady = (quill) => {
-    quillEditorObj.value = quill;
+    console.log('Quill editor is ready', event);
+
+    // quillEditorObj.value = quill;
 };
 const save_mail = async (type) => {
-    btnemail.value = true;
-    if (!params.value.to) {
-        showMessage('l\'adresse e-mail est requise', 'error');
-        return true;
-    }
-    if (!params.value.title) {
-        showMessage('L\'Objet est requis', 'error');
-        return true;
-    }
-
     // const response = await apiClient.get(`/interventions/send-customer-email`);
     // console.log('response',response)
-    if (params.value.file) {
-        const [blob] = await Promise.all([
-            uploadFile(params.value.file, 'energie/photos/email').catch(error => {
-                console.error('Error uploading file:', error);
-                return null; // Or handle error differently
-            }),
-        ]);
-        params.value.blob = blob;
+
+    console.log('params.value.file',params.value)
+    btnemail.value = true;
+    try{
+        if (!params.value.to) {
+            showMessage('l\'adresse e-mail est requise', 'error');
+            return true;
+        }
+        if (!params.value.title) {
+            showMessage('L\'Objet est requis', 'error');
+            return true;
+        }
+    
+        if (params.value.file) {
+            const [blob] = await Promise.all([
+                uploadFile(params.value.file, 'energie/photos/email').catch(error => {
+                    console.error('Error uploading file:', error);
+                    return null; // Or handle error differently
+                }),
+            ]);
+            params.value.blob = blob;
+        }
+        console.log('params', params.value);
+        const response = await apiClient.post(`/interventions/mailcustomer`, params.value);
+        console.log('response', response)
+        btnemail.value = false;
+        showMessage('Mail envoyée Succes.');
+        composeMailModal.value.hide();
+    }catch (error) {
+        console.log('error email',error)
+      btnemail.value = false;
     }
-    console.log('params', params.value);
-    const response = await apiClient.post(`/interventions/mailcustomer`, params.value);
-    console.log('response', response)
-    btnemail.value = false;
-    showMessage('Mail envoyée Succes.');
-    composeMailModal.value.hide();
 };
 const send_mail = () => {
     composeMailModal.value.show();
@@ -590,7 +596,7 @@ const editor_options = ref({
     modules: {
         toolbar: [[{ header: [1, 2, false] }], ['bold', 'italic', 'underline'], ['image', 'code-block']],
     },
-    placeholder: 'Compose an epic...',
+    placeholder: 'Ecrire ...',
 });
 
 const savePiece = async () => {

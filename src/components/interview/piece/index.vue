@@ -90,12 +90,12 @@
                                         </a>
                                     </td>
                                     <td>
-                                        
-                                        <div class="td-content"><span class="pricing">{{ image.size }}k</span></div>
+                                        <div class="td-content"><span
+                                            class="discount-pricing">{{ image.mime_type }}</span></div>
                                     </td>
                                     <td>
-                                        <div class="td-content"><span
-                                                class="discount-pricing">{{ image.mime_type }}</span></div>
+                                        <div class="td-content"><span class="pricing">{{ image.size }}k</span></div>
+                                        
                                     </td>
                                     <td>
                                         <div class="td-content">{{ image.updated_at }}</div>
