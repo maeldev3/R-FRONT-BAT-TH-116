@@ -4,53 +4,121 @@
             <div class="loader dual-loader mx-auto"></div>
         </div>
         <div v-else>
+ <!-- <h4 class="mb-4">Détail Intervention</h4>
+            <label for="file-upload" class="custom-file-upload">
+    Open PDF
+    </label>
+    <input id="file-upload" type="file" @change="openDocument" class="btn" />
+    <PSPDFKitContainer :pdfFile="pdfFile" @loaded="handleLoaded" /> -->
+
+
+            <!-- <div class="row mb-4">
+                <div class="col-md-3">
+                    <div v-if="intervention?.customer?.images && intervention?.customer?.images.length > 0">
+                        <img :src="intervention?.customer?.images[0].url" alt="" width="250" />
+                    </div>
+                    <div v-else>
+                        <img :src="avatar" alt="" width="280" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <p>{{ intervention.customer ? intervention.customer.name + ' ' + intervention.customer.firstname : '' }}
+                    </p>
+                    <p>{{ intervention.customer ? intervention.customer.email : '' }}</p>
+                    <p>{{ intervention.customer ? intervention.customer.profession : '' }}</p>
+                    <p>{{ intervention.customer ? intervention.customer.address : '' }}</p>
+                    <p>{{ intervention.customer ? intervention.customer.type_logement : '' }}</p>
+                    <p>{{ intervention.customer ? intervention.customer.lieu_habilitations : '' }}</p>
+                    <p>{{ intervention.customer ? intervention.customer.superficie + ' ' +
+                        intervention.customer.type_logement:'' }}</p>
+                    <p>{{ intervention.customer ? intervention.customer.numeros_contrat_edl : '' }}</p>
+                    <p>{{ intervention.customer ? intervention.customer.numeros_contrat_edf : '' }}</p>
+                    <p>{{ intervention.customer ? intervention.customer.numeros_contrat_edf : '' }}</p>
+                    <p>{{ intervention.customer ? intervention.customer.observation : '' }}</p>
+                    <p>{{ intervention.customer ? intervention.customer.contact : '' }}</p>
+                    <p>{{ intervention.customer ? intervention.customer.date_heure_intervation : '' }}</p>
+                </div>
+            </div>
+
+           
+
             <div class="mb-5 float-right">
                 <button id="btn-add-contact" @click="add_piece" type="button" class="btn btn-sm btn-info mr-2">Ajouter
                     un
                     document</button>
-                    <button id="btn-add-signature" @click="add_signature" type="button" class="btn btn-sm btn-info mr-2">Signature electronique</button>
+                <button id="btn-add-signature" @click="add_signature" type="button"
+                    class="btn btn-sm btn-info mr-2">Signature electronique</button>
 
                 <button type="button" class="btn btn-sm btn-info mr-2">REOUVRIR</button>
                 <button type="button" @click="send_mail" class="btn btn-sm btn-info mr-2">ENVOYER EMAIL</button>
                 <button type="button" class="btn btn-sm btn-outline-danger"
                     @click="delete_intervention(intervention.id)">Supprimer</button>
             </div>
-
-            <!-- <h4 class="mb-4">Détail Intervention</h4>
-
-            <label for="file-upload" class="custom-file-upload">
-    Open PDF
-    </label>
-    <input id="file-upload" type="file" @change="openDocument" class="btn" />
-    <PSPDFKitContainer :pdfFile="pdfFile" @loaded="handleLoaded" /> -->
- 
-
             <div class="mb-4">
                 <p><strong>Motif:</strong> {{ intervention.motif }}</p>
                 <p><strong>Date début:</strong> {{ intervention.date_debut }}</p>
                 <p><strong>Date fin:</strong> {{ intervention.date_fin }}</p>
                 <p><strong>Quatité main d'oeuvre:</strong> {{ intervention.qtt_main_doeuvre }}</p>
-            </div>
+            </div> -->
+
+            <div class="intervention-details row mb-4">
+  <div class="col-md-3 customer-image">
+    <template v-if="intervention?.customer?.images && intervention?.customer?.images.length > 0">
+      <img :src="intervention?.customer?.images[0].url" alt="Customer Image" width="250" />
+    </template>
+    <template v-else>
+      <img :src="avatar" alt="Default Customer Image" width="280" />
+    </template>
+  </div>
+  <div class="col-md-5 customer-info">
+    <h2>{{ intervention.customer ? intervention.customer.name + ' ' + intervention.customer.firstname : '' }}</h2>
+    <ul>
+      <li v-if="intervention.customer?.email">Email: {{ intervention.customer.email }}</li>
+      <li v-if="intervention.customer?.profession">Profession: {{ intervention.customer.profession }}</li>
+      <li v-if="intervention.customer?.address">Address: {{ intervention.customer.address }}</li>
+      <li v-if="intervention.customer?.type_logement">Logement: {{ intervention.customer.type_logement }} {{ intervention.customer?.superficie ? ' (' + intervention.customer.superficie + ')' : '' }}</li>
+      <li v-if="intervention.customer?.lieu_habilitations">Lieu d'Habitations: {{ intervention.customer.lieu_habilitations }}</li>
+      <li v-if="intervention.customer?.numeros_contrat_edl">Contrat EDL: {{ intervention.customer.numeros_contrat_edl }}</li>
+      <li v-if="intervention.customer?.numeros_contrat_edf">Contrat EDF: {{ intervention.customer.numeros_contrat_edf }}</li>
+      <li v-if="intervention.customer?.observation">Observation: {{ intervention.customer.observation }}</li>
+      <li v-if="intervention.customer?.contact">Contact: {{ intervention.customer.contact }}</li>
+      <li v-if="intervention.customer?.date_heure_intervation">Date et Heure d'Intervention: {{ intervention.customer.date_heure_intervation }}</li>
+    </ul>
+  </div>
+  <div class="col-md-4 intervention-actions float-right">
+        <button id="btn-add-contact" @click="add_piece" type="button" class="btn btn-sm btn-info mr-2">Ajouter un document</button>
+        <button id="btn-add-signature" @click="add_signature" type="button" class="btn btn-sm btn-info mr-2">Signature electronique</button>
+        <button type="button" class="btn btn-sm btn-info mr-2 mt-2">REOUVRIR</button>
+        <button type="button" @click="send_mail" class="btn btn-sm btn-info mt-2 mr-2">ENVOYER EMAIL</button>
+        <button type="button" class="btn btn-sm btn-outline-danger mt-2" @click="delete_intervention(intervention.id)">Supprimer</button>
+    </div>    
+</div>
+
+<div class="intervention-summary mb-4">
+  <h2>Intervention Details</h2>
+  <ul>
+    <li v-if="intervention.motif">Motif: {{ intervention.motif }}</li>
+    <li v-if="intervention.date_debut">Date Début: {{ intervention.date_debut }}</li>
+    <li v-if="intervention.date_fin">Date Fin: {{ intervention.date_fin }}</li>
+    <li v-if="intervention.cumac">Cumac: {{ intervention.cumac }}</li>
+    <li v-if="intervention.qtt_total">Quantité total : {{ intervention.qtt_total }}</li>
+    <li v-if="intervention.qtt_main_doeuvre">Quantité main d'oeuvre: {{ intervention.qtt_main_doeuvre }}</li>
+    <li v-if="intervention.cout_materiel">Coût materiel: {{ intervention.cout_materiel }}</li>
+  </ul>
+</div>
+
             <div class="row layout-top-spacing">
                 <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12">
 
                     <div id="tooltip" class="row layout-spacing">
                         <div class="statbox panel box box-shadow">
                             <div class="panel-heading">
-                                <div class="row">
-                                    <div class="col-xl-12 col-md-12 col-sm-12 col-12">
                                         <h4>Description</h4>
-                                    </div>
-                                </div>
                             </div>
                             <div class="panel-body">
                                 <quill-editor v-model="motif" :options="options1">
-
                                 </quill-editor>
-                                
-
                                 <div class="d-flex float-right mt-2 mb-2">
-
 
                                     <button type="button" v-if="intervention.status === 'Brouillon'"
                                         class="btn btn-sm btn-dark"
@@ -107,6 +175,25 @@
 
                         <div class="widget-content table-responsive">
                             <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <div class="th-content">Image</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">Taille</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">Type</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">Date</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">Action</div>
+                                        </th>
+                                    </tr>
+                                </thead>
 
                                 <tbody>
                                     <tr v-for="image in intervention.customer.images" :key="image.id">
@@ -116,7 +203,6 @@
                                                 <div class="td-content d-flex">
                                                     <img :src="image.url" alt="product" />
                                                     <div class="align-self-center">
-                                                        <p class="prd-name">{{ image.filename }}</p>
                                                         <p class="prd-category text-primary"></p>
                                                     </div>
                                                 </div>
@@ -126,17 +212,25 @@
                                             <div class="td-content"><span class="pricing">{{ image.size }}k</span></div>
                                         </td>
                                         <td>
-                                            <div class="td-content"><span
-                                                    class="discount-pricing">{{ image.mime_type }}</span></div>
+                                            <div class="td-content"><span class="discount-pricing">{{ image.mime_type
+                                                    }}</span></div>
                                         </td>
                                         <td>
                                             <div class="td-content">{{ image.updated_at }}</div>
                                         </td>
                                         <td>
                                             <div class="td-content">
-                                                <span class="badge badge-info">
-                                                    {{ image.status }}
-                                                </span>
+                                                <a href="javascript:void(0);" class="text-danger">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="1.5" stroke-linecap="round"
+                                                        stroke-linejoin="round" class="feather feather-trash">
+                                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                                        <path
+                                                            d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                                        </path>
+                                                    </svg>
+                                                </a>
                                             </div>
                                         </td>
                                     </tr>
@@ -157,6 +251,25 @@
                         <div class="widget-content table-responsive">
                             <!-- <h5>    Modèle de document Brasseur d'air </h5> -->
                             <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <div class="th-content">Fichier</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">Taille</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">Type</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">Date</div>
+                                        </th>
+                                        <th>
+                                            <div class="th-content">Action</div>
+                                        </th>
+                                    </tr>
+                                </thead>
                                 <tbody>
                                     <tr v-for="document in intervention.customer.documents" :key="document.id">
                                         <td>
@@ -259,8 +372,6 @@
                         </div>
                     </div>
                 </div>
-
-
             </div>
 
             <div id="addPieceModal" class="modal fade" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -327,7 +438,7 @@
                                 </div>
                             </div>
                             <div class="modal-footer">
-                                <button type="button" class="btn btn-default" data-dismiss="modal"
+                                <button type="button" class="btn btn-default" @click="clearForm" data-dismiss="modal"
                                     data-bs-dismiss="modal"><i class="flaticon-cancel-12"></i>Annuler</button>
                                 <button type="submit" class="btn btn-primary" :disabled="btndocument">
                                     <span v-if="!btndocument">Ajouter</span>
@@ -439,7 +550,7 @@
                         <div class="modal-footer">
                             <button type="button" class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal"
                                 aria-label="Close">Annuler</button>
-                            
+
                             <button type="button" class="btn btn-primary" @click="save_mail('send')"
                                 :disabled="btnemail">
                                 <span v-if="!btnemail">Envoyer</span>
@@ -469,16 +580,17 @@
                                     <div class="add-contact-content">
                                         <form id="addContactModalTitle">
                                             <div class="row">
-                                            <div class="col-md-12">
-                                                <div class="d-flex mb-4 mail-form">
-                                                    <select  class="form-select">
-                                                            <option v-for="document in filteredDocuments" :key="document.id" :value="document.url">
+                                                <div class="col-md-12">
+                                                    <div class="d-flex mb-4 mail-form">
+                                                        <select class="form-select">
+                                                            <option v-for="document in filteredDocuments"
+                                                                :key="document.id" :value="document.url">
                                                                 {{ document.filename }}
-                                                            </option> 
-                                                    </select>
+                                                            </option>
+                                                        </select>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
                                         </form>
                                     </div>
                                 </div>
@@ -505,14 +617,14 @@
 </template>
 
 <script setup>
-import { ref, onMounted,computed,watch } from 'vue';
+import { ref, onMounted, computed, watch } from 'vue';
 
 import { apiClient } from "@/config/api.config";
 import { useRouter, useRoute } from 'vue-router';
 import '@/assets/sass/widgets/widgets.scss';
 import '@/assets/sass/scrollspyNav.scss';
 import '@/assets/sass/components/tabs-accordian/custom-tabs.scss';
-import Quill from 'quill'; 
+import Quill from 'quill';
 import { quillEditor } from 'vue3-quill';
 import 'vue3-quill/lib/vue3-quill.css';
 import '@/assets/sass/apps/mailbox.scss';
@@ -569,12 +681,12 @@ onMounted(async () => {
     const response = await apiClient.get(`/interventions/${route.params.id}`);
     console.log('response', response.data);
     intervention.value = response.data;
-    filteredDocuments.value = intervention.value.customer.documents.filter(item=>item.mime_type==='application/pdf');
-    console.log('filteredDocuments',filteredDocuments.value);
+    filteredDocuments.value = intervention.value.customer.documents.filter(item => item.mime_type === 'application/pdf');
+    console.log('filteredDocuments', filteredDocuments.value);
     form.customer_id = response.data.customer_id;
     // isLoading.value = false;
 
-  
+
 });
 const initPopup = () => {
     addPieceModal = new window.bootstrap.Modal(document.getElementById('addPieceModal'));
@@ -592,30 +704,27 @@ const initTooltip = () => {
 
 
 const fileEmail = (event) => {
-    console.log('event', event);
     params.value.file = event.target.files[0];
 }
 const filesPhotos = async (event) => {
     form.image = event.target.files[0];
     selected_file.value = URL.createObjectURL(event.target.files[0]);
-    //   selected_file.value = event.target.files[0];
-    console.log('selected_file', selected_file.value);
 };
 const change_piece = (event) => {
     form.file = event.target.files[0];
 }
 
-const sendEmailSignature = async()=> {
- let form = {
-    to:'maeldev3@gmail.com',
- }
+const sendEmailSignature = async () => {
+    let form = {
+        to: 'maeldev3@gmail.com',
+    }
 }
 
 const add_piece = () => {
     addPieceModal.show();
 }
 
-const add_signature=() => {
+const add_signature = () => {
     addSignatureModal.value.show();
 }
 const quillEditorReady = (quill) => {
@@ -623,12 +732,9 @@ const quillEditorReady = (quill) => {
     // quillEditorObj.value = quill;
 };
 const save_mail = async (type) => {
-    // const response = await apiClient.get(`/interventions/send-customer-email`);
-    // console.log('response',response)
-
-    console.log('params.value.file',params.value)
+    console.log('params.value.file', params.value)
     btnemail.value = true;
-    try{
+    try {
         if (!params.value.to) {
             showMessage('l\'adresse e-mail est requise', 'error');
             return true;
@@ -637,7 +743,7 @@ const save_mail = async (type) => {
             showMessage('L\'Objet est requis', 'error');
             return true;
         }
-    
+
         if (params.value.file) {
             const [blob] = await Promise.all([
                 uploadFile(params.value.file, 'energie/photos/email').catch(error => {
@@ -650,18 +756,20 @@ const save_mail = async (type) => {
         console.log('params', params.value);
         const response = await apiClient.post(`/interventions/mailcustomer`, params.value);
         console.log('response', response)
-        params.value.file =null;
-        btnemail.value = false;
         showMessage('Mail envoyée Succes.');
+        clearFormEmail();
         composeMailModal.value.hide();
-    }catch (error) {
-        console.log('error email',error)
-      btnemail.value = false;
+    } catch (error) {
+        console.log('error email', error)
+        btnemail.value = false;
     }
 };
 const send_mail = () => {
     composeMailModal.value.show();
 }
+const clearFormEmail = () => {
+  params.value = { ...default_data }; // Reset to the default data object
+};
 
 
 
@@ -676,34 +784,16 @@ const savePiece = async () => {
     btndocument.value = true;
 
     try {
-        // Check for files
+        
         if (form.file || form.image) {
-            // const [blobFile, blobImage] = await Promise.all([
-            //     uploadFile(form.file, 'energie/photos/client').catch(error => {
-            //         console.error('Error uploading file:', error);
-            //         return null; // Or handle error differently
-            //     }),
-            //     uploadFile(form.image, 'energie/photos/client').catch(error => {
-            //         console.error('Error uploading image:', error);
-            //         return null; // Or handle error differently
-            //     }),
-            // ]);
-            // console.log('blobFile', blobFile);
-            // form.blobFile = blobFile;
-            // form.blobImage = blobImage;
-            console.log('form.image',form.image)
-            console.log('form.file',form.file)
+            if (form.file) {
+                form.blobFile = await uploadFile(form.file, 'energie/photos/client');
+            }
 
-                const uploadPromises = [];
-
-                if (form.file) {
-                        form.blobFile = await uploadFile(form.file,'energie/photos/client');
-                }
-
-                if (form.image) {
-                    form.blobImage = await uploadFile(form.image,'energie/photos/client');
-                }
-              console.log('form', form);
+            if (form.image) {
+                form.blobImage = await uploadFile(form.image, 'energie/photos/client');
+            }
+            console.log('form', form);
             const response = await apiClient.post('documents/', form, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
@@ -711,21 +801,16 @@ const savePiece = async () => {
             });
             btnLoading.value = false;
             if (response.status === 200) {
-                selected_file.value =null;
-                form.file=null;
-                form.title='';
-                form.content='';
-                form.image=null;
-                form.blobFile =null;
-                form.blobImage =null;
+                clearForm();
                 console.log('Piece saved successfully:', response.data);
-                if(response.data.image){
+                if (response.data.image) {
                     intervention.value.customer.images.push(response.data.image);
                 }
-                if(response.data.document){
+                if (response.data.document) {
                     intervention.value.customer.documents.push(response.data.document);
                 }
                 console.log('intervention.value', intervention.value);
+                showMessage('Enregistrement document avec Succès.');
             }
             btndocument.value = false;
         }
@@ -736,6 +821,23 @@ const savePiece = async () => {
         // Handle error, e.g., notify user, retry, etc.
     }
 };
+
+
+
+
+const clearForm = () => {
+    
+  form.value = { // Reset to an empty object
+    title: '',
+    content: '',
+    image: null,
+    file: null,
+    customer_id: null,
+    blobFile: null,
+    blobImage: null
+  };
+};
+
 
 
 
@@ -944,19 +1046,19 @@ const options1 = ref({
 });
 
 
-const  pdfFile=ref("/document.pdf");
-const handleLoaded=(instance) =>{
-      console.log("PSPDFKit has loaded: ", instance);
+const pdfFile = ref("/document.pdf");
+const handleLoaded = (instance) => {
+    console.log("PSPDFKit has loaded: ", instance);
 }
 
-const  openDocument=(event)=>{
-    console.log('pdfFile.value',pdfFile.value);
-      // To access the Vue.js instance data properties, use `this` keyword.
-      if (pdfFile.value && pdfFile.value.startsWith('blob:')) {
+const openDocument = (event) => {
+    console.log('pdfFile.value', pdfFile.value);
+    // To access the Vue.js instance data properties, use `this` keyword.
+    if (pdfFile.value && pdfFile.value.startsWith('blob:')) {
         window.URL.revokeObjectURL(pdfFile.value);
-      }
-      pdfFile.value = window.URL.createObjectURL(event.target.files[0]);
     }
+    pdfFile.value = window.URL.createObjectURL(event.target.files[0]);
+}
 
 </script>
 
