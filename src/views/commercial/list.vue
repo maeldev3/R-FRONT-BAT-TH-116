@@ -84,7 +84,11 @@
                                 <v-client-table :data="items" :columns="columns" :options="table_option">
                                     <template #actions="props">
                                         <div class="d-flex text-center">
-                                            <router-link :to="`/client/detail/${props.row.id}`" class="cancel">
+
+                                            <button type="button" v-if="props.row.Statut === 'A Planifier'" class="btn btn-sm btn-dark" @click="changeStatus(props.row.id,'Planifier')">Planifier</button>
+
+
+                                            <router-link :to="`/client/detail/${props.row.id}`" class="ml-1 cancel">
                                                 <button type="button" class="btn btn-primary btn-sm">Voir</button>
                                             </router-link>
 
@@ -128,7 +132,7 @@
 import { ref, onMounted, watch, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
-import { confirm } from '@/services/swal';
+import { confirm,confirmstatus,showMessage } from '@/services/swal';
 import { useMeta } from '@/composables/use-meta';
 useMeta({ title: 'liste clients' });
 const isLoading = ref(false);
@@ -185,7 +189,7 @@ const filteredItemsStatus=()=>{
     let dt = items_all.value;
     console.log('selectedStatus.value',selectedStatus.value);
         if (selectedStatus.value != '' && selectedStatus.value != null) {
-            dt = dt.filter((d) => d.Statut >= selectedStatus.value);
+            dt = dt.filter((d) => d.Statut === selectedStatus.value);
         }
     items.value = dt;
 }
@@ -271,5 +275,24 @@ const date_range_change = () => {
   }
   items.value = dt;
 };
+const changeStatus= async(id,status)=>{
+    const confirmed = await confirmstatus(status);
+    if (confirmed) {
+      let form = {
+        status: status,
+        customer_id: id,
+    }
+    const response = await apiClient.post('customer/changestatus', form);
+    if(response.status===200){
+        items.value.forEach(customer => {
+          if (response.data && response.data.status) {
+            items_all.value = response.data.status;
+          }
+      });
+    showMessage(`Le statut client a été modifié en ${status} avec succès`, 'success');
+    }
+    
+    }
+} 
 
 </script>

@@ -650,6 +650,7 @@ const save_mail = async (type) => {
         console.log('params', params.value);
         const response = await apiClient.post(`/interventions/mailcustomer`, params.value);
         console.log('response', response)
+        params.value.file =null;
         btnemail.value = false;
         showMessage('Mail envoyée Succes.');
         composeMailModal.value.hide();
@@ -677,20 +678,32 @@ const savePiece = async () => {
     try {
         // Check for files
         if (form.file || form.image) {
-            const [blobFile, blobImage] = await Promise.all([
-                uploadFile(form.file, 'energie/photos/client').catch(error => {
-                    console.error('Error uploading file:', error);
-                    return null; // Or handle error differently
-                }),
-                uploadFile(form.image, 'energie/photos/client').catch(error => {
-                    console.error('Error uploading image:', error);
-                    return null; // Or handle error differently
-                }),
-            ]);
-            console.log('blobFile', blobFile);
-            form.blobFile = blobFile;
-            form.blobImage = blobImage;
-            console.log('form', form);
+            // const [blobFile, blobImage] = await Promise.all([
+            //     uploadFile(form.file, 'energie/photos/client').catch(error => {
+            //         console.error('Error uploading file:', error);
+            //         return null; // Or handle error differently
+            //     }),
+            //     uploadFile(form.image, 'energie/photos/client').catch(error => {
+            //         console.error('Error uploading image:', error);
+            //         return null; // Or handle error differently
+            //     }),
+            // ]);
+            // console.log('blobFile', blobFile);
+            // form.blobFile = blobFile;
+            // form.blobImage = blobImage;
+            console.log('form.image',form.image)
+            console.log('form.file',form.file)
+
+                const uploadPromises = [];
+
+                if (form.file) {
+                        form.blobFile = await uploadFile(form.file,'energie/photos/client');
+                }
+
+                if (form.image) {
+                    form.blobImage = await uploadFile(form.image,'energie/photos/client');
+                }
+              console.log('form', form);
             const response = await apiClient.post('documents/', form, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
@@ -698,10 +711,20 @@ const savePiece = async () => {
             });
             btnLoading.value = false;
             if (response.status === 200) {
+                selected_file.value =null;
+                form.file=null;
+                form.title='';
+                form.content='';
+                form.image=null;
+                form.blobFile =null;
+                form.blobImage =null;
                 console.log('Piece saved successfully:', response.data);
-
-                intervention.value.customer.images.push(response.data.image);
-                intervention.value.customer.documents.push(response.data.document);
+                if(response.data.image){
+                    intervention.value.customer.images.push(response.data.image);
+                }
+                if(response.data.document){
+                    intervention.value.customer.documents.push(response.data.document);
+                }
                 console.log('intervention.value', intervention.value);
             }
             btndocument.value = false;
@@ -714,9 +737,7 @@ const savePiece = async () => {
     }
 };
 
-const isPdf = (document) => {
-  return document.mime_type === 'application/pdf' || document.url.endsWith('.pdf');
-};
+
 
 
 
