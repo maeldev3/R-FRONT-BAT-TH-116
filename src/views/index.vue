@@ -450,7 +450,7 @@ const getInvoices = async () => {
 
     invoiceData.value = invoiceResponse.data.invoices.map(invoice => ({
       month: getMonthFromIsoString(invoice.created_at),
-      amount: parseFloat(invoice.amount).toFixed(2),
+      amount: parseFloat(invoice.amount),
       cumac: parseFloat(invoice.cumac).toFixed(2),
     }));
 
@@ -461,8 +461,9 @@ const getInvoices = async () => {
 
     const countsByMonth = Array(12).fill(0);
     invoiceData.value.forEach(invoice => {
-      
       countsByMonth[invoice.month] += 1;
+      // countsByMonth[invoice.month - 1] += 1; // Adjust month to 0-based index
+
     });
     console.log('amountsByMonth',amountsByMonth);
 
@@ -511,7 +512,7 @@ const getInvoices = async () => {
       theme: is_dark ? 'dark' : 'light',
       y: {
         formatter: function (val) {
-          return '$ ' + val + ' Montant';
+          return '$ ' + val.toFixed(2) + ' Montant';
         },
       },
     },
@@ -617,7 +618,7 @@ const revenue_options = computed(() => {
       tickAmount: 7,
       labels: {
         formatter: function (value) {
-          return value;
+          return value.toFixed(2);
         },
         offsetX: -10,
         offsetY: 0,
