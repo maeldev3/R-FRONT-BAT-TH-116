@@ -8,7 +8,7 @@
                 <button id="btn-add-contact" @click="add_piece" type="button" class="btn btn-sm btn-info mr-2">Ajouter
                     un
                     document</button>
-                    <button id="btn-add-contact" @click="add_piece" type="button" class="btn btn-sm btn-info mr-2">Signature electronique</button>
+                    <button id="btn-add-signature" @click="add_signature" type="button" class="btn btn-sm btn-info mr-2">Signature electronique</button>
 
                 <button type="button" class="btn btn-sm btn-info mr-2">REOUVRIR</button>
                 <button type="button" @click="send_mail" class="btn btn-sm btn-info mr-2">ENVOYER EMAIL</button>
@@ -16,7 +16,14 @@
                     @click="delete_intervention(intervention.id)">Supprimer</button>
             </div>
 
-            <h4 class="mb-4">Détail Intervention</h4>
+            <!-- <h4 class="mb-4">Détail Intervention</h4>
+
+            <label for="file-upload" class="custom-file-upload">
+    Open PDF
+    </label>
+    <input id="file-upload" type="file" @change="openDocument" class="btn" />
+    <PSPDFKitContainer :pdfFile="pdfFile" @loaded="handleLoaded" /> -->
+ 
 
             <div class="mb-4">
                 <p><strong>Motif:</strong> {{ intervention.motif }}</p>
@@ -447,17 +454,65 @@
                 </div>
             </div>
 
+            <div id="addSignatureModal" class="modal fade" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-md modal-dialog-centered">
+                    <div class="modal-content mailbox-popup">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Faire signer le devis</h5>
+                            <button type="button" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close"
+                                class="btn-close"></button>
+                        </div>
+                        <form @submit.prevent="sendEmailSignature()" class="task-form">
+
+                            <div class="modal-body">
+                                <div class="add-contact-box">
+                                    <div class="add-contact-content">
+                                        <form id="addContactModalTitle">
+                                            <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="d-flex mb-4 mail-form">
+                                                    <select  class="form-select">
+                                                            <option v-for="document in filteredDocuments" :key="document.id" :value="document.url">
+                                                                {{ document.filename }}
+                                                            </option> 
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-default" data-dismiss="modal"
+                                    data-bs-dismiss="modal"><i class="flaticon-cancel-12"></i>Annuler</button>
+                                <button type="submit" class="btn btn-primary" :disabled="btnsendsignature">
+                                    <span v-if="!btnsendsignature">Envoyer</span>
+                                    <span v-else>
+                                        <span class="spinner-border spinner-border-sm mr-2" role="status"
+                                            aria-hidden="true"></span>
+                                        Envoi en Cours...
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted,computed,watch } from 'vue';
+
 import { apiClient } from "@/config/api.config";
 import { useRouter, useRoute } from 'vue-router';
 import '@/assets/sass/widgets/widgets.scss';
 import '@/assets/sass/scrollspyNav.scss';
 import '@/assets/sass/components/tabs-accordian/custom-tabs.scss';
+import Quill from 'quill'; 
 import { quillEditor } from 'vue3-quill';
 import 'vue3-quill/lib/vue3-quill.css';
 import '@/assets/sass/apps/mailbox.scss';
@@ -470,8 +525,10 @@ import masonry from '../../../../public/assets/photos/profil/masonry-blog-style-
 import Swal from 'sweetalert2';
 import { confirm, confirmstatus, showMessage } from '@/services/swal';
 import { uploadFile } from '@/services/fileUploadService';
+import PSPDFKitContainer from "@/components/PSPDFKitContainer.vue";
 const btndocument = ref(false);
-// import Quill from 'quill'; 
+
+
 
 
 const intervention = ref({});
@@ -488,6 +545,9 @@ const params = ref(default_data);
 const quillEditorObj = ref(null);
 const isLoading = ref(false);
 const btnemail = ref(false);
+const addSignatureModal = ref(null);
+const btnsendsignature = ref(null);
+const filteredDocuments = ref([]);
 
 const form = {
     title: '',
@@ -509,9 +569,28 @@ onMounted(async () => {
     const response = await apiClient.get(`/interventions/${route.params.id}`);
     console.log('response', response.data);
     intervention.value = response.data;
+    filteredDocuments.value = intervention.value.customer.documents.filter(item=>item.mime_type==='application/pdf');
+    console.log('filteredDocuments',filteredDocuments.value);
     form.customer_id = response.data.customer_id;
     // isLoading.value = false;
+
+  
 });
+const initPopup = () => {
+    addPieceModal = new window.bootstrap.Modal(document.getElementById('addPieceModal'));
+    composeMailModal.value = new window.bootstrap.Modal(document.getElementById('composeMailModal'));
+    addSignatureModal.value = new window.bootstrap.Modal(document.getElementById('addSignatureModal'));
+};
+const initTooltip = () => {
+    setTimeout(() => {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map((tooltipTriggerEl) => {
+            return new window.bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    });
+};
+
+
 const fileEmail = (event) => {
     console.log('event', event);
     params.value.file = event.target.files[0];
@@ -522,34 +601,25 @@ const filesPhotos = async (event) => {
     //   selected_file.value = event.target.files[0];
     console.log('selected_file', selected_file.value);
 };
-
-const change_file = async (event) => {
-    form.image = event.target.files[0];
-};
 const change_piece = (event) => {
     form.file = event.target.files[0];
 }
 
-const initTooltip = () => {
-    setTimeout(() => {
-        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-        tooltipTriggerList.map((tooltipTriggerEl) => {
-            return new window.bootstrap.Tooltip(tooltipTriggerEl);
-        });
-    });
-};
+const sendEmailSignature = async()=> {
+ let form = {
+    to:'maeldev3@gmail.com',
+ }
+}
 
-const initPopup = () => {
-    addPieceModal = new window.bootstrap.Modal(document.getElementById('addPieceModal'));
-    composeMailModal.value = new window.bootstrap.Modal(document.getElementById('composeMailModal'));
-};
 const add_piece = () => {
     addPieceModal.show();
 }
 
+const add_signature=() => {
+    addSignatureModal.value.show();
+}
 const quillEditorReady = (quill) => {
     console.log('Quill editor is ready', event);
-
     // quillEditorObj.value = quill;
 };
 const save_mail = async (type) => {
@@ -591,6 +661,8 @@ const save_mail = async (type) => {
 const send_mail = () => {
     composeMailModal.value.show();
 }
+
+
 
 const editor_options = ref({
     modules: {
@@ -641,6 +713,11 @@ const savePiece = async () => {
         // Handle error, e.g., notify user, retry, etc.
     }
 };
+
+const isPdf = (document) => {
+  return document.mime_type === 'application/pdf' || document.url.endsWith('.pdf');
+};
+
 
 
 const changeStatus = async (id, status) => {
@@ -845,6 +922,20 @@ const options1 = ref({
     placeholder: 'Entrez Motif',
 });
 
+
+const  pdfFile=ref("/document.pdf");
+const handleLoaded=(instance) =>{
+      console.log("PSPDFKit has loaded: ", instance);
+}
+
+const  openDocument=(event)=>{
+    console.log('pdfFile.value',pdfFile.value);
+      // To access the Vue.js instance data properties, use `this` keyword.
+      if (pdfFile.value && pdfFile.value.startsWith('blob:')) {
+        window.URL.revokeObjectURL(pdfFile.value);
+      }
+      pdfFile.value = window.URL.createObjectURL(event.target.files[0]);
+    }
 
 </script>
 

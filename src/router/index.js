@@ -227,7 +227,7 @@ const routes = [
     component: () => import('@/views/interview/information.vue'),
   },
   {
-    path: '/interview/form',
+    path: '/interview/form/:id',
     name: 'Formterview',
     component: () => import('@/components/interview/FormIntervention.vue'),
   },
@@ -272,6 +272,11 @@ const routes = [
     path: '/commercial/brouillon',
     name: 'commercial_brouillon',
     component: () => import('@/views/commercial/brouillon.vue'),
+  },
+  {
+    path: '/commercial/planifier/intervention',
+    name: 'commercial_planifier_intervention',
+    component: () => import('@/views/commercial/create.vue'),
   },
   {
     path: '/commercial/list',

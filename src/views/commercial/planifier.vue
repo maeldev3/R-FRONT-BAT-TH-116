@@ -21,7 +21,7 @@
                                                 <button type="button" class="btn btn-primary btn-sm">Voir</button>
                                             </router-link>
 
-                                            <router-link :to="`/user/form/edit/${props.row.id}`" title="Modifier"
+                                            <router-link :to="`/user/form/add/${props.row.id}`" title="Ajouter"
                                                 data-bs-toggle="tooltip" data-bs-placement="top">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                     viewBox="0 0 24 24" fill="none" stroke="currentColor"

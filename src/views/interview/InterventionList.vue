@@ -93,7 +93,7 @@
                       </div> -->
 
 
-                      <div class="custom-dropdown dropdown btn-group" v-if="row.Etat_du_devis==='A Planifier'">
+                      <!-- <div class="custom-dropdown dropdown btn-group" v-if="row.Etat_du_devis==='A Planifier'">
                         <div class="btn-group" href="#" role="button" id="pendingTask" data-bs-toggle="dropdown"
                           aria-haspopup="true" aria-expanded="false">
                           <button type="button" class="btn btn-sm btn-dark">Gérer</button>
@@ -120,11 +120,11 @@
                             <router-link  @click="changeStatus(row.Id,'Annuler')" to="#" class="dropdown-item">Annuler</router-link>
                           </li>
                         </ul>
-                      </div>
+                      </div> -->
                       
               
 
-                      <button type="button" v-if="row.Etat_du_devis === 'Planifier'" class="btn btn-sm btn-dark" @click="changeStatus(row.Id,'Brouillon')">Planifier</button>
+                      <!-- <button type="button" v-if="row.Etat_du_devis === 'Planifier'" class="btn btn-sm btn-dark" @click="changeStatus(row.Id,'Brouillon')">Planifier</button> -->
 
                       <button type="button" v-if="row.Etat_du_devis === 'Brouillon'" class="btn btn-sm btn-dark" @click="changeStatus(row.Id,'Installer')">Installer</button>
                       
@@ -133,10 +133,6 @@
                       <button type="button" v-if="row.Etat_du_devis==='Valider'" class="btn btn-sm btn-dark" @click="facture(row.Id,'Facture en cours')">
                         Factures en cours
                       </button>
-
-                      <!-- <button type="button" v-if="row.Etat_du_devis==='Facture en cours'" class="btn btn-sm btn-dark" @click="changeStatus(row.Id,'Facture')">
-                        Facturé
-                      </button> -->
 
                       <router-link type="button" :to="`attestation/add/${row.Id}`" v-if="row.Etat_du_devis==='Facture en cours'" class="btn btn-sm btn-dark">
                         Facturé

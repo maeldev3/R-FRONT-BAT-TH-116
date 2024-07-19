@@ -35,25 +35,21 @@
               <option v-for="user in users" :key="user.id" :value="user.id">{{ user.name }}</option>
             </select>
           </div>
-          <div class="form-group col-md-4">
-            <label for="client">Client : <span class="text-danger">*</span></label>
-            <select id="client" class="form-control form-select" v-model="form.customer_id" required>
-              <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
-            </select>
-          </div>
+          
           <div class="form-group col-md-4">
             <label for="client">Produit : <span class="text-danger">*</span></label>
            <multiselect :required="true" v-model="form.produits" :options="produits" :multiple="true" :taggable="true" :searchable="true" placeholder="Choisir..." selected-label="" select-label="" deselect-label="" @tag="addTag"></multiselect>
          </div>
+         <div class="form-group col-md-4">
+              <label for="vehicle">Motif :</label>
+              <input type="text" id="vehicle" class="form-control" v-model="form.motif">
+            </div>
           
         </div>
 
 
         <div class="form-row">
-            <div class="form-group col-md-4">
-              <label for="vehicle">Motif :</label>
-              <input type="text" id="vehicle" class="form-control" v-model="form.motif">
-            </div>
+            
             <div class="form-group col-md-4">
             <label for="vehicle">Quantité Total :</label>
             <input type="number" min="1" id="vehicle" class="form-control" v-model="form.qtt_total">
@@ -86,11 +82,12 @@ import Multiselect from '@suadelabs/vue3-multiselect';
 import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
 
 import { apiClient } from "@/config/api.config"; // Assuming apiClient is imported
-import { useRouter } from 'vue-router'; // Import `useRouter`
+import { useRouter, useRoute } from 'vue-router';
 import { useMeta } from '@/composables/use-meta';
 useMeta({ title: 'Ajouter intervention' });
 const router = useRouter();
 const isLoading = ref(false);
+const route = useRoute();
 //const options4 = ref(['produit1', 'produit2']);
 
 
@@ -112,7 +109,8 @@ const isSubmitting = ref(false);
 const produits = ref([]);
 onMounted(async () => {
   console.log('test');
-  isLoading.value = true // Set to true initially
+  isLoading.value = true;
+  form.value.customer_id = route.params.id; 
 
   // const userResponse = await apiClient.get('/users');
   // users.value = userResponse.data;
@@ -123,7 +121,7 @@ onMounted(async () => {
 
   const response = await apiClient.get('/interventions/produitcustomerusers');
   console.log('response',response);
-  customers.value = response.data.customers;
+  // customers.value = response.data.customers;
   users.value = response.data.users;
 
     // produits.value = response.data.produits.map(produit => ({

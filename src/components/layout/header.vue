@@ -824,6 +824,10 @@ const changeLanguage = (item) => {
                                     <i class="fas fa-file-alt"></i> Nouvelle Proposition
                                 </router-link>
 
+                               
+
+                                
+
                                 <router-link to="/commercial/list" class="dropdown-item">
                                     <i class="fas fa-file-alt"></i>Liste
                                 </router-link>
@@ -888,9 +892,10 @@ const changeLanguage = (item) => {
                                 Intervention
                             </router-link>
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="interventionDropdown">
-                                <router-link to="/interview/form" class="dropdown-item">
-                                    <i class="fas fa-plus nav-icon"></i> Nouvelle Intervention
+                                <router-link to="/commercial/planifier/intervention" class="dropdown-item">
+                                    <i class="fas fa-file-alt"></i> Nouvelle Intervention
                                 </router-link>
+
                                 <router-link to="/interview" class="dropdown-item">
                                     <i class="fas fa-list nav-icon"></i> Liste
                                 </router-link>

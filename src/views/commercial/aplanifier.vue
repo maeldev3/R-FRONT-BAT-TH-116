@@ -13,7 +13,9 @@
                                 <v-client-table :data="items" :columns="columns" :options="table_option">
                                     <template #actions="props">
                                         <div class="d-flex text-center">
-                                            <router-link :to="`/client/detail/${props.row.id}`" class="cancel" >
+                                            <button type="button" v-if="props.row.Statut === 'A Planifier'" class="btn btn-sm btn-dark" @click="changeStatus(props.row.id,'Planifier')">Planifier</button>
+
+                                            <router-link :to="`/client/detail/${props.row.id}`" class="ml-1 cancel" >
                                                 <button type="button" class="btn btn-primary btn-sm">Voir</button>
                                             </router-link>
 
@@ -59,8 +61,8 @@ import { apiClient } from "@/config/api.config";
 import { useMeta } from '@/composables/use-meta';
 useMeta({ title: 'Clients en planifier' });
 const isLoading = ref(false);
-import { showMessage } from '@/services/swal';
-import { confirm } from '@/services/swal';
+import { confirm,confirmstatus,showMessage } from '@/services/swal';
+const items_all = ref([]);
 
 const columns = ref([
     // 'id',
@@ -94,7 +96,7 @@ const bind_data = async () => {
     isLoading.value = true;
     const customerResponse = await apiClient.get('/customer/aplanifier');
     console.log('customerResponse', customerResponse);
-    items.value = customerResponse.data.map(item => ({
+    items_all.value =items.value = customerResponse.data.map(item => ({
         id: item.id,
         Référence: item.ref,
         Nom: item.name,
@@ -121,4 +123,24 @@ const delete_row = async (item) => {
         showMessage('Client a été bien supprimé.', 'success');
     }
 };
+
+const changeStatus= async(id,status)=>{
+    const confirmed = await confirmstatus(status);
+    if (confirmed) {
+      let form = {
+        status: status,
+        customer_id: id,
+    }
+    const response = await apiClient.post('customer/changestatus', form);
+    if(response.status===200){
+        items.value.forEach(customer => {
+          if (response.data && response.data.status) {
+            items_all.value = response.data.status;
+          }
+      });
+    showMessage(`Le statut client a été modifié en ${status} avec succès`, 'success');
+    }
+    
+    }
+} 
 </script>
