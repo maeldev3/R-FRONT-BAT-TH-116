@@ -175,7 +175,7 @@
 </form>
 
 
-<div ref="invoice" class="container ">
+<div ref="invoice" class="container visually-hidden">
   <div class="pr-4 pl-3 pl-4 pt-2 card">
       <div class="invoice-header d-flex justify-content-between align-items-center mb-1">
           <div class="logo-image-tram">
@@ -281,8 +281,8 @@
 </div>  
 
 
-<button class="btn btn-info" type="button" @click="genererDevis()">Devis</button>
-  <button class="btn btn-info" type="button" @click="pdf()">Pdf</button>
+<button class="btn btn-info visually-hidden" type="button" @click="genererDevis()">Devis</button>
+  <button class="btn btn-info visually-hidden" type="button" @click="pdf()">Pdf</button>
 </div>
 </template>   
 

@@ -18,7 +18,7 @@
                         <img :src="intervention?.customer?.images[0].url" alt="" width="250" />
                     </div>
                     <div v-else>
-                        <img :src="avatar" alt="" width="280" />
+                        <img :src="avatar" alt="" width="280" height="190" />
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -102,7 +102,8 @@
                       </button>
 
 
-                      <router-link type="button" :to="`attestation/add/${intervention.id}`" v-if="intervention.status==='Facture en cours'" class="mb-2 mr-2 btn btn-sm btn-dark">
+                      <router-link  :to="`/attestation/add/${intervention.id}`" v-if="intervention.status==='Facture en cours'" class="mb-2 mr-2 btn btn-sm btn-dark">
+
                         Facturé
                       </router-link>
 
