@@ -10,7 +10,7 @@
            <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-12 layout-spacing">
                 <div class="widget widget-statistics">
                     <div class="widget-heading">
-                        <h5>Statistique</h5>
+                        <h6>Statistique</h6>
                         <div class="task-action">
                             <div class="dropdown btn-group">
                                 <a href="javascript:;" id="ddlStatistics" class="btn dropdown-toggle btn-icon-only" data-bs-toggle="dropdown" aria-expanded="false">
@@ -62,7 +62,7 @@
             <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-12 layout-spacing">
                 <div class="widget widget-expenses">
                     <div class="widget-heading">
-                        <h5>Produit</h5>
+                        <h6>Produit</h6>
                         <div class="task-action">
                             <div class="dropdown btn-group">
                                 <a href="javascript:;" id="ddlExpenses" class="btn dropdown-toggle btn-icon-only" data-bs-toggle="dropdown" aria-expanded="false">
@@ -140,7 +140,7 @@
              <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
                 <div class="widget widget-revenue">
                     <div class="widget-heading">
-                        <h5>Nombre facture par mois</h5>
+                        <h6>Nombre facture par mois</h6>
                         <div class="dropdown btn-group">
                             <a href="javascript:;" id="ddlRevenue" class="btn dropdown-toggle btn-icon-only" data-bs-toggle="dropdown" aria-expanded="false">
                                 <svg
@@ -178,7 +178,7 @@
             <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing" v-if="invoices && invoices.length>0">
                 <div class="widget widget-recent-orders">
                     <div class="widget-heading">
-                        <h5>Détail des 3 dernières factures émises</h5>
+                        <h6>Détail des 3 dernières factures émises</h6>
                     </div>
                     <div class="widget-content table-responsive">
                         <table class="table">
@@ -244,7 +244,7 @@
             <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing" v-if="customer_draft && customer_draft.length>0">
                 <div class="widget widget-recent-orders">
                     <div class="widget-heading">
-                        <h5>Liste des 3 derniers brouillons en attente de validation</h5>
+                        <h6>Liste des 3 derniers brouillons en attente de validation</h6>
                     </div>
                     <div class="widget-content table-responsive">
                         <table class="table">
@@ -324,7 +324,7 @@
             <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing" v-if="oldest_customer_invoices && oldest_customer_invoices.length>0">
                 <div class="widget widget-recent-orders">
                     <div class="widget-heading">
-                        <h5>Les 3 plus anciennes factures client impayées</h5>
+                        <h6>Les 3 plus anciennes factures client impayées</h6>
                     </div>
                     <div class="widget-content table-responsive">
                         <table class="table">

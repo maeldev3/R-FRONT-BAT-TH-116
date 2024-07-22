@@ -30,7 +30,7 @@
                     <div class="widget widget-recent-orders">
                         <div class="widget-heading">
                             
-                            <h5>Liste des 5 derniers Valide interventions</h5>
+                            <h6>Liste des 5 dernières interventions validées</h6>
                         </div>
                         <div class="widget-content table-responsive">
                             <table class="table">
@@ -96,7 +96,7 @@
                                         </td>
                                         <td>
                                             <div class="td-content"><span
-                                                    class="badge badge-success">{{ item.status }}</span></div>
+                                                    class="badge badge-success">{{ item.status ? 'Validée': '' }}</span></div>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -108,7 +108,7 @@
                 <div v-if="intervention_brouillon && intervention_brouillon.length>0" class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
                     <div class="widget widget-recent-orders">
                         <div class="widget-heading">
-                            <h5>Liste des 5 derniers brouillons interventions</h5>
+                            <h6>Liste des 5 dernières interventions brouillon</h6>
                         </div>
                         <div class="widget-content table-responsive">
                             <table class="table">

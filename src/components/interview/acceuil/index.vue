@@ -321,7 +321,7 @@
 
                     </div>
                 </div>
-
+                <!--  
                 <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
                     <div class="widget widget-recent-orders">
                         <div class="widget-heading">
@@ -372,6 +372,7 @@
                         </div>
                     </div>
                 </div>
+                --->
             </div>
 
             <div id="addPieceModal" class="modal fade" aria-labelledby="exampleModalLabel" aria-hidden="true">
