@@ -9,7 +9,7 @@
                 class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing mt-1">
                 <div class="widget widget-top-selling-products">
                     <div class="widget-heading">
-                        <h5>Pieces jointes</h5>
+                        <h6>Pieces jointes</h6>
                     </div>
 
                     <div class="widget-content table-responsive">

@@ -86,16 +86,45 @@
     </ul>
   </div>
   <div class="col-md-4 intervention-actions float-right">
-        <button id="btn-add-contact" @click="add_piece" type="button" class="btn btn-sm btn-info mr-2">Ajouter un document</button>
-        <button id="btn-add-signature" @click="add_signature" type="button" class="btn btn-sm btn-info mr-2">Signature electronique</button>
-        <button type="button" class="btn btn-sm btn-info mr-2 mt-2">REOUVRIR</button>
-        <button type="button" @click="send_mail" class="btn btn-sm btn-info mt-2 mr-2">ENVOYER EMAIL</button>
-        <button type="button" class="btn btn-sm btn-outline-danger mt-2" @click="delete_intervention(intervention.id)">Supprimer</button>
+        <button id="btn-add-contact" @click="add_piece" type="button" class="btn btn-sm btn-info mr-2 mb-2">Ajouter un document</button>
+
+        <button id="btn-add-signature"  v-if="intervention.status==='Facture'" @click="add_signature" type="button" class="btn btn-sm btn-info mr-2 mb-2">Signature electronique</button>
+
+        <button type="button" class="btn btn-sm btn-info mr-2 mb-2">REOUVRIR</button>
+        <button type="button" @click="send_mail" class="btn btn-sm btn-info mb-2 mr-2">ENVOYER EMAIL</button>
+        
+         <button type="button" v-if="intervention.status === 'Brouillon'" class="btn btn-sm btn-dark mb-2 mr-2 " @click="changeStatus(intervention.id,'Installer')">Installer</button>
+                      
+                      <button type="button" v-if="intervention.status==='Installer'" class="mb-2 mr-2 btn btn-sm btn-dark" @click="closeIntervation(intervention.id)">Valider</button>
+
+                      <button type="button" v-if="intervention.status==='Valider'" class="mb-2 mr-2 btn btn-sm btn-dark" @click="facture(intervention.id,'Facture en cours')">
+                        Factures en cours
+                      </button>
+
+
+                      <router-link type="button" :to="`attestation/add/${intervention.id}`" v-if="intervention.status==='Facture en cours'" class="mb-2 mr-2 btn btn-sm btn-dark">
+                        Facturé
+                      </router-link>
+
+                      
+
+
+                      <span class="badge badge-success mb-2 mr-2" v-if="intervention.status==='Signer'" >Signé</span>
+                      <span class="badge badge-danger mb-2 mr-2" v-if="intervention.status==='Annuler'" >Annuler</span>
+                      <span class="badge badge-warning mb-2 mr-2" v-if="intervention.status==='Anomalies'" >anomalies</span>
+
+                      <button type="button" v-if="intervention.status==='Signer'" class=" mb-2 mr-2badge" @click="changeStatus(intervention.id,'Signer')">
+                        
+                      </button>
+
+        <button type="button" class="btn btn-sm btn-outline-danger mb-2 mr-2" @click="delete_intervention(intervention.id)">Supprimer</button>
+
+
     </div>    
 </div>
 
 <div class="intervention-summary mb-4">
-  <h2>Intervention Details</h2>
+  <h6>Intervention Details</h6>
   <ul>
     <li v-if="intervention.motif">Motif: {{ intervention.motif }}</li>
     <li v-if="intervention.date_debut">Date Début: {{ intervention.date_debut }}</li>
@@ -107,70 +136,25 @@
   </ul>
 </div>
 
-            <div class="row layout-top-spacing">
-                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12">
-
-                    <div id="tooltip" class="row layout-spacing">
-                        <div class="statbox panel box box-shadow">
-                            <div class="panel-heading">
-                                        <h4>Description</h4>
-                            </div>
-                            <div class="panel-body">
+            <div class="row ">
+                <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
+                    <div class="widget widget-recent-orders">
+                            <div class="widget-heading">
+                            <h6>Description</h6>
+                     </div>
+                    <div class="panel-body">
                                 <quill-editor v-model="motif" :options="options1">
                                 </quill-editor>
-                                <div class="d-flex float-right mt-2 mb-2">
-
-                                    <button type="button" v-if="intervention.status === 'Brouillon'"
-                                        class="btn btn-sm btn-dark"
-                                        @click="changeStatus(intervention.id, 'Installer')">Installer</button>
-
-                                    <button type="button" v-if="intervention.status === 'Installer'"
-                                        class="btn btn-sm btn-dark"
-                                        @click="closeIntervation(intervention.id)">Valider</button>
-
-                                    <button type="button" v-if="intervention.status === 'Valider'"
-                                        class="btn btn-sm btn-dark"
-                                        @click="facture(intervention.id, 'Facture en cours')">
-                                        Factures en cours
-                                    </button>
-
-
-
-                                    <router-link type="button" :to="`attestation/add/${intervention.id}`"
-                                        v-if="intervention.status === 'Facture en cours'" class="btn btn-sm btn-dark">
-                                        Facturé
-                                    </router-link>
-
-                                    <button type="button" v-if="intervention.status === 'Facture'"
-                                        class="btn btn-sm btn-dark" @click="signer(intervention.id, 'Signer')">
-                                        Signé
-                                    </button>
-
-
-                                    <span class="badge badge-success"
-                                        v-if="intervention.status === 'Signer'">Signé</span>
-                                    <span class="badge badge-danger"
-                                        v-if="intervention.status === 'Annuler'">Annuler</span>
-                                    <span class="badge badge-warning"
-                                        v-if="intervention.status === 'Anomalies'">anomalies</span>
-
-                                    <button type="button" v-if="intervention.status === 'Signer'" class="badge"
-                                        @click="changeStatus(intervention.id, 'Signer')">
-                                    </button>
-
-                                </div>
                             </div>
-                        </div>
-
                     </div>
-
+                    
                 </div>
 
                 <div v-if="intervention.customer && intervention.customer.images.length > 0"
                     class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
                     <div class="widget widget-top-selling-products">
                         <div class="widget-heading">
-                            <h5>Objet liés</h5>
+                            <h6>Objet liés</h6>
                         </div>
 
                         <div class="widget-content table-responsive">
@@ -240,12 +224,11 @@
                     </div>
                 </div>
 
-
                 <div v-if="intervention.customer && intervention.customer.documents.length > 0"
                     class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
                     <div class="widget widget-top-selling-products">
                         <div class="widget-heading">
-                            <h5>Fichier jointes</h5>
+                            <h6>Fichier jointes</h6>
                         </div>
 
                         <div class="widget-content table-responsive">
@@ -321,6 +304,7 @@
 
                     </div>
                 </div>
+
                 <!--  
                 <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
                     <div class="widget widget-recent-orders">
@@ -679,7 +663,7 @@ onMounted(async () => {
     intervention_id.value = route.params.id;
     initTooltip();
     initPopup();
-    const response = await apiClient.get(`/interventions/${route.params.id}`);
+    const response = await apiClient.get(`/interventions/${route.params.id}`,{params:{ limit: 4 }});
     console.log('response', response.data);
     intervention.value = response.data;
     filteredDocuments.value = intervention.value.customer.documents.filter(item => item.mime_type === 'application/pdf');
@@ -857,14 +841,10 @@ const changeStatus = async (id, status) => {
         if (response.status === 200) {
             // Check if intervention.value is an object
             if (typeof intervention.value === 'object' && intervention.value !== null) {
-                // Check if the intervention with the given ID exists
-                if (intervention.value.hasOwnProperty(id)) {
                     if (response.data && response.data.status) {
-                        intervention.value[id].status = response.data.status;
+                        intervention.value.status = response.data.status;
                     }
-                } else {
-                    console.warn(`Intervention with ID ${id} not found.`);
-                }
+                
             } else {
                 console.error('intervention.value is not an object.');
             }
@@ -886,17 +866,12 @@ const facture = async (id, status) => {
             id: id,
         }
         const response = await apiClient.post('interventions/facture', form);
-        console.log('response', response);
 
         if (typeof intervention.value === 'object' && intervention.value !== null) {
             // Check if the intervention with the given ID exists
-            if (intervention.value.hasOwnProperty(id)) {
                 if (response.data && response.data.status) {
-                    intervention.value[id].status = response.data.status;
+                    intervention.value.status = response.data.status;
                 }
-            } else {
-                console.warn(`Intervention with ID ${id} not found.`);
-            }
         } else {
             console.error('intervention.value is not an object.');
         }
@@ -958,20 +933,9 @@ const closeIntervation = async (id) => {
         console.log('responseCloseIntervention:', responseCloseIntervention);
 
         if (responseCloseIntervention.status === 200) {
-            // Check if intervention.value is an object
-            if (typeof intervention.value === 'object' && intervention.value !== null) {
-                // Check if the intervention with the given ID exists
-                if (intervention.value.hasOwnProperty(id)) {
-                    if (response.data && response.data.status) {
-                        intervention.value[id].status = response.data.status;
-                    }
-                } else {
-                    console.warn(`Intervention with ID ${id} not found.`);
-                }
-            } else {
-                console.error('intervention.value is not an object.');
-            }
-
+            if (responseCloseIntervention.data && responseCloseIntervention.data.status) {
+                        intervention.value.status = responseCloseIntervention.data.status;
+           }
             Swal.fire({
                 position: 'top-end',
                 icon: 'success',
@@ -1012,16 +976,6 @@ const delete_intervention = async (item) => {
     }
 };
 
-const content1 = ref(`
-<h1>This is a heading text...</h1>
-                                        <br/>
-                                        <p> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla dui arcu, pellentesque id mattis sed, mattis semper erat. Etiam commodo arcu a mollis consequat. Curabitur pretium auctor tortor, bibendum placerat elit feugiat et. Ut ac turpis nec dui ullamcorper ornare. Vestibulum finibus quis magna at accumsan. Praesent a purus vitae tortor fringilla tempus vel non purus. Suspendisse eleifend nibh porta dolor ullamcorper laoreet. Ut sit amet ipsum vitae lectus pharetra tincidunt. In ipsum quam, iaculis at erat ut, fermentum efficitur ipsum. Nunc odio diam, fringilla in auctor et, scelerisque at lorem. Sed convallis tempor dolor eu dictum. Cras ornare ornare imperdiet. Pellentesque sagittis lacus non libero fringilla faucibus. Aenean ullamcorper enim et metus vestibulum, eu aliquam nunc placerat. Praesent fringilla dolor sit amet leo pulvinar semper. </p>
-                                        <br/>
-                                        <p> Curabitur vel tincidunt dui. Duis vestibulum eget velit sit amet aliquet. Curabitur vitae cursus ex. Aliquam pulvinar vulputate ullamcorper. Maecenas luctus in eros et aliquet. Cras auctor luctus nisl a consectetur. Morbi hendrerit nisi nunc, quis egestas nibh consectetur nec. Aliquam vel lorem enim. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Nunc placerat, enim quis varius luctus, enim arcu tincidunt purus, in vulputate tortor mi a tortor. Praesent porta ornare fermentum. Praesent sed ligula at ante tempor posuere a at lorem. </p>
-                                        <br/>
-                                        <p> Aliquam diam felis, vehicula ut ipsum eu, consectetur tincidunt ipsum. Vestibulum sed metus ac nisi tincidunt mollis sed non urna. Vivamus lacinia ullamcorper interdum. Sed sed erat vel leo venenatis pretium. Sed aliquet sem nunc, ut iaculis dolor consectetur et. Vivamus ligula sapien, maximus nec pellentesque ut, imperdiet at libero. Vivamus semper nulla lectus, id dapibus nulla convallis id. Quisque elementum lectus ac dui gravida, ut molestie nunc convallis. Pellentesque et odio non dolor convallis commodo sit amet a ante. </p>
-`);
-
 
 const options1 = ref({
     modules: {
@@ -1043,7 +997,7 @@ const options1 = ref({
             ['link', 'image', 'video']
         ]
     },
-    placeholder: 'Entrez Motif',
+    placeholder: intervention.value.motif?  intervention.value.motif : 'Entrez Motif',
 });
 
 

@@ -5,7 +5,8 @@
                 <div class="loader mx-auto"></div>
             </div>
             <div v-else v-scroll-spy class="row">
-                <div id="chartDonut" v-if="hasSeries"  class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12  layout-spacing mb-5">
+
+                <div id="chartDonut" v-if="hasSeries"  class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-xs-12  layout-spacing">
                     <div class="statbox panel box box-shadow">
                         <div class="panel-heading">
                             <div class="row">
@@ -22,7 +23,7 @@
                     </div>
                 </div>
                 <div v-else >
-                    <p>Aucun statistiques</p>
+                    <p>Aucune intervention</p>
 
                 </div>
 
