@@ -131,11 +131,11 @@
                       
                       <button type="button" v-if="row.Etat_du_devis==='Installer'" class="btn btn-sm btn-dark" @click="closeIntervation(row.Id)">Valider</button>
 
+                      <!--
                       <button type="button" v-if="row.Etat_du_devis==='Valider'" class="btn btn-sm btn-dark" @click="facture(row.Id,'Facture en cours')">
                         Factures en cours
                       </button>
 
-                      <!--
                       <router-link type="button" :to="`attestation/add/${row.Id}`" v-if="row.Etat_du_devis==='Facture en cours'" class="btn btn-sm btn-dark">
                         Facturé
                       </router-link>
