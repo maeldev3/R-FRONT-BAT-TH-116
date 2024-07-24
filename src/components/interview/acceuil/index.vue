@@ -526,9 +526,13 @@
                                                 class="form-control-file" />
                                         </div>
 
+                                        
+                                        
                                         <quill-editor ref="editor" v-model:value="params.description"
                                             :options="editor_options" style="min-height: 200px"
                                             @ready="quillEditorReady($event)"></quill-editor>
+                                        
+
                                     </form>
                                 </div>
                             </div>
@@ -609,8 +613,7 @@ import { apiClient } from "@/config/api.config";
 import { useRouter, useRoute } from 'vue-router';
 import '@/assets/sass/widgets/widgets.scss';
 import '@/assets/sass/scrollspyNav.scss';
-import '@/assets/sass/components/tabs-accordian/custom-tabs.scss';
-import Quill from 'quill';
+import '@/assets/sass/components/tabs-accordian/custom-tabs.scss';import Quill from 'quill';
 import { quillEditor } from 'vue3-quill';
 import 'vue3-quill/lib/vue3-quill.css';
 import '@/assets/sass/apps/mailbox.scss';
@@ -656,24 +659,30 @@ const form = {
     blobFile: null,
     blobImage: null
 }
+const customer_id = ref({});
 
 
 
 onMounted(async () => {
-    // isLoading.value = true;
+    initPopup();
+    //isLoading.value = true;
     intervention_id.value = route.params.id;
     initTooltip();
-    initPopup();
     const response = await apiClient.get(`/interventions/${route.params.id}`,{params:{ limit: 4 }});
     console.log('response', response.data);
     intervention.value = response.data;
     filteredDocuments.value = intervention.value.customer.documents.filter(item => item.mime_type === 'application/pdf');
     console.log('filteredDocuments', filteredDocuments.value);
     form.customer_id = response.data.customer_id;
-    // isLoading.value = false;
-
-
+    customer_id.value =response.data.customer_id;
+    //isLoading.value = false;
 });
+  const editor_options = ref({
+    modules: {
+        toolbar: [[{ header: [1, 2, false] }], ['bold', 'italic', 'underline'], ['code-block']],
+    },
+    placeholder: 'Ecrire ...',
+  });
 const initPopup = () => {
     addPieceModal = new window.bootstrap.Modal(document.getElementById('addPieceModal'));
     composeMailModal.value = new window.bootstrap.Modal(document.getElementById('composeMailModal'));
@@ -710,8 +719,10 @@ const add_piece = () => {
     addPieceModal.show();
 }
 
-const add_signature = () => {
+const add_signature = async () => {
     addSignatureModal.value.show();
+    const response = await apiClient.get(`/pdf`);
+    console.log('response',response);
 }
 const quillEditorReady = (quill) => {
     console.log('Quill editor is ready', event);
@@ -759,12 +770,6 @@ const clearFormEmail = () => {
 
 
 
-const editor_options = ref({
-    modules: {
-        toolbar: [[{ header: [1, 2, false] }], ['bold', 'italic', 'underline'], ['image', 'code-block']],
-    },
-    placeholder: 'Ecrire ...',
-});
 
 const savePiece = async () => {
     btndocument.value = true;
@@ -867,16 +872,63 @@ const facture = async (id, status) => {
             id: id,
         }
         const response = await apiClient.post('interventions/facture', form);
-
+   
+        const { pdf, interview } = response.data;
         if (typeof intervention.value === 'object' && intervention.value !== null) {
             // Check if the intervention with the given ID exists
-                if (response.data && response.data.status) {
-                    intervention.value.status = response.data.status;
+                if (interview && interview.status) {
+                    intervention.value.status = response.data.interview.status;
                 }
         } else {
             console.error('intervention.value is not an object.');
         }
         showMessage(`Le statut de l\'intervention a été modifié en ${status} avec succès`, 'success');
+
+        if(pdf){
+         // Convert base64 to Blob
+        const byteCharacters = atob(pdf);
+        const byteNumbers = new Array(byteCharacters.length);
+        for (let i = 0; i < byteCharacters.length; i++) {
+          byteNumbers[i] = byteCharacters.charCodeAt(i);
+        }
+        const byteArray = new Uint8Array(byteNumbers);
+        const blob = new Blob([byteArray], { type: 'application/pdf' });
+        console.log('blob',blob);
+
+        let formPdf = {
+           file:{
+            type:'',
+            size:''
+           },
+           blobFile:null,
+           customer_id:customer_id.value,
+           typeDocument:'Devis'
+        }
+        formPdf.file.type=blob.type;
+        formPdf.file.size=blob.size;
+        formPdf.blobFile = await uploadFile(blob, 'energie/photos/client');
+        console.log('filePdf',formPdf);
+        const responsepdf = await apiClient.post('documents/pdf', formPdf,{
+                headers: {
+                    'Content-Type': 'multipart/form-data',
+                },
+        });
+         console.log('responsepdf',responsepdf);
+         if(responsepdf.status===200){
+            intervention.value.customer.documents.push(responsepdf.data);
+         }
+
+        // Create a link to download the Blob
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'invoice.pdf';
+        console.log('link',link);
+        console.log('link',link);
+        link.click();
+        URL.revokeObjectURL(link.href);
+        } 
+        
+        
 
     }
 }

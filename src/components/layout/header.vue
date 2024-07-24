@@ -1087,7 +1087,7 @@ onMounted(() => {
     // console.log(sbstrname.value);
     // const currentUser = getUserFromStorage();
     // console.log('currentUser',currentUser);
-    currentUser.value = user.value.role.name;
+    currentUser.value = user.value ? user.value.role.name :'';
     console.log('currentUser',currentUser.value);
 
 

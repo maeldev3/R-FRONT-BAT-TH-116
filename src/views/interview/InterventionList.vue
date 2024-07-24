@@ -1,8 +1,7 @@
 <template>
   <div class="mb-5">
     <div v-if="isLoading" class="d-flex justify-content-center">
-      <div class="loader mx-auto"></div>
-
+      <div class="loader dual-loader mx-auto"></div>
     </div>
 
     <div v-else class="mb-5">
@@ -123,8 +122,10 @@
                       </div> -->
                       
               
+                        <router-link :to="`/interview/information/${row.Id}`">
+                          <button type="button" class="btn btn-primary btn-sm mr-1">Voir</button>
+                        </router-link>
 
-                      <!-- <button type="button" v-if="row.Etat_du_devis === 'Planifier'" class="btn btn-sm btn-dark" @click="changeStatus(row.Id,'Brouillon')">Planifier</button> -->
 
                       <button type="button" v-if="row.Etat_du_devis === 'Brouillon'" class="btn btn-sm btn-dark" @click="changeStatus(row.Id,'Installer')">Installer</button>
                       
@@ -134,6 +135,7 @@
                         Factures en cours
                       </button>
 
+                      <!--
                       <router-link type="button" :to="`attestation/add/${row.Id}`" v-if="row.Etat_du_devis==='Facture en cours'" class="btn btn-sm btn-dark">
                         Facturé
                       </router-link>
@@ -141,7 +143,8 @@
                       <button type="button" v-if="row.Etat_du_devis==='Facture'" class="btn btn-sm btn-dark" @click="signer(row.Id,'Signer')">
                         Signé
                       </button>
-
+                      
+                      -->    
 
                       <span class="badge badge-success" v-if="row.Etat_du_devis==='Signer'" >Signé</span>
                       <span class="badge badge-danger" v-if="row.Etat_du_devis==='Annuler'" >Annuler</span>
@@ -152,7 +155,7 @@
                       </button>
 
              
-                      
+                       
 
 
                       

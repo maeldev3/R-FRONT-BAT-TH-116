@@ -449,6 +449,7 @@
       contacts_list.value = response.data.users;
       console.log('contacts_list.value',contacts_list.value);
       roles.value = response.data.roles;
+      console.log('roles.value',roles.value);
       search_contacts();
       isLoading.value = false;
   }
