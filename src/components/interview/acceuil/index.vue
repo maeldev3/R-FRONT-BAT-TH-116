@@ -90,7 +90,7 @@
 
         <button id="btn-add-signature"  v-if="intervention.status==='Facture'" @click="add_signature" type="button" class="btn btn-sm btn-info mr-2 mb-2">Signature electronique</button>
 
-        <button type="button" class="btn btn-sm btn-info mr-2 mb-2">REOUVRIR</button>
+        <button type="button" @click="reOuvrir" class="btn btn-sm btn-info mr-2 mb-2">REOUVRIR</button>
         <button type="button" @click="send_mail" class="btn btn-sm btn-info mb-2 mr-2">ENVOYER EMAIL</button>
         
          <button type="button" v-if="intervention.status === 'Brouillon'" class="btn btn-sm btn-dark mb-2 mr-2 " @click="changeStatus(intervention.id,'Installer')">Installer</button>
@@ -602,6 +602,61 @@
                 </div>
             </div>
 
+            <div id="reouvrirModal" class="modal fade" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-md modal-dialog-centered">
+                    <div class="modal-content mailbox-popup">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Modifier Information</h5>
+                            <button type="button" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close"
+                                class="btn-close"></button>
+                        </div>
+                        <form @submit.prevent="updatedClient()" class="task-form">
+
+                            <div class="modal-body">
+                                <div class="add-contact-box">
+                                    <div class="add-contact-content">
+                                        <form id="addContactModalTitle">
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                     <div class="form-group">
+                                                       <label>Nom</label>
+                                                       <input type="text" class="form-control" placeholder="Nom"/>
+                                                     </div>
+                                                 </div>
+                                                 <div class="col-md-4">
+                                                     <div class="form-group">
+                                                       <label>Prenom</label>
+                                                       <input type="text" class="form-control"  placeholder="Prenom"/>
+                                                     </div>
+                                                     </div>
+                                                <div class="col-md-4">
+                                                 <div class="form-group">
+                                                   <label>Addres</label>
+                                                   <input type="text" class="form-control"  placeholder="Addres"/>
+                                                 </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-default" data-dismiss="modal"
+                                    data-bs-dismiss="modal"><i class="flaticon-cancel-12"></i>Annuler</button>
+                                <button type="submit" class="btn btn-primary" :disabled="btnsendsignature">
+                                    <span v-if="!btnsendsignature">Envoyer</span>
+                                    <span v-else>
+                                        <span class="spinner-border spinner-border-sm mr-2" role="status"
+                                            aria-hidden="true"></span>
+                                        Envoi en Cours...
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 </template>
@@ -649,6 +704,7 @@ const btnemail = ref(false);
 const addSignatureModal = ref(null);
 const btnsendsignature = ref(null);
 const filteredDocuments = ref([]);
+const addReouvrirModal =ref(null);
 
 const form = {
     title: '',
@@ -687,6 +743,8 @@ const initPopup = () => {
     addPieceModal = new window.bootstrap.Modal(document.getElementById('addPieceModal'));
     composeMailModal.value = new window.bootstrap.Modal(document.getElementById('composeMailModal'));
     addSignatureModal.value = new window.bootstrap.Modal(document.getElementById('addSignatureModal'));
+    addReouvrirModal.value = new window.bootstrap.Modal(document.getElementById('reouvrirModal'));
+
 };
 const initTooltip = () => {
     setTimeout(() => {
@@ -717,6 +775,12 @@ const sendEmailSignature = async () => {
 
 const add_piece = () => {
     addPieceModal.show();
+}
+const reOuvrir = ()=>{
+    addReouvrirModal.value.show();
+}
+const updatedClient=()=>{
+    console.log('test');
 }
 
 const add_signature = async () => {
@@ -872,7 +936,7 @@ const facture = async (id, status) => {
             id: id,
         }
         const response = await apiClient.post('interventions/facture', form);
-   
+        console.log('response pdf',response);
         const { pdf, interview } = response.data;
         if (typeof intervention.value === 'object' && intervention.value !== null) {
             // Check if the intervention with the given ID exists
@@ -1023,9 +1087,9 @@ const closeIntervation = async (id) => {
 const delete_intervention = async (item) => {
     const confirmed = await confirm();
     if (confirmed) {
-        items.value = items.value.filter((d) => d.id !== item);
         await apiClient.delete(`/interventions/${item}`);
         showMessage('Intervention a été bien supprimé.', 'success');
+        router.push('/interview');
     }
 };
 
