@@ -1,6 +1,6 @@
 <template>
     <div>
-        <!--  BEGIN NAVBAR  -->
+        
         <div class="header-container fixed-top">
             <header class="header navbar navbar-expand-sm">
                 <ul class="navbar-item theme-brand flex-row text-center">
@@ -41,7 +41,7 @@
 
          <ul class="nav-submenu">
                  <li class="menu">
-                    <router-link to="/" class="nav-link">Accueil</router-link>
+                    <router-link to="/" @click="toggleMobileMenu" class="nav-link">Accueil</router-link>
                 </li>
                 <li class="menu">
                     <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#commercial" aria-controls="dashboard" aria-expanded="false">
@@ -600,16 +600,11 @@
 
                 <div class="navbar-item flex-row ms-md-auto">
                     <div class="dropdown nav-item user-profile-dropdown btn-group">
-
-                        <a v-if="!sbstrname" href="javascript:;" id="ddluser" data-bs-toggle="dropdown" aria-expanded="false"
-                            class="btn dropdown-toggle btn-icon-only user nav-link">
-                            <img :src="perso" alt="avatar" />
+                        <a  href="javascript:;" id="ddluser" data-bs-toggle="dropdown" aria-expanded="false"
+                            class="avatar avatar-sm  avatar-success btn dropdown-toggle btn-icon-only user nav-link">
+                            <img v-if="sbstrname" :src="perso" alt="avatar" />
+                            <span v-if="!sbstrname" class="avatar-title rounded-circle">{{sbstrname}}</span>
                         </a>
-
-                        <div v-if="sbstrname" id="ddluser" data-bs-toggle="dropdown" aria-expanded="false"
-                          class="avatar avatar-sm  avatar-success btn dropdown-toggle btn-icon-only user nav-link">
-                            <span class="avatar-title rounded-circle">{{sbstrname}}</span>
-                        </div>
                         
                         <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="ddluser">
                             <li role="presentation">
@@ -651,8 +646,8 @@ import { onMounted, ref,computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStore } from 'vuex';
 const store = useStore();
-import '@/assets/sass/scrollspyNav.scss';
 import '@/assets/sass/elements/avatar.scss';
+import '@/assets/sass/scrollspyNav.scss';
 import electroImg from '../../../public/assets/photos/profil/tram-energie.jpg';
 import perso from '../../../public/assets/photos/profil/drag-1.jpeg';
 import { encryptData, decryptData } from '@/services/encryptionService';
