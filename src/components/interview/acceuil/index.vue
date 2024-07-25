@@ -619,20 +619,41 @@
                                             <div class="row">
                                                 <div class="col-md-4">
                                                      <div class="form-group">
-                                                       <label>Nom</label>
-                                                       <input type="text" class="form-control" placeholder="Nom"/>
+                                                       <label>Tva</label>
+                                                       <input type="number" class="form-control" placeholder="Tva"/>
                                                      </div>
                                                  </div>
                                                  <div class="col-md-4">
                                                      <div class="form-group">
-                                                       <label>Prenom</label>
-                                                       <input type="text" class="form-control"  placeholder="Prenom"/>
+                                                       <label>Revenu fiscal</label>
+                                                       <input type="number" class="form-control"  placeholder="Revenu fiscal"/>
                                                      </div>
                                                      </div>
                                                 <div class="col-md-4">
                                                  <div class="form-group">
-                                                   <label>Addres</label>
-                                                   <input type="text" class="form-control"  placeholder="Addres"/>
+                                                   <label>Bénéficiaire</label>
+                                                   <input type="number" class="form-control"  placeholder="Bénéficiaire"/>
+                                                 </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                     <div class="form-group">
+                                                       <label>Contrat edl</label>
+                                                       <input type="number" class="form-control" placeholder="Numeros contrat edl"/>
+                                                     </div>
+                                                 </div>
+                                                 <div class="col-md-4">
+                                                     <div class="form-group">
+                                                       <label>Contrat edf</label>
+                                                       <input type="number" class="form-control"  placeholder="Nombre Contrat EDF"/>
+                                                     </div>
+                                                     </div>
+                                                <div class="col-md-4">
+                                                 <div class="form-group">
+                                                   <label>Nbre personnes</label>
+                                                   <input type="number" class="form-control"  placeholder="Nbre personne"/>
                                                  </div>
                                                 </div>
                                             </div>
@@ -644,7 +665,7 @@
                                 <button type="button" class="btn btn-default" data-dismiss="modal"
                                     data-bs-dismiss="modal"><i class="flaticon-cancel-12"></i>Annuler</button>
                                 <button type="submit" class="btn btn-primary" :disabled="btnsendsignature">
-                                    <span v-if="!btnsendsignature">Envoyer</span>
+                                    <span v-if="!btnsendsignature">Modifier</span>
                                     <span v-else>
                                         <span class="spinner-border spinner-border-sm mr-2" role="status"
                                             aria-hidden="true"></span>
@@ -705,6 +726,8 @@ const addSignatureModal = ref(null);
 const btnsendsignature = ref(null);
 const filteredDocuments = ref([]);
 const addReouvrirModal =ref(null);
+
+
 
 const form = {
     title: '',
