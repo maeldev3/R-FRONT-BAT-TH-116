@@ -5,14 +5,8 @@
       <div class="row">
       <div id="fuSingleFile" class="col-lg-4 layout-spacing">
         <div class="statbox panel box box-shadow">
-          <div class="panel-heading">
-            <div class="row">
-              <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                <h4>Photos de Profil</h4>
-              </div>
-            </div>
-          </div>
           <div class="panel-body">
+          <h4>Photos de Profil</h4>
             <div class="custom-file-container" data-upload-id="myFirstImage">
               <label>Téléchargement (Fichier unique)
                 <a href="javascript:void(0)" class="custom-file-container__image-clear"

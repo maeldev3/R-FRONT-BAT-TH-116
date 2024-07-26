@@ -5,7 +5,7 @@
             <!-- <Sidebar></Sidebar> -->
             <div  class="ml-3 mr-3"
             >
-                <div id="" class="" style="padding-top:70px ;padding-bottom:70px">
+                <div id="" class="" style="padding-top:58px ;padding-bottom:70px">
                     <router-view />
                 </div>
             </div>

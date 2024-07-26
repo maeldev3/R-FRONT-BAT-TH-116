@@ -751,11 +751,13 @@ const getUserFromStorage = () => {
 
 
 .nav-submenu {
+  position:relative;
   padding: 0;
   margin: 0;
   list-style: none;
   background-color: #0e1726;
 }
+
 
 .menu {
   position: relative;
@@ -774,6 +776,10 @@ const getUserFromStorage = () => {
   background-color: #0e1726; /* Match background color of side menu */
   border: none; /* Remove border */
   border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Add subtle divider */
+}
+ul#commercial {
+    max-height: 300px;
+    overflow-y: auto;
 }
 
 .menu .dropdown-toggle:hover {

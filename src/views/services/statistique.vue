@@ -51,7 +51,7 @@
             <div class="panel-heading">
               <div class="row">
                 <div class="col-xl-12 col-md-12 col-sm-12 col-12">
-                  <h4>Simple Area</h4>
+                  <h4>Statistique utilisateur</h4>
                 </div>
               </div>
             </div>
@@ -89,8 +89,8 @@ const series_1 = ref([{ name: 'Desktops', data: [10, 41, 35, 51, 49, 62, 69, 91,
 
 //Simple Area
 const series_2 = ref([
-  { name: 'series1', data: [31, 40, 28, 51, 42, 109, 100] },
-  { name: 'series2', data: [11, 32, 45, 32, 34, 52, 41] },
+  { name: 'client', data: [31, 40, 28, 51, 42, 109, 100] },
+  { name: 'utilisateur', data: [11, 32, 45, 32, 34, 52, 41] },
 ]);
 
 //Simple Column

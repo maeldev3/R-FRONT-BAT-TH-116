@@ -299,63 +299,64 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="row" v-if="!params.id">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group mb-0">
-                                                            <label>Mot de passe</label>
-                                                            <div class="d-flex jutify-content-between" >
-                                                            <input :type="pwd_type" v-model="params.password" class="form-control" placeholder="Mot de passe" />
-                                                            <span class="icon-show-password">
-                                                            <svg
-                                                                    @click="set_pwd_type"
-                                                                    xmlns="http://www.w3.org/2000/svg"
-                                                                    width="24"
-                                                                    height="24"
-                                                                    viewBox="0 0 24 24"
-                                                                    fill="none"
-                                                                    stroke="currentColor"
-                                                                    stroke-width="2"
-                                                                    stroke-linecap="round"
-                                                                    stroke-linejoin="round"
-                                                                    id="toggle-password"
-                                                                    class="feather feather-eye"
-                                                                >
-                                                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                                                    <circle cx="12" cy="12" r="3"></circle>
-                                                                </svg>
-                                                            </span>  
+                                                
 
+                                                  <div class="row" v-if="!params.id">
+                                                        <div class="col-md-6">
+                                                            <div class="form-group mb-0">
+                                                                <label>Mot de passe</label>
+                                                                <div class="">
+                                                                    <input :type="pwd_type" v-model="params.password" class="form-control" placeholder="Mot de passe" />
+                                                                    <span class="icon-show-password">
+                                                                    <svg
+                                                                            @click="set_pwd_type"
+                                                                            xmlns="http://www.w3.org/2000/svg"
+                                                                            width="24"
+                                                                            height="24"
+                                                                            viewBox="0 0 24 24"
+                                                                            fill="none"
+                                                                            stroke="currentColor"
+                                                                            stroke-width="2"
+                                                                            stroke-linecap="round"
+                                                                            stroke-linejoin="round"
+                                                                            id="toggle-password"
+                                                                            class="feather feather-eye"
+                                                                        >
+                                                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                                            <circle cx="12" cy="12" r="3"></circle>
+                                                                        </svg>
+                                                                    </span>  
+                                                                </div>
                                                             </div>
-                                                            </div>
+                                                         </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-group mb-4 ">
+                                                                    <label>Confirmer mot de passe</label>
+                                                                <div class="" >
+                                                                    <input :type="pwd_type" v-model="params.confirme" class="form-control" placeholder="Confirmer mot de passe" />
+                                                                    <span class="icon-show-password">
+                                                                    <svg
+                                                                            @click="set_pwd_type"
+                                                                            xmlns="http://www.w3.org/2000/svg"
+                                                                            width="24"
+                                                                            height="24"
+                                                                            viewBox="0 0 24 24"
+                                                                            fill="none"
+                                                                            stroke="currentColor"
+                                                                            stroke-width="2"
+                                                                            stroke-linecap="round"
+                                                                            stroke-linejoin="round"
+                                                                            id="toggle-password"
+                                                                            class="feather feather-eye"
+                                                                        >
+                                                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                                            <circle cx="12" cy="12" r="3"></circle>
+                                                                        </svg>
+                                                                    </span>  
+                                                                </div>
+                                                             </div>
+                                                         </div>
                                                     </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-group mb-4 ">
-                                                            <label>Confirmer mot de passe</label>
-                                                            <div class="d-flex jutify-content-between" >
-                                                            <input :type="pwd_type" v-model="params.confirme" class="form-control" placeholder="Confirmer mot de passe" />
-                                                            <span class="icon-show-password">
-                                                            <svg
-                                                                    @click="set_pwd_type"
-                                                                    xmlns="http://www.w3.org/2000/svg"
-                                                                    width="24"
-                                                                    height="24"
-                                                                    viewBox="0 0 24 24"
-                                                                    fill="none"
-                                                                    stroke="currentColor"
-                                                                    stroke-width="2"
-                                                                    stroke-linecap="round"
-                                                                    stroke-linejoin="round"
-                                                                    id="toggle-password"
-                                                                    class="feather feather-eye"
-                                                                >
-                                                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                                                    <circle cx="12" cy="12" r="3"></circle>
-                                                                </svg>
-                                                            </span>  
-                                                            </div>
-                                                            </div>
-                                                    </div>
-                                                </div>
 
                                             </form>
                                         </div>
@@ -694,9 +695,23 @@ const set_pwd_type = () => {
 
 </script>
 <style scoped>
-span.icon-show-password {
-    position: relative;
-    top: 9px;
-    right: 30px;
+
+svg#toggle-password {
+    position: absolute;
+    top: 42px;
+    left: 196px;
+    width: 19px;
 }
+
+
+@media (max-width: 991px) {
+svg#toggle-password {
+    position: absolute;
+    top: 42px;
+    left: 229px;
+    width: 19px;
+}
+}
+
 </style>
+

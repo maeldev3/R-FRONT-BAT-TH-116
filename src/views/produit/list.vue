@@ -1,6 +1,6 @@
 <template>
     <div class="product-list">
-      <h1>Liste Produits</h1>
+      <h4>Liste Produits</h4>
       <div v-if="isLoading" class="loading d-flex justify-content-center">
         <div class="spinner-grow text-info align-self-center">Loading...</div>
       </div>

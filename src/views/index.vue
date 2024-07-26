@@ -442,16 +442,16 @@ const getInvoices = async () => {
   isLoading.value = true; // Set loading flag before request
   try {
     const invoiceResponse = await apiClient.get('/invoices');
-    // console.log('invoiceResponse.data', invoiceResponse.data);
+    
     invoices.value = invoiceResponse.data.last_five_invoices;
     customer_draft.value = invoiceResponse.data.last_five_customer_draft;
     oldest_customer_invoices.value = invoiceResponse.data.oldest_five_customer_invoice;
-    // console.log('oldest_customer_invoices',oldest_customer_invoices.value);
+    
 
     invoiceData.value = invoiceResponse.data.invoices.map(invoice => ({
       month: getMonthFromIsoString(invoice.created_at),
       amount: parseFloat(invoice.amount),
-      cumac: parseFloat(invoice.cumac).toFixed(2),
+      //cumac: parseFloat(invoice.cumac).toFixed(2),
     }));
 
     const amountsByMonth = Array(12).fill(0);
@@ -465,7 +465,7 @@ const getInvoices = async () => {
       // countsByMonth[invoice.month - 1] += 1; // Adjust month to 0-based index
 
     });
-    console.log('amountsByMonth',amountsByMonth);
+    
 
     series_3.value = [
       {
@@ -481,7 +481,7 @@ const getInvoices = async () => {
       },
     ];
 
-    console.log('invoiceData.value', invoiceData.value);
+    
   } catch (error) {
     console.error('Error fetching invoices:', error);
   } finally {
@@ -512,80 +512,13 @@ const getInvoices = async () => {
       theme: is_dark ? 'dark' : 'light',
       y: {
         formatter: function (val) {
-          return '$ ' + val.toFixed(2) + ' Montant';
+          return '$ ' + val.toFixed(1) + ' Montant';
         },
       },
     },
   };
 });
 
-//  //Revenue
-//  const revenue_options = computed(() => {
-//         const is_dark = store.state.is_dark_mode;
-//         return {
-//             chart: {
-//                 fontFamily: 'Nunito, sans-serif',
-//                 zoom: { enabled: false },
-//                 toolbar: { show: false },
-//             },
-//             dataLabels: { enabled: false },
-//             stroke: { show: true, curve: 'smooth', width: 2, lineCap: 'square' },
-//             dropShadow: { enabled: false, opacity: 0.2, blur: 10, left: -7, top: 22 },
-//             colors: is_dark ? ['#2196f3', '#e7515a'] : ['#1b55e2', '#e7515a'],
-//             markers: {
-//                 discrete: [
-//                     { seriesIndex: 0, dataPointIndex: 6, fillColor: '#1b55e2', strokeColor: '#fff', size: 7 },
-//                     { seriesIndex: 1, dataPointIndex: 5, fillColor: '#e7515a', strokeColor: '#fff', size: 7 },
-//                 ],
-//             },
-//             labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-//             xaxis: {
-//                 axisBorder: { show: false },
-//                 axisTicks: { show: false },
-//                 crosshairs: { show: true },
-//                 labels: { offsetX: 0, offsetY: 5, style: { fontSize: '12px', fontFamily: 'Nunito, sans-serif', cssClass: 'apexcharts-xaxis-title' } },
-//             },
-//             yaxis: {
-//                 tickAmount: 7,
-//                 labels: {
-//                     formatter: function (value) {
-//                         return value / 1000 + 'M';
-//                     },
-//                     offsetX: -10,
-//                     offsetY: 0,
-//                     style: { fontSize: '12px', fontFamily: 'Nunito, sans-serif', cssClass: 'apexcharts-yaxis-title' },
-//                 },
-//             },
-//             grid: {
-//                 borderColor: is_dark ? '#191e3a' : '#e0e6ed',
-//                 strokeDashArray: 5,
-//                 xaxis: { lines: { show: true } },
-//                 yaxis: { lines: { show: false } },
-//                 padding: { top: 0, right: 0, bottom: 0, left: 0 },
-//             },
-//             legend: {
-//                 position: 'top',
-//                 horizontalAlign: 'right',
-//                 offsetY: 0,
-//                 fontSize: '16px',
-//                 fontFamily: 'Nunito, sans-serif',
-//                 markers: { width: 10, height: 10, strokeWidth: 0, strokeColor: '#fff', fillColors: undefined, radius: 12, onClick: undefined, offsetX: 0, offsetY: 0 },
-//                 itemMargin: { horizontal: 20, vertical: 5 },
-//             },
-//             tooltip: { theme: 'dark', marker: { show: true }, x: { show: false } },
-//             fill: {
-//                 type: 'gradient',
-//                 gradient: {
-//                     type: 'vertical',
-//                     shadeIntensity: 1,
-//                     inverseColors: !1,
-//                     opacityFrom: is_dark ? 0.19 : 0.28,
-//                     opacityTo: 0.05,
-//                     stops: is_dark ? [100, 100] : [45, 100],
-//                 },
-//             },
-//         };
-//     });
 
 
 // ApexCharts options
@@ -618,7 +551,7 @@ const revenue_options = computed(() => {
       tickAmount: 7,
       labels: {
         formatter: function (value) {
-          return value.toFixed(2);
+          return value.toFixed(1);
         },
         offsetX: -10,
         offsetY: 0,
