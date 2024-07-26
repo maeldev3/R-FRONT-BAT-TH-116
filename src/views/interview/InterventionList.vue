@@ -461,10 +461,10 @@ const deleteIntervention = async (interventionId) => {
       if (response.status === 200) {
         const updatedInterventions = items.value.filter(intervention => intervention.id !== interventionId);
         items.value = updatedInterventions;
-        console.log(`Intervention ${interventionId} supprimée avec succès.`);
+        
         items.value = items.value.filter((d) => d.id != interventionId);
       } else {
-        console.error(`Erreur lors de la suppression de l'intervention ${interventionId} :`, response);
+        
       }
     } catch (error) {
       console.error(`Erreur lors de la suppression de l'intervention ${interventionId} :`, error);
@@ -481,10 +481,10 @@ const changeStatus= async(id,status)=>{
         intervention_id: id,
     }
     const response = await apiClient.post('interventions/changestatus', form);
-    console.log('response', response);
+    
     if(response.status===200){
       items_all.value = items.value.forEach(intervention => {
-        console.log('intest',intervention)
+    
         if (intervention.Id === id) {
           if (response.data && response.data.status) {
             intervention.Etat_du_devis = response.data.status;
@@ -505,10 +505,10 @@ const facture = async(id,status)=>{
         id: id,
     }
     const response = await apiClient.post('interventions/facture', form);
-    console.log('response', response);
+    
     if(response.status===200){
       items_all.value = items.value.forEach(intervention => {
-        console.log('intest',intervention)
+    
         if (intervention.Id === id) {
           if (response.data && response.data.status) {
             intervention.Etat_du_devis = response.data.status;
@@ -529,10 +529,10 @@ const signer = async(id,status)=>{
         id: id,
     }
     const response = await apiClient.post('interventions/signer', form);
-    console.log('response', response);
+    
     if(response.status===200){
       items_all.value = items.value.forEach(intervention => {
-        console.log('intest',intervention)
+        
         if (intervention.Id === id) {
           if (response.data && response.data.status) {
             intervention.Etat_du_devis = response.data.status;
@@ -564,8 +564,6 @@ const closeIntervation = async (id) => {
   try {
       let form_valider = {id:id,motif:''}
     const responseCloseIntervention = await apiClient.post(`/interventions/valider`,form_valider);
-    console.log('responseCloseIntervention:', responseCloseIntervention);
-
     if (responseCloseIntervention.status === 200) {
       items.value.forEach(intervention => {
         if (intervention.Id === id) {
@@ -672,7 +670,7 @@ const filter_customer = ref('');
 const date_range_change = () => {
   let dt = items_all.value;
 
-  console.log('min_date.value', min_date.value);
+
 
   const targetDate = new Date(min_date.value);
   const previousDay = new Date(targetDate.setDate(targetDate.getDate() - 1));
@@ -700,7 +698,7 @@ const filteredItemsCustomer = () => {
 
     const dt = items_all.value;
     const filteredDt = dt.filter((item) => item.Tiers === selectedCustomer.value);
-    console.log('filteredDt', filteredDt);
+    
     items.value = filteredDt;
   } else {
     items.value = items_all.value;

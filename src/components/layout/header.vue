@@ -665,13 +665,10 @@ const showModal =ref(false);
 
 onMounted(() => {
     initPopup();
-    console.log('user',user.value);
+    
     sbstrname.value = user.value?.name?.[0]?.toUpperCase() || user.value?.firstname?.[0]?.toUpperCase() || '';
-    // console.log(sbstrname.value);
-    // const currentUser = getUserFromStorage();
-    // console.log('currentUser',currentUser);
     currentUser.value = user.value ? user.value.role.name :'';
-    console.log('currentUser',currentUser.value);
+    
      const selector = document.querySelector('#sidebar a[href="' + window.location.pathname + '"]');
         if (selector) {
             const ul = selector.closest('ul.collapse');
@@ -720,7 +717,7 @@ const logout = async () => {
 
 const getUserFromStorage = () => {
   const encryptedUser = localStorage.getItem('user');
-  console.log('encryptedUser',encryptedUser);
+  
   if (encryptedUser) {
     try {
       return decryptData(encryptedUser);

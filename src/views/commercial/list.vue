@@ -5,37 +5,35 @@
         </div>
         <div v-else>
             <div class="layout-px-spacing">
-                <h3>Liste Clients</h3>
-                
-             
+                <h5>Liste Clients</h5>
                 <div class="row">
                     <div class="mb-1 col-xl-2 col-lg-2  col-md-2 col-sm-3 col-6">
-                         <label for="client">Client</label>
+                         <label for="client" class="text-dark">Client</label>
                             <select id="client" class="form-select form-select-sm" @change="filteredItemsCustomer" required v-model="selectedCustomer">
                                 <option value="">Sélectionner un tiers</option>
                                 <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
                             </select>
                     </div>
                     <div class="mb-1 col-xl-2 col-lg-2  col-md-2 col-sm-3 col-6">
-                            <label for="assignedUser">Utilisateur</label>
+                            <label for="assignedUser" class="text-dark">Utilisateur</label>
                             <select id="assignedUser" class="form-select form-select-sm" @change="filteredItemsUser" required v-model="selectedUser">
                                 <option value="">Sélectionner un Utilisateur</option>
                                 <option v-for="user in users" :key="user.id" :value="user.id"><i class="far fa-user nav-icon"></i> {{ user.name }}</option>
                             </select>
                     </div>
                     <div class="mb-1 pr-4 col-xl-2 col-lg-2  col-md-2  col-sm-2 col-4">
-                       <label for="assignedUser">Status</label>
+                       <label for="assignedUser" class="text-dark">Statut</label>
                         <select id="assignedUser" class="form-select form-select-sm" @change="filteredItemsStatus" required v-model="selectedStatus">
                                 <option value="">Sélectionner un Status</option>
                                 <option v-for="status in liststatus" :key="status" :value="status">{{ status }}</option>
                        </select>
                     </div>
                     <div class="mb-1 pl-2 col-xl-2 offset-xl-2 col-lg-2 offset-lg-2 col-md-2 offset-md-2 col-sm-2  col-4">
-                      <label for="min_date">Date Min</label>
+                      <label for="min_date" class="text-dark">Date Min</label>
                         <input v-model="min_date" type="date" class="form-control form-control-sm" @change="date_range_change()" />
                     </div>
                     <div class="mb-1 col-xl-2 col-lg-2  col-md-2 col-sm-2 col-4">
-                       <label for="max_date">Date Max</label>
+                       <label for="max_date" class="text-dark">Date Max</label>
                         <input v-model="max_date" type="date" class="form-control form-control-sm" @change="date_range_change()" />
                     </div>
                 </div>

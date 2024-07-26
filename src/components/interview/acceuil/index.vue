@@ -361,7 +361,7 @@
             </div>
 
             <div id="addPieceModal" class="modal fade" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                <div class="modal-dialog modal-md modal-dialog-centered">
+                <div class="modal-dialog modal-md modal-sm  modal-dialog-centered">
                     <div class="modal-content mailbox-popup">
                         <div class="modal-header">
                             <h5 class="modal-title">Ajouter Document</h5>
@@ -748,10 +748,10 @@ onMounted(async () => {
     intervention_id.value = route.params.id;
     initTooltip();
     const response = await apiClient.get(`/interventions/${route.params.id}`,{params:{ limit: 4 }});
-    console.log('response', response.data);
+    
     intervention.value = response.data;
     filteredDocuments.value = intervention.value.customer.documents.filter(item => item.mime_type === 'application/pdf');
-    console.log('filteredDocuments', filteredDocuments.value);
+    
     form.customer_id = response.data.customer_id;
     customer_id.value =response.data.customer_id;
     //isLoading.value = false;
@@ -803,20 +803,20 @@ const reOuvrir = ()=>{
     addReouvrirModal.value.show();
 }
 const updatedClient=()=>{
-    console.log('test');
+    
 }
 
 const add_signature = async () => {
     addSignatureModal.value.show();
     const response = await apiClient.get(`/pdf`);
-    console.log('response',response);
+    
 }
 const quillEditorReady = (quill) => {
-    console.log('Quill editor is ready', event);
+    
     // quillEditorObj.value = quill;
 };
 const save_mail = async (type) => {
-    console.log('params.value.file', params.value)
+    
     btnemail.value = true;
     try {
         if (!params.value.to) {
@@ -831,20 +831,20 @@ const save_mail = async (type) => {
         if (params.value.file) {
             const [blob] = await Promise.all([
                 uploadFile(params.value.file, 'energie/photos/email').catch(error => {
-                    console.error('Error uploading file:', error);
+                    
                     return null; // Or handle error differently
                 }),
             ]);
             params.value.blob = blob;
         }
-        console.log('params', params.value);
+        
         const response = await apiClient.post(`/interventions/mailcustomer`, params.value);
-        console.log('response', response)
+        
         showMessage('Mail envoyée Succes.');
         clearFormEmail();
         composeMailModal.value.hide();
     } catch (error) {
-        console.log('error email', error)
+        
         btnemail.value = false;
     }
 };
@@ -871,7 +871,7 @@ const savePiece = async () => {
             if (form.image) {
                 form.blobImage = await uploadFile(form.image, 'energie/photos/client');
             }
-            console.log('form', form);
+            
             const response = await apiClient.post('documents/', form, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
@@ -880,14 +880,14 @@ const savePiece = async () => {
             btnLoading.value = false;
             if (response.status === 200) {
                 clearForm();
-                console.log('Piece saved successfully:', response.data);
+                
                 if (response.data.image) {
                     intervention.value.customer.images.push(response.data.image);
                 }
                 if (response.data.document) {
                     intervention.value.customer.documents.push(response.data.document);
                 }
-                console.log('intervention.value', intervention.value);
+                
                 showMessage('Enregistrement document avec Succès.');
             }
             btndocument.value = false;
@@ -895,7 +895,7 @@ const savePiece = async () => {
         addPieceModal.hide();
     } catch (error) {
         btndocument.value = false;
-        console.error('Error saving piece:', error);
+        
         // Handle error, e.g., notify user, retry, etc.
     }
 };
@@ -929,7 +929,7 @@ const changeStatus = async (id, status) => {
             intervention_id: id,
         }
         const response = await apiClient.post('interventions/changestatus', form);
-        console.log('response', response);
+        
 
         if (response.status === 200) {
             // Check if intervention.value is an object
@@ -959,7 +959,7 @@ const facture = async (id, status) => {
             id: id,
         }
         const response = await apiClient.post('interventions/facture', form);
-        console.log('response pdf',response);
+        
         const { pdf, interview } = response.data;
         if (typeof intervention.value === 'object' && intervention.value !== null) {
             // Check if the intervention with the given ID exists
@@ -980,7 +980,7 @@ const facture = async (id, status) => {
         }
         const byteArray = new Uint8Array(byteNumbers);
         const blob = new Blob([byteArray], { type: 'application/pdf' });
-        console.log('blob',blob);
+        
 
         let formPdf = {
            file:{
@@ -994,13 +994,13 @@ const facture = async (id, status) => {
         formPdf.file.type=blob.type;
         formPdf.file.size=blob.size;
         formPdf.blobFile = await uploadFile(blob, 'energie/photos/client');
-        console.log('filePdf',formPdf);
+        
         const responsepdf = await apiClient.post('documents/pdf', formPdf,{
                 headers: {
                     'Content-Type': 'multipart/form-data',
                 },
         });
-         console.log('responsepdf',responsepdf);
+         
          if(responsepdf.status===200){
             intervention.value.customer.documents.push(responsepdf.data);
          }
@@ -1009,8 +1009,8 @@ const facture = async (id, status) => {
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
         link.download = 'invoice.pdf';
-        console.log('link',link);
-        console.log('link',link);
+        
+        
         link.click();
         URL.revokeObjectURL(link.href);
         } 
@@ -1028,7 +1028,7 @@ const signer = async (id, status) => {
             id: id,
         }
         const response = await apiClient.post('interventions/signer', form);
-        console.log('response', response);
+        
 
         if (response.status === 200) {
             const updatedInterventionIndex = intervention.value.findIndex(intervention => intervention.id === id);
@@ -1070,7 +1070,7 @@ const closeIntervation = async (id) => {
     try {
         let form_valider = { id: id, motif: '' }
         const responseCloseIntervention = await apiClient.post(`/interventions/valider`, form_valider);
-        console.log('responseCloseIntervention:', responseCloseIntervention);
+        
 
         if (responseCloseIntervention.status === 200) {
             if (responseCloseIntervention.data && responseCloseIntervention.data.status) {
@@ -1093,7 +1093,7 @@ const closeIntervation = async (id) => {
             });
         }
     } catch (error) {
-        console.error('Error closing intervention:', error);
+        
         // Handle errors during API call (e.g., network errors)
         Swal.fire({
             icon: 'error',

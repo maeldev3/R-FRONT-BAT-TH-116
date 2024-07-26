@@ -428,7 +428,7 @@
   onMounted(async() => {
       initPopup();
       contacts();
-      console.log('currentUser',currentUser);
+      
   });
 
   const check_all_checkbox = computed(() => {
@@ -447,9 +447,7 @@
       isLoading.value = true;
       const response = await apiClient.get('/users/list');
       contacts_list.value = response.data.users;
-      console.log('contacts_list.value',contacts_list.value);
       roles.value = response.data.roles;
-      console.log('roles.value',roles.value);
       search_contacts();
       isLoading.value = false;
   }
@@ -457,13 +455,11 @@
 
   const change_file = async (event) => {
       params.value.file = event.target.files[0];
-      console.log('params.value.file',params.value.file)
       selected_file.value = URL.createObjectURL(event.target.files[0]);
   };
 
   const search_contacts = () => {
       filterd_contacts_list.value = contacts_list.value.filter((d) => d.name.toLowerCase().includes(search_user.value));
-    console.log('filterd_contacts_list',filterd_contacts_list.value);
   };
 
   const edit_user = (user) => {
@@ -472,9 +468,6 @@
       if (user) {
           params.value = JSON.parse(JSON.stringify(user));
       }
-      
-      console.log('params.value',params.value);
-
       addContactModal.show();
   };
 
@@ -565,7 +558,7 @@
           if(params.value.file){
                blob = await uploadFile(params.value.file,'energie/photos/user');
           }
-          console.log('blob',blob);          
+                 
             let user = {
               id: max_user_id + 1,
               path: 'profile-30.png',
