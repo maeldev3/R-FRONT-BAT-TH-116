@@ -11,44 +11,47 @@
           <div class="col-xl-12 col-lg-12 col-sm-12 layout-spacing">
             <div class="panel br-6 p-0">
               <div class="custom-table">
-
-                <div class="d-flex justify-content-between">
-                  <div class="d-flex flex-wrap justify-content-start px-3 pt-3 pb-0">
-                    <button variant="primary" class="btn btn-primary m-1" @click="export_table('csv')">CSV</button>
-                    <vue3-json-excel class="btn btn-primary m-1" name="table.xls" :fields="excel_columns()"
-                      :json-data="excel_items()">Excel</vue3-json-excel>
-                    <button variant="primary" class="btn btn-primary m-1" @click="export_table('print')">Print</button>
-                    <button variant="primary" class="btn btn-primary m-1" @click="export_table('pdf')">PDF</button>
+               <div class="row mt-2 mr-1 ml-1">
+                  <div class="mb-2 col-xl-1 col-lg-1  col-md-2 col-sm-2 col-3">    
+                     <button variant="primary" class="btn btn-primary" @click="export_table('csv')">CSV</button>
                   </div>
-                </div>
-                <div class="d-flex justify-content-between mr-3 pr-1">
-                  <div class="d-flex justify-content-start px-3 pt-3 pb-0">
-                    <select id="client" class="form-control form-select mr-1" @change="filteredItemsCustomer" required
-                      v-model="selectedCustomer">
-                      <option value="">Sélectionner un tiers</option>
-                      <option v-for="customer in customers" :key="customer.id" :value="customer.name">
-                        {{ customer.name }}
-                      </option>
-                    </select>
+                  <div class="mb-2  col-xl-1 col-lg-1  col-md-2 col-sm-2 col-3">
+                     <vue3-json-excel class="pr-3 btn btn-primary" name="table.xls" :fields="excel_columns()"
+                      :json-data="excel_items()">Excel</vue3-json-excel>    
+                  </div>
+                  <div class="mb-2 pl-2 col-xl-1 col-lg-1  col-md-2 col-sm-2 col-3">    
+                      <button variant="primary" class="btn btn-primary" @click="export_table('print')">Print</button>
+                  </div>
+                  <div class="mb-2 col-xl-1 col-lg-1  col-md-2 col-sm-2 col-3">    
+                     <button variant="primary" class="btn btn-primary" @click="export_table('pdf')">PDF</button>
+                  </div>
+               </div>
+                
+                <div class="row mt-2 mr-1 ml-1">
+                  <div class="mb-2 col-xl-3 col-lg-3  col-md-4 col-sm-6 col-12">
+                    <select id="client" class="form-control form-select mr-1"   @change="filteredItemsCustomer"required
+                          v-model="selectedCustomer">
+                          <option value="">Sélectionner un tiers</option>
+                          <option v-for="customer in customers" :key="customer.id" :value="customer.name">
+                            {{ customer.name }}
+                          </option>
+                        </select>
+                  </div>
+                  <div class="mb-2 col-xl-3 col-lg-3  col-md-4 col-sm-6 col-12">
                     <select id="assignedUser" class="ml-1 form-control form-select" @change="filteredItemsUser"
-                      v-model="selectedUser" required>
-                      <option value="">Sélectionner un Utilisateur</option>
-                      <option v-for="user in users" :key="user.id" :value="user.name"><i
-                          class="far fa-user nav-icon"></i> {{ user.name }}</option>
-                    </select>
-
+                        v-model="selectedUser" required>
+                        <option value="">Sélectionner un Utilisateur</option>
+                        <option v-for="user in users" :key="user.id" :value="user.name"><i
+                            class="far fa-user nav-icon"></i> {{ user.name }}</option>
+                      </select>
                   </div>
-                  <div class="d-flex flex-wrap justify-content-end">
-                    <div class="d-flex align-items-center flex-column flex-sm-row me-1 mr-2">
-                      <span class="text-nowrap me-sm-2"></span>
-                      <input v-model="min_date" type="date" class="form-control" placeholder="Minimum date..."
-                        @change="date_range_change()" />
-                    </div>
-                    <div class="d-flex align-items-center flex-column flex-sm-row ms-1 ml-2">
-                      <span class="text-nowrap me-sm-2"></span>
-                      <input v-model="max_date" type="date" class="form-control" placeholder="Maximum date..."
-                        @change="date_range_change()" />
-                    </div>
+                  <div class="mb-2 col-xl-2 offset-lg-2 col-lg-2  col-md-2  col-sm-6 col-6">
+                        <input v-model="min_date" type="date" class="form-control" placeholder="Minimum date..."
+                          @change="date_range_change()" />
+                  </div>
+                  <div class="mb-2 col-xl-2 col-lg-2  col-md-2 col-sm-6 col-6">
+                        <input v-model="max_date" type="date" class="form-control" placeholder="Maximum date..."
+                          @change="date_range_change()" />
                   </div>
                 </div>
                  
@@ -323,7 +326,6 @@ import { ref, onMounted, watch, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
 import Swal from 'sweetalert2';  // Import SweetAlert2
-import "@/assets/css/interview/interview.css";
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import { confirm,confirmstatus,showMessage } from '@/services/swal';
