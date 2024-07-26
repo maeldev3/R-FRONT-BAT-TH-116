@@ -65,7 +65,7 @@
                     </a>
                     <ul id="commercial" class="collapse submenu list-unstyled" data-bs-parent="#sidebar">
                         <li>
-                             <router-link to="/user/form/add" >
+                             <router-link to="/user/form/add" @click="toggleMobileMenu">
                                     <i class="fas fa-file-alt"></i> Nouvelle Proposition
                             </router-link>
                         </li>

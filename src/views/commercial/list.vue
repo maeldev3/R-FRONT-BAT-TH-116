@@ -6,6 +6,8 @@
         <div v-else>
             <div class="layout-px-spacing">
                 <h3>Liste Clients</h3>
+                
+                <!--
                 <div class="d-flex justify-content-between">
                     <div class="d-flex justify-content-start col-md-7  pt-3 pb-0">
                         <select id="client" class="form-control form-select mr-1" @change="filteredItemsCustomer"
@@ -28,10 +30,6 @@
                             <option value="">Sélectionner un Status</option>
                             <option v-for="status in liststatus" :key="status" :value="status">{{ status }}</option>
                         </select>
-                        
-                        
-
-
                     </div>
                     <div class="d-flex justify-content-end pt-3 pb-0">
                         <div class="d-flex align-items-center flex-column flex-sm-row me-1 mr-2">
@@ -46,24 +44,29 @@
                         </div>
                     </div>
                 </div>
-                <!-- <div class="row">
+                
+
+                 
+                <div class="row">
                 <div class="col-md-7 col-sm-12">
                     <div class="d-flex flex-column">
-                    <label for="client">Client</label>
-                    <select id="client" class="form-select form-select-sm" @change="filteredItemsCustomer" required v-model="selectedCustomer">
-                        <option value="">Sélectionner un tiers</option>
-                        <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
-                    </select>
-                    <label for="assignedUser">Utilisateur</label>
-                    <select id="assignedUser" class="form-select form-select-sm" @change="filteredItemsUser" required v-model="selectedUser">
-                        <option value="">Sélectionner un Utilisateur</option>
-                        <option v-for="user in users" :key="user.id" :value="user.id"><i class="far fa-user nav-icon"></i> {{ user.name }}</option>
-                    </select>
-                    <label for="assignedUser">Status</label>
-                    <select id="assignedUser" class="form-select form-select-sm" @change="filteredItemsStatus" required v-model="selectedStatus">
-                        <option value="">Sélectionner un Status</option>
-                        <option v-for="status in liststatus" :key="status" :value="status">{{ status }}</option>
-                    </select>
+                        <label for="client">Client</label>
+                        <select id="client" class="form-select form-select-sm" @change="filteredItemsCustomer" required v-model="selectedCustomer">
+                            <option value="">Sélectionner un tiers</option>
+                            <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
+                        </select>
+
+                        <label for="assignedUser">Utilisateur</label>
+                        <select id="assignedUser" class="form-select form-select-sm" @change="filteredItemsUser" required v-model="selectedUser">
+                            <option value="">Sélectionner un Utilisateur</option>
+                            <option v-for="user in users" :key="user.id" :value="user.id"><i class="far fa-user nav-icon"></i> {{ user.name }}</option>
+                        </select>
+
+                        <label for="assignedUser">Status</label>
+                        <select id="assignedUser" class="form-select form-select-sm" @change="filteredItemsStatus" required v-model="selectedStatus">
+                            <option value="">Sélectionner un Status</option>
+                            <option v-for="status in liststatus" :key="status" :value="status">{{ status }}</option>
+                        </select>
                     </div>
                 </div>
                 <div class="col-md-5 col-sm-12">
@@ -74,9 +77,40 @@
                     <input v-model="max_date" type="date" class="form-control form-control-sm" @change="date_range_change()" />
                     </div>
                 </div>
-                </div> -->
+                </div> 
+                -->
 
-
+                <div class="row">
+                    <div class="mb-1 col-xl-2 col-lg-2  col-md-2 col-sm-3 col-6">
+                         <label for="client">Client</label>
+                            <select id="client" class="form-select form-select-sm" @change="filteredItemsCustomer" required v-model="selectedCustomer">
+                                <option value="">Sélectionner un tiers</option>
+                                <option v-for="customer in customers" :key="customer.id" :value="customer.id">{{ customer.name }}</option>
+                            </select>
+                    </div>
+                    <div class="mb-1 col-xl-2 col-lg-2  col-md-2 col-sm-3 col-6">
+                            <label for="assignedUser">Utilisateur</label>
+                            <select id="assignedUser" class="form-select form-select-sm" @change="filteredItemsUser" required v-model="selectedUser">
+                                <option value="">Sélectionner un Utilisateur</option>
+                                <option v-for="user in users" :key="user.id" :value="user.id"><i class="far fa-user nav-icon"></i> {{ user.name }}</option>
+                            </select>
+                    </div>
+                    <div class="mb-1 pr-4 col-xl-2 col-lg-2  col-md-2  col-sm-2 col-4">
+                       <label for="assignedUser">Status</label>
+                        <select id="assignedUser" class="form-select form-select-sm" @change="filteredItemsStatus" required v-model="selectedStatus">
+                                <option value="">Sélectionner un Status</option>
+                                <option v-for="status in liststatus" :key="status" :value="status">{{ status }}</option>
+                       </select>
+                    </div>
+                    <div class="mb-1 pl-2 col-xl-2 offset-xl-2 col-lg-2 offset-lg-2 col-md-2 offset-md-2 col-sm-2  col-4">
+                      <label for="min_date">Date Min</label>
+                        <input v-model="min_date" type="date" class="form-control form-control-sm" @change="date_range_change()" />
+                    </div>
+                    <div class="mb-1 col-xl-2 col-lg-2  col-md-2 col-sm-2 col-4">
+                       <label for="max_date">Date Max</label>
+                        <input v-model="max_date" type="date" class="form-control form-control-sm" @change="date_range_change()" />
+                    </div>
+                </div>
                 <div class="row layout-top-spacing">
                     <div class="col-xl-12 col-lg-12 col-sm-12 layout-spacing">
                         <div class="panel br-6 p-0">
@@ -128,7 +162,6 @@
 </template>
 
 <script setup>
-
 import { ref, onMounted, watch, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
@@ -185,20 +218,11 @@ const table_option = ref({
     },
     resizableColumns: false,
 });
-const filteredItemsStatus=()=>{
-    let dt = items_all.value;
-    console.log('selectedStatus.value',selectedStatus.value);
-        if (selectedStatus.value != '' && selectedStatus.value != null) {
-            dt = dt.filter((d) => d.Statut === selectedStatus.value);
-        }
-    items.value = dt;
-}
 
 
 const bind_data = async () => {
     isLoading.value = true;
     const customerResponse = await apiClient.get('/customer/list');
-    console.log('customerResponse', customerResponse);
     users.value=customerResponse.data.users;
     customers.value = customerResponse.data.customers;
     isLoading.value = false;
@@ -232,29 +256,37 @@ const delete_row = async (item) => {
     }
 };
 
-const filteredItemsCustomer = () => {
-console.log('selectedCustomer.value',selectedCustomer.value);
-if (selectedCustomer.value) {
-  const dt = items_all.value;
-  const filteredDt = dt.filter((item) => item.id === selectedCustomer.value);
-  console.log('filteredDt', filteredDt);
-  items.value = filteredDt;
-} else {
-  items.value = items_all.value;
+const filteredItemsStatus=()=>{
+    let dt = items_all.value;
+    console.log('selectedStatus.value',selectedStatus.value);
+        if (selectedStatus.value != '' && selectedStatus.value != null) {
+            dt = dt.filter((d) => d.Statut === selectedStatus.value);
+        }
+    items.value = dt;
 }
+
+const filteredItemsCustomer = () => {
+    console.log('selectedCustomer.value',selectedCustomer.value);
+    if (selectedCustomer.value) {
+      const dt = items_all.value;
+      const filteredDt = dt.filter((item) => item.id === selectedCustomer.value);
+      console.log('filteredDt', filteredDt);
+      items.value = filteredDt;
+    } else {
+      items.value = items_all.value;
+    }
 
 
 }
 
 const filteredItemsUser = () => {
-    console.log('selectedUser.value)',selectedUser.value);
-if (selectedUser.value) {
-  const dt = items_all.value;
-  const filteredDt = dt.filter((item) => item.user_id === selectedUser.value);
-  items.value = filteredDt;
-} else {
-  items.value = items_all.value;
-}
+    if (selectedUser.value) {
+      const dt = items_all.value;
+      const filteredDt = dt.filter((item) => item.user_id === selectedUser.value);
+      items.value = filteredDt;
+    } else {
+      items.value = items_all.value;
+    }
 
 }
 
@@ -291,7 +323,6 @@ const changeStatus= async(id,status)=>{
       });
     showMessage(`Le statut client a été modifié en ${status} avec succès`, 'success');
     }
-    
     }
 } 
 
