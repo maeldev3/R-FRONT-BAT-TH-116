@@ -422,6 +422,11 @@ const routes = [
     name: 'services_profile',
     component: () => import('@/views/services/profile.vue'),
   },
+  {
+    path: '/services/detail/:id',
+    name: 'services_detail',
+    component: () => import('@/views/services/detail/index.vue'),
+  },
 ];
 
 const router = new createRouter({

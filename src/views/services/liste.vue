@@ -146,7 +146,8 @@
                         </div>
 
                         <div v-for="(user, index) in filterd_contacts_list" class="items" :key="index">
-                            <div class="item-content">
+                           
+                            <div class="item-content" >
                                 <div class="user-profile">
                                     <div class="checkbox-primary custom-control custom-checkbox" @click.stop="$event.stopPropagation()">
                                         <input type="checkbox" :id="`chk-${user.id}`" v-model="ids" class="custom-control-input" :value="user.id" />
@@ -213,6 +214,7 @@
                                             <line x1="23" y1="11" x2="17" y2="11"></line>
                                         </svg>
                                     </a>
+                                    <router-link   :to="`/services/detail/${user.id}`" role="button" class="info">Gerer</router-link>
                                 </div>
                             </div>
                         </div>

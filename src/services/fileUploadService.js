@@ -18,9 +18,6 @@ export const uploadFile = async(file,directory='') => {
       'Content-Type': 'multipart/form-data', 
     } 
   });
-  // const uploadedFileName = this.extractFileName(url);
-  // console.log('uploadedFileName',uploadedFileName);
-
   return url;
 }
  

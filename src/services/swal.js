@@ -32,6 +32,49 @@ export const confirm = () => {
   });
 };
 
+
+
+export const is_Active = (params) => {
+  return new Promise((resolve) => {
+    new window.Swal({
+      title: "Êtes-vous sûr ?",
+      text: `Souhaitez-vous ${params} cette compte ?`,
+      type: "success",
+      showCancelButton: true,
+      confirmButtonText: "Valider",
+      cancelButtonText: "Annuler",
+      padding: "2em",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        resolve(true);
+      } else {
+        resolve(false);
+      }
+    });
+  });
+};
+
+export const generatePassword = (params) => {
+  return new Promise((resolve) => {
+    new window.Swal({
+      title: "Êtes-vous sûr ?",
+      text: `Souhaitez-vous ${params} cet compte?`,
+      type: "success",
+      showCancelButton: true,
+      confirmButtonText: "Valider",
+      cancelButtonText: "Annuler",
+      padding: "2em",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        resolve(true);
+      } else {
+        resolve(false);
+      }
+    });
+  });
+};
+
+
 export const confirmstatus = (status) => {
   return new Promise((resolve) => {
     new window.Swal({

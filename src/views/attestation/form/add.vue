@@ -570,10 +570,9 @@ const  generatePDF=() => {
       // doc.text(`Type de logement: ${this.engagement.type_logement}`, 20, 210);
       // doc.text(`Taille du chauffe-eau: ${this.engagement.taille_chauffe_eau}`, 20, 220);
       // doc.text(`Zone Climatique: ${this.engagement.zone_climatique}`, 20, 230);
-      pdf= doc.save("devis.pdf");
+     // pdf= doc.save("devis.pdf");
       console.log('pdf',pdf);
     }
-
 
 const pdf = async () => {
   const doc = new jsPDF('p', 'mm', 'a4');
@@ -669,6 +668,7 @@ const pdf = async () => {
 
   doc.save('invoice.pdf');
 };
+*/
 
 
 const genererDevis=async()=>{

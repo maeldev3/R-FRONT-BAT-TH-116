@@ -63,7 +63,7 @@
                             
                         </div>
                     </a>
-                    <ul id="commercial" class="collapse submenu list-unstyled" data-bs-parent="#sidebar">
+                    <ul id="commercial" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
                         <li>
                              <router-link to="/user/form/add" @click="toggleMobileMenu">
                                     <i class="fas fa-file-alt"></i> Nouvelle Proposition
@@ -152,7 +152,7 @@
                             
                         </div>
                     </a>
-                    <ul id="intervention" class="collapse submenu list-unstyled" data-bs-parent="#sidebar">
+                    <ul id="intervention" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
                          
                          <li>
                            <router-link to="/commercial/planifier/intervention" @click="toggleMobileMenu">
@@ -191,7 +191,7 @@
                             
                         </div>
                     </a>
-                    <ul id="produit" class="collapse submenu list-unstyled" data-bs-parent="#sidebar">
+                    <ul id="produit" class="ml-3  collapse submenu list-unstyled" data-bs-parent="#sidebar">
                          
                               <li>
                                 <router-link to="/produit/add" @click="toggleMobileMenu">
@@ -244,7 +244,7 @@
                             
                         </div>
                     </a>
-                    <ul id="entrepot" class="collapse submenu list-unstyled" data-bs-parent="#sidebar">
+                    <ul id="entrepot" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
                          
                                 <li>
                                 <router-link to="/entrepot/add" @click="toggleMobileMenu">
@@ -297,7 +297,7 @@
                             
                         </div>
                     </a>
-                    <ul id="services" class="collapse submenu list-unstyled" data-bs-parent="#sidebar">
+                    <ul id="services" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
                                 <li>
                                 <router-link to="/services/list" @click="toggleMobileMenu">
                                     <i class="fas fa-list nav-icon"></i> Liste
@@ -332,7 +332,7 @@
                             
                         </div>
                     </a>
-                    <ul id="batiment" class="collapse submenu list-unstyled" data-bs-parent="#sidebar">
+                    <ul id="batiment" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
                                 <li>
                                 <router-link to="/building/produit" @click="toggleMobileMenu">
                                     <i class="fas fa-certificate"></i> Produit
@@ -788,7 +788,7 @@ ul#commercial {
 
 .menu .dropdown-toggle svg {
   transition: transform 0.3s ease;
-  fill: white; /* Change arrow color to white */
+  fill: white; 
 }
 
 .menu .dropdown-toggle svg.rotated {
@@ -809,7 +809,7 @@ ul#commercial {
 
 .submenu li a {
   text-decoration: none;
-  color: white; /* Set text color to white */
+  color: white; 
   display: block;
 }
 

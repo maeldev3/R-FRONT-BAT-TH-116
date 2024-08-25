@@ -46,3 +46,15 @@ export const forgotPasswordService = (data) => {
       return error.response.data;
     });
 };
+
+export const getUserPermissions = async () => {
+  try {
+      const response = await axios.get('/api/user-permissions');
+      return response.data;
+  } catch (error) {
+      console.error('Error fetching user permissions:', error);
+      throw error;
+  }
+};
+
+

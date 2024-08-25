@@ -175,56 +175,108 @@ const togglePasswordVisibility = () => {
   showPassword.value = !showPassword.value;
 };
 
+
 const login = async () => {
   isLoading.value = true;
   error.value = '';
-  
+
   try {
-    // generateSecretKey();
     const response = await apiLogin.post('/login', {
       email: email.value,
       password: password.value,
       remember: remember.value,
     });
-    console.log('response.data',response.data);
+    console.log('response.data', response.data);
     const { user, token } = response.data;
-    // store.commit('setToken', token);  // Use the appropriate mutation
+
     showMessage('Vous êtes connecté !');
 
-    
-    // Store the token in localStorage or cookie
+    // Stocker le token dans localStorage ou cookie
     localStorage.setItem('auth_token', token);
-   
     let userStingify = JSON.stringify(user);
-    //const encryptedUser = encryptData(user);
-    // let userStingify = JSON.stringify(encryptedUser);
-    //let userParse = JSON.parse(userStingify);
+    localStorage.setItem('user', userStingify);
 
-    // console.log('userStingify',userStingify);
-    // console.log('userParse',userParse);
-
-    localStorage.setItem('user',userStingify);
-
-    // Commit the user to the Vuex store
+    // Commit l'utilisateur au store Vuex
     store.commit('setUser', user);
-    // Redirect to the dashboard or home page
+
+    // Rediriger vers le tableau de bord ou la page d'accueil
     router.push({ name: 'dashboard' });
 
+    // Déconnexion automatique après 30 minutes
     setTimeout(() => {
       localStorage.removeItem('auth_token');
       localStorage.removeItem('user');
-      store.commit('clearUser');  // Assuming you have a mutation to clear the user
+      store.commit('clearUser');
       showMessage('Votre session a expiré. Veuillez vous reconnecter.');
       router.push({ name: 'login' });
-    }, 30 * 60 * 1000)
+    }, 30 * 60 * 1000);
 
   } catch (err) {
+    if (err.response && err.response.status === 403) {
+      // Si l'erreur est 403, le compte est bloqué
+      error.value = 'Votre compte est désactivé. Veuillez contacter l\'administrateur.';
+    } else {
+      // Autres erreurs (ex. : mauvais identifiants)
+      error.value = 'Échec de la connexion. Veuillez vérifier votre adresse e-mail et votre mot de passe, puis réessayer.';
+    }
     console.error('Login failed:', err.message);
-    error.value = 'Échec de la connexion. Veuillez vérifier votre adresse e-mail et votre mot de passe, puis réessayer.';
   } finally {
     isLoading.value = false;
   }
 };
+
+
+
+// const login = async () => {
+//   isLoading.value = true;
+//   error.value = '';
+  
+//   try {
+//     // generateSecretKey();
+//     const response = await apiLogin.post('/login', {
+//       email: email.value,
+//       password: password.value,
+//       remember: remember.value,
+//     });
+//     console.log('response.data',response.data);
+//     const { user, token } = response.data;
+//     // store.commit('setToken', token);  // Use the appropriate mutation
+//     showMessage('Vous êtes connecté !');
+
+    
+//     // Store the token in localStorage or cookie
+//     localStorage.setItem('auth_token', token);
+   
+//     let userStingify = JSON.stringify(user);
+//     //const encryptedUser = encryptData(user);
+//     // let userStingify = JSON.stringify(encryptedUser);
+//     //let userParse = JSON.parse(userStingify);
+
+//     // console.log('userStingify',userStingify);
+//     // console.log('userParse',userParse);
+
+//     localStorage.setItem('user',userStingify);
+
+//     // Commit the user to the Vuex store
+//     store.commit('setUser', user);
+//     // Redirect to the dashboard or home page
+//     router.push({ name: 'dashboard' });
+
+//     setTimeout(() => {
+//       localStorage.removeItem('auth_token');
+//       localStorage.removeItem('user');
+//       store.commit('clearUser');  // Assuming you have a mutation to clear the user
+//       showMessage('Votre session a expiré. Veuillez vous reconnecter.');
+//       router.push({ name: 'login' });
+//     }, 30 * 60 * 1000)
+
+//   } catch (err) {
+//     console.error('Login failed:', err.message);
+//     error.value = 'Échec de la connexion. Veuillez vérifier votre adresse e-mail et votre mot de passe, puis réessayer.';
+//   } finally {
+//     isLoading.value = false;
+//   }
+// };
 
 
 const generateSecretKey = () => {
