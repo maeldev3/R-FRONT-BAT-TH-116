@@ -123,8 +123,7 @@ const resetPassword = async (email) => {
     const confirmed = await generatePassword('generer mot de passe');
     if (confirmed) {
       try {
-        await apiClient.post('/users/generate-password', { email });
-        alert('Mot de passe régénéré');
+        await apiClient.post('/users/generate-password', { email:email });
       } catch (error) {
         console.error('Erreur lors de la régénération du mot de passe:', error);
       }
@@ -168,10 +167,12 @@ const deleteUser = () => {
 };
 
 const fetchClientData = async () => {
+  console.log('route.params.id',route.params.id);
   try {
     isLoading.value = true;
-    const response = await apiClient.get(`/customer/${route.params.id}`);
+    const response = await apiClient.get(`/users/${route.params.id}`);
     Object.assign(user.value, response.data);
+    console.log('user.value',user.value);
     isLoading.value = false;
   } catch (error) {
     console.error('Erreur lors de la récupération des données utilisateur:', error);
