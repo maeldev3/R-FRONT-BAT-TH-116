@@ -2,7 +2,7 @@
   <div class="user-detail">
     <!-- User Header Section -->
     <div class="user-header">
-      <img :src="user.avatar || 'default-avatar.png'" alt="User Avatar" class="user-avatar" />
+      <img :src="perso" alt="User Avatar" class="user-avatar" />
       <div class="user-info">
         <h2>{{ user.name || 'Nom non disponible' }}</h2>
         <p class="email">
@@ -83,6 +83,7 @@ import { onMounted, ref } from 'vue';
 import { apiClient } from "@/config/api.config";
 import { useRoute } from 'vue-router';
 import { generatePassword, confirmstatus, showMessage,is_Active } from '@/services/swal';
+import perso from '../../../../public/assets/photos/profil/drag-1.jpeg';
 
 
 const route = useRoute();
