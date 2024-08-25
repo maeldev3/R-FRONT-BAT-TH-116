@@ -668,7 +668,7 @@ const pdf = async () => {
 
   doc.save('invoice.pdf');
 };
-*/
+
 
 
 const genererDevis=async()=>{
