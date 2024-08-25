@@ -8,8 +8,8 @@
         <p class="email">
           <i class="fas fa-envelope"></i> {{ user.email || 'Email non disponible' }}
         </p>
-        <p class="status" :class="user.active ? 'active' : 'inactive'">
-          {{ user.active ? 'Actif' : 'Inactif' }}
+        <p class="status" :class="user.is_active ? 'active' : 'inactive'">
+          {{ user.is_active ? 'Actif' : 'Inactif' }}
         </p>
       </div>
     </div>
@@ -19,48 +19,60 @@
       <table class="user-details-table">
         <tbody>
           <tr>
-            <th>Identifiant</th>
-            <td>{{ user.identifier || 'Identifiant non disponible' }}</td>
+            <th>Nom</th>
+            <td>{{ user.name || 'Nom non disponible' }}</td>
           </tr>
           <tr>
-            <th>Type</th>
-            <td>{{ user.type || 'Type non disponible' }}</td>
+            <th>Prénom</th>
+            <td>{{ user.firstname || 'Prénom non disponible' }}</td>
           </tr>
           <tr>
-            <th>Salarié</th>
-            <td><input type="checkbox" v-model="user.isEmployee" disabled /></td>
+            <th>Profession</th>
+            <td>{{ user.profession || 'Profession non disponible' }}</td>
           </tr>
           <tr>
-            <th>Responsable hiérarchique</th>
-            <td>{{ user.supervisor || 'Responsable non disponible' }}</td>
+            <th>Adresse</th>
+            <td>{{ user.address || 'Adresse non disponible' }}</td>
           </tr>
           <tr>
-            <th>Poste/fonction</th>
-            <td>{{ user.position || 'Poste non disponible' }}</td>
+            <th>Téléphone</th>
+            <td>{{ user.phone || 'Téléphone non disponible' }}</td>
           </tr>
           <tr>
-            <th>Heures de travail (par semaine)</th>
-            <td>{{ user.workHoursPerWeek || 'Heures non disponibles' }}</td>
+            <th>Type de logement</th>
+            <td>{{ user.type_logement || 'Type de logement non disponible' }}</td>
           </tr>
           <tr>
-            <th>Date d'embauche</th>
-            <td>{{ user.hireDate || 'Date d\'embauche non disponible' }}</td>
+            <th>Lieu d’habilitations</th>
+            <td>{{ user.lieu_habilitations || 'Lieu d’habilitations non disponible' }}</td>
           </tr>
           <tr>
-            <th>Date de naissance</th>
-            <td>{{ user.birthDate || 'Date de naissance non disponible' }}</td>
+            <th>Nature des travaux</th>
+            <td>{{ user.nature_travaux || 'Nature des travaux non disponible' }}</td>
           </tr>
           <tr>
-            <th>Lien tiers / contact</th>
-            <td>{{ user.thirdPartyContact || 'Contact non disponible' }}</td>
+            <th>Superficie</th>
+            <td>{{ user.superficie || 'Superficie non disponible' }}</td>
+          </tr>
+          <tr>
+            <th>Zone climatique</th>
+            <td>{{ user.zone_climatique || 'Zone climatique non disponible' }}</td>
+          </tr>
+          <tr>
+            <th>Date/Heure d’intervention</th>
+            <td>{{ user.date_heure_intervation || 'Date/Heure d’intervention non disponible' }}</td>
+          </tr>
+          <tr>
+            <th>Type d’agent</th>
+            <td>{{ user.type_agent || 'Type d’agent non disponible' }}</td>
+          </tr>
+          <tr>
+            <th>Contact</th>
+            <td>{{ user.contact || 'Contact non disponible' }}</td>
           </tr>
           <tr>
             <th>Signature</th>
             <td><textarea v-model="user.signature" placeholder="Signature non disponible"></textarea></td>
-          </tr>
-          <tr>
-            <th>Dernière connexion</th>
-            <td>{{ user.lastLogin || 'Date de dernière connexion non disponible' }}</td>
           </tr>
         </tbody>
       </table>
@@ -185,6 +197,9 @@ onMounted(() => {
 });
 </script>
 
+
+
+
 <style scoped>
 .user-detail {
   font-family: Arial, sans-serif;
@@ -270,7 +285,9 @@ onMounted(() => {
 
 .user-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 10px;
   margin-top: 20px;
 }
 
@@ -281,6 +298,9 @@ onMounted(() => {
   color: #fff;
   cursor: pointer;
   font-size: 14px;
+  flex: 1;
+  margin-bottom: 10px;
+  text-align: center;
 }
 
 .email-btn {
@@ -301,5 +321,68 @@ onMounted(() => {
 
 .delete-btn {
   background-color: #607d8b;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .user-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .user-avatar {
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
+
+  .user-info h2 {
+    font-size: 20px;
+  }
+
+  .user-info .email, .user-info .status {
+    font-size: 12px;
+  }
+
+  .user-actions {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .user-details-table th,
+  .user-details-table td {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-header {
+    padding-bottom: 15px;
+  }
+
+  .user-avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  .user-info h2 {
+    font-size: 18px;
+  }
+
+  .user-info .email, .user-info .status {
+    font-size: 12px;
+  }
+
+  .user-details-table th,
+  .user-details-table td {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .user-actions .btn {
+    font-size: 12px;
+    padding: 8px 16px;
+  }
 }
 </style>
