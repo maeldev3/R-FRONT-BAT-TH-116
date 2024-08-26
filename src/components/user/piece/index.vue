@@ -43,7 +43,7 @@
         </div>
       </div>
 
-      <!-- Type Selection -->
+      
       <div class="form-group type-selector">
         <label>Type</label>
         <div class="toggle-buttons">
