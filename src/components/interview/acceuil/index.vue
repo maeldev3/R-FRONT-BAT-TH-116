@@ -475,7 +475,7 @@
                                                     </svg>
                                                     <div class="flex-1">
                                                         <input v-model="params.to" type="email" class="form-control"
-                                                            placeholder="To" />
+                                                            placeholder="À" />
                                                         <span class="validation-text"></span>
                                                     </div>
                                                 </div>
@@ -515,7 +515,7 @@
                                             </svg>
                                             <div class="w-100">
                                                 <input type="text" v-model="params.title" class="form-control"
-                                                    placeholder="Subject" />
+                                                    placeholder="Object" />
                                                 <span class="validation-text"></span>
                                             </div>
                                         </div>

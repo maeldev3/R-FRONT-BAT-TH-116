@@ -427,6 +427,12 @@ const routes = [
     name: 'services_detail',
     component: () => import('@/views/services/detail/index.vue'),
   },
+  
+  {
+    path: '/services/update/:id',
+    name: 'services_update',
+    component: () => import('@/views/services/form/edit.vue'),
+  },
 ];
 
 const router = new createRouter({

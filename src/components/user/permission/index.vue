@@ -1,24 +1,28 @@
+
 <template>
   <div class="permissions-table">
     <div class="permissions-section" v-for="section in sections" :key="section.title">
-      <!-- Section Header -->
       <div class="d-flex justify-content-between align-items-center section-header" @click="toggleSection(section)">
         <div class="d-flex align-items-center">
-          <!-- Hidden Folder Icon Placeholder (Not displayed) -->
           <i :class="section.expanded ? 'bi bi-folder-minus' : 'bi bi-folder-plus'" class="me-2"></i>
           <h5 class="mb-0">{{ section.title }}</h5>
         </div>
-        <!-- Expand/Collapse Button -->
         <button class="btn btn-sm" :class="{ 'btn-primary': section.expanded }">
           <i :class="section.expanded ? 'bi bi-folder-minus' : 'bi bi-folder-plus'"></i>
         </button>
       </div>
-      <!-- Section Content -->
       <div v-if="section.expanded" class="section-content">
-        <div v-for="permission in section.permissions" :key="permission.id" class="d-flex justify-content-between align-items-center permission-item">
-          <span>{{ permission.label }}</span>
-          <div>
-            <input type="checkbox" v-model="permission.enabled" />
+        <div class="row">
+          <!-- Organisez les permissions en paires -->
+          <div v-for="(permission, index) in section.permissions" :key="permission.id" class="col-6">
+            <div class="permission-item">
+              <div class="d-flex justify-content-between align-items-center">
+                <span>{{ permission.label }}</span>
+                <input type="checkbox" v-model="permission.enabled" />
+              </div>
+              <!-- Ajoutez une séparation après chaque paire -->
+              <div v-if="(index + 1) % 2 === 0" class="w-100"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -316,27 +320,59 @@ export default {
 };
 </script>
 
+
+
 <style scoped>
+.permissions-table {
+  margin: 20px;
+}
+
 .permissions-section {
-  margin-bottom: 1.5rem;
+  margin-bottom: 20px;
 }
+
 .section-header {
-  padding: 0.75rem 1rem;
-  background-color: #f8f9fa;
   cursor: pointer;
-  border-radius: 0.25rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  user-select: none;
+  padding: 10px;
+  border-bottom: 1px solid #dee2e6;
 }
+
 .section-content {
-  padding: 1rem;
-  background-color: #ffffff;
-  border-left: 4px solid #007bff;
-  border-radius: 0.25rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 10px;
+  border: 1px solid #dee2e6;
+  border-top: none;
 }
+
 .permission-item {
-  padding: 0.5rem 0;
-  border-bottom: 1px solid #e9ecef;
+  padding: 10px;
+  border-bottom: 1px solid #dee2e6;
 }
+
+.permission-item:last-child {
+  border-bottom: none;
+}
+
+.permission-item .d-flex {
+  align-items: center;
+}
+
+.permission-item input[type="checkbox"] {
+  margin-left: auto;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  border-radius: 0.2rem;
+}
+
+.bi {
+  font-size: 1.25rem;
+}
+
 </style>

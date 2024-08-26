@@ -214,7 +214,7 @@
                                             <line x1="23" y1="11" x2="17" y2="11"></line>
                                         </svg>
                                     </a>
-                                    <router-link   :to="`/services/detail/${user.id}`" role="button" class="info">Gerer</router-link>
+                        <router-link   :to="`/services/detail/${user.id}`" role="button" class="btn btn-sm btn-dark">Voir</router-link>
                                 </div>
                             </div>
                         </div>

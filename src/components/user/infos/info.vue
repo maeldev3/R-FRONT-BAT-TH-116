@@ -8,9 +8,9 @@
         <p class="email">
           <i class="fas fa-envelope"></i> {{ user.email || 'Email non disponible' }}
         </p>
-        <p class="status" :class="user.is_active ? 'active' : 'inactive'">
-          {{ user.is_active ? 'Actif' : 'Inactif' }}
-        </p>
+      <p :class="['status', user.is_active ? 'active' : 'inactive']">
+              {{ user.is_active ? 'Actif' : 'Inactif' }}
+            </p>
       </div>
     </div>
 
@@ -39,52 +39,20 @@
             <td>{{ user.phone || 'Téléphone non disponible' }}</td>
           </tr>
           <tr>
-            <th>Type de logement</th>
-            <td>{{ user.type_logement || 'Type de logement non disponible' }}</td>
-          </tr>
-          <tr>
-            <th>Lieu d’habilitations</th>
-            <td>{{ user.lieu_habilitations || 'Lieu d’habilitations non disponible' }}</td>
-          </tr>
-          <tr>
-            <th>Nature des travaux</th>
-            <td>{{ user.nature_travaux || 'Nature des travaux non disponible' }}</td>
-          </tr>
-          <tr>
-            <th>Superficie</th>
-            <td>{{ user.superficie || 'Superficie non disponible' }}</td>
-          </tr>
-          <tr>
-            <th>Zone climatique</th>
-            <td>{{ user.zone_climatique || 'Zone climatique non disponible' }}</td>
-          </tr>
-          <tr>
-            <th>Date/Heure d’intervention</th>
-            <td>{{ user.date_heure_intervation || 'Date/Heure d’intervention non disponible' }}</td>
-          </tr>
-          <tr>
-            <th>Type d’agent</th>
-            <td>{{ user.type_agent || 'Type d’agent non disponible' }}</td>
-          </tr>
-          <tr>
             <th>Contact</th>
             <td>{{ user.contact || 'Contact non disponible' }}</td>
-          </tr>
-          <tr>
-            <th>Signature</th>
-            <td><textarea v-model="user.signature" placeholder="Signature non disponible"></textarea></td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="user-actions">
-      <button @click="sendEmail" class="btn email-btn">Envoyer Email</button>
-      <button @click="editUser" class="btn edit-btn">Modifier</button>
-      <button @click="resetPassword(user.email)" class="btn reset-btn">Régénérer mot de passe</button>
-      <button @click="deactivateUser(user.id)" v-if="user.is_active" class="btn deactivate-btn">Désactiver</button>
+      <button @click="sendEmail" class="btn btn-primary">Envoyer Email</button>
+      <router-link :to="`/services/update/${user.id}`" role="button" class="btn btn-info">Modifier</router-link>
+      <button @click="resetPassword(user.email)" class="btn btn-info">Régénérer mot de passe</button>
+      <button @click="deactivateUser(user.id)" v-if="user.is_active" class="btn btn-warning">Désactiver</button>
       <button @click="activateUser(user.id)" v-if="!user.is_active" class="btn btn-success">Activer</button>
-      <button @click="deleteUser(user.id)" class="btn delete-btn">Supprimer</button>
+      <button @click="deleteUser(user.id)" class="btn btn-danger">Supprimer</button>
     </div>
 
 
@@ -113,7 +81,7 @@
                                                     </svg>
                                                     <div class="flex-1">
                                                         <input v-model="params.to" type="email" class="form-control"
-                                                            placeholder="To" />
+                                                            placeholder="À" />
                                                         <span class="validation-text"></span>
                                                     </div>
                                                 </div>
@@ -153,7 +121,7 @@
                                             </svg>
                                             <div class="w-100">
                                                 <input type="text" v-model="params.title" class="form-control"
-                                                    placeholder="Subject" />
+                                                    placeholder="Objet" />
                                                 <span class="validation-text"></span>
                                             </div>
                                         </div>
@@ -391,6 +359,26 @@ const save_mail = async (type) => {
   margin-right: 20px;
 }
 
+
+.status {
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-align: center;
+  display: inline-block;
+}
+
+/* Styles pour le statut actif */
+.active {
+  background-color: #4CAF50; /* Vert pour Actif */
+  color: white;
+}
+
+/* Styles pour le statut inactif */
+.inactive {
+  background-color: #F44336; /* Rouge pour Inactif */
+  color: white;
+}
 .user-info {
   flex: 1;
 }
@@ -456,40 +444,6 @@ const save_mail = async (type) => {
   gap: 10px;
   margin-top: 20px;
 }
-
-.user-actions .btn {
-  padding: 10px 20px;
-  border: none;
-  border-radius: 4px;
-  color: #fff;
-  cursor: pointer;
-  font-size: 14px;
-  flex: 1;
-  margin-bottom: 10px;
-  text-align: center;
-}
-
-.email-btn {
-  background-color: #2196f3;
-}
-
-.edit-btn {
-  background-color: #ff9800;
-}
-
-.reset-btn {
-  background-color: #9c27b0;
-}
-
-.deactivate-btn {
-  background-color: #f44336;
-}
-
-.delete-btn {
-  background-color: #607d8b;
-}
-
-/* Responsive Styles */
 @media (max-width: 768px) {
   .user-header {
     flex-direction: column;
