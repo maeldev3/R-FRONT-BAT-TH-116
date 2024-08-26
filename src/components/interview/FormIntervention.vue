@@ -101,7 +101,8 @@ const form = ref({
   user_id: null,
   customer_id: null,
   produits: [],
-  montant: null
+  montant: null,
+  platform:'web'
 });
 const users = ref([]);
 const customers = ref([]);

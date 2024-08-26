@@ -2,7 +2,7 @@
   <div class="user-detail">
     <!-- User Header Section -->
     <div class="user-header">
-      <img :src="perso" alt="User Avatar" class="user-avatar" />
+      <img :src="avatar" alt="User Avatar" class="user-avatar" />
       <div class="user-info">
         <h2>{{ user.name || 'Nom non disponible' }}</h2>
         <p class="email">
@@ -14,7 +14,7 @@
       </div>
     </div>
 
-    <!-- User Details Section -->
+    
     <div class="user-body">
       <table class="user-details-table">
         <tbody>
@@ -84,23 +84,136 @@
       <button @click="resetPassword(user.email)" class="btn reset-btn">Régénérer mot de passe</button>
       <button @click="deactivateUser(user.id)" v-if="user.is_active" class="btn deactivate-btn">Désactiver</button>
       <button @click="activateUser(user.id)" v-if="!user.is_active" class="btn btn-success">Activer</button>
-
-      <button @click="deleteUser" class="btn delete-btn">Supprimer</button>
+      <button @click="deleteUser(user.id)" class="btn delete-btn">Supprimer</button>
     </div>
+
+
+
+    <div id="composeMailModal" class="modal fade" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-md modal-dialog-centered">
+                    <div class="modal-content mailbox-popup">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Message</h5>
+                            <button type="button" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close"
+                                class="btn-close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="compose-box">
+                                <div class="compose-content">
+                                    <form>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="d-flex mb-4 mail-to">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                        class="feather feather-user">
+                                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                                        <circle cx="12" cy="7" r="4"></circle>
+                                                    </svg>
+                                                    <div class="flex-1">
+                                                        <input v-model="params.to" type="email" class="form-control"
+                                                            placeholder="To" />
+                                                        <span class="validation-text"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="d-flex mb-4 mail-cc">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                        class="feather feather-list">
+                                                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                                                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                                                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                                                        <line x1="3" y1="6" x2="3" y2="6"></line>
+                                                        <line x1="3" y1="12" x2="3" y2="12"></line>
+                                                        <line x1="3" y1="18" x2="3" y2="18"></line>
+                                                    </svg>
+                                                    <div class="flex-1">
+                                                        <input type="text" v-model="params.cc" class="form-control"
+                                                            placeholder="Cc" />
+                                                        <span class="validation-text"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex mb-4 mail-subject">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="feather feather-mail">
+                                                <path
+                                                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                                </path>
+                                                <polyline points="22,6 12,13 2,6"></polyline>
+                                            </svg>
+                                            <div class="w-100">
+                                                <input type="text" v-model="params.title" class="form-control"
+                                                    placeholder="Subject" />
+                                                <span class="validation-text"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex">
+                                            <input type="file" @change="fileEmail" multiple="multiple"
+                                                accept="image/*,.zip,.pdf,.xls,.xlsx,.txt.doc,.docx"
+                                                class="form-control-file" />
+                                        </div>
+
+                                        
+                                        
+                                        <quill-editor ref="editor" v-model:value="params.description"
+                                            :options="editor_options" style="min-height: 200px"
+                                            @ready="quillEditorReady($event)"></quill-editor>
+                                        
+
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal"
+                                aria-label="Close">Annuler</button>
+
+                            <button type="button" class="btn btn-primary" @click="save_mail('send')"
+                                :disabled="btnemail">
+                                <span v-if="!btnemail">Envoyer</span>
+                                <span v-else>
+                                    <span class="spinner-border spinner-border-sm mr-2" role="status"
+                                        aria-hidden="true"></span>
+                                    Envoi en Cours...
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
   </div>
+
+
+  
 </template>
 
 <script setup>
 import { onMounted, ref } from 'vue';
 import { apiClient } from "@/config/api.config";
 import { useRoute } from 'vue-router';
-import { generatePassword, confirmstatus, showMessage,is_Active } from '@/services/swal';
+import { generatePassword, confirmstatus, confirm,showMessage,is_Active } from '@/services/swal';
 import perso from '../../../../public/assets/photos/profil/drag-1.jpeg';
-
+import avatar from '../../../../public/assets/photos/profil/file-preview.png';
+const default_data = { id: null, from: 'info@mail.com', to: '', cc: '', title: '', file: null, description: '', blob: null };
+const params = ref(default_data);
+import { quillEditor } from 'vue3-quill';
+import 'vue3-quill/lib/vue3-quill.css';
+import '@/assets/sass/apps/mailbox.scss';
 
 const route = useRoute();
 const isLoading = ref(false);
-
+const btnemail =ref(false);
 const user = ref({
   avatar: "",
   name: '',
@@ -124,7 +237,7 @@ const user = ref({
 });
 
 const sendEmail = () => {
-  alert("Envoyer Email");
+  composeMailModal.value.show();
 };
 
 const editUser = () => {
@@ -136,7 +249,9 @@ const resetPassword = async (email) => {
     if (confirmed) {
       try {
         await apiClient.post('/users/generate-password', { email:email });
+        showMessage(`Mot de passe a été géneré avec succès`, 'success');
       } catch (error) {
+        showMessage(`Erreur lors de la régénération du mot de passe:`, 'warning');
         console.error('Erreur lors de la régénération du mot de passe:', error);
       }
     }
@@ -149,10 +264,12 @@ const activateUser = async (userId) => {
         try {
         await apiClient.patch(`/users/${userId}/activate`);
             user.value.is_active = true;
+              showMessage(`Compte a été activé avec succès`, 'success');
         } catch (error) {
+            showMessage(`Erreur lors de l\'activation de l\'utilisateur`, 'warning');
             console.error('Erreur lors de l\'activation de l\'utilisateur', error);
         }
-        showMessage(`Compte a été activé avec succès`, 'success');
+      
     }
 
 
@@ -165,17 +282,28 @@ const deactivateUser = async (userId) => {
         try {
             await apiClient.patch(`/users/${userId}/deactivate`);
             user.value.is_active = false;
+                    showMessage(`Compte a été desactivé avec succès`, 'success');
+
         } catch (error) {
+            showMessage(`Erreur lors de la désactivation de l\'utilisateur`, 'warning');
             console.error('Erreur lors de la désactivation de l\'utilisateur', error);
         }
-        showMessage(`Compte a été desactivé avec succès`, 'success');
     }
 
 
 };
 
-const deleteUser = () => {
-  alert("Supprimer l'utilisateur");
+const quillEditorReady = (quill) => {
+    
+    // quillEditorObj.value = quill;
+};
+
+const deleteUser = async (item) => {
+  const confirmed = await confirm();
+    if (confirmed) {
+        await apiClient.delete(`/users/${item}`);
+        showMessage('Utilisateur a été bien supprimé.', 'success');
+    }
 };
 
 const fetchClientData = async () => {
@@ -192,9 +320,47 @@ const fetchClientData = async () => {
   }
 };
 
+const initPopup = () => {
+    composeMailModal.value = new window.bootstrap.Modal(document.getElementById('composeMailModal'));
+
+};
 onMounted(() => {
-  fetchClientData();
+   initPopup();
+   fetchClientData();
 });
+
+const save_mail = async (type) => {
+    
+    btnemail.value = true;
+    try {
+        if (!params.value.to) {
+            showMessage('l\'adresse e-mail est requise', 'error');
+            return true;
+        }
+        if (!params.value.title) {
+            showMessage('L\'Objet est requis', 'error');
+            return true;
+        }
+
+        if (params.value.file) {
+            const [blob] = await Promise.all([
+                uploadFile(params.value.file, 'energie/photos/email').catch(error => {
+                    
+                    return null; // Or handle error differently
+                }),
+            ]);
+            params.value.blob = blob;
+        }
+        
+        const response = await apiClient.post(`/interventions/mailcustomer`, params.value);
+        
+        showMessage('Mail envoyée Succes.');
+        clearFormEmail();
+        composeMailModal.value.hide();
+    } catch (error) {
+        btnemail.value = false;
+    }
+};
 </script>
 
 
