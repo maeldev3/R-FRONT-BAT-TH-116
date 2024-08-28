@@ -90,7 +90,7 @@
 
         <!-- <button id="btn-add-signature"  v-if="intervention.status==='Facture'" @click="add_signature" type="button" class="btn btn-sm btn-info mr-2 mb-2">Signature electronique</button> -->
 
-        <button id="btn-add-signature"  v-if="intervention.status==='Facture en cours'" @click="add_signature" type="button" class="btn btn-sm btn-info mr-2 mb-2">Signature electronique</button>
+        <button id="btn-add-signature"  @click="add_signature" type="button" class="btn btn-sm btn-info mr-2 mb-2">Signature electronique</button>
 
         <button type="button" @click="reOuvrir" class="btn btn-sm btn-info mr-2 mb-2">REOUVRIR</button>
         <button type="button" @click="send_mail" class="btn btn-sm btn-info mb-2 mr-2">ENVOYER EMAIL</button>
@@ -569,7 +569,11 @@
                             <div class="modal-body">
                                 <div class="add-contact-box">
                                     <div class="add-contact-content">
-                                        <form id="addContactModalTitle">
+
+                                            <SignaturePDF />
+
+
+                                        <!-- <form id="addContactModalTitle">
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <div class="d-flex mb-4 mail-form">
@@ -582,7 +586,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </form>
+                                        </form> -->
                                     </div>
                                 </div>
                             </div>
@@ -706,6 +710,7 @@ import { uploadFile } from '@/services/fileUploadService';
 import PSPDFKitContainer from "@/components/PSPDFKitContainer.vue";
 const btndocument = ref(false);
 
+import SignaturePDF from '@/components/signature/signaturepdf.vue';
 
 
 
