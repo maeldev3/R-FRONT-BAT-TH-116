@@ -62,6 +62,8 @@ import '@/assets/sass/components/custom-modal.scss';
 
 
 
+// import VueSignaturePad from 'vue-signature-pad';
+import Vue3Signature from "vue3-signature"
 
 
 createApp(App)
@@ -70,6 +72,7 @@ createApp(App)
 .use(head)
 .use(ClientTable)
 .use(vue3JsonExcel)
+.use(Vue3Signature)
 
 .mount('#app')
 

@@ -88,7 +88,9 @@
   <div class="col-md-4 intervention-actions float-right">
         <button id="btn-add-contact" @click="add_piece" type="button" class="btn btn-sm btn-info mr-2 mb-2">Ajouter un document</button>
 
-        <button id="btn-add-signature"  v-if="intervention.status==='Facture'" @click="add_signature" type="button" class="btn btn-sm btn-info mr-2 mb-2">Signature electronique</button>
+        <!-- <button id="btn-add-signature"  v-if="intervention.status==='Facture'" @click="add_signature" type="button" class="btn btn-sm btn-info mr-2 mb-2">Signature electronique</button> -->
+
+        <button id="btn-add-signature"  v-if="intervention.status==='Facture en cours'" @click="add_signature" type="button" class="btn btn-sm btn-info mr-2 mb-2">Signature electronique</button>
 
         <button type="button" @click="reOuvrir" class="btn btn-sm btn-info mr-2 mb-2">REOUVRIR</button>
         <button type="button" @click="send_mail" class="btn btn-sm btn-info mb-2 mr-2">ENVOYER EMAIL</button>
@@ -102,10 +104,9 @@
                       </button>
 
 
-                      <router-link  :to="`/attestation/add/${intervention.id}`" v-if="intervention.status==='Facture en cours'" class="mb-2 mr-2 btn btn-sm btn-dark">
-
+                      <!-- <router-link  :to="`/attestation/add/${intervention.id}`" v-if="intervention.status === 'Facture en cours'" class="mb-2 mr-2 btn btn-sm btn-dark">
                         Facturé
-                      </router-link>
+                      </router-link> -->
 
                       
 
@@ -808,7 +809,7 @@ const updatedClient=()=>{
 
 const add_signature = async () => {
     addSignatureModal.value.show();
-    const response = await apiClient.get(`/pdf`);
+    // const response = await apiClient.get(`/pdf`);
     
 }
 const quillEditorReady = (quill) => {
