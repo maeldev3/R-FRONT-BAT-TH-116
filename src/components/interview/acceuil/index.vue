@@ -707,10 +707,11 @@ import masonry from '../../../../public/assets/photos/profil/masonry-blog-style-
 import Swal from 'sweetalert2';
 import { confirm, confirmstatus, showMessage } from '@/services/swal';
 import { uploadFile } from '@/services/fileUploadService';
-import PSPDFKitContainer from "@/components/PSPDFKitContainer.vue";
+// import PSPDFKitContainer from "@/components/PSPDFKitContainer.vue";
 const btndocument = ref(false);
 
-import SignaturePDF from '@/components/signature/signaturepdf.vue';
+import SignaturePDF from '@/components/signaturepdf.vue';
+// import SignatureComponent from '@/components/SignatureComponent.vue'; 
 
 
 

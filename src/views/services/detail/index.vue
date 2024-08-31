@@ -31,19 +31,19 @@
                                 Fichiers jointes</a>
                         </li>
 
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a class="nav-link" id="border-top-setting-tab" data-bs-toggle="tab"
                                 href="#interface-user" role="tab" aria-controls="border-top-setting"
                                 aria-selected="false">
                                 Interface Utilisateur</a>
-                        </li>
+                        </li> -->
 
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a class="nav-link" id="border-top-setting-tab" data-bs-toggle="tab"
                                 href="#suivi-user" role="tab" aria-controls="border-top-setting"
                                 aria-selected="false">
-                                Suivi</a>
-                        </li>
+                                Rôle</a>
+                        </li> -->
 
                     </ul>
                     <div class="tab-content" id="borderTopContent">
@@ -66,14 +66,14 @@
                             aria-labelledby="border-top-setting-tab">
                             <pieceUser/>
                         </div>
-                        <div class="tab-pane fade" id="interface-user" role="tabpanel"
+                        <!-- <div class="tab-pane fade" id="interface-user" role="tabpanel"
                             aria-labelledby="border-top-setting-tab">
                             <interfaceUser/>
-                        </div>
-                        <div class="tab-pane fade" id="suivi-user" role="tabpanel"
+                        </div> -->
+                        <!-- <div class="tab-pane fade" id="suivi-user" role="tabpanel"
                             aria-labelledby="border-top-setting-tab">
                             <suiviUser/>
-                        </div>
+                        </div> -->
                     </div>
 
                 </div>

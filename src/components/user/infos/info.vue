@@ -167,6 +167,7 @@
 </template>
 
 <script setup>
+
 import { onMounted, ref } from 'vue';
 import { apiClient } from "@/config/api.config";
 import { useRoute } from 'vue-router';

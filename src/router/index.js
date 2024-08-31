@@ -265,7 +265,7 @@ const routes = [
   {
     path: '/signaturepdf',
     name: 'signature_pdf',
-    component: () => import('@/components/signature/signaturepdf.vue'),
+    component: () => import('@/components/signaturepdf.vue'),
   },
   {
     path: '/signature/attestation/:id',
