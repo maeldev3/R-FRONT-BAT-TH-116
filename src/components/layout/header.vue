@@ -43,7 +43,7 @@
                             <li class="menu">
                                 <router-link to="/" @click="toggleMobileMenu" class="nav-link">Accueil</router-link>
                             </li>
-                            <li class="menu">
+                            <li class="menu" v-if="isSuperAdmin || canViewCommercial">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#commercial" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Commercial <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -132,7 +132,7 @@
                                         </li>
                                 </ul>
                             </li>
-                            <li class="menu">
+                            <li v-if="isSuperAdmin || canViewInterventions" class="menu">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#intervention" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Intervention<svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -171,7 +171,7 @@
                                             </li>
                                 </ul>
                             </li>
-                            <li class="menu">
+                            <li v-if="isSuperAdmin || canViewProduit" class="menu">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#produit" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Produit<svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -224,7 +224,7 @@
 
                                 </ul>
                             </li>
-                            <li class="menu">
+                            <li  v-if="isSuperAdmin || canViewEntrepot" class="menu">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#entrepot" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Entrepot<svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -277,7 +277,7 @@
 
                                 </ul>
                             </li>
-                            <li class="menu">
+                            <li v-if="isSuperAdmin || canViewUser" class="menu">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#services" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Services<svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -312,7 +312,7 @@
                                 </ul>
                             </li>
 
-                            <li class="menu">
+                            <li v-if="isSuperAdmin" class="menu">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#batiment" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Batiment<svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -513,7 +513,7 @@
                         </li>
 
 
-                        <li class="nav-item dropdown" v-if="isSuperAdmin || canViewProduit">
+                        <li class="nav-item dropdown" v-if="isSuperAdmin || canViewEntrepot">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Entrepôt
