@@ -538,7 +538,7 @@
                         </li>
 
 
-                        <li class="nav-item dropdown" v-if="isSuperAdmin || canViewUser">
+                        <li class="nav-item dropdown" >
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Services
