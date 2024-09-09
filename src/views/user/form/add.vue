@@ -129,13 +129,13 @@
       </div>
 
       <div class="row mb-3">
-        <div class="col-md-4">
+        <!-- <div class="col-md-4">
           <div class="form-group">
             <label for="date_heure_intervation">Date et Heure d'Intervention: <span class="text-danger">*</span></label>
             <input required type="datetime-local" id="date_heure_intervation" v-model="formData.date_heure_intervation"
               class="form-control">
           </div>
-        </div>
+        </div> -->
         <div class="col-md-4">
           <div class="form-group">
             <label for="type_agent">Type d'Agent: <span class="text-danger">*</span></label>

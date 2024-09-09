@@ -121,7 +121,7 @@
                                 <div class="user-phone">
                                     <h4 style="margin-left: 3px">Téléphone</h4>
                                 </div>
-                                <div class="action-btn" v-if="currentUser.role.name === 'super admin'">
+                                <div class="action-btn" v-if="isSuperAdmin">
                                     <a href="javascript:;" @click="delete_selected()">
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -179,7 +179,7 @@
                                     <p class="info-title">Phone:</p>
                                     <p class="usr-ph-no">{{ user.telephone }} </p>
                                 </div>
-                                <div class="action-btn" v-if="currentUser.role.name === 'super admin'">
+                                <div class="action-btn" v-if="isSuperAdmin">
                                     <a href="javascript:;" class="me-1" @click="edit_user(user)">
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -234,12 +234,7 @@
                                                 <div class="d-flex justify-content-center mb-4">
                                                     <div class="upload pe-md-4">
                                                         <input ref="fl_profile" type="file"  class="d-none" accept="image/*" @change="change_file" />
-                                                        <!-- <img
-                                                        :src="selected_file ? selected_file :  ((params.images && params.images.length>0)? getUserImageUrl(params.images[0].filename): avatar)"     
-                                                            alt="profile"
-                                                            class="profile-preview"
-                                                            @click="$refs.fl_profile.click()"
-                                                        /> -->
+                                                       
                                                         <img
                                                         :src="selected_file ? selected_file :  ((params.images && params.images.length>0)? params.images[0].url: avatar)"     
                                                             alt="profile"
@@ -270,10 +265,8 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group mb-4">
                                                             <label>Rôle</label>
-                                                            <select class="form-control" v-model="params.role_id" id="">
-                                                                <option class="form-control" :value="role.id" v-for="role in roles" :key="role.id">{{ role.name }}</option>
-                                                            </select>
-
+                                                           
+<multiselect   :multiple="true" v-model="params.roles" :options="options2" :searchable="true" placeholder="Choisir..." selected-label="" select-label="" deselect-label=""></multiselect>
                                                         </div>
                                                     </div>
 
@@ -396,25 +389,28 @@
 
 <script setup>
   import { computed, onMounted, ref } from 'vue';
+  import { verifyIsSuperAdmin, hasPermission } from '@/services/authService';
+  const isSuperAdmin = verifyIsSuperAdmin();
   import '@/assets/sass/apps/contacts.scss';
   //import '@/assets/sass/scrollspyNav.scss';
   import '@/assets/sass/elements/avatar.scss';
-  //import Multiselect from '@suadelabs/vue3-multiselect';
-  //import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
+  import Multiselect from '@suadelabs/vue3-multiselect';
+  import '@suadelabs/vue3-multiselect/dist/vue3-multiselect.css';
   import { uploadFile } from '@/services/fileUploadService';
-  
+
   import avatar from '../../../public/assets/photos/profil/file-preview.png';
   import { useMeta } from '@/composables/use-meta';
   useMeta({ title: 'Liste Utilisateur' });
   import { apiClient } from "@/config/api.config";
   import { imageService } from '@/services/image.service';
+  const options2=ref([]);
   const currentUser = ref(JSON.parse(localStorage.getItem('user'))); 
 
 
 //   import { sbstrname } from "@/services/user.service";
 
   let addContactModal = ref(null);
-  const params = ref({ id: null, name: '',prenom: '', email: '', role: null, phone: '', localisation: '' ,file:null,profession:'',confirme: '', password: '',url:null});
+  const params = ref({ id: null, name: '',prenom: '', email: '', roles: null, phone: '', localisation: '' ,file:null,profession:'',confirme: '', password: '',url:null});
   const contacts_list = ref([]);
   const filterd_contacts_list = ref([]);
   const search_user = ref('');
@@ -451,6 +447,7 @@
       const response = await apiClient.get('/users/list');
       contacts_list.value = response.data.users;
       roles.value = response.data.roles;
+      options2.value = response.data.roles.map((item)=>item.name);
       search_contacts();
       isLoading.value = false;
   }
@@ -475,7 +472,7 @@
   };
 
   const save_user = async () => {
-      
+      console.log('params.value',params.value);
       if (params.value.id) {
           btnLoading.value = true;
 
@@ -484,7 +481,7 @@
           let user = contacts_list.value.find((d) => d.id == params.value.id);
           user.name = params.value.name;
           user.email = params.value.email;
-          user.role_id = params.value.role_id;
+        //   user.role_id = params.value.role_id;
           user.telephone = params.value.telephone;
           user.localisation = params.value.localisation;
           let blob;
@@ -497,7 +494,7 @@
             firstname:params.value.firstname,
             telephone:params.value.telephone,
             localisation:params.value.localisation,
-            role_id:params.value.role_id,
+            // role_id:params.value.role_id,
             email:params.value.email,
             file:params.value.file,
             user_id:user.id,
@@ -527,28 +524,34 @@
         btnLoading.value = true;
         if (!params.value.name) {
           showMessage('Nom est requit.', 'error');
+           btnLoading.value = false;
           return true;
         }
         if (!params.value.email) {
             showMessage('E-mail est requit.', 'error');
+             btnLoading.value = false;
             return true;
         }
         if (!params.value.telephone) {
             showMessage('Telephone est requit.', 'error');
+             btnLoading.value = false;
             return true;
         }
         if (!params.value.password) {
             showMessage('Mot de passe est requit.', 'error');
+             btnLoading.value = false;
             return true;
         }
 
-        if (!params.value.role_id) {
+       if (!params.value.roles.length>0) {
             showMessage('Role est requit.', 'error');
+             btnLoading.value = false;
             return true;
         }
 
         if (params.value.password !== params.value.confirme) {
                 showMessage('Les mots de passe ne correspondent pas.', 'error');
+                 btnLoading.value = false;
                 return true;
             }
 
@@ -567,13 +570,14 @@
               path: 'profile-30.png',
               name: params.value.name,
               email: params.value.email,
-              role_id: params.value.role_id,
+            //   role_id: params.value.role_id,
               telephone: params.value.telephone,
               localisation: params.value.localisation,
               file:params.value.file,
               password:params.value.password,
               firstname:params.value.firstname,
-              blob:blob
+              blob:blob,
+              roles:params.value.roles
           };
             const response = await apiClient.post('/users/store', user, {
                 headers: {
@@ -593,15 +597,14 @@
             console.error(error);
             btnLoading.value = false;
             }
-          
             addContactModal.hide();
-         
           }
           
           
 
       
-  };
+
+};
 
   const delete_user = async (user) => {
     

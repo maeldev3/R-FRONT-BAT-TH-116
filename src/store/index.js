@@ -16,6 +16,9 @@ const store = createStore({
         locale: null,
         menu_style: 'vertical',
         layout_style: 'full',
+        user: null,               
+        roles: [],               
+        permissions: [], 
         countryList: [
             { code: 'zh', name: 'Chinese' },
             { code: 'da', name: 'Danish' },
@@ -37,6 +40,16 @@ const store = createStore({
         permissions: [],
     },
     mutations: {
+        SET_USER(state, user) {
+            state.user = user;
+          },
+          SET_ROLES(state, roles) {
+            state.roles = roles;
+          },
+          SET_PERMISSIONS(state, permissions) {
+            state.permissions = permissions;
+          },
+
         setLayout(state, payload) {
             console.log(payload);
             state.layout = payload;
@@ -44,9 +57,7 @@ const store = createStore({
         setUser(state, user) {
             state.user = user;
         },
-        setPermissions(state, permissions) {
-            state.permissions = permissions;
-        },
+      
         toggleSideBar(state, value) {
             state.is_show_sidebar = value;
         },
@@ -121,9 +132,18 @@ const store = createStore({
         layout(state) {
             return state.layout;
         },
-        hasPermission: (state) => (permission) => {
-            return state.permissions.includes(permission);
-        },
+        hasRole: (state) => (roleName) => {
+            return state.roles.some(role => role.name === roleName);
+          },
+          hasPermission: (state) => (permissionName) => {
+            return state.permissions.some(permission => permission.name === permissionName);
+          },
+        // hasRole: (state) => (role) => {
+        //     return state.roles.includes(role);
+        //   },
+        //   hasPermission: (state) => (permission) => {
+        //     return state.permissions.includes(permission);
+        //   },
     },
     modules: {
         auth,

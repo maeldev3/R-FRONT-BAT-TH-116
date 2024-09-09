@@ -140,11 +140,14 @@
 </template>
 <script setup>
 import { ref } from 'vue';
+// import { mapActions } from 'vuex';
 import { useRouter } from 'vue-router';
 import store from '@/store';
 import { showMessage } from "@/services/swal.js";
 import { useMeta } from '@/composables/use-meta';
 import { apiLogin } from "@/config/api.config";
+import { useStore } from 'vuex';
+
 useMeta({ title: 'Connexion' });
 import '@/assets/sass/authentication/auth-boxed.scss';
 // import CryptoJS from 'crypto-js';
@@ -186,15 +189,21 @@ const login = async () => {
       password: password.value,
       remember: remember.value,
     });
-    console.log('response.data', response.data);
-    const { user, token } = response.data;
+    const { user, token,roles } = response.data;
+
 
     showMessage('Vous êtes connecté !');
 
-    // Stocker le token dans localStorage ou cookie
     localStorage.setItem('auth_token', token);
-    let userStingify = JSON.stringify(user);
-    localStorage.setItem('user', userStingify);
+    let userStringify = JSON.stringify(user);
+    localStorage.setItem('user', userStringify);
+
+    let rolesStringify = JSON.stringify(roles);
+    localStorage.setItem('roles', rolesStringify);
+
+
+
+    
 
     // Commit l'utilisateur au store Vuex
     store.commit('setUser', user);
@@ -227,56 +236,6 @@ const login = async () => {
 
 
 
-// const login = async () => {
-//   isLoading.value = true;
-//   error.value = '';
-  
-//   try {
-//     // generateSecretKey();
-//     const response = await apiLogin.post('/login', {
-//       email: email.value,
-//       password: password.value,
-//       remember: remember.value,
-//     });
-//     console.log('response.data',response.data);
-//     const { user, token } = response.data;
-//     // store.commit('setToken', token);  // Use the appropriate mutation
-//     showMessage('Vous êtes connecté !');
-
-    
-//     // Store the token in localStorage or cookie
-//     localStorage.setItem('auth_token', token);
-   
-//     let userStingify = JSON.stringify(user);
-//     //const encryptedUser = encryptData(user);
-//     // let userStingify = JSON.stringify(encryptedUser);
-//     //let userParse = JSON.parse(userStingify);
-
-//     // console.log('userStingify',userStingify);
-//     // console.log('userParse',userParse);
-
-//     localStorage.setItem('user',userStingify);
-
-//     // Commit the user to the Vuex store
-//     store.commit('setUser', user);
-//     // Redirect to the dashboard or home page
-//     router.push({ name: 'dashboard' });
-
-//     setTimeout(() => {
-//       localStorage.removeItem('auth_token');
-//       localStorage.removeItem('user');
-//       store.commit('clearUser');  // Assuming you have a mutation to clear the user
-//       showMessage('Votre session a expiré. Veuillez vous reconnecter.');
-//       router.push({ name: 'login' });
-//     }, 30 * 60 * 1000)
-
-//   } catch (err) {
-//     console.error('Login failed:', err.message);
-//     error.value = 'Échec de la connexion. Veuillez vérifier votre adresse e-mail et votre mot de passe, puis réessayer.';
-//   } finally {
-//     isLoading.value = false;
-//   }
-// };
 
 
 const generateSecretKey = () => {

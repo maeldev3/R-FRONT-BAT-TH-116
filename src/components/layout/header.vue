@@ -32,333 +32,333 @@
                             <line x1="3" y1="18" x2="21" y2="18"></line>
                         </svg></a>
     
-      <div v-if="showModal" class="modal-overlay" @click.self="showModal = false">
-        <div class="sidebar-wrapper sidebar-theme">
-          <nav ref="menu" id="sidebar">
-            <div class="shadow-bottom"></div>
-            <perfect-scrollbar class="list-unstyled menu-categories" tag="ul" :options="{ wheelSpeed: 0.5, swipeEasing: !0, minScrollbarLength: 40, maxScrollbarLength: 300, suppressScrollX: true }">
-            </perfect-scrollbar>
+                <div v-if="showModal" class="modal-overlay" @click.self="showModal = false">
+                    <div class="sidebar-wrapper sidebar-theme">
+                    <nav ref="menu" id="sidebar">
+                        <div class="shadow-bottom"></div>
+                        <perfect-scrollbar class="list-unstyled menu-categories" tag="ul" :options="{ wheelSpeed: 0.5, swipeEasing: !0, minScrollbarLength: 40, maxScrollbarLength: 300, suppressScrollX: true }">
+                        </perfect-scrollbar>
 
-         <ul class="nav-submenu">
-                 <li class="menu">
-                    <router-link to="/" @click="toggleMobileMenu" class="nav-link">Accueil</router-link>
-                </li>
-                <li class="menu">
-                    <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#commercial" aria-controls="dashboard" aria-expanded="false">
-                            <span class="mr-4">Commercial <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                class="feather feather-chevron-right"
-                            >
-                                <polyline points="9 18 15 12 9 6"></polyline>
-                            </svg></span>
-                        <div>
-                            
-                        </div>
-                    </a>
-                    <ul id="commercial" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
-                        <li>
-                             <router-link to="/user/form/add" @click="toggleMobileMenu">
-                                    <i class="fas fa-file-alt"></i> Nouvelle Proposition
-                            </router-link>
-                        </li>
-                        <li>                      
-                            <router-link to="/commercial/list" @click="toggleMobileMenu">
-                                <i class="fas fa-file-alt"></i>Liste
-                            </router-link>
-                        </li>
-
-                        <li>
-                            <router-link to="/commercial/brouillon" @click="toggleMobileMenu">
-                                <i class="fas fa-edit"></i> Brouillon
-                            </router-link>
-                        </li>
-                          <li>
-                            <router-link to="/commercial/valider" @click="toggleMobileMenu" >
-                                <i class="fas fa-edit"></i> Valider
-                            </router-link>
-                          </li>  
-                          <li>
-                            <router-link to="/commercial/signe" @click="toggleMobileMenu">
-                                <i class="fas fa-check-circle"></i> Signé
-                            </router-link>
+                    <ul class="nav-submenu">
+                            <li class="menu">
+                                <router-link to="/" @click="toggleMobileMenu" class="nav-link">Accueil</router-link>
                             </li>
-                            <li>
-                            <router-link to="/commercial/aplanifier" @click="toggleMobileMenu">
-                                <i class="fas fa-folder-open"></i> A Planifier
-                            </router-link>
+                            <li class="menu">
+                                <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#commercial" aria-controls="dashboard" aria-expanded="false">
+                                        <span class="mr-4">Commercial <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            class="feather feather-chevron-right"
+                                        >
+                                            <polyline points="9 18 15 12 9 6"></polyline>
+                                        </svg></span>
+                                    <div>
+                                        
+                                    </div>
+                                </a>
+                                <ul id="commercial" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
+                                    <li>
+                                        <router-link to="/user/form/add" @click="toggleMobileMenu">
+                                                <i class="fas fa-file-alt"></i> Nouvelle Proposition
+                                        </router-link>
+                                    </li>
+                                    <li>                      
+                                        <router-link to="/commercial/list" @click="toggleMobileMenu">
+                                            <i class="fas fa-file-alt"></i>Liste
+                                        </router-link>
+                                    </li>
+
+                                    <li>
+                                        <router-link to="/commercial/brouillon" @click="toggleMobileMenu">
+                                            <i class="fas fa-edit"></i> Brouillon
+                                        </router-link>
+                                    </li>
+                                    <li>
+                                        <router-link to="/commercial/valider" @click="toggleMobileMenu" >
+                                            <i class="fas fa-edit"></i> Valider
+                                        </router-link>
+                                    </li>  
+                                    <li>
+                                        <router-link to="/commercial/signe" @click="toggleMobileMenu">
+                                            <i class="fas fa-check-circle"></i> Signé
+                                        </router-link>
+                                        </li>
+                                        <li>
+                                        <router-link to="/commercial/aplanifier" @click="toggleMobileMenu">
+                                            <i class="fas fa-folder-open"></i> A Planifier
+                                        </router-link>
+                                        </li>
+                                        <li>
+                                        <router-link to="/commercial/planifier" @click="toggleMobileMenu">
+                                            <i class="fas fa-folder-open"></i> Planifier
+                                        </router-link>
+                                        </li>
+                                        <li>
+                                        <router-link to="/commercial/installer" @click="toggleMobileMenu">
+                                            <i class="fas fa-folder-open"></i> Installer
+                                        </router-link>
+                                        </li>
+                                        <li>
+                                        <router-link to="/commercial/factureEncours" @click="toggleMobileMenu">
+                                            <i class="fas fa-folder-open"></i> Facturation en cours
+                                        </router-link>
+                                        </li>
+                                        <li>
+                                        <router-link to="/commercial/facture" @click="toggleMobileMenu">
+                                            <i class="fas fa-file-invoice"></i> Facturé
+                                        </router-link>
+                                        </li>
+                                        <li>
+                                        <router-link to="/commercial/annuler" @click="toggleMobileMenu">
+                                            <i class="fas fa-times-circle"></i> Annuler
+                                        </router-link>
+                                        </li>
+                                        <li>
+                                        <router-link to="/commercial/anomalie" @click="toggleMobileMenu">
+                                            <i class="fas fa-folder-open"></i>Anomalies
+                                        </router-link>
+                                        </li>
+                                        <li>
+                                        <router-link to="/user" @click="toggleMobileMenu">
+                                            <i class="fas fa-chart-bar"></i> Statistiques 
+                                        </router-link>
+                                        </li>
+                                </ul>
                             </li>
-                            <li>
-                            <router-link to="/commercial/planifier" @click="toggleMobileMenu">
-                                <i class="fas fa-folder-open"></i> Planifier
-                            </router-link>
+                            <li class="menu">
+                                <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#intervention" aria-controls="dashboard" aria-expanded="false">
+                                        <span class="mr-4">Intervention<svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            class="feather feather-chevron-right"
+                                        >
+                                            <polyline points="9 18 15 12 9 6"></polyline>
+                                        </svg></span>
+                                    <div>
+                                        
+                                    </div>
+                                </a>
+                                <ul id="intervention" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
+                                    
+                                    <li>
+                                    <router-link to="/commercial/planifier/intervention" @click="toggleMobileMenu">
+                                                <i class="fas fa-file-alt"></i> Nouvelle Intervention
+                                            </router-link>
+                                            </li>
+                                        <li>
+                                            <router-link to="/interview" @click="toggleMobileMenu">
+                                                <i class="fas fa-list nav-icon"></i> Liste
+                                            </router-link>
+                                            </li>
+                                            <li>
+                                            <router-link to="/interview/statistique" @click="toggleMobileMenu">
+                                                <i class="fas fa-chart-bar nav-icon"></i> Statistiques
+                                            </router-link>
+                                            </li>
+                                </ul>
                             </li>
-                            <li>
-                            <router-link to="/commercial/installer" @click="toggleMobileMenu">
-                                <i class="fas fa-folder-open"></i> Installer
-                            </router-link>
+                            <li class="menu">
+                                <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#produit" aria-controls="dashboard" aria-expanded="false">
+                                        <span class="mr-4">Produit<svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            class="feather feather-chevron-right"
+                                        >
+                                            <polyline points="9 18 15 12 9 6"></polyline>
+                                        </svg></span>
+                                    <div>
+                                        
+                                    </div>
+                                </a>
+                                <ul id="produit" class="ml-3  collapse submenu list-unstyled" data-bs-parent="#sidebar">
+                                    
+                                        <li>
+                                            <router-link to="/produit/add" @click="toggleMobileMenu">
+                                                <i class="fas fa-plus nav-icon"></i> Nouveau Produit
+                                            </router-link>
+                                            </li>
+                                        <li>
+                                            <router-link to="/produit" @click="toggleMobileMenu">
+                                                <i class="fas fa-list nav-icon"></i> Liste
+                                            </router-link>
+                                            </li>
+                                            <li>
+                                            <router-link to="/produit/stock" @click="toggleMobileMenu">
+                                                <i class="fas fa-warehouse nav-icon"></i> Stock
+                                            </router-link>
+                                            </li>
+                                            <li>
+                                            <router-link to="/produit/stocklotserie" @click="toggleMobileMenu">
+                                                <i class="fas fa-boxes nav-icon"></i> Stock/Lot/Série
+                                            </router-link>
+                                            </li>
+                                            <li>
+
+                                            <router-link to="/produit/statistique" @click="toggleMobileMenu">
+                                                <i class="fas fa-chart-bar nav-icon"></i> Statistiques
+                                            </router-link>
+                                            </li>
+
+
+
+                                </ul>
                             </li>
-                            <li>
-                            <router-link to="/commercial/factureEncours" @click="toggleMobileMenu">
-                                <i class="fas fa-folder-open"></i> Facturation en cours
-                            </router-link>
+                            <li class="menu">
+                                <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#entrepot" aria-controls="dashboard" aria-expanded="false">
+                                        <span class="mr-4">Entrepot<svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            class="feather feather-chevron-right"
+                                        >
+                                            <polyline points="9 18 15 12 9 6"></polyline>
+                                        </svg></span>
+                                    <div>
+                                        
+                                    </div>
+                                </a>
+                                <ul id="entrepot" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
+                                    
+                                            <li>
+                                            <router-link to="/entrepot/add" @click="toggleMobileMenu">
+                                                <i class="fas fa-plus-circle nav-icon"></i> Nouvel Entrepôt
+                                            </router-link>
+                                            </li>
+                                            <li>
+                                            <router-link to="/entrepot/addproduit" @click="toggleMobileMenu">
+                                                <i class="fas fa-plus-circle nav-icon"></i> Nouveau Produit </router-link>
+                                            </li>
+                                            <li>
+
+                                            <router-link to="/entrepot/mouvement" @click="toggleMobileMenu">
+                                                <i class="fas fa-exchange-alt nav-icon"></i> Mouvements
+                                            </router-link>
+                                            </li>
+                                            <li>
+                                            <router-link to="/entrepot/transfert" @click="toggleMobileMenu">
+                                                <i class="fas fa-exchange-alt nav-icon"></i> Transfert de stock
+                                            </router-link>
+                                            </li>
+                                            <li>
+                                            <router-link to="/entrepot/stockdate" @click="toggleMobileMenu">
+                                                <i class="fas fa-calendar-alt nav-icon"></i> Stock à date
+                                            </router-link>
+                                            </li>
+                                        
+
+
+
+                                </ul>
                             </li>
-                            <li>
-                            <router-link to="/commercial/facture" @click="toggleMobileMenu">
-                                <i class="fas fa-file-invoice"></i> Facturé
-                            </router-link>
+                            <li class="menu">
+                                <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#services" aria-controls="dashboard" aria-expanded="false">
+                                        <span class="mr-4">Services<svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            class="feather feather-chevron-right"
+                                        >
+                                            <polyline points="9 18 15 12 9 6"></polyline>
+                                        </svg></span>
+                                    <div>
+                                        
+                                    </div>
+                                </a>
+                                <ul id="services" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
+                                            <li>
+                                            <router-link to="/services/list" @click="toggleMobileMenu">
+                                                <i class="fas fa-list nav-icon"></i> Liste
+                                            </router-link>
+                                            </li>
+                                            <li>
+                                            <router-link to="/services/statistique" @click="toggleMobileMenu">
+                                                <i class="fas fa-chart-bar nav-icon"></i> Statistiques
+                                            </router-link>
+                                            </li>
+
+                                </ul>
                             </li>
-                            <li>
-                            <router-link to="/commercial/annuler" @click="toggleMobileMenu">
-                                <i class="fas fa-times-circle"></i> Annuler
-                            </router-link>
+
+                            <li class="menu">
+                                <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#batiment" aria-controls="dashboard" aria-expanded="false">
+                                        <span class="mr-4">Batiment<svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            class="feather feather-chevron-right"
+                                        >
+                                            <polyline points="9 18 15 12 9 6"></polyline>
+                                        </svg></span>
+                                    <div>
+                                        
+                                    </div>
+                                </a>
+                                <ul id="batiment" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
+                                            <li>
+                                            <router-link to="/building/produit" @click="toggleMobileMenu">
+                                                <i class="fas fa-certificate"></i> Produit
+                                            </router-link>
+                                            </li>
+                                            <li>
+
+                                            <router-link to="/building/maison/individuelle" @click="toggleMobileMenu">
+                                                <i class="fas fa-certificate"></i> Maison
+                                            </router-link>
+                                            </li>
+                                            <li>
+                                            <router-link to="/building/appartement" @click="toggleMobileMenu">
+                                                <i class="fas fa-certificate"></i> Appartement
+                                            </router-link>
+                                            </li>
+
+                                </ul>
                             </li>
-                            <li>
-                            <router-link to="/commercial/anomalie" @click="toggleMobileMenu">
-                                <i class="fas fa-folder-open"></i>Anomalies
-                            </router-link>
-                            </li>
-                            <li>
-                            <router-link to="/user" @click="toggleMobileMenu">
-                                <i class="fas fa-chart-bar"></i> Statistiques 
-                            </router-link>
-                            </li>
-                    </ul>
-                </li>
-                <li class="menu">
-                    <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#intervention" aria-controls="dashboard" aria-expanded="false">
-                            <span class="mr-4">Intervention<svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                class="feather feather-chevron-right"
-                            >
-                                <polyline points="9 18 15 12 9 6"></polyline>
-                            </svg></span>
-                        <div>
-                            
-                        </div>
-                    </a>
-                    <ul id="intervention" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
-                         
-                         <li>
-                           <router-link to="/commercial/planifier/intervention" @click="toggleMobileMenu">
-                                    <i class="fas fa-file-alt"></i> Nouvelle Intervention
-                                </router-link>
-                                </li>
-                               <li>
-                                <router-link to="/interview" @click="toggleMobileMenu">
-                                    <i class="fas fa-list nav-icon"></i> Liste
-                                </router-link>
-                                </li>
-                                <li>
-                                <router-link to="/interview/statistique" @click="toggleMobileMenu">
-                                    <i class="fas fa-chart-bar nav-icon"></i> Statistiques
-                                </router-link>
-                                </li>
-                    </ul>
-                </li>
-                <li class="menu">
-                    <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#produit" aria-controls="dashboard" aria-expanded="false">
-                            <span class="mr-4">Produit<svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                class="feather feather-chevron-right"
-                            >
-                                <polyline points="9 18 15 12 9 6"></polyline>
-                            </svg></span>
-                        <div>
-                            
-                        </div>
-                    </a>
-                    <ul id="produit" class="ml-3  collapse submenu list-unstyled" data-bs-parent="#sidebar">
-                         
-                              <li>
-                                <router-link to="/produit/add" @click="toggleMobileMenu">
-                                    <i class="fas fa-plus nav-icon"></i> Nouveau Produit
-                                </router-link>
-                                </li>
-                              <li>
-                                <router-link to="/produit" @click="toggleMobileMenu">
-                                    <i class="fas fa-list nav-icon"></i> Liste
-                                </router-link>
-                                </li>
-                                <li>
-                                <router-link to="/produit/stock" @click="toggleMobileMenu">
-                                    <i class="fas fa-warehouse nav-icon"></i> Stock
-                                </router-link>
-                                </li>
-                                <li>
-                                <router-link to="/produit/stocklotserie" @click="toggleMobileMenu">
-                                    <i class="fas fa-boxes nav-icon"></i> Stock/Lot/Série
-                                </router-link>
-                                </li>
-                                <li>
+                    </ul>      
+                
 
-                                <router-link to="/produit/statistique" @click="toggleMobileMenu">
-                                    <i class="fas fa-chart-bar nav-icon"></i> Statistiques
-                                </router-link>
-                                </li>
-
-
-
-                    </ul>
-                </li>
-                 <li class="menu">
-                    <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#entrepot" aria-controls="dashboard" aria-expanded="false">
-                            <span class="mr-4">Entrepot<svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                class="feather feather-chevron-right"
-                            >
-                                <polyline points="9 18 15 12 9 6"></polyline>
-                            </svg></span>
-                        <div>
-                            
-                        </div>
-                    </a>
-                    <ul id="entrepot" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
-                         
-                                <li>
-                                <router-link to="/entrepot/add" @click="toggleMobileMenu">
-                                    <i class="fas fa-plus-circle nav-icon"></i> Nouvel Entrepôt
-                                </router-link>
-                                </li>
-                                <li>
-                                <router-link to="/entrepot/addproduit" @click="toggleMobileMenu">
-                                    <i class="fas fa-plus-circle nav-icon"></i> Nouveau Produit </router-link>
-                                </li>
-                                <li>
-
-                                <router-link to="/entrepot/mouvement" @click="toggleMobileMenu">
-                                    <i class="fas fa-exchange-alt nav-icon"></i> Mouvements
-                                </router-link>
-                                </li>
-                                <li>
-                                <router-link to="/entrepot/transfert" @click="toggleMobileMenu">
-                                    <i class="fas fa-exchange-alt nav-icon"></i> Transfert de stock
-                                </router-link>
-                                </li>
-                                <li>
-                                <router-link to="/entrepot/stockdate" @click="toggleMobileMenu">
-                                    <i class="fas fa-calendar-alt nav-icon"></i> Stock à date
-                                </router-link>
-                                </li>
-                             
-
-
-
-                    </ul>
-                </li>
-                 <li class="menu">
-                    <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#services" aria-controls="dashboard" aria-expanded="false">
-                            <span class="mr-4">Services<svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                class="feather feather-chevron-right"
-                            >
-                                <polyline points="9 18 15 12 9 6"></polyline>
-                            </svg></span>
-                        <div>
-                            
-                        </div>
-                    </a>
-                    <ul id="services" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
-                                <li>
-                                <router-link to="/services/list" @click="toggleMobileMenu">
-                                    <i class="fas fa-list nav-icon"></i> Liste
-                                </router-link>
-                                </li>
-                                <li>
-                                <router-link to="/services/statistique" @click="toggleMobileMenu">
-                                    <i class="fas fa-chart-bar nav-icon"></i> Statistiques
-                                </router-link>
-                                </li>
-
-                    </ul>
-                </li>
-
-                 <li class="menu">
-                    <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#batiment" aria-controls="dashboard" aria-expanded="false">
-                            <span class="mr-4">Batiment<svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="24"
-                                height="24"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                class="feather feather-chevron-right"
-                            >
-                                <polyline points="9 18 15 12 9 6"></polyline>
-                            </svg></span>
-                        <div>
-                            
-                        </div>
-                    </a>
-                    <ul id="batiment" class="ml-3 collapse submenu list-unstyled" data-bs-parent="#sidebar">
-                                <li>
-                                <router-link to="/building/produit" @click="toggleMobileMenu">
-                                    <i class="fas fa-certificate"></i> Produit
-                                </router-link>
-                                </li>
-                                <li>
-
-                                <router-link to="/building/maison/individuelle" @click="toggleMobileMenu">
-                                    <i class="fas fa-certificate"></i> Maison
-                                </router-link>
-                                </li>
-                                <li>
-                                <router-link to="/building/appartement" @click="toggleMobileMenu">
-                                    <i class="fas fa-certificate"></i> Appartement
-                                </router-link>
-                                </li>
-
-                    </ul>
-                </li>
-         </ul>      
-      
-
-          </nav>
-        </div>
-  
-      </div>
+                    </nav>
+                    </div>
+            
+                </div>
     
                     
                 </div> 
@@ -397,20 +397,16 @@
                         </li>
 
 
-                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'commercial' || currentUser === 'user'">
+                        <li class="nav-item dropdown" v-if="isSuperAdmin || canViewCommercial">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Commercial
                             </router-link>
                             <div class="dropdown-menu" aria-labelledby="commercialDropdown">
 
-                                <router-link to="/user/form/add" class="dropdown-item">
-                                    <i class="fas fa-file-alt"></i> Nouvelle Proposition
+                                <router-link v-if="isSuperAdmin || canViewNewCommercial" to="/user/form/add" class="dropdown-item">
+                                    <i class="fas fa-file-alt"></i>Nouvelle Proposition
                                 </router-link>
-
-                               
-
-                                
 
                                 <router-link to="/commercial/list" class="dropdown-item">
                                     <i class="fas fa-file-alt"></i>Liste
@@ -470,7 +466,7 @@
 
                             </div>
                         </li>
-                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'tecnichien' || currentUser === 'user' || currentUser === 'commercial'">
+                        <li class="nav-item dropdown" v-if="isSuperAdmin || canViewInterventions">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Intervention
@@ -490,7 +486,7 @@
                         </li>
 
 
-                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'commercial' || currentUser === 'user'">
+                        <li class="nav-item dropdown" v-if="isSuperAdmin || canViewProduit">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Produit
@@ -517,7 +513,7 @@
                         </li>
 
 
-                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'user'">
+                        <li class="nav-item dropdown" v-if="isSuperAdmin || canViewProduit">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Entrepôt
@@ -542,7 +538,7 @@
                         </li>
 
 
-                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'user'">
+                        <li class="nav-item dropdown" v-if="isSuperAdmin || canViewUser">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Services
@@ -562,7 +558,7 @@
                         </li>
 
 
-                        <li class="nav-item dropdown" v-if="currentUser === 'super admin' || currentUser === 'user'">
+                        <li class="nav-item dropdown" v-if="isSuperAdmin">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Bâtiments
@@ -644,7 +640,21 @@
 <script setup>
 import { onMounted, ref,computed } from 'vue';
 import { useRouter } from 'vue-router';
-import { useStore } from 'vuex';
+import { useStore,mapGetters } from 'vuex';
+import { useRole,usePermission} from '@/services/authUtils'; // Assurez-vous que le chemin d'importation est correct
+import { verifyIsSuperAdmin, hasPermission } from '@/services/authService';
+const isSuperAdmin = verifyIsSuperAdmin();
+
+const canViewCommercial = useRole(['commercial','Propositions commercial','Tiers']);
+const canViewInterventions = useRole(['Interventions','ModuleTechnicien']);
+const canViewProduit = useRole(['Produits']);
+const canViewUser = useRole(['Services','Utilisateur']);
+const canViewEntrepot = useRole(['Stock']);
+const canViewNewCommercial = usePermission('Créer/modifier les propositions commerciales')
+
+
+
+
 const store = useStore();
 import '@/assets/sass/elements/avatar.scss';
 import '@/assets/sass/scrollspyNav.scss';
@@ -652,22 +662,22 @@ import electroImg from '../../../public/assets/photos/profil/tram-energie.jpg';
 import perso from '../../../public/assets/photos/profil/drag-1.jpeg';
 import { encryptData, decryptData } from '@/services/encryptionService';
 
-
-
 const token = ref(localStorage.getItem('auth_token')); 
 const user = ref(JSON.parse(localStorage.getItem('user'))); 
+
 const router = useRouter();
-// const currentUser = computed(() => store.getters['auth/currentUser']); 
 const currentUser = ref('');
 const sbstrname = ref({});
 const showModal =ref(false);
-
 
 onMounted(() => {
     initPopup();
     
     sbstrname.value = user.value?.name?.[0]?.toUpperCase() || user.value?.firstname?.[0]?.toUpperCase() || '';
-    currentUser.value = user.value ? user.value.role.name :'';
+    console.log('currentUser',user.value);
+
+    
+    currentUser.value = user.value ? user.value.is_super_admin :'';
     
      const selector = document.querySelector('#sidebar a[href="' + window.location.pathname + '"]');
         if (selector) {
