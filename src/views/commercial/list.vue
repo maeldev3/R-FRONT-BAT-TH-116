@@ -52,7 +52,7 @@
                                                 <button type="button" class="btn btn-primary btn-sm">Voir</button>
                                             </router-link>
 
-                                            <router-link :to="`/user/form/edit/${props.row.id}`" title="Modifier"
+                                            <router-link v-if="isSuperAdmin || usePermission(['Créer/modifier les propositions commerciales'])" :to="`/user/form/edit/${props.row.id}`" title="Modifier"
                                                 data-bs-toggle="tooltip" data-bs-placement="top">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -62,7 +62,7 @@
                                                     </path>
                                                 </svg>
                                             </router-link>
-                                            <router-link to="#" @click="delete_row(props.row.id)" role="button"
+                                            <router-link v-if="isSuperAdmin || usePermission(['Supprimer les propositions commerciales'])" to="#" @click="delete_row(props.row.id)" role="button"
                                                 title="Supprimer" data-bs-toggle="tooltip" data-bs-placement="top">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -93,6 +93,8 @@ import { useRouter } from 'vue-router';
 import { apiClient } from "@/config/api.config";
 import { confirm,confirmstatus,showMessage } from '@/services/swal';
 import { useMeta } from '@/composables/use-meta';
+import { useRole, isSuperAdmin,usePermission } from '@/services/authService';
+
 useMeta({ title: 'liste clients' });
 const isLoading = ref(false);
 const customers = ref([]);

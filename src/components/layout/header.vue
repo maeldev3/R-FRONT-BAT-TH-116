@@ -43,7 +43,7 @@
                             <li class="menu">
                                 <router-link to="/" @click="toggleMobileMenu" class="nav-link">Accueil</router-link>
                             </li>
-                            <li class="menu" v-if="isSuperAdmin || canViewCommercial">
+                            <li class="menu" v-if="isSuperAdmin || useRole(['commercial','Propositions commercial','Tiers'])">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#commercial" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Commercial <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -132,7 +132,7 @@
                                         </li>
                                 </ul>
                             </li>
-                            <li v-if="isSuperAdmin || canViewInterventions" class="menu">
+                            <li v-if="isSuperAdmin || useRole(['Interventions','ModuleTechnicien'])" class="menu">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#intervention" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Intervention<svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -171,7 +171,7 @@
                                             </li>
                                 </ul>
                             </li>
-                            <li v-if="isSuperAdmin || canViewProduit" class="menu">
+                            <li v-if="isSuperAdmin || useRole(['Produits'])" class="menu">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#produit" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Produit<svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -224,7 +224,7 @@
 
                                 </ul>
                             </li>
-                            <li  v-if="isSuperAdmin || canViewEntrepot" class="menu">
+                            <li  v-if="isSuperAdmin || useRole(['Stock'])" class="menu">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#entrepot" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Entrepot<svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -277,7 +277,7 @@
 
                                 </ul>
                             </li>
-                            <li v-if="isSuperAdmin || canViewUser" class="menu">
+                            <li v-if="isSuperAdmin || useRole(['Services','Utilisateur'])" class="menu">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#services" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Services<svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -397,18 +397,18 @@
                         </li>
 
 
-                        <li class="nav-item dropdown" v-if="isSuperAdmin || canViewCommercial">
+                        <li class="nav-item dropdown" v-if="isSuperAdmin || useRole(['commercial', 'Propositions commercial', 'Tiers'])">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Commercial
                             </router-link>
                             <div class="dropdown-menu" aria-labelledby="commercialDropdown">
 
-                                <router-link v-if="isSuperAdmin || canViewNewCommercial" to="/user/form/add" class="dropdown-item">
+                                <router-link v-if="isSuperAdmin || usePermission('Créer/modifier les propositions commerciales')" to="/user/form/add" class="dropdown-item">
                                     <i class="fas fa-file-alt"></i>Nouvelle Proposition
                                 </router-link>
 
-                                <router-link to="/commercial/list" class="dropdown-item">
+                                <router-link v-if="isSuperAdmin || usePermission('Hérité Consulter les propositions commerciales')" to="/commercial/list" class="dropdown-item">
                                     <i class="fas fa-file-alt"></i>Liste
                                 </router-link>
 
@@ -466,7 +466,7 @@
 
                             </div>
                         </li>
-                        <li class="nav-item dropdown" v-if="isSuperAdmin || canViewInterventions">
+                        <li class="nav-item dropdown" v-if="isSuperAdmin || useRole(['Interventions','ModuleTechnicien'])">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Intervention
@@ -486,7 +486,7 @@
                         </li>
 
 
-                        <li class="nav-item dropdown" v-if="isSuperAdmin || canViewProduit">
+                        <li class="nav-item dropdown" v-if="isSuperAdmin || useRole(['Produits'])">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Produit
@@ -513,7 +513,7 @@
                         </li>
 
 
-                        <li class="nav-item dropdown" v-if="isSuperAdmin || canViewEntrepot">
+                        <li class="nav-item dropdown" v-if="isSuperAdmin || useRole(['Stock'])">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Entrepôt
@@ -538,7 +538,7 @@
                         </li>
 
 
-                        <li class="nav-item dropdown" >
+                        <li class="nav-item dropdown" v-if="isSuperAdmin || useRole(['Services','Utilisateur'])">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Services
@@ -641,16 +641,18 @@
 import { onMounted, ref,computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStore,mapGetters } from 'vuex';
-import { useRole,usePermission} from '@/services/authUtils'; // Assurez-vous que le chemin d'importation est correct
-import { verifyIsSuperAdmin, hasPermission } from '@/services/authService';
-const isSuperAdmin = verifyIsSuperAdmin();
+// import { useRole,usePermission} from '@/services/authUtils'; // Assurez-vous que le chemin d'importation est correct
+// import { verifyIsSuperAdmin, hasPermission } from '@/services/authService';
+// const isSuperAdmin = verifyIsSuperAdmin();
+import { useRole, isSuperAdmin,usePermission } from '@/services/authService';
 
-const canViewCommercial = useRole(['commercial','Propositions commercial','Tiers']);
-const canViewInterventions = useRole(['Interventions','ModuleTechnicien']);
-const canViewProduit = useRole(['Produits']);
-const canViewUser = useRole(['Services','Utilisateur']);
-const canViewEntrepot = useRole(['Stock']);
-const canViewNewCommercial = usePermission('Créer/modifier les propositions commerciales')
+
+// const canViewCommercial = useRole(['commercial','Propositions commercial','Tiers']);
+// const canViewInterventions = useRole(['Interventions','ModuleTechnicien']);
+// const canViewProduit = useRole(['Produits']);
+// const canViewUser = useRole(['Services','Utilisateur']);
+// const canViewEntrepot = useRole(['Stock']);
+// const canViewNewCommercial = usePermission('Créer/modifier les propositions commerciales')
 
 
 
