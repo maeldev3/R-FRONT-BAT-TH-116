@@ -48,11 +48,11 @@
 
     <div class="user-actions">
       <button @click="sendEmail" class="btn btn-primary">Envoyer Email</button>
-      <router-link :to="`/services/update/${user.id}`" role="button" class="btn btn-info">Modifier</router-link>
-      <button @click="resetPassword(user.email)" class="btn btn-info">Régénérer mot de passe</button>
-      <button @click="deactivateUser(user.id)" v-if="user.is_active" class="btn btn-warning">Désactiver</button>
-      <button @click="activateUser(user.id)" v-if="!user.is_active" class="btn btn-success">Activer</button>
-      <button @click="deleteUser(user.id)" class="btn btn-danger">Supprimer</button>
+      <router-link v-if="isSuperAdmin || usePermission(['Créer/modifier les autres utilisateurs'])" :to="`/services/update/${user.id}`" role="button" class="btn btn-info">Modifier</router-link>
+      <button v-if="isSuperAdmin || usePermission(['Modifier son propre mot de passe'])" @click="resetPassword(user.email)" class="btn btn-info">Régénérer mot de passe</button>
+      <button v-if="user.is_active && (isSuperAdmin || usePermission(['Supprimer ou désactiver les autres utilisateurs']))"  @click="deactivateUser(user.id)"  class="btn btn-warning">Désactiver</button>
+      <button v-if="!user.is_active && (isSuperAdmin || usePermission(['Supprimer ou désactiver les autres utilisateurs']))" @click="activateUser(user.id)"  class="btn btn-success">Activer</button>
+      <button v-if="isSuperAdmin || usePermission(['Supprimer ou désactiver les autres utilisateurs'])" @click="deleteUser(user.id)" class="btn btn-danger">Supprimer</button>
     </div>
 
 
@@ -172,6 +172,8 @@ import { onMounted, ref } from 'vue';
 import { apiClient } from "@/config/api.config";
 import { useRoute } from 'vue-router';
 import { generatePassword, confirmstatus, confirm,showMessage,is_Active } from '@/services/swal';
+import { useRole, isSuperAdmin,usePermission } from '@/services/authService';
+
 import perso from '../../../../public/assets/photos/profil/drag-1.jpeg';
 import avatar from '../../../../public/assets/photos/profil/file-preview.png';
 const default_data = { id: null, from: 'info@mail.com', to: '', cc: '', title: '', file: null, description: '', blob: null };

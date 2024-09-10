@@ -12,17 +12,17 @@
             <div class="panel br-6 p-0">
               <div class="custom-table">
                <div class="row mt-2 mr-1 ml-1">
-                  <div class="mb-2 col-xl-1 col-lg-1  col-md-2 col-sm-2 col-3">    
+                  <div v-if="isSuperAdmin || usePermission('Exporter les interventions')" class="mb-2 col-xl-1 col-lg-1  col-md-2 col-sm-2 col-3">    
                      <button variant="primary" class="btn btn-primary" @click="export_table('csv')">CSV</button>
                   </div>
-                  <div class="mb-2  col-xl-1 col-lg-1  col-md-2 col-sm-2 col-3">
+                  <div v-if="isSuperAdmin || usePermission('Exporter les interventions')" class="mb-2  col-xl-1 col-lg-1  col-md-2 col-sm-2 col-3">
                      <vue3-json-excel class="pr-3 btn btn-primary" name="table.xls" :fields="excel_columns()"
                       :json-data="excel_items()">Excel</vue3-json-excel>    
                   </div>
-                  <div class="mb-2 pl-2 col-xl-1 col-lg-1  col-md-2 col-sm-2 col-3">    
+                  <div v-if="isSuperAdmin || usePermission('Exporter les interventions')" class="mb-2 pl-2 col-xl-1 col-lg-1  col-md-2 col-sm-2 col-3">    
                       <button variant="primary" class="btn btn-primary" @click="export_table('print')">Print</button>
                   </div>
-                  <div class="mb-2 col-xl-1 col-lg-1  col-md-2 col-sm-2 col-3">    
+                  <div v-if="isSuperAdmin || usePermission('Exporter les interventions')" class="mb-2 col-xl-1 col-lg-1  col-md-2 col-sm-2 col-3">    
                      <button variant="primary" class="btn btn-primary" @click="export_table('pdf')">PDF</button>
                   </div>
                </div>
@@ -212,8 +212,9 @@ import Swal from 'sweetalert2';  // Import SweetAlert2
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import { confirm,confirmstatus,showMessage } from '@/services/swal';
+import { useRole, isSuperAdmin,usePermission } from '@/services/authService';
 
-showMessage
+
 
 import { useMeta } from '@/composables/use-meta';
 useMeta({ title: 'Liste Interventions' });

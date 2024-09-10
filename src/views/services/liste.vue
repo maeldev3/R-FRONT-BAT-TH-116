@@ -32,7 +32,7 @@
 
                         <div class="col-xl-8 col-lg-7 col-md-7 col-sm-5 text-sm-end text-center layout-spacing align-self-center">
                             <div class="d-flex justify-content-sm-end justify-content-center">
-                                <a href="javascript:;" @click="edit_user">
+                                <a v-if="isSuperAdmin || usePermission(['Créer/modifier les autres utilisateurs'])" href="javascript:;" @click="edit_user">
                                     <svg
                                         id="btn-add-contact"
                                         xmlns="http://www.w3.org/2000/svg"
@@ -179,8 +179,8 @@
                                     <p class="info-title">Phone:</p>
                                     <p class="usr-ph-no">{{ user.telephone }} </p>
                                 </div>
-                                <div class="action-btn" v-if="isSuperAdmin">
-                                    <a href="javascript:;" class="me-1" @click="edit_user(user)">
+                                <div class="action-btn" >
+                                    <a  v-if="isSuperAdmin || usePermission(['Créer/modifier les autres utilisateurs'])" href="javascript:;" class="me-1" @click="edit_user(user)">
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
                                             width="24"
@@ -196,7 +196,7 @@
                                             <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
                                         </svg>
                                     </a>
-                                    <a href="javascript:;" @click="delete_user(user)">
+                                    <a  v-if="isSuperAdmin || usePermission(['Supprimer ou désactiver les autres utilisateurs'])" href="javascript:;" @click="delete_user(user)">
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
                                             width="24"
@@ -214,7 +214,7 @@
                                             <line x1="23" y1="11" x2="17" y2="11"></line>
                                         </svg>
                                     </a>
-                        <router-link   :to="`/services/detail/${user.id}`" role="button" class="btn btn-sm btn-dark">Voir</router-link>
+                                 <router-link  v-if="isSuperAdmin" :to="`/services/detail/${user.id}`" role="button" class="btn btn-sm btn-dark">Voir</router-link>
                                 </div>
                             </div>
                         </div>
@@ -389,8 +389,9 @@
 
 <script setup>
   import { computed, onMounted, ref } from 'vue';
-  import { verifyIsSuperAdmin, hasPermission } from '@/services/authService';
-  const isSuperAdmin = verifyIsSuperAdmin();
+ 
+  import { useRole, isSuperAdmin,usePermission } from '@/services/authService';
+
   import '@/assets/sass/apps/contacts.scss';
   //import '@/assets/sass/scrollspyNav.scss';
   import '@/assets/sass/elements/avatar.scss';

@@ -119,7 +119,7 @@
                         
                       </button>
 
-        <button type="button" class="btn btn-sm btn-outline-danger mb-2 mr-2" @click="delete_intervention(intervention.id)">Supprimer</button>
+        <button v-if="isSuperAdmin || usePermission('Supprimer les interventions')" type="button" class="btn btn-sm btn-outline-danger mb-2 mr-2" @click="delete_intervention(intervention.id)">Supprimer</button>
 
 
     </div>    
@@ -689,6 +689,8 @@
 
 <script setup>
 import { ref, onMounted, computed, watch } from 'vue';
+import { useRole, isSuperAdmin,usePermission } from '@/services/authService';
+
 
 import { apiClient } from "@/config/api.config";
 import { useRouter, useRoute } from 'vue-router';

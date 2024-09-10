@@ -472,11 +472,11 @@
                                 Intervention
                             </router-link>
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="interventionDropdown">
-                                <router-link to="/commercial/planifier/intervention" class="dropdown-item">
+                                <router-link  v-if="isSuperAdmin || usePermission('Créer/modifier les interventions')" to="/commercial/planifier/intervention" class="dropdown-item">
                                     <i class="fas fa-file-alt"></i> Nouvelle Intervention
                                 </router-link>
 
-                                <router-link to="/interview" class="dropdown-item">
+                                <router-link v-if="isSuperAdmin || usePermission('Consulter les interventions')" to="/interview" class="dropdown-item">
                                     <i class="fas fa-list nav-icon"></i> Liste
                                 </router-link>
                                 <router-link to="/interview/statistique" class="dropdown-item">
