@@ -6,6 +6,7 @@ class User {
   final bool isSuperAdmin; // Nouveau champ
   final DateTime? emailVerifiedAt; // Nouveau champ
   final String password; // Nouveau champ
+  final String token;
 
   User({
     required this.id,
@@ -15,6 +16,7 @@ class User {
     required this.isSuperAdmin, // Nouveau champ
     this.emailVerifiedAt, // Nouveau champ
     required this.password, // Nouveau champ
+    required this.token, // Nouveau champ
   });
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
@@ -35,6 +37,7 @@ class User {
           : null, // Gestion de la date
       password:
           json['password'] ?? '', // Assurez-vous que 'password' n'est pas null
+      token: json['tokent'] ?? '',
     );
   }
 }
