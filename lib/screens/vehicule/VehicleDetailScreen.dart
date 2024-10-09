@@ -92,7 +92,10 @@ class VehicleDetailScreen extends StatelessWidget {
 
 
 
+
+
 // import 'package:flutter/material.dart';
+// import '../../models/vehicle.dart';
 
 // class VehicleDetailScreen extends StatelessWidget {
 //   final Vehicle vehicle;
@@ -104,7 +107,7 @@ class VehicleDetailScreen extends StatelessWidget {
 //   Widget build(BuildContext context) {
 //     return Scaffold(
 //       appBar: AppBar(
-//         title: Text(vehicle.model),
+//         title: Text(vehicle.marque ?? 'Véhicule'),
 //         backgroundColor: Colors.white,
 //         elevation: 0,
 //         iconTheme: IconThemeData(color: Colors.black),
@@ -113,14 +116,16 @@ class VehicleDetailScreen extends StatelessWidget {
 //         padding: const EdgeInsets.all(16.0),
 //         child: ListView(
 //           children: [
-//             // Vehicle image and carousel
+//             // Image du véhicule et carousel
 //             SizedBox(
 //               height: 250,
 //               child: Stack(
 //                 children: [
 //                   Center(
 //                     child: Image.network(
-//                         vehicle.imageUrl), // Display vehicle image
+//                       vehicle.imageUrl ??
+//                           'assets/images/car.jpg', // Image par défaut
+//                     ),
 //                   ),
 //                   Positioned(
 //                     left: 10,
@@ -128,12 +133,12 @@ class VehicleDetailScreen extends StatelessWidget {
 //                       children: vehicle.images.map((image) {
 //                         return GestureDetector(
 //                           onTap: () {
-//                             // Handle image tap
+//                             // Gérer le clic sur l'image
 //                           },
 //                           child: Padding(
 //                             padding: const EdgeInsets.symmetric(vertical: 8.0),
 //                             child: Image.network(
-//                               image,
+//                               image.url,
 //                               width: 50,
 //                               height: 50,
 //                             ),
@@ -141,49 +146,50 @@ class VehicleDetailScreen extends StatelessWidget {
 //                         );
 //                       }).toList(),
 //                     ),
-//                   )
+//                   ),
 //                 ],
 //               ),
 //             ),
 //             SizedBox(height: 20),
 
-//             // Specifications section
+//             // Section des spécifications
 //             Text(
-//               'Specifications',
+//               'Spécifications',
 //               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
 //             ),
 //             SizedBox(height: 10),
 //             Row(
 //               mainAxisAlignment: MainAxisAlignment.spaceAround,
 //               children: [
-//                 _buildSpecCard('Engine Type', vehicle.engineType),
-//                 _buildSpecCard('Transmission', vehicle.transmission),
-//                 _buildSpecCard('Horsepower', '${vehicle.horsepower} hp'),
-//                 _buildSpecCard('Color', vehicle.color),
+//                 _buildSpecCard('Type de moteur', vehicle.moteur ?? 'N/A'),
+//                 _buildSpecCard('Transmission', vehicle.puissance ?? 'N/A'),
+//                 _buildSpecCard('Puissance', '${vehicle.puissance ?? 'N/A'} hp'),
+//                 _buildSpecCard('Couleur', vehicle.marque ?? 'N/A'),
 //               ],
 //             ),
 //             SizedBox(height: 20),
 
-//             // Car Renter info
+//             // Informations sur le locataire
 //             ListTile(
 //               leading: CircleAvatar(
-//                 backgroundImage: NetworkImage(vehicle.renter.profileImage),
+//                 backgroundImage: NetworkImage(vehicle.client?.name ??
+//                     'assets/images/default_profile.png'), // Image par défaut
 //               ),
-//               title: Text(vehicle.renter.name),
-//               subtitle: Text('Car Renter'),
+//               title: Text(vehicle.client?.name ?? 'Locataire inconnu'),
+//               subtitle: Text('Locataire de voiture'),
 //               trailing: Row(
 //                 mainAxisSize: MainAxisSize.min,
 //                 children: [
 //                   IconButton(
 //                     icon: Icon(Icons.phone),
 //                     onPressed: () {
-//                       // Handle call
+//                       // Gérer l'appel
 //                     },
 //                   ),
 //                   IconButton(
 //                     icon: Icon(Icons.message),
 //                     onPressed: () {
-//                       // Handle message
+//                       // Gérer le message
 //                     },
 //                   ),
 //                 ],
@@ -191,14 +197,14 @@ class VehicleDetailScreen extends StatelessWidget {
 //             ),
 //             SizedBox(height: 20),
 
-//             // Location section
+//             // Section de localisation
 //             Row(
 //               children: [
 //                 Icon(Icons.location_pin),
 //                 SizedBox(width: 8),
 //                 Expanded(
 //                   child: Text(
-//                     vehicle.location,
+//                     vehicle.client?.address ?? 'Adresse non fournie',
 //                     style: TextStyle(fontSize: 16),
 //                   ),
 //                 ),
@@ -206,16 +212,17 @@ class VehicleDetailScreen extends StatelessWidget {
 //             ),
 //             SizedBox(height: 20),
 
-//             // Contract period and rent price
+//             // Période de contrat et prix de location
 //             Row(
 //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
 //               children: [
 //                 DropdownButton<String>(
-//                   value: '2 weeks',
+//                   value: '2 semaines',
 //                   onChanged: (value) {
-//                     // Handle contract period change
+//                     // Gérer le changement de période de contrat
 //                   },
-//                   items: ['1 week', '2 weeks', '1 month'].map((String period) {
+//                   items: ['1 semaine', '2 semaines', '1 mois']
+//                       .map((String period) {
 //                     return DropdownMenuItem<String>(
 //                       value: period,
 //                       child: Text(period),
@@ -224,13 +231,14 @@ class VehicleDetailScreen extends StatelessWidget {
 //                 ),
 //                 ElevatedButton(
 //                   onPressed: () {
-//                     // Handle rent
+//                     // Gérer la location
 //                   },
 //                   style: ElevatedButton.styleFrom(
 //                     padding: EdgeInsets.symmetric(horizontal: 40, vertical: 15),
 //                     backgroundColor: Colors.black,
 //                   ),
-//                   child: Text('Rent - \$2100'),
+//                   child: Text(
+//                       '${vehicle.modele}'), // Assurez-vous d'avoir une propriété price dans votre modèle
 //                 ),
 //               ],
 //             ),
@@ -240,7 +248,7 @@ class VehicleDetailScreen extends StatelessWidget {
 //     );
 //   }
 
-//   // Helper function to build a specification card
+//   // Fonction utilitaire pour construire une carte de spécifications
 //   Widget _buildSpecCard(String title, String value) {
 //     return Card(
 //       shape: RoundedRectangleBorder(
@@ -264,39 +272,4 @@ class VehicleDetailScreen extends StatelessWidget {
 //       ),
 //     );
 //   }
-// }
-
-// // Dummy model classes
-// class Vehicle {
-//   final String model;
-//   final String imageUrl;
-//   final List<String> images;
-//   final String engineType;
-//   final String transmission;
-//   final int horsepower;
-//   final String color;
-//   final String location;
-//   final Renter renter;
-
-//   Vehicle({
-//     required this.model,
-//     required this.imageUrl,
-//     required this.images,
-//     required this.engineType,
-//     required this.transmission,
-//     required this.horsepower,
-//     required this.color,
-//     required this.location,
-//     required this.renter,
-//   });
-// }
-
-// class Renter {
-//   final String name;
-//   final String profileImage;
-
-//   Renter({
-//     required this.name,
-//     required this.profileImage,
-//   });
 // }

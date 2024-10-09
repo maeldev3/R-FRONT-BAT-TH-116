@@ -68,6 +68,7 @@ flutter:
   assets:
     - assets/images/car.jpg
     - assets/images/login_signup/google.png
+    - assets/images/logo.jpg
 
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -436,21 +436,22 @@ class _VehicleScreenState extends State<VehicleScreen> {
     return Column(
       children: vehicles.map((vehicle) {
         return _buildVehicleItem(
-          vehicle.marque ?? 'Marque non spécifiée',
-          vehicle.modele,
-          vehicle.kilometrage != null
-              ? '${vehicle.kilometrage} (${vehicle.annee})'
-              : 'Aucune évaluation disponible',
-          vehicle.images.isNotEmpty
-              ? vehicle.images[0].url
-              : 'assets/images/car.jpg',
-        );
+            vehicle.marque ?? 'Marque non spécifiée',
+            vehicle.modele,
+            vehicle.kilometrage != null
+                ? '${vehicle.kilometrage} (${vehicle.annee})'
+                : 'Aucune évaluation disponible',
+            vehicle.images.isNotEmpty
+                ? vehicle.images[0].url
+                : 'assets/images/car.jpg',
+            vehicle);
       }).toList(),
     );
   }
 
   // Vehicle item card
-  Widget _buildVehicleItem(String name, price, String rating, String imageUrl) {
+  Widget _buildVehicleItem(
+      String name, price, String rating, String imageUrl, vehicle) {
     return Card(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       elevation: 2,
@@ -487,13 +488,13 @@ class _VehicleScreenState extends State<VehicleScreen> {
                 SizedBox(height: 10),
                 ElevatedButton(
                   onPressed: () {
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //     builder: (context) =>
-                    //         VehicleDetailScreen(vehicle: vehicle),
-                    //   ),
-                    // );
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            VehicleDetailScreen(vehicle: vehicle),
+                      ),
+                    );
                   },
                   child: Text('Détail'),
                   style: ElevatedButton.styleFrom(
@@ -518,10 +519,10 @@ class _VehicleScreenState extends State<VehicleScreen> {
     return Column(
       children: [
         _buildVehicleItem('Audi Q7', '6,00,000', '4.8 (200 reviews)',
-            'assets/images/car.jpg'),
+            'assets/images/car.jpg', 'x'),
         SizedBox(height: 10),
         _buildVehicleItem('Porsche Panamera', '7,00,000', '4.9 (100 reviews)',
-            'assets/images/car.jpg'),
+            'assets/images/car.jpg', 'q'),
       ],
     );
   }
