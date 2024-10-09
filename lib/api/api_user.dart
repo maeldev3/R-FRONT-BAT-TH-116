@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import '../../config.dart';
 
 class ApiUser {
-  final String apiUrl = "http://localhost:8000/api/users";
+  // final String apiUrl = "http://localhost:8000/api/users";
+  final String apiUrl = AppConfig.baseUrl;
 
   // Méthode pour gérer la réponse et les erreurs
   dynamic _handleResponse(http.Response response) {
@@ -17,7 +19,7 @@ class ApiUser {
   // Récupérer tous les utilisateurs
   Future<List<dynamic>> fetchUsers() async {
     try {
-      final response = await http.get(Uri.parse(apiUrl));
+      final response = await http.get(Uri.parse('$apiUrl/users'));
       return _handleResponse(response);
     } catch (error) {
       throw Exception(

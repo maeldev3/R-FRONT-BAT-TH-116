@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import './users/user_list_screen.dart';
 import './auth/register_screen.dart';
+import './vehicule/VehicleDetailScreen.dart';
 
 class AppointmentScreen extends StatelessWidget {
   const AppointmentScreen({super.key});

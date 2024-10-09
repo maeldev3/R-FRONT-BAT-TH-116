@@ -1,9 +1,10 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/user_model.dart';
+import '../../config.dart';
 
 class AuthService {
-  final String apiUrl = 'http://localhost:8000/api'; // Remplacez par votre API
+  final String apiUrl = AppConfig.baseUrl;
 
   Future<dynamic> login(String email, String password) async {
     final response = await http.post(
@@ -11,14 +12,19 @@ class AuthService {
       headers: {'Content-Type': 'application/json'},
       body: jsonEncode({'email': email, 'password': password}),
     );
-    print('Status code: ${response.statusCode}');
-    print('Response body: ${response.body}');
 
     if (response.statusCode == 200) {
-      return jsonDecode(response.body);
-      //return User.fromJson(jsonDecode(response.body));
+      return jsonDecode(response.body); // Connexion réussie
+    } else if (response.statusCode == 422) {
+      // Erreur de validation (email ou mot de passe incorrect)
+      final errorResponse =
+          jsonDecode(response.body); // Décode le corps de la réponse JSON
+      return {
+        'status': 'error',
+        'errors': errorResponse, // Récupère les erreurs
+      };
     } else {
-      throw Exception('Échec de l\'authentification');
+      throw Exception('Erreur lors de la connexion'); // Autre type d'erreur
     }
   }
 

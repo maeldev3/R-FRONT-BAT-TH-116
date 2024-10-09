@@ -15,18 +15,19 @@ class HomeScreen extends StatelessWidget {
 }
 
 // import 'package:flutter/material.dart';
-// import '../models/user_model.dart';
+// import '../widgets/bottom_navigation_bar.dart';
+// import '../widgets/app_bar_widget.dart';
+// import '../widgets/drawer_widget.dart';
 
 // class HomeScreen extends StatelessWidget {
-//   final User user;
-
-//   HomeScreen({required this.user});
+//   const HomeScreen({super.key});
 
 //   @override
 //   Widget build(BuildContext context) {
 //     return Scaffold(
-//       appBar: AppBar(title: Text('Bienvenue, ${user.username}')),
-//       body: Center(child: Text('Vous êtes connecté en tant que ${user.email}')),
+//       appBar: const AppBarWidget(), // Remplacez par votre widget personnalisé
+//       drawer: const DrawerWidget(), // Remplacer le Drawer par votre widget
+//       // body: const BottomNavigationBarWidget(), // Utilisation de votre widget
 //     );
 //   }
 // }

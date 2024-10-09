@@ -392,7 +392,9 @@ class _SignupPageState extends State<SignupPage> {
     User? user = await _authRepository.register(username, email, password);
 
     if (user != null) {
-      // Gérer l'inscription réussie (navigation ou affichage d'un message)
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => const LoginPage()),
+      );
       print('Inscription réussie');
     } else {
       // Gérer l'échec de l'inscription (affichage d'un message d'erreur)

@@ -286,6 +286,9 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final AuthRepository _authRepository = AuthRepository();
+  String? _emailError; // Stocke l'erreur de l'email
+  String? _passwordError; // Stocke l'erreur du mot de passe
+  String? _generalError; // Pour les autres erreurs générales
 
   @override
   Widget build(BuildContext context) {
@@ -299,6 +302,8 @@ class _LoginPageState extends State<LoginPage> {
             children: [
               _header(),
               _inputField(),
+              if (_generalError != null) // Afficher une erreur générale
+                Text(_generalError!, style: const TextStyle(color: Colors.red)),
               _forgotPassword(),
               _signup(),
             ],
@@ -328,6 +333,7 @@ class _LoginPageState extends State<LoginPage> {
           controller: _emailController,
           decoration: InputDecoration(
             hintText: "E-mail",
+            errorText: _emailError, // Afficher l'erreur d'email
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(18),
               borderSide: BorderSide.none,
@@ -342,6 +348,7 @@ class _LoginPageState extends State<LoginPage> {
           controller: _passwordController,
           decoration: InputDecoration(
             hintText: "Mot de passe",
+            errorText: _passwordError, // Afficher l'erreur du mot de passe
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(18),
               borderSide: BorderSide.none,
@@ -373,40 +380,55 @@ class _LoginPageState extends State<LoginPage> {
     String email = _emailController.text.trim(); // Supprimer les espaces
     String password = _passwordController.text.trim(); // Supprimer les espaces
 
+    // Réinitialiser les erreurs
+    setState(() {
+      _emailError = null;
+      _passwordError = null;
+      _generalError = null;
+    });
+
     try {
       final response = await _authRepository.login(email, password);
+      print('Response: $response');
 
-      if (response != null) {
-        // Connexion réussie
-        print('Réponse de l\'API: $response');
+      if (response['status'] == 'error') {
+        // if (response['errors'].containsKey('email')) {
+        //   setState(() {
+        //     _emailError = response['errors']['email'].join(', ');
+        //   });
+        // }
+        // if (response['errors'].containsKey('password')) {
+        //   setState(() {
+        //     _passwordError = response['errors']['password'].join(', ');
+        //   });
+        // }
+        // setState(() {
+        //   _generalError = 'Email et mot de passe ne correspondent pas';
+        // });
+
+        String errorMessage = 'Email et mot de passe ne correspondent pas';
+        if (response['errors'].containsKey('email') ||
+            response['errors'].containsKey('password')) {
+          setState(() {
+            _generalError = errorMessage;
+          });
+        }
+      } else {
+        // Connexion réussie, traitement du succès
+        SharedPreferences prefs = await SharedPreferences.getInstance();
+        await prefs.setString('token', response['token']);
+        await prefs.setString('user', jsonEncode(response['user']));
+
+        // Redirection vers l'écran principal
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(builder: (context) => const HomeScreen()),
         );
-
-        print(
-            'Réponse Token: ${response['token']}'); // Utiliser l'interpolation pour afficher le token
-
-        print(
-            'Réponse User: ${response['user']}'); // Utiliser l'interpolation pour afficher le token
-
-        // Sauvegarde du token et des informations de l'utilisateur
-        SharedPreferences prefs = await SharedPreferences.getInstance();
-        await prefs.setString(
-            'token', response['token']); // Sauvegarde du token
-        await prefs.setString('user', jsonEncode(response['user']));
-
-        // Redirection vers la page d'accueil
-      } else {
-        // Gérer l'échec de la connexion (affichage d'un message d'erreur)
-        // ScaffoldMessenger.of(context).showSnackBar(
-        //   const SnackBar(content: Text('Échec de la connexion')),
-        // );
       }
     } catch (e) {
-      print('Erreur: $e'); // Afficher une erreur si la connexion échoue
-      // ScaffoldMessenger.of(context).showSnackBar(
-      //   const SnackBar(content: Text('Erreur lors de la connexion')),
-      // );
+      // Gérer les erreurs inattendues
+      setState(() {
+        _generalError = '${e.toString()}'; // Afficher une erreur générale
+      });
     }
   }
 

@@ -7,42 +7,40 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       title: const Text(
-        'Menu',
+        'Auto Moto',
         style: TextStyle(
           fontWeight: FontWeight.bold,
           fontSize: 24,
+          color: Colors.white, // Corrected color
         ),
       ),
-      backgroundColor: const Color.fromARGB(
-          255, 6, 128, 241), // Couleur sombre pour le thème automobile
+      backgroundColor: Colors.blueAccent,
       elevation: 4,
       actions: [
         IconButton(
-          icon: const Icon(Icons.chat),
+          icon: const Icon(Icons.chat, color: Colors.white),
           onPressed: () {
             // Action pour l'icône de chat
           },
         ),
         IconButton(
-          icon: const Icon(Icons.notifications),
+          icon: const Icon(Icons.notifications, color: Colors.white),
           onPressed: () {
             // Action pour l'icône de notifications
           },
         ),
+        // IconButton(
+        // icon: const Icon(
+        //   Icons.search,
+        //   semanticLabel: 'search',
+        // ),
+        // onPressed: () {
+        //   print('Search button');
+        // },
+        // ),
         IconButton(
-          icon: const Icon(
-            Icons.search,
-            semanticLabel: 'search',
-          ),
-          onPressed: () {
-            print('Search button');
-          },
-        ),
-        IconButton(
-          icon: const Icon(
-            Icons.tune,
-            semanticLabel: 'filter',
-          ),
+          icon: const Icon(Icons.tune,
+              semanticLabel: 'filter', color: Colors.white),
           onPressed: () {
             print('Filter button');
           },

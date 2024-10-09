@@ -1,9 +1,10 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import '../../config.dart';
 
 class ApiVehicle {
-  final String apiUrl =
-      "http://localhost:8000/api/vehicules"; // URL de l'API pour les véhicules
+  // final String apiUrl = "http://localhost:8000/api/vehicules";
+  final String apiUrl = AppConfig.baseUrl;
 
   // Méthode pour gérer la réponse et les erreurs
   dynamic _handleResponse(http.Response response) {
@@ -18,7 +19,9 @@ class ApiVehicle {
   // Récupérer tous les véhicules
   Future<List<dynamic>> fetchVehicles() async {
     try {
-      final response = await http.get(Uri.parse(apiUrl));
+      // final response = await http.get(Uri.parse(apiUrl));
+      final response = await http.get(Uri.parse('$apiUrl/vehicules'));
+
       return _handleResponse(response);
     } catch (error) {
       throw Exception('Erreur lors de la récupération des véhicules : $error');
