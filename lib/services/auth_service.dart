@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/user_model.dart';
 import '../../config.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthService {
   final String apiUrl = AppConfig.baseUrl;
@@ -26,6 +27,20 @@ class AuthService {
     } else {
       throw Exception('Erreur lors de la connexion'); // Autre type d'erreur
     }
+  }
+
+  Future<String?> getToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('token');
+  }
+
+  // Préparer les en-têtes avec le token
+  Future<Map<String, String>> getHeaders() async {
+    final token = await getToken();
+    return {
+      "Content-Type": "application/json",
+      if (token != null) "Authorization": "Bearer $token",
+    };
   }
 
   Future<User?> register(String username, String email, String password) async {

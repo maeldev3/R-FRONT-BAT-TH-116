@@ -31,8 +31,17 @@ dependencies:
   flutter:
     sdk: flutter
   http: ^0.13.5
+  
     # Ajoute cette ligne pour convex_bottom_bar
   convex_bottom_bar: ^3.0.0 # ou la dernière version disponibl
+  image_picker: ^0.8.7+3
+  mime: ^1.0.0
+  http_parser: ^4.0.0  # Ajoutez cette ligne pour inclure http_parser
+  permission_handler: ^10.2.0  # Remplacez par la dernière version
+
+
+
+
 
 
   # The following adds the Cupertino Icons font to your application.
@@ -40,6 +49,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   shared_preferences: ^2.0.9 
   curved_navigation_bar: ^1.0.3  # Ajoutez cette ligne (assurez-vous d'utiliser la dernière version disponible)
+  animated_radial_menu: ^0.0.1  # Remplacez par la dernière version trouvée
 
 
 
@@ -68,7 +78,7 @@ flutter:
   assets:
     - assets/images/car.jpg
     - assets/images/login_signup/google.png
-    - assets/images/logo.jpg
+    - assets/images/logo.png
 
 
   # An image asset can refer to one or more resolution-specific "variants", see

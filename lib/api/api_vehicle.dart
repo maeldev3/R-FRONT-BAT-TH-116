@@ -1,10 +1,74 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../../config.dart';
+import '../services/auth_service.dart';
+import 'package:mime/mime.dart'; // Ajoutez cette dépendance dans votre pubspec.yaml
+import 'package:http_parser/http_parser.dart';
+import 'dart:io'; // Ajoutez ceci si ce n'est pas déjà fait
 
 class ApiVehicle {
   // final String apiUrl = "http://localhost:8000/api/vehicules";
   final String apiUrl = AppConfig.baseUrl;
+  final AuthService authService = AuthService();
+
+  Future<void> createVehicle(
+      Map<String, dynamic> vehicleData, List<File> _selectedImages) async {
+    try {
+      var uri = Uri.parse('$apiUrl/vehicules');
+      var request = http.MultipartRequest('POST', uri);
+
+      // Ajout des champs de texte
+      vehicleData.forEach((key, value) {
+        request.fields[key] = value.toString();
+      });
+
+      // Ajout des images avec le bon type de contenu
+      for (var file in _selectedImages) {
+        final mimeType = lookupMimeType(file.path) ?? 'image/jpeg';
+        final mimeParts = mimeType.split('/');
+
+        request.files.add(
+          await http.MultipartFile.fromPath(
+            'images',
+            file.path,
+            contentType: MediaType.parse(mimeType), // Utiliser la méthode parse
+          ),
+        );
+      }
+
+      // Envoi de la requête
+      final response = await request.send();
+
+      // Gérer la réponse
+      if (response.statusCode == 201) {
+        final responseData = await http.Response.fromStream(response);
+        print('Véhicule créé avec succès : ${responseData.body}');
+      } else {
+        final responseData = await http.Response.fromStream(response);
+        throw Exception(
+            'Erreur lors de la création du véhicule 1 : ${responseData.body}'); // Utilisez le corps de la réponse pour plus d'informations
+      }
+    } catch (error) {
+      // Renvoie l'erreur pour un traitement ultérieur
+      throw Exception('Erreur lors de la création du véhicule : $error');
+    }
+  }
+
+  // Créer un nouveau véhicule
+  // Future<void> createVehicle(Map<String, dynamic> vehicleData) async {
+  //   try {
+  //     // final headers = await authService.getHeaders(); // Appel à AuthService
+  //     final response = await http.post(
+  //       Uri.parse('$apiUrl/vehicules'),
+  //       headers: {'Content-Type': 'application/json'},
+  //       body: json.encode(vehicleData),
+  //     );
+
+  //     _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la création du véhicule : $error');
+  //   }
+  // }
 
   // Méthode pour gérer la réponse et les erreurs
   dynamic _handleResponse(http.Response response) {
@@ -25,18 +89,6 @@ class ApiVehicle {
       return _handleResponse(response);
     } catch (error) {
       throw Exception('Erreur lors de la récupération des véhicules : $error');
-    }
-  }
-
-  // Ajouter un véhicule
-  Future<void> createVehicle(Map<String, dynamic> vehicleData) async {
-    try {
-      final response = await http.post(Uri.parse(apiUrl),
-          headers: {"Content-Type": "application/json"},
-          body: json.encode(vehicleData));
-      _handleResponse(response);
-    } catch (error) {
-      throw Exception('Erreur lors de la création du véhicule : $error');
     }
   }
 
@@ -61,4 +113,33 @@ class ApiVehicle {
       throw Exception('Erreur lors de la suppression du véhicule : $error');
     }
   }
+  // Future<String?> getToken() async {
+  //   final prefs = await SharedPreferences.getInstance();
+  //   return prefs.getString('token');
+  // }
+
+  // Créer un nouveau véhicule
+  // Future<void> createVehicle(Map<String, dynamic> vehicleData) async {
+  //   try {
+  //     // Récupérer le token
+  //     final token = await getToken();
+
+  //     // Préparer les en-têtes avec le token
+  //     final headers = {
+  //       "Content-Type": "application/json",
+  //       if (token != null)
+  //         "Authorization": "Bearer $token", // Ajouter le token si disponible
+  //     };
+
+  //     final response = await http.post(
+  //       Uri.parse('$apiUrl/vehicules'), // Mettez à jour avec votre endpoint
+  //       headers: headers,
+  //       body: json.encode(vehicleData),
+  //     );
+
+  //     _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la création du véhicule : $error');
+  //   }
+  // }
 }

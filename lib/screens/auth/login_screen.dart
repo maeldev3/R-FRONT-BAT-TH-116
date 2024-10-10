@@ -3,7 +3,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import 'register_screen.dart';
 import '../../repositories/auth_repository.dart';
-import '../home_screen.dart';
+// import '../home_screen.dart';
+
+import '../../main.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -27,7 +29,7 @@ class _LoginPageState extends State<LoginPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('assets/images/logo.jpg', height: 100),
+            Image.asset('assets/images/logo.png', height: 100),
             const SizedBox(height: 20),
             const Text(
               'Connectez-vous à votre compte',
