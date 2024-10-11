@@ -8,7 +8,7 @@ class Garage {
   final String siret;
   final String siren;
   final String nif;
-  final String? bio;
+  final String bio;
   final String stat;
   final String? codePostal;
   final double? latitude;
@@ -38,7 +38,7 @@ class Garage {
     required this.siret,
     required this.siren,
     required this.nif,
-    this.bio,
+    required this.bio,
     required this.stat,
     this.codePostal,
     this.latitude,
