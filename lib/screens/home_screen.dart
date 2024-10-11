@@ -735,10 +735,10 @@ class _HomeScreenState extends State<HomeScreen> {
             Stack(
               children: [
                 Image.network(
-                  'http://192.168.88.16:8000/storage/images/vehicles/default/default.jpg',
-                  height: 150,
-                  width: 400,
-                ),
+                    'http://192.168.88.16:8000/storage/images/vehicles/default/default.jpg',
+                    width: double.infinity, // Prend toute la largeur disponible
+                    height: 200,
+                    fit: BoxFit.cover),
                 Positioned(
                   right: 8,
                   top: 8,
@@ -779,9 +779,48 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   // Fonction pour la carte d'action garage
+  // Widget _buildGarageActionCard(Map<String, dynamic> action) {
+  //   return Card(
+  //     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+  //     child: Padding(
+  //       padding: const EdgeInsets.all(16.0),
+  //       child: ExpansionTile(
+  //         title: Row(
+  //           children: [
+  //             Icon(Icons.build, color: Colors.blue, size: 32),
+  //             SizedBox(width: 16),
+  //             Text(
+  //               action['action'],
+  //               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+  //             ),
+  //           ],
+  //         ),
+  //         children: [
+  //           Column(
+  //             crossAxisAlignment: CrossAxisAlignment.start,
+  //             children: action['services'].map<Widget>((service) {
+  //               return Padding(
+  //                 padding: const EdgeInsets.symmetric(vertical: 4),
+  //                 child: Row(
+  //                   children: [
+  //                     Icon(Icons.check_circle, color: Colors.green, size: 16),
+  //                     SizedBox(width: 8),
+  //                     Text(service),
+  //                   ],
+  //                 ),
+  //               );
+  //             }).toList(),
+  //           )
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
+
   Widget _buildGarageActionCard(Map<String, dynamic> action) {
     return Card(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      color: Colors.white, // Couleur de fond pour la carte
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: ExpansionTile(
@@ -789,9 +828,15 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Icon(Icons.build, color: Colors.blue, size: 32),
               SizedBox(width: 16),
-              Text(
-                action['action'],
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              Expanded(
+                child: Text(
+                  action['action'],
+                  style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black), // Ajout de la couleur du texte
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ],
           ),
@@ -805,12 +850,20 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Icon(Icons.check_circle, color: Colors.green, size: 16),
                       SizedBox(width: 8),
-                      Text(service),
+                      Expanded(
+                        child: Text(
+                          service,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              color:
+                                  Colors.black), // Ajout de la couleur du texte
+                        ),
+                      ),
                     ],
                   ),
                 );
               }).toList(),
-            )
+            ),
           ],
         ),
       ),
