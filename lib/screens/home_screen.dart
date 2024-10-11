@@ -565,6 +565,38 @@ class _HomeScreenState extends State<HomeScreen> {
     },
   ];
 
+  final List<Map<String, String>> brands = [
+    {
+      'path': 'http://192.168.88.16:8000/storage/images/brand/bmw.png',
+      'name': 'BMW'
+    },
+    {
+      'path': 'http://192.168.88.16:8000/storage/images/brand/toyota.png',
+      'name': 'Toyota'
+    },
+    {
+      'path':
+          'http://192.168.88.16:8000/storage/images/brand/mercedes-benz.png',
+      'name': 'Mercedes-Benz'
+    },
+    {
+      'path': 'http://192.168.88.16:8000/storage/images/brand/tesla.png',
+      'name': 'Tesla'
+    },
+    {
+      'path': 'http://192.168.88.16:8000/storage/images/brand/nissan.png',
+      'name': 'Nissan'
+    },
+    {
+      'path': 'http://192.168.88.16:8000/storage/images/brand/opel.png',
+      'name': 'Opel'
+    },
+    {
+      'path': 'http://192.168.88.16:8000/storage/images/brand/peugeot.png',
+      'name': 'Peugeot'
+    },
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -583,126 +615,139 @@ class _HomeScreenState extends State<HomeScreen> {
             Icon(Icons.keyboard_arrow_down, color: Colors.black),
           ],
         ),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.person, color: Colors.blue),
+            onPressed: () {},
+          ),
+        ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Barre de recherche
-            TextField(
-              decoration: InputDecoration(
-                hintText: 'Recherche',
-                prefixIcon: Icon(Icons.search),
-                filled: true,
-                fillColor: Colors.grey[200],
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
+      body: SingleChildScrollView(
+        // Ajout d'un scroll vertical global
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Barre de recherche
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: TextField(
+                      decoration: InputDecoration(
+                        hintText: 'Recherche',
+                        prefixIcon: Icon(Icons.search),
+                        filled: true,
+                        fillColor: Colors.grey[200],
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide.none,
+                        ),
+                        contentPadding:
+                            EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 10),
+                  IconButton(
+                    icon: Icon(Icons.tune, color: Colors.blue),
+                    onPressed: () {
+                      // Action pour le filtre
+                    },
+                  ),
+                ],
+              ),
+              SizedBox(height: 20),
+
+              // Section Marque
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Marques',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 16),
+
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: brands
+                      .map<Widget>((brand) => Row(
+                            children: [
+                              _buildBrandIcon(brand['path']!, brand['name']!),
+                              SizedBox(width: 16),
+                            ],
+                          ))
+                      .toList(),
                 ),
               ),
-            ),
-            SizedBox(height: 20),
+              SizedBox(height: 24),
 
-            // Section Marque
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Marques',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+              // Section Voiture Populaire
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Voitures Populaires',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                Text(
-                  'Voir Tout',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.blue,
+                  Text(
+                    'Voir Tout',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.blue,
+                    ),
                   ),
-                ),
-              ],
-            ),
-            SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _buildBrandIcon(
-                    'http://192.168.88.16:8000/storage/images/brand/bmw.png',
-                    'BMW'),
-                _buildBrandIcon(
-                    'http://192.168.88.16:8000/storage/images/brand/toyota.png',
-                    'Toyota'),
-                _buildBrandIcon(
-                    'http://192.168.88.16:8000/storage/images/brand/mercedes-benz.png',
-                    'Mercedes-Benz'),
-                _buildBrandIcon(
-                    'http://192.168.88.16:8000/storage/images/brand/tesla.png',
-                    'Tesla'),
-              ],
-            ),
-            SizedBox(height: 24),
+                ],
+              ),
+              _buildCarCard(),
 
-            // Section Voiture Populaire
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Voitures Populaires',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                Text(
-                  'Voir Tout',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.blue,
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 16),
+              SizedBox(height: 16),
 
-            // Carte de voiture
-            _buildCarCard(),
-
-            SizedBox(height: 24),
-
-            // Section Garage
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Action Garage',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+              // Section Garage
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Action Garage',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                Text(
-                  'Voir Tout',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.blue,
+                  Text(
+                    'Voir Tout',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.blue,
+                    ),
                   ),
-                ),
-              ],
-            ),
-            SizedBox(height: 16),
+                ],
+              ),
+              SizedBox(height: 16),
 
-            // Liste des actions de garage
-            Expanded(
-              child: ListView.builder(
+              // Liste des actions de garage
+              ListView.builder(
+                shrinkWrap: true, // Empêche ListView d'étendre sa hauteur
+                physics:
+                    NeverScrollableScrollPhysics(), // Empêche le scroll interne
                 itemCount: garageActions.length,
                 itemBuilder: (context, index) {
                   return _buildGarageActionCard(garageActions[index]);
                 },
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -747,15 +792,20 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
             SizedBox(height: 16),
-            Text(
-              'Hyundai Verna',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Hyundai Verna',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+                Text(
+                  '\$25.00/hr',
+                  style: TextStyle(fontSize: 16, color: Colors.blue),
+                ),
+              ],
             ),
             SizedBox(height: 8),
-            Text(
-              '\$25.00/hr',
-              style: TextStyle(fontSize: 16, color: Colors.blue),
-            ),
             SizedBox(height: 8),
             Row(
               children: [
