@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import './users/user_list_screen.dart';
 import './auth/register_screen.dart';
-import './chat/chat_screen.dart';
+import '../screens/motos/list_motos_screen.dart';
 
 class AppointmentScreen extends StatelessWidget {
   const AppointmentScreen({super.key});
@@ -31,6 +31,17 @@ class AppointmentScreen extends StatelessWidget {
                 );
               },
               child: const Text('Afficher la Liste des Utilisateurs'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                // Naviguer vers UserListScreen
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const ListMotoScreen()),
+                );
+              },
+              child: const Text('liste motos'),
             ),
           ],
         ),
