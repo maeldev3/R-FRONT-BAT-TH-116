@@ -62,6 +62,7 @@
 //   }
 // }
 
+import 'package:automoto/screens/garages/garage_list_screen.dart';
 import 'package:flutter/material.dart';
 import '../screens/home_screen.dart';
 import '../screens/checking_screen.dart';
@@ -81,7 +82,7 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
 
   final List<Widget> _screens = const [
     HomeScreen(),
-    CheckingScreen(),
+    GaragesListScreen(),
     AppointmentScreen(),
     VehicleScreen(),
     AppointmentScreen(),
