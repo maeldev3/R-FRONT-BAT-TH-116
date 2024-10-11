@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/user_model.dart';
+import '../../screens/chat/chat_screen.dart';
 
 class UserTile extends StatelessWidget {
   final User user;
@@ -68,7 +69,12 @@ class UserTile extends StatelessWidget {
           IconButton(
             icon: Icon(Icons.message, color: Colors.blue),
             onPressed: () {
-              // Handle message action
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) =>
+                        ChatScreenApp()), // Supprimer le const ici
+              );
             },
           ),
         ],
