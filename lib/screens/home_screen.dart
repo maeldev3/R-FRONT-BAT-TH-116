@@ -583,12 +583,6 @@ class _HomeScreenState extends State<HomeScreen> {
             Icon(Icons.keyboard_arrow_down, color: Colors.black),
           ],
         ),
-        actions: [
-          IconButton(
-            icon: Icon(Icons.person, color: Colors.blue),
-            onPressed: () {},
-          ),
-        ],
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
