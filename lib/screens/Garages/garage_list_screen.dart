@@ -48,18 +48,6 @@ class MyAppBarGarages extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      leading: IconButton(
-          onPressed: null,
-          icon: Icon(
-            Icons.arrow_back,
-            color: Colors.black,
-            size: 20,
-          )),
-      title: Text(
-        "Explore",
-        style: GoogleFonts.nunito(
-            color: Colors.black, fontSize: 22, fontWeight: FontWeight.w600),
-      ),
       actions: [
         IconButton(
             onPressed: null,

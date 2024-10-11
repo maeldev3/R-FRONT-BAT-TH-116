@@ -51,7 +51,7 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                   },
                   child: Container(
                     margin: EdgeInsets.all(10),
-                    height: 320,
+                    height: 420,
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: Colors.white,
@@ -69,7 +69,7 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                     child: Column(
                       children: [
                         Container(
-                          height: 200,
+                          height: 300,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.only(
                                 topLeft: Radius.circular(10),

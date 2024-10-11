@@ -13,7 +13,7 @@ class GarageDetailScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: Text("Details du Garage", style: TextStyle(color: Colors.white)),
+        title: Text("Details du Garage", style: TextStyle(color: Colors.black)),
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Colors.white),
           onPressed: () {
