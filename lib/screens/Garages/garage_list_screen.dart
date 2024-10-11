@@ -1,4 +1,5 @@
 import 'package:automoto/models/garage/garages_model.dart';
+import 'package:automoto/screens/Location/location.dart';
 import 'package:automoto/services/Garages/garages_service.dart';
 import 'package:automoto/widgets/Garages/AllGarages/all_garages.dart';
 import 'package:flutter/material.dart';
@@ -68,12 +69,21 @@ class MyAppBarGarages extends StatelessWidget implements PreferredSizeWidget {
               size: 20,
             )),
         IconButton(
-            onPressed: null,
-            icon: Icon(
-              Icons.place,
-              color: Colors.black,
-              size: 20,
-            )),
+          onPressed: () {
+            // Redirection vers une nouvelle page lorsque l'utilisateur clique sur l'icône place
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => Location(),
+              ),
+            );
+          },
+          icon: Icon(
+            Icons.place,
+            color: Colors.black,
+            size: 20,
+          ),
+        ),
       ],
       centerTitle: true,
       backgroundColor: Colors.white,
@@ -201,55 +211,3 @@ class SearchSection extends StatelessWidget {
     );
   }
 }
-
-// class _AllGarages extends State<GaragesListScreen> {
-//   late Future<List<Garage>> futureGarages;
-
-//   @override
-//   void initState() {
-//     super.initState();
-//     futureGarages = GaragesService().fetchAllGarages();
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       body: FutureBuilder<List<Garage>>(
-//         future: futureGarages,
-//         builder: (context, snapshot) {
-//           if (snapshot.connectionState == ConnectionState.waiting) {
-//             return const Center(child: CircularProgressIndicator());
-//           } else if (snapshot.hasError) {
-//             return Center(
-//               child: Text("Erreur de chargement : ${snapshot.error}"),
-//             );
-//           } else if (snapshot.hasData && snapshot.data!.isNotEmpty) {
-//             return ListView.builder(
-//               itemCount: snapshot.data!.length,
-//               itemBuilder: (context, index) {
-//                 final garage = snapshot.data![index];
-
-//                 print("GARsssGA=$garage");
-//                 return ListTile(
-//                   title: Text(garage.name),
-//                   subtitle: Text(garage.ville ?? 'Ville non spécifiée'),
-//                   onTap: () {
-//                     Navigator.push(
-//                       context,
-//                       MaterialPageRoute(
-//                         builder: (context) =>
-//                             GarageDetailScreen(garage: garage),
-//                       ),
-//                     );
-//                   },
-//                 );
-//               },
-//             );
-//           } else {
-//             return const Center(child: Text("Aucun garage disponible."));
-//           }
-//         },
-//       ),
-//     );
-//   }
-// }
