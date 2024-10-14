@@ -43,9 +43,11 @@
 // }
 import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/screens/Garages/garage_detail_screen.dart';
+import 'package:automoto/screens/Garages/garage_list_screen.dart';
 import 'package:automoto/services/Garages/garages_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:latlong2/latlong.dart';
 
 class Location extends StatelessWidget {
@@ -84,7 +86,44 @@ class _MapScreenState extends State<MapScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Emplacement des garages'),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios, color: Colors.black),
+          onPressed: () {
+            Navigator.pushReplacement(context,
+                MaterialPageRoute(builder: (context) => GaragesListScreen()));
+          },
+        ),
+        title: Text(
+          "Localisation",
+          style: GoogleFonts.nunito(
+              color: Colors.black, fontSize: 22, fontWeight: FontWeight.w500),
+        ),
+        actions: [
+          IconButton(
+            onPressed: null,
+            icon: Icon(
+              Icons.favorite_outline_rounded,
+              color: Colors.black,
+              size: 20,
+            ),
+          ),
+          IconButton(
+            onPressed: () {
+              // Redirection vers une nouvelle page lorsque l'utilisateur clique sur l'icône place
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => Location(),
+                ),
+              );
+            },
+            icon: Icon(
+              Icons.place,
+              color: Colors.black,
+              size: 20,
+            ),
+          )
+        ],
       ),
       body: FutureBuilder<List<Garage>>(
         future: futureGarages,
