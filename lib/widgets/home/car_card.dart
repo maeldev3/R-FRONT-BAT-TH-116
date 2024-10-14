@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../config.dart';
 
 class CarCard extends StatelessWidget {
   const CarCard({Key? key}) : super(key: key);
@@ -15,7 +16,7 @@ class CarCard extends StatelessWidget {
             Stack(
               children: [
                 Image.network(
-                  'assets/images/car.jpg',
+                  AppConfig.defaultvehicule,
                   width: double.infinity,
                   height: 200,
                   fit: BoxFit.cover,

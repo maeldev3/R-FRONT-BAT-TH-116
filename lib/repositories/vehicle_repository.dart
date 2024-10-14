@@ -12,6 +12,11 @@ class VehicleRepository {
     return vehicleList.map((vehicle) => Vehicle.fromJson(vehicle)).toList();
   }
 
+  Future<List<Vehicle>> fetchallVehicles() async {
+    List<dynamic> vehicleList = await apiService.fetchallVehicles();
+    return vehicleList.map((vehicle) => Vehicle.fromJson(vehicle)).toList();
+  }
+
   //Créer un nouveau véhicule
   // Future<void> createVehicle(Vehicle vehicle) async {
   //   await apiService.createVehicle(vehicle.toJson());

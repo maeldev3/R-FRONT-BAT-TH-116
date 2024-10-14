@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../models/vehicle.dart';
 import '../../../screens/vehicule/VehicleDetailScreen.dart';
+import '../../../config.dart';
 
 class VehicleItem extends StatelessWidget {
   final Vehicle vehicle;
@@ -30,12 +31,12 @@ class VehicleItem extends StatelessWidget {
             child: Image.network(
               vehicle.images.isNotEmpty
                   ? vehicle.images[0].url
-                  : 'assets/images/car.jpg',
+                  : AppConfig.defaultvehicule,
               height: 120,
               width: 150,
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) {
-                return Image.asset('assets/images/car.jpg',
+                return Image.asset(AppConfig.defaultvehicule,
                     height: 100, width: 100);
               },
             ),
@@ -48,6 +49,8 @@ class VehicleItem extends StatelessWidget {
                 Text(
                   vehicle.marque ?? 'Marque non spécifiée',
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
                 ),
                 SizedBox(height: 5),
                 Row(
@@ -57,8 +60,13 @@ class VehicleItem extends StatelessWidget {
                     Text(vehicle.puissance ?? ''),
                   ],
                 ),
-                SizedBox(height: 5),
-                Text('${vehicle.kilometrage ?? 0} km'),
+                Row(
+                  children: [
+                    Icon(Icons.star, color: Colors.yellow, size: 16),
+                    SizedBox(width: 5),
+                    Text('${vehicle.kilometrage ?? 0} km'),
+                  ],
+                ),
                 SizedBox(height: 10),
                 ElevatedButton(
                   onPressed: () {
@@ -70,8 +78,39 @@ class VehicleItem extends StatelessWidget {
                       ),
                     );
                   },
-                  child: Text('Détail'),
-                ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blueAccent,
+                    foregroundColor: Colors.white,
+                    minimumSize:
+                        Size(90, 40), // Ajuste la largeur et la hauteur
+                    padding: EdgeInsets.symmetric(
+                        horizontal: 16), // Réduit les marges internes
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize:
+                        MainAxisSize.min, // S'adapte à la taille du contenu
+                    children: [
+                      // Icône cœur
+                      Container(
+                        width: 40, // Largeur
+                        height: 16, // Hauteur
+                        alignment: Alignment
+                            .center, // Centre le texte dans le container
+                        child: Text(
+                          'Détail',
+                          style: TextStyle(
+                            fontSize: 12, // Taille du texte
+                          ),
+                        ),
+                      )
+
+                      // Icon(Icons.favorite, size: 20, color: Colors.white),
+                    ],
+                  ),
+                )
               ],
             ),
           ),

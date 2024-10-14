@@ -92,6 +92,18 @@ class ApiVehicle {
     }
   }
 
+  // Récupérer tous les véhicules
+  Future<List<dynamic>> fetchallVehicles() async {
+    try {
+      // final response = await http.get(Uri.parse(apiUrl));
+      final response = await http.get(Uri.parse('$apiUrl/vehicules'));
+
+      return _handleResponse(response);
+    } catch (error) {
+      throw Exception('Erreur lors de la récupération des véhicules : $error');
+    }
+  }
+
   // Mettre à jour un véhicule
   Future<void> updateVehicle(int id, Map<String, dynamic> vehicleData) async {
     try {
