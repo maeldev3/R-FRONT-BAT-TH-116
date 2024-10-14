@@ -1,3 +1,4 @@
+import 'package:automoto/config.dart';
 import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/screens/Garages/garage_detail_screen.dart';
 import 'package:automoto/services/Garages/garages_service.dart';
@@ -80,7 +81,8 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                               image: NetworkImage(
                                 garage.images.isNotEmpty
                                     ? garage.images[0].url
-                                    : "https://via.placeholder.com/300", // URL par défaut
+                                    : AppConfig
+                                        .defaultGarages, // URL par défaut
                               ),
                               fit: BoxFit.cover,
                             ),

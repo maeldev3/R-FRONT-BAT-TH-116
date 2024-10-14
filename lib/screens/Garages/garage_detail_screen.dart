@@ -1,3 +1,4 @@
+import 'package:automoto/config.dart';
 import 'package:automoto/models/garage/garages_model.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -31,7 +32,7 @@ class GarageDetailScreen extends StatelessWidget {
                 Image.network(
                   garage.images.isNotEmpty
                       ? garage.images[0].url
-                      : 'https://via.placeholder.com/150',
+                      : AppConfig.defaultGarages,
                   height: 300,
                   width: double.infinity,
                   fit: BoxFit.cover,
