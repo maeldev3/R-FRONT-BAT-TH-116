@@ -31,7 +31,7 @@ class VehicleItem extends StatelessWidget {
             child: Image.network(
               vehicle.images.isNotEmpty
                   ? vehicle.images[0].url
-                  : 'assets/images/car.jpg',
+                  : AppConfig.defaultvehicule,
               height: 120,
               width: 150,
               fit: BoxFit.cover,

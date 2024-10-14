@@ -111,12 +111,6 @@ class _VehicleScreenState extends State<VehicleScreen> {
                 _buildSectionTitle('Voiture', () {}),
                 SizedBox(height: 10),
 
-                // isLoading
-                //     ? Center(child: CircularProgressIndicator())
-                //     : vehicles.isEmpty
-                //         ? Center(child: Text('Aucun véhicule trouvé.'))
-                //         : _buildVehicleList(),
-
                 if (isLoading)
                   Center(child: CircularProgressIndicator())
                 else if (vehicles.isEmpty)

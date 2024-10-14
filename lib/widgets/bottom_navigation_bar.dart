@@ -66,6 +66,7 @@ import 'package:automoto/screens/garages/garage_list_screen.dart';
 import 'package:flutter/material.dart';
 import '../screens/home_screen.dart';
 import '../screens/checking_screen.dart';
+import '../screens/service_screen.dart';
 import '../screens/vehicle_screen.dart';
 import '../screens/appointment_screen.dart';
 
@@ -85,7 +86,7 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
     GaragesListScreen(),
     AppointmentScreen(),
     VehicleScreen(),
-    AppointmentScreen(),
+    ServiceScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -125,8 +126,8 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
             label: 'Vehicules',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.calendar_month),
-            label: 'Rendez-vous',
+            icon: Icon(Icons.handyman),
+            label: 'Services',
           ),
         ],
         currentIndex: _selectedIndex,
