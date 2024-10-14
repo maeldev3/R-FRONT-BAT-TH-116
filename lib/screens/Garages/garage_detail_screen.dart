@@ -367,6 +367,423 @@
 //   ],
 // ),
 
+// import 'package:automoto/models/garage/garages_model.dart';
+// import 'package:flutter/material.dart';
+// import 'package:google_fonts/google_fonts.dart';
+
+// class GarageDetailScreen extends StatelessWidget {
+//   final Garage garage;
+
+//   GarageDetailScreen({required this.garage});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       // AppBar transparent
+//       extendBodyBehindAppBar: true, // Permet à l'image d'aller sous l'AppBar
+//       appBar: AppBar(
+//         backgroundColor: Colors.transparent,
+//         elevation: 0,
+//         leading: IconButton(
+//           icon: Icon(Icons.arrow_back, size: 15),
+//           color: Colors.white,
+//           style: ButtonStyle(
+//             backgroundColor: MaterialStateProperty.all(Colors.blueAccent),
+//           ), // Icône blanche
+//           onPressed: () {
+//             Navigator.pop(context);
+//           },
+//         ),
+//       ),
+//       body: SingleChildScrollView(
+//         child: Column(
+//           children: [
+//             Stack(
+//               children: [
+//                 // Image en haut
+//                 Image.network(
+//                   garage.images.isNotEmpty
+//                       ? garage.images[0].url
+//                       : 'https://via.placeholder.com/150',
+//                   height: 300,
+//                   width: double.infinity,
+//                   opacity: AlwaysStoppedAnimation(.8),
+//                   fit: BoxFit.cover,
+//                 ),
+//               ],
+//             ),
+
+//             // Informations du garage
+//             Container(
+//               margin: EdgeInsets.fromLTRB(10, 10, 10, 0),
+//               child: Row(
+//                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//                 children: [
+//                   Text(
+//                     garage.name,
+//                     style: GoogleFonts.nunito(
+//                         fontSize: 16,
+//                         fontWeight: FontWeight.bold,
+//                         color: Colors.green),
+//                   ),
+//                   Text(
+//                     garage.speciality,
+//                     style: GoogleFonts.nunito(
+//                         fontSize: 16, fontWeight: FontWeight.bold),
+//                   ),
+//                 ],
+//               ),
+//             ),
+//             SizedBox(height: 20),
+//             Padding(
+//               padding: const EdgeInsets.symmetric(horizontal: 16.0),
+//               child: Column(
+//                 crossAxisAlignment: CrossAxisAlignment.start,
+//                 children: [
+//                   Text(
+//                     garage.name,
+//                     style: TextStyle(
+//                       fontSize: 24,
+//                       fontWeight: FontWeight.bold,
+//                     ),
+//                   ),
+//                   SizedBox(height: 10),
+//                   Row(
+//                     children: [
+//                       Icon(
+//                         Icons.place,
+//                         color: Colors.blue,
+//                         size: 18,
+//                       ),
+//                       SizedBox(width: 10),
+//                       Expanded(
+//                         child: Text(
+//                           garage.address,
+//                           style: GoogleFonts.nunito(
+//                             fontSize: 14,
+//                             color: Colors.grey[600],
+//                             fontWeight: FontWeight.w400,
+//                           ),
+//                           overflow: TextOverflow.visible,
+//                         ),
+//                       )
+//                     ],
+//                   ),
+//                   // Informations sur le listing agent
+//                   SizedBox(height: 10),
+
+//                   SingleChildScrollView(
+//                     scrollDirection: Axis.horizontal,
+//                     child: Row(
+//                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//                       children: [
+//                         // SIRET
+//                         Container(
+//                           padding: const EdgeInsets.all(10),
+//                           margin: const EdgeInsets.symmetric(horizontal: 8),
+//                           decoration: BoxDecoration(
+//                             color: Colors.white,
+//                             borderRadius: BorderRadius.circular(10),
+//                             boxShadow: [
+//                               BoxShadow(
+//                                 color: Colors.grey.withOpacity(0.2),
+//                                 spreadRadius: 2,
+//                                 blurRadius: 5,
+//                                 offset: const Offset(0, 3),
+//                               ),
+//                             ],
+//                           ),
+//                           child: Column(
+//                             children: [
+//                               Text(
+//                                 'SIRET',
+//                                 style: GoogleFonts.nunito(
+//                                   color: Colors.black,
+//                                   fontWeight: FontWeight.bold,
+//                                   fontSize: 16,
+//                                 ),
+//                               ),
+//                               const SizedBox(height: 5),
+//                               Text(
+//                                 garage.siret,
+//                                 style: GoogleFonts.nunito(
+//                                   color: Colors.grey[700],
+//                                   fontWeight: FontWeight.w500,
+//                                 ),
+//                               ),
+//                             ],
+//                           ),
+//                         ),
+//                         // SIREN
+//                         Container(
+//                           padding: const EdgeInsets.all(10),
+//                           margin: const EdgeInsets.symmetric(horizontal: 8),
+//                           decoration: BoxDecoration(
+//                             color: Colors.white,
+//                             borderRadius: BorderRadius.circular(10),
+//                             boxShadow: [
+//                               BoxShadow(
+//                                 color: Colors.grey.withOpacity(0.2),
+//                                 spreadRadius: 2,
+//                                 blurRadius: 5,
+//                                 offset: const Offset(0, 3),
+//                               ),
+//                             ],
+//                           ),
+//                           child: Column(
+//                             children: [
+//                               Text(
+//                                 'SIREN',
+//                                 style: GoogleFonts.nunito(
+//                                   color: Colors.black,
+//                                   fontWeight: FontWeight.bold,
+//                                   fontSize: 16,
+//                                 ),
+//                               ),
+//                               const SizedBox(height: 5),
+//                               Text(
+//                                 garage.siren,
+//                                 style: GoogleFonts.nunito(
+//                                   color: Colors.grey[700],
+//                                   fontWeight: FontWeight.w500,
+//                                 ),
+//                               ),
+//                             ],
+//                           ),
+//                         ),
+//                         // NIF
+//                         Container(
+//                           padding: const EdgeInsets.all(10),
+//                           margin: const EdgeInsets.symmetric(horizontal: 8),
+//                           decoration: BoxDecoration(
+//                             color: Colors.white,
+//                             borderRadius: BorderRadius.circular(10),
+//                             boxShadow: [
+//                               BoxShadow(
+//                                 color: Colors.grey.withOpacity(0.2),
+//                                 spreadRadius: 2,
+//                                 blurRadius: 5,
+//                                 offset: const Offset(0, 3),
+//                               ),
+//                             ],
+//                           ),
+//                           child: Column(
+//                             children: [
+//                               Text(
+//                                 'NIF',
+//                                 style: GoogleFonts.nunito(
+//                                   color: Colors.black,
+//                                   fontWeight: FontWeight.bold,
+//                                   fontSize: 16,
+//                                 ),
+//                               ),
+//                               const SizedBox(height: 5),
+//                               Text(
+//                                 garage.nif,
+//                                 style: GoogleFonts.nunito(
+//                                   color: Colors.grey[700],
+//                                   fontWeight: FontWeight.w500,
+//                                 ),
+//                               ),
+//                             ],
+//                           ),
+//                         ),
+//                         // STAT
+//                         Container(
+//                           padding: const EdgeInsets.all(10),
+//                           margin: const EdgeInsets.symmetric(horizontal: 8),
+//                           decoration: BoxDecoration(
+//                             color: Colors.white,
+//                             borderRadius: BorderRadius.circular(10),
+//                             boxShadow: [
+//                               BoxShadow(
+//                                 color: Colors.grey.withOpacity(0.2),
+//                                 spreadRadius: 2,
+//                                 blurRadius: 5,
+//                                 offset: const Offset(0, 3),
+//                               ),
+//                             ],
+//                           ),
+//                           child: Column(
+//                             children: [
+//                               Text(
+//                                 'STAT',
+//                                 style: GoogleFonts.nunito(
+//                                   color: Colors.black,
+//                                   fontWeight: FontWeight.bold,
+//                                   fontSize: 16,
+//                                 ),
+//                               ),
+//                               const SizedBox(height: 5),
+//                               Text(
+//                                 garage.stat,
+//                                 style: GoogleFonts.nunito(
+//                                   color: Colors.grey[700],
+//                                   fontWeight: FontWeight.w500,
+//                                 ),
+//                               ),
+//                             ],
+//                           ),
+//                         ),
+//                         // ASSURANCE
+//                         Container(
+//                           padding: const EdgeInsets.all(10),
+//                           margin: const EdgeInsets.symmetric(horizontal: 8),
+//                           decoration: BoxDecoration(
+//                             color: Colors.white,
+//                             borderRadius: BorderRadius.circular(10),
+//                             boxShadow: [
+//                               BoxShadow(
+//                                 color: Colors.grey.withOpacity(0.2),
+//                                 spreadRadius: 2,
+//                                 blurRadius: 5,
+//                                 offset: const Offset(0, 3),
+//                               ),
+//                             ],
+//                           ),
+//                           child: Column(
+//                             children: [
+//                               Text(
+//                                 'ASSURANCE',
+//                                 style: GoogleFonts.nunito(
+//                                   color: Colors.black,
+//                                   fontWeight: FontWeight.bold,
+//                                   fontSize: 16,
+//                                 ),
+//                               ),
+//                               const SizedBox(height: 5),
+//                               Text(
+//                                 garage.insurance,
+//                                 style: GoogleFonts.nunito(
+//                                   color: Colors.grey[700],
+//                                   fontWeight: FontWeight.w500,
+//                                 ),
+//                               ),
+//                             ],
+//                           ),
+//                         ),
+//                       ],
+//                     ),
+//                   ),
+
+//                   SizedBox(height: 10),
+//                   Text(
+//                     "A Propos du résponsable",
+//                     style: GoogleFonts.nunito(
+//                         color: Colors.black,
+//                         fontSize: 20,
+//                         fontWeight: FontWeight.bold),
+//                   ),
+//                   SizedBox(height: 5),
+
+//                   Row(
+//                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//                     children: [
+//                       Row(
+//                         children: [
+//                           CircleAvatar(
+//                             backgroundColor: Colors.grey.shade200,
+//                             child: Icon(
+//                               Icons.person,
+//                               color: Colors.black,
+//                             ),
+//                           ),
+//                           SizedBox(width: 10),
+//                           Column(
+//                             crossAxisAlignment: CrossAxisAlignment.start,
+//                             children: [
+//                               Text(garage.responsibleName,
+//                                   style: TextStyle(
+//                                     fontSize: 16,
+//                                     fontWeight: FontWeight.bold,
+//                                   )),
+//                               Text("Partner"),
+//                             ],
+//                           ),
+//                         ],
+//                       ),
+//                       Row(
+//                         mainAxisSize: MainAxisSize.min,
+//                         children: [
+//                           IconButton(
+//                             icon: Icon(Icons.message, size: 15),
+//                             color: Colors.white,
+//                             style: ButtonStyle(
+//                               backgroundColor:
+//                                   MaterialStateProperty.all(Colors.blueAccent),
+//                             ),
+//                             onPressed: () {},
+//                           ),
+//                           IconButton(
+//                             icon: Icon(Icons.call, size: 15),
+//                             color: Colors.white,
+//                             style: ButtonStyle(
+//                               backgroundColor:
+//                                   MaterialStateProperty.all(Colors.blueAccent),
+//                             ),
+//                             onPressed: () {},
+//                           ),
+//                         ],
+//                       )
+//                     ],
+//                   ),
+//                   SizedBox(height: 20),
+//                   Text(
+//                     "Description du Garage",
+//                     style: GoogleFonts.nunito(
+//                         color: Colors.black,
+//                         fontSize: 20,
+//                         fontWeight: FontWeight.bold),
+//                   ),
+//                   SizedBox(height: 5),
+//                   Row(
+//                     children: [
+//                       Expanded(
+//                         child: Text(
+//                           garage.bio,
+//                           style: GoogleFonts.nunito(
+//                             fontSize: 14,
+//                             color: Colors.grey[600],
+//                             fontWeight: FontWeight.w400,
+//                           ),
+//                           overflow: TextOverflow.visible,
+//                         ),
+//                       ),
+//                     ],
+//                   ),
+//                   SizedBox(
+//                     height: 10,
+//                   ),
+//                   // Informations du garage
+
+//                   SizedBox(height: 10),
+
+//                   // Détails supplémentaires
+//                   Text(
+//                     "A propos du Garage",
+//                     style: TextStyle(
+//                       fontSize: 18,
+//                       fontWeight: FontWeight.bold,
+//                     ),
+//                   ),
+//                   SizedBox(height: 10),
+//                   Text(
+//                     garage.pays ?? "Aucune description disponible.",
+//                     style: TextStyle(fontSize: 16),
+//                   ),
+//                   SizedBox(
+//                     height: 10,
+//                   )
+//                 ],
+//               ),
+//             ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
+
 import 'package:automoto/models/garage/garages_model.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -379,17 +796,13 @@ class GarageDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // AppBar transparent
-      extendBodyBehindAppBar: true, // Permet à l'image d'aller sous l'AppBar
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back, size: 15),
           color: Colors.white,
-          style: ButtonStyle(
-            backgroundColor: MaterialStateProperty.all(Colors.blueAccent),
-          ), // Icône blanche
           onPressed: () {
             Navigator.pop(context);
           },
@@ -398,253 +811,226 @@ class GarageDetailScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
+            // Image de fond avec overlay
             Stack(
               children: [
-                // Image en haut
                 Image.network(
                   garage.images.isNotEmpty
                       ? garage.images[0].url
                       : 'https://via.placeholder.com/150',
                   height: 300,
                   width: double.infinity,
-                  opacity: AlwaysStoppedAnimation(.8),
                   fit: BoxFit.cover,
                 ),
-                // Icône positionnée au-dessus de l'image
-                // Positioned(
-                //   top: 40, // Position à ajuster selon la hauteur de l'AppBar
-                //   left: 10,
-                //   child: IconButton(
-                //     icon: Icon(Icons.arrow_back_ios, color: Colors.white),
-                //     onPressed: () {
-                //       Navigator.pop(context);
-                //     },
-                //   ),
-                // ),
+                Container(
+                  height: 300,
+                  color: Colors.black.withOpacity(0.3),
+                ),
               ],
             ),
-
-            // Informations du garage
-            Container(
-              margin: EdgeInsets.fromLTRB(10, 10, 10, 0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    garage.name,
-                    style: GoogleFonts.nunito(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.green),
-                  ),
-                  Text(
-                    garage.speciality,
-                    style: GoogleFonts.nunito(
-                        fontSize: 16, fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 20),
+            // Détails du garage
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              padding: const EdgeInsets.all(16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     garage.name,
-                    style: TextStyle(
+                    style: GoogleFonts.nunito(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
+                      color: Colors.black87,
                     ),
                   ),
                   SizedBox(height: 10),
                   Row(
                     children: [
-                      Icon(
-                        Icons.place,
-                        color: Colors.blue,
-                        size: 18,
-                      ),
-                      SizedBox(width: 10),
+                      Icon(Icons.place, color: Colors.blue),
+                      SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           garage.address,
                           style: GoogleFonts.nunito(
                             fontSize: 14,
-                            color: Colors.grey[600],
-                            fontWeight: FontWeight.w400,
-                          ),
-                          overflow: TextOverflow.visible,
-                        ),
-                      )
-                    ],
-                  ),
-                  // Informations sur le listing agent
-                  SizedBox(height: 10),
-
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          color: Colors.red,
-                          margin: const EdgeInsets.symmetric(horizontal: 5),
-                          child: Row(
-                            children: [
-                              Column(
-                                children: [Text('SIRET'), Text(garage.siret)],
-                              )
-                            ],
+                            color: Colors.grey[700],
                           ),
                         ),
-                        Container(
-                          color: Colors.red,
-                          margin: const EdgeInsets.symmetric(horizontal: 5),
-                          child: Row(
-                            children: [
-                              Column(
-                                children: [Text('SIREN'), Text(garage.siren)],
-                              )
-                            ],
-                          ),
-                        ),
-                        Container(
-                          color: Colors.red,
-                          margin: const EdgeInsets.symmetric(horizontal: 5),
-                          child: Row(
-                            children: [
-                              Column(
-                                children: [Text('NIF'), Text(garage.nif)],
-                              )
-                            ],
-                          ),
-                        ),
-                        Container(
-                          color: Colors.red,
-                          margin: const EdgeInsets.symmetric(horizontal: 5),
-                          child: Row(
-                            children: [
-                              Column(
-                                children: [Text('STAT'), Text(garage.stat)],
-                              )
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: 10),
-                  Text(
-                    "A Propos du résponsable",
-                    style: GoogleFonts.nunito(
-                        color: Colors.black,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  SizedBox(height: 5),
-
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          CircleAvatar(
-                            backgroundColor: Colors.grey.shade200,
-                            child: Icon(
-                              Icons.person,
-                              color: Colors.black,
-                            ),
-                          ),
-                          SizedBox(width: 10),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(garage.responsibleName,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                  )),
-                              Text("Partner"),
-                            ],
-                          ),
-                        ],
                       ),
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          IconButton(
-                            icon: Icon(Icons.message, size: 15),
-                            color: Colors.white,
-                            style: ButtonStyle(
-                              backgroundColor:
-                                  MaterialStateProperty.all(Colors.blueAccent),
-                            ),
-                            onPressed: () {},
-                          ),
-                          IconButton(
-                            icon: Icon(Icons.call, size: 15),
-                            color: Colors.white,
-                            style: ButtonStyle(
-                              backgroundColor:
-                                  MaterialStateProperty.all(Colors.blueAccent),
-                            ),
-                            onPressed: () {},
-                          ),
-                        ],
-                      )
                     ],
                   ),
                   SizedBox(height: 20),
+
+                  // Informations supplémentaires du garage
+                  _buildInfoCard("SIRET", garage.siret),
+                  _buildInfoCard("SIREN", garage.siren),
+                  _buildInfoCard("NIF", garage.nif),
+                  _buildInfoCard("STAT", garage.stat),
+                  _buildInfoCard("ASSURANCE", garage.insurance),
+
+                  SizedBox(height: 20),
+
+                  // Section responsable
+                  Text(
+                    "A propos du Responsable",
+                    style: GoogleFonts.nunito(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 10),
+                  _buildResponsibleSection(context),
+
+                  SizedBox(height: 20),
+
+                  // Description du garage
                   Text(
                     "Description du Garage",
                     style: GoogleFonts.nunito(
-                        color: Colors.black,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  SizedBox(height: 5),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          garage.bio,
-                          style: GoogleFonts.nunito(
-                            fontSize: 14,
-                            color: Colors.grey[600],
-                            fontWeight: FontWeight.w400,
-                          ),
-                          overflow: TextOverflow.visible,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  // Informations du garage
-
-                  SizedBox(height: 10),
-
-                  // Détails supplémentaires
-                  Text(
-                    "A propos du Garage",
-                    style: TextStyle(
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   SizedBox(height: 10),
                   Text(
-                    garage.pays ?? "Aucune description disponible.",
-                    style: TextStyle(fontSize: 16),
+                    garage.bio,
+                    style: GoogleFonts.nunito(
+                      fontSize: 14,
+                      color: Colors.grey[700],
+                    ),
                   ),
+
+                  SizedBox(height: 20),
+
+                  // Détails supplémentaires
+                  Text(
+                    "A propos du Garage",
+                    style: GoogleFonts.nunito(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 10),
+                  _buildAdditionalDetails(),
                 ],
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildInfoCard(String title, String value) {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 8),
+      padding: EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.3),
+            blurRadius: 10,
+            spreadRadius: 5,
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            title,
+            style: GoogleFonts.nunito(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: Colors.black87,
+            ),
+          ),
+          Text(
+            value,
+            style: GoogleFonts.nunito(
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+              color: Colors.grey[700],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildResponsibleSection(BuildContext context) {
+    return Row(
+      children: [
+        CircleAvatar(
+          backgroundColor: Colors.grey.shade200,
+          child: Icon(Icons.person, color: Colors.black),
+        ),
+        SizedBox(width: 10),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              garage.responsibleName,
+              style: GoogleFonts.nunito(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text("Partner", style: GoogleFonts.nunito(fontSize: 14)),
+          ],
+        ),
+        Spacer(),
+        IconButton(
+          icon: Icon(Icons.message),
+          color: Colors.blue,
+          onPressed: () {},
+        ),
+        IconButton(
+          icon: Icon(Icons.call),
+          color: Colors.green,
+          onPressed: () {},
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAdditionalDetails() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildInfoRow("Spécialité du garage", garage.speciality),
+        _buildInfoRow("Heures de fermeture", garage.closeHours),
+        _buildInfoRow("Heures de fermeture", garage.closeHours),
+        _buildInfoRow("Télephone", garage.phone),
+        _buildInfoRow("Pays", garage.pays),
+        _buildInfoRow("Langue parlée", garage.languages),
+        _buildInfoRow("Technicien", garage.technician),
+      ],
+    );
+  }
+
+  Widget _buildInfoRow(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            label,
+            style: GoogleFonts.nunito(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          Text(
+            value,
+            style: GoogleFonts.nunito(
+              fontSize: 16,
+              color: Colors.grey[600],
+            ),
+          ),
+        ],
       ),
     );
   }
