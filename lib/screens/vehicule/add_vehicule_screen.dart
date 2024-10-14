@@ -6,6 +6,10 @@ import '../../repositories/brand_repository.dart';
 import '../../models/vehicle.dart';
 import '../../models/brand.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter/services.dart'; // Nécessaire pour InputFormatter
+import 'package:fluttertoast/fluttertoast.dart';
+import '../../screens/vehicle_screen.dart';
+import '../../main.dart';
 
 class AddVehicleScreen extends StatefulWidget {
   @override
@@ -32,7 +36,6 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
       TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
 
-  File? _selectedImage; // Store the selected image
   final ImagePicker _picker = ImagePicker();
   Brand? _selectedBrand;
   List<File> _selectedImages = [];
@@ -106,7 +109,6 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
       appBar: AppBar(
         title: Text('Ajouter un Véhicule',
             style: TextStyle(color: const Color.fromARGB(255, 35, 34, 34))),
-        // Adjusted color to match theme
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -115,86 +117,167 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                _buildTextField(_marqueController, 'Marque'),
-                _buildTextField(_anneeController, 'Année', validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Veuillez entrer une année';
-                  }
-                  int? year = int.tryParse(value);
-                  int currentYear = DateTime.now().year;
-                  if (year == null || year < 1700 || year > currentYear) {
-                    return 'Veuillez entrer une année valide (1900 - $currentYear)';
-                  }
+                // Champ pour l'année et l'immatriculation
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _anneeController,
+                        label: 'Année',
+                        inputType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(
+                              4), // Limite à 4 chiffres
+                        ],
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Veuillez entrer une année';
+                          }
+                          int? year = int.tryParse(value);
+                          int currentYear = DateTime.now().year;
+                          if (year == null ||
+                              year < 1700 ||
+                              year > currentYear) {
+                            return 'Veuillez entrer une année valide (1700 - $currentYear)';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _immatriculationController,
+                        label: 'Immatriculation',
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Veuillez entrer une immatriculation';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                  ],
+                ),
 
-                  return null;
-                }),
-                _buildTextField(_immatriculationController, 'Immatriculation',
-                    validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Veuillez entrer une immatriculation';
-                  }
-                  return null; // Vous pouvez ajouter d'autres règles ici
-                }),
-                _buildTextField(_kilometrageController, 'Kilométrage',
-                    validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Veuillez entrer le kilométrage';
-                  }
-                  if (int.tryParse(value) == null) {
-                    return 'Veuillez entrer un nombre valide';
-                  }
-                  return null;
-                }),
-                _buildTextField(_moteurController, 'Moteur',
-                    validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Veuillez entrer le type de moteur';
-                  }
-                  return null;
-                }),
-                _buildTextField(_puissanceController, 'Puissance',
-                    validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Veuillez entrer la puissance';
-                  }
-                  if (int.tryParse(value) == null) {
-                    return 'Veuillez entrer un nombre valide';
-                  }
-                  return null;
-                }),
+                // Champ pour le kilométrage et le type de moteur
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _kilometrageController,
+                        label: 'Kilométrage',
+                        inputType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Veuillez entrer le kilométrage';
+                          }
+                          if (int.tryParse(value) == null) {
+                            return 'Veuillez entrer un nombre valide';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _moteurController,
+                        label: 'Moteur',
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Veuillez entrer le type de moteur';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+
+                // Champ pour la puissance et l'historique des services
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _puissanceController,
+                        label: 'Puissance',
+                        inputType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Veuillez entrer la puissance';
+                          }
+                          if (int.tryParse(value) == null) {
+                            return 'Veuillez entrer un nombre valide';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _historiqueServicesController,
+                        label: 'Historique des Services',
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Veuillez entrer l\'historique des services';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+
+                // Champ pour la description
                 _buildTextField(
-                    _historiqueServicesController, 'Historique des Services',
-                    validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Veuillez entrer l\'historique des services';
-                  }
-                  return null;
-                }),
-                _buildTextField(_descriptionController, 'Description',
-                    validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Veuillez entrer une description';
-                  }
-                  return null;
-                }),
+                  controller: _descriptionController,
+                  label: 'Description',
+                  maxLines: 3,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Veuillez entrer une description';
+                    }
+                    return null;
+                  },
+                ),
 
                 SizedBox(height: 20),
 
-                // Display the selected image
-                // _selectedImage == null
-                //     ? Text('Aucune image sélectionnée.',
-                //         style: TextStyle(color: Colors.grey))
-                //     : Image.file(_selectedImage!,
-                //         height: 200, width: 200, fit: BoxFit.cover),
-
-                ..._selectedImages
-                    .map((image) => Image.file(image,
-                        height: 200, width: 200, fit: BoxFit.cover))
-                    .toList(),
-
-                if (_selectedImages.isEmpty)
-                  Text('Aucune image sélectionnée.',
-                      style: TextStyle(color: Colors.grey)),
+                // Affichage des images dans un GridView
+                _selectedImages.isNotEmpty
+                    ? GridView.builder(
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3, // 3 images par ligne
+                          crossAxisSpacing: 10,
+                          mainAxisSpacing: 10,
+                        ),
+                        itemCount: _selectedImages.length,
+                        itemBuilder: (context, index) {
+                          return ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: Image.file(
+                              _selectedImages[index],
+                              fit: BoxFit.cover,
+                            ),
+                          );
+                        },
+                      )
+                    : Text('Aucune image sélectionnée.',
+                        style: TextStyle(color: Colors.grey)),
 
                 SizedBox(height: 20),
 
@@ -287,13 +370,21 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
     );
   }
 
-  // Build text fields with custom styling
-  Widget _buildTextField(TextEditingController controller, String label,
-      {String? Function(String?)? validator}) {
+  Widget _buildTextField({
+    required TextEditingController controller,
+    required String label,
+    TextInputType? inputType,
+    List<TextInputFormatter>? inputFormatters,
+    String? Function(String?)? validator,
+    int? maxLines, // Paramètre pour le nombre maximum de lignes
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: TextFormField(
         controller: controller,
+        keyboardType: inputType,
+        inputFormatters: inputFormatters,
+        maxLines: maxLines ?? 1, // Définit le nombre de lignes, par défaut 1
         decoration: InputDecoration(
           labelText: label,
           filled: true,
@@ -316,43 +407,6 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
     );
   }
 
-  // Submit form method
-  // void _submitForm() async {
-  //   if (_formKey.currentState?.validate() ?? false) {
-  //     final vehicle = Vehicle(
-  //       marque: _marqueController.text,
-  //       modele: _modeleController.text,
-  //       annee: _anneeController.text,
-  //       immatriculation: _immatriculationController.text,
-  //       kilometrage: _kilometrageController.text,
-  //       moteur: _moteurController.text,
-  //       puissance: _puissanceController.text,
-  //       historique_services: _historiqueServicesController.text,
-  //       description: _descriptionController.text,
-  //       imageUrl: _selectedImage?.path ?? '', // Use selected image path
-  //       images: _selectedImages
-  //           .map((file) => VehicleImage(url: file.path))
-  //           .toList(), // Liste des images
-  //     );
-
-  //     try {
-  //       print('form : $vehicle');
-  //       await _vehicleRepository.createVehicle(vehicle);
-  //       ScaffoldMessenger.of(context).showSnackBar(
-  //         SnackBar(content: Text('Véhicule ajouté avec succès!')),
-  //       );
-  //       _formKey.currentState?.reset();
-  //       setState(() {
-  //         _selectedImage = null; // Reset the selected image
-  //       });
-  //     } catch (e) {
-  //       ScaffoldMessenger.of(context).showSnackBar(
-  //         SnackBar(content: Text('Erreur lors de l\'ajout du véhicule: $e')),
-  //       );
-  //     }
-  //   }
-  // }
-
   void _submitForm() async {
     if (_formKey.currentState?.validate() ?? false) {
       final vehicle = Vehicle(
@@ -365,8 +419,6 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
         puissance: _puissanceController.text,
         historique_services: _historiqueServicesController.text,
         description: _descriptionController.text,
-
-        //imageUrl: _selectedImage?.path ?? '',
         images: _selectedImages
             .map((file) => VehicleImage(url: file.path))
             .toList(),
@@ -374,9 +426,23 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
 
       try {
         await _vehicleRepository.createVehicle(vehicle, _selectedImages);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Véhicule ajouté avec succès!')),
+
+        Fluttertoast.showToast(
+          msg: "Véhicule ajouté avec succès !",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
+          backgroundColor: Colors.black54,
+          textColor: Colors.white,
+          fontSize: 16.0,
         );
+
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => HomeScreen(),
+          ),
+        );
+
         _formKey.currentState?.reset();
         setState(() {
           _selectedImages.clear(); // Reset la liste des images

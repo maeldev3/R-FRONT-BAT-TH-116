@@ -5,6 +5,9 @@ import './vehicule/VehicleDetailScreen.dart';
 import '../repositories/brand_repository.dart';
 import '../models/brand.dart';
 import '../widgets/vehucle/list/menu_floating.dart';
+import '../../config.dart';
+import '../screens/vehicule/list_vehicule.dart';
+import '../../widgets/vehucle/list/vehicle_item.dart';
 
 class VehicleScreen extends StatefulWidget {
   const VehicleScreen({Key? key}) : super(key: key);
@@ -105,13 +108,24 @@ class _VehicleScreenState extends State<VehicleScreen> {
                 SizedBox(height: 20),
 
                 // Top Rated Section
-                _buildSectionTitle('Annonces', () {}),
+                _buildSectionTitle('Voiture', () {}),
                 SizedBox(height: 10),
-                isLoading
-                    ? Center(child: CircularProgressIndicator())
-                    : vehicles.isEmpty
-                        ? Center(child: Text('Aucun véhicule trouvé.'))
-                        : _buildVehicleList(),
+
+                // isLoading
+                //     ? Center(child: CircularProgressIndicator())
+                //     : vehicles.isEmpty
+                //         ? Center(child: Text('Aucun véhicule trouvé.'))
+                //         : _buildVehicleList(),
+
+                if (isLoading)
+                  Center(child: CircularProgressIndicator())
+                else if (vehicles.isEmpty)
+                  Center(child: Text('Aucun véhicule trouvé.'))
+                else
+                  ...vehicles
+                      .map((vehicle) => VehicleItem(vehicle: vehicle))
+                      .toList(),
+
                 SizedBox(height: 20),
 
                 // Luxury Cars Section
@@ -140,7 +154,14 @@ class _VehicleScreenState extends State<VehicleScreen> {
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         GestureDetector(
-          onTap: onSeeAll,
+          onTap: () {
+            // Remplacez cette ligne par votre logique de navigation
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => const ListVehicleScreen()),
+            );
+          },
           child: Text(
             'Voir Tout',
             style: TextStyle(color: Colors.blue),
@@ -249,166 +270,166 @@ class _VehicleScreenState extends State<VehicleScreen> {
   }
 
   // Top rated vehicles list from the fetched data
-  Widget _buildVehicleList() {
-    return Column(
-      children: vehicles.map((vehicle) {
-        return _buildVehicleItem(
-            vehicle.marque ?? 'Marque non spécifiée',
-            vehicle.puissance,
-            vehicle.kilometrage,
-            vehicle.kilometrage != null
-                ? '${vehicle.kilometrage} (${vehicle.puissance})'
-                : 'Aucune évaluation disponible',
-            vehicle.images.isNotEmpty
-                ? vehicle.images[0].url
-                : 'assets/images/car.jpg',
-            vehicle);
-      }).toList(),
-    );
-  }
+  // Widget _buildVehicleList() {
+  //   return Column(
+  //     children: vehicles.map((vehicle) {
+  //       return _buildVehicleItem(
+  //           vehicle.marque ?? 'Marque non spécifiée',
+  //           vehicle.puissance,
+  //           vehicle.kilometrage,
+  //           vehicle.kilometrage != null
+  //               ? '${vehicle.kilometrage} (${vehicle.puissance})'
+  //               : 'Aucune évaluation disponible',
+  //           vehicle.images.isNotEmpty
+  //               ? vehicle.images[0].url
+  //               : AppConfig.defaultvehicule,
+  //           vehicle);
+  //     }).toList(),
+  //   );
+  // }
 
-  Widget _buildVehicleItem(String marque, puissance, kilometrage, String rating,
-      String imageUrl, vehicle) {
-    return Container(
-      margin: EdgeInsets.only(bottom: 16),
-      padding: EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.2),
-            spreadRadius: 2,
-            blurRadius: 5,
-            offset: Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          // Image de la voiture
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: Image.network(
-              imageUrl,
-              height: 120,
-              width: 150,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return Image.network(
-                  'assets/images/car.jpg',
-                  height: 100,
-                  width: 100,
-                  fit: BoxFit.cover,
-                );
-              },
-            ),
-          ),
-          SizedBox(width: 10),
+  // Widget _buildVehicleItem(String marque, puissance, kilometrage, String rating,
+  //     String imageUrl, vehicle) {
+  //   return Container(
+  //     margin: EdgeInsets.only(bottom: 16),
+  //     padding: EdgeInsets.all(12),
+  //     decoration: BoxDecoration(
+  //       color: Colors.white,
+  //       borderRadius: BorderRadius.circular(12),
+  //       boxShadow: [
+  //         BoxShadow(
+  //           color: Colors.grey.withOpacity(0.2),
+  //           spreadRadius: 2,
+  //           blurRadius: 5,
+  //           offset: Offset(0, 3),
+  //         ),
+  //       ],
+  //     ),
+  //     child: Row(
+  //       children: [
+  //         // Image de la voiture
+  //         ClipRRect(
+  //           borderRadius: BorderRadius.circular(12),
+  //           child: Image.network(
+  //             imageUrl,
+  //             height: 120,
+  //             width: 150,
+  //             fit: BoxFit.cover,
+  //             errorBuilder: (context, error, stackTrace) {
+  //               return Image.network(
+  //                 AppConfig.defaultvehicule,
+  //                 height: 100,
+  //                 width: 100,
+  //                 fit: BoxFit.cover,
+  //               );
+  //             },
+  //           ),
+  //         ),
+  //         SizedBox(width: 10),
 
-          // Informations du véhicule
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  marque ?? "",
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                ),
+  //         // Informations du véhicule
+  //         Expanded(
+  //           child: Column(
+  //             crossAxisAlignment: CrossAxisAlignment.start,
+  //             children: [
+  //               Text(
+  //                 marque ?? "",
+  //                 style: TextStyle(
+  //                   fontWeight: FontWeight.bold,
+  //                   fontSize: 16,
+  //                 ),
+  //                 overflow: TextOverflow.ellipsis,
+  //                 maxLines: 1,
+  //               ),
 
-                SizedBox(height: 5),
-                Row(
-                  children: [
-                    // Icône de puissance
-                    Icon(
-                      Icons.flash_on,
-                      color: Colors.blue,
-                      size: 20,
-                    ),
-                    SizedBox(width: 8),
-                    Text(
-                      puissance ?? "",
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                    ),
-                  ],
-                ),
+  //               SizedBox(height: 5),
+  //               Row(
+  //                 children: [
+  //                   // Icône de puissance
+  //                   Icon(
+  //                     Icons.flash_on,
+  //                     color: Colors.blue,
+  //                     size: 20,
+  //                   ),
+  //                   SizedBox(width: 8),
+  //                   Text(
+  //                     puissance ?? "",
+  //                     style: TextStyle(
+  //                       fontSize: 14,
+  //                       color: Colors.grey,
+  //                     ),
+  //                     overflow: TextOverflow.ellipsis,
+  //                     maxLines: 1,
+  //                   ),
+  //                 ],
+  //               ),
 
-                SizedBox(height: 5),
-                Row(
-                  children: [
-                    Icon(Icons.star, color: Colors.yellow, size: 16),
-                    SizedBox(width: 5),
-                    Text(
-                      '$kilometrage km',
-                      style: TextStyle(fontSize: 12),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10),
-                // Bouton "Buy Now"
-                ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            VehicleDetailScreen(vehicle: vehicle),
-                      ),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blueAccent,
-                    foregroundColor: Colors.white,
-                    minimumSize:
-                        Size(90, 40), // Ajuste la largeur et la hauteur
-                    padding: EdgeInsets.symmetric(
-                        horizontal: 16), // Réduit les marges internes
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize:
-                        MainAxisSize.min, // S'adapte à la taille du contenu
-                    children: [
-                      // Icône cœur
-                      Container(
-                        width: 40, // Largeur
-                        height: 16, // Hauteur
-                        alignment: Alignment
-                            .center, // Centre le texte dans le container
-                        child: Text(
-                          'Détail',
-                          style: TextStyle(
-                            fontSize: 12, // Taille du texte
-                          ),
-                        ),
-                      )
+  //               SizedBox(height: 5),
+  //               Row(
+  //                 children: [
+  //                   Icon(Icons.star, color: Colors.yellow, size: 16),
+  //                   SizedBox(width: 5),
+  //                   Text(
+  //                     '$kilometrage km',
+  //                     style: TextStyle(fontSize: 12),
+  //                   ),
+  //                 ],
+  //               ),
+  //               SizedBox(height: 10),
+  //               // Bouton "Buy Now"
+  //               ElevatedButton(
+  //                 onPressed: () {
+  //                   Navigator.push(
+  //                     context,
+  //                     MaterialPageRoute(
+  //                       builder: (context) =>
+  //                           VehicleDetailScreen(vehicle: vehicle),
+  //                     ),
+  //                   );
+  //                 },
+  //                 style: ElevatedButton.styleFrom(
+  //                   backgroundColor: Colors.blueAccent,
+  //                   foregroundColor: Colors.white,
+  //                   minimumSize:
+  //                       Size(90, 40), // Ajuste la largeur et la hauteur
+  //                   padding: EdgeInsets.symmetric(
+  //                       horizontal: 16), // Réduit les marges internes
+  //                   shape: RoundedRectangleBorder(
+  //                     borderRadius: BorderRadius.circular(8),
+  //                   ),
+  //                 ),
+  //                 child: Row(
+  //                   mainAxisSize:
+  //                       MainAxisSize.min, // S'adapte à la taille du contenu
+  //                   children: [
+  //                     // Icône cœur
+  //                     Container(
+  //                       width: 40, // Largeur
+  //                       height: 16, // Hauteur
+  //                       alignment: Alignment
+  //                           .center, // Centre le texte dans le container
+  //                       child: Text(
+  //                         'Détail',
+  //                         style: TextStyle(
+  //                           fontSize: 12, // Taille du texte
+  //                         ),
+  //                       ),
+  //                     )
 
-                      // Icon(Icons.favorite, size: 20, color: Colors.white),
-                    ],
-                  ),
-                )
-              ],
-            ),
-          ),
-          SizedBox(width: 10),
-          Icon(Icons.favorite_border),
-          // Icon(Icons.favorite, size: 20, color: Colors.red),
-        ],
-      ),
-    );
-  }
+  //                     // Icon(Icons.favorite, size: 20, color: Colors.white),
+  //                   ],
+  //                 ),
+  //               )
+  //             ],
+  //           ),
+  //         ),
+  //         SizedBox(width: 10),
+  //         Icon(Icons.favorite_border),
+  //         // Icon(Icons.favorite, size: 20, color: Colors.red),
+  //       ],
+  //     ),
+  //   );
+  // }
 
 // Liste des véhicules de luxe
   Widget _buildLuxuryVehicleList() {
@@ -416,11 +437,14 @@ class _VehicleScreenState extends State<VehicleScreen> {
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
-          _buildVehicleItemLuxeCard('assets/images/car.jpg', 'x'),
+          _buildVehicleItemLuxeCard(AppConfig.defaultvehicule, 'x'),
           SizedBox(width: 10),
-          _buildVehicleItemLuxeCard('assets/images/car.jpg', 'q'),
-          _buildVehicleItemLuxeCard('assets/images/car.jpg', 'q'),
-          _buildVehicleItemLuxeCard('assets/images/car.jpg', 'q'),
+          _buildVehicleItemLuxeCard(AppConfig.defaultmotos, 'q'),
+          SizedBox(width: 10),
+          _buildVehicleItemLuxeCard(AppConfig.defaultvehicule, 'q'),
+          SizedBox(width: 10),
+          _buildVehicleItemLuxeCard(AppConfig.defaultvehicule, 'q'),
+          SizedBox(width: 10),
         ],
       ),
     );

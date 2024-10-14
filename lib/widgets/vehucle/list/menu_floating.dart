@@ -54,7 +54,7 @@ class _MenuFloatingButtonState extends State<MenuFloatingButton> {
               color: Colors.white,
               size: 20.0, // Taille de l'icône ajustée
             ),
-            backgroundColor: Colors.blueAccent,
+            backgroundColor: Colors.red,
           ),
         )
       ],
