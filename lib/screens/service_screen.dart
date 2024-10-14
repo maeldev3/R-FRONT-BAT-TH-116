@@ -173,6 +173,7 @@
 // }
 
 import 'package:flutter/material.dart';
+import '../config.dart';
 
 class ServiceScreen extends StatelessWidget {
   const ServiceScreen({super.key});
@@ -192,7 +193,8 @@ class ServiceScreen extends StatelessWidget {
             Row(
               children: [
                 CircleAvatar(
-                  backgroundImage: AssetImage('assets/garage_profile.png'),
+                  backgroundImage: NetworkImage(AppConfig
+                      .defaultvehicule), // Utiliser NetworkImage pour charger l'image depuis l'URL
                   radius: 30,
                 ),
                 SizedBox(width: 10),
@@ -209,21 +211,21 @@ class ServiceScreen extends StatelessWidget {
                 Column(
                   children: [
                     Text('4', style: TextStyle(fontWeight: FontWeight.bold)),
-                    Text('Entretiens'),
+                    Text('Ent'),
                   ],
                 ),
                 SizedBox(width: 10),
                 Column(
                   children: [
                     Text('28', style: TextStyle(fontWeight: FontWeight.bold)),
-                    Text('Réparations'),
+                    Text('Rép'),
                   ],
                 ),
                 SizedBox(width: 10),
                 Column(
                   children: [
                     Text('3', style: TextStyle(fontWeight: FontWeight.bold)),
-                    Text('Pannes'),
+                    Text('Pann'),
                   ],
                 ),
               ],
@@ -253,14 +255,17 @@ class ServiceScreen extends StatelessWidget {
                           style: TextStyle(color: Colors.white70)),
                     ],
                   ),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: Colors.black,
+                  SizedBox(
+                    width: 90, // Définir une largeur fixe
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.black,
+                      ),
+                      onPressed: () {},
+                      child: Text('Accéder'),
                     ),
-                    onPressed: () {},
-                    child: Text('Accéder'),
-                  ),
+                  )
                 ],
               ),
             ),
