@@ -1,7 +1,7 @@
 import '../models/brand.dart';
 import '../api/api_brand.dart';
 
-class BrandRespository {
+class BrandRepository {
   final ApiBrand apiBrand = ApiBrand();
 
   // Récupérer tous les Marques
