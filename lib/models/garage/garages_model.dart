@@ -2,8 +2,8 @@ import 'package:automoto/models/images/images_model.dart';
 import 'package:automoto/models/user_model.dart';
 
 class Garage {
-  final int id;
-  final int userId;
+  final int? id;
+  final int? userId;
   final String? name;
   final String? siret;
   final String? siren;
@@ -27,13 +27,13 @@ class Garage {
   final String? certifications;
   final String? insurance;
   final String? languages;
-  final bool? isActive;
-  final User user;
-  final List<ImageModel> images;
+  final bool is_active; // Modifié pour le rendre non nullable
+  final User? user; // User peut être nullable
+  final List<ImageModel> images; // Cette propriété doit être requise
 
   Garage({
-    required this.id,
-    required this.userId,
+    this.id,
+    this.userId,
     this.name,
     this.siret,
     this.siren,
@@ -57,9 +57,9 @@ class Garage {
     this.certifications,
     this.insurance,
     this.languages,
-    required this.isActive,
-    required this.user,
-    required this.images,
+    required this.is_active, // Doit être 'required'
+    this.user,
+    required this.images, // Doit être 'required'
   });
 
   factory Garage.fromJson(Map<String, dynamic> json) {
@@ -77,10 +77,12 @@ class Garage {
       bio: json['bio'],
       stat: json['stat'],
       codePostal: json['code_postal'],
-      latitude:
-          json['latitude'] != null ? double.parse(json['latitude']) : null,
-      longitude:
-          json['longitude'] != null ? double.parse(json['longitude']) : null,
+      latitude: json['latitude'] != null
+          ? double.parse(json['latitude'].toString())
+          : null,
+      longitude: json['longitude'] != null
+          ? double.parse(json['longitude'].toString())
+          : null,
       ville: json['ville'] as String?,
       address: json['address'],
       phone: json['phone'],
@@ -91,13 +93,48 @@ class Garage {
       responsibleName: json['responsible_name'],
       speciality: json['speciality'],
       pays: json['pays'],
-      establishmentDate: DateTime.parse(json['establishment_date']),
+      establishmentDate: json['establishment_date'] != null
+          ? DateTime.parse(json['establishment_date'])
+          : null,
       certifications: json['certifications'],
       insurance: json['insurance'],
       languages: json['languages'],
-      isActive: json['is_active'] == 1,
-      user: User.fromJson(json['user']),
-      images: imagesList,
+      is_active: json['is_active'] == 1,
+      user: json['user'] != null ? User.fromJson(json['user']) : null,
+      images: imagesList, // Assurez-vous que cette liste est toujours fournie
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'user_id': userId,
+      'name': name,
+      'siret': siret,
+      'siren': siren,
+      'nif': nif,
+      'bio': bio,
+      'stat': stat,
+      'code_postal': codePostal,
+      'latitude': latitude,
+      'longitude': longitude,
+      'ville': ville,
+      'address': address,
+      'phone': phone,
+      'email': email,
+      'opening_hours': openingHours,
+      'close_hours': closeHours,
+      'technician': technician,
+      'responsible_name': responsibleName,
+      'speciality': speciality,
+      'pays': pays,
+      'establishment_date': establishmentDate?.toIso8601String(),
+      'certifications': certifications,
+      'insurance': insurance,
+      'languages': languages,
+      'is_active': is_active ? 1 : 0,
+      'user': user?.toJson(),
+      'images': images.map((image) => image.toJson()).toList(),
+    };
   }
 }
