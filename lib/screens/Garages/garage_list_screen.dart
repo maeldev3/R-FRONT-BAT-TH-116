@@ -2,6 +2,7 @@ import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/screens/Location/location.dart';
 import 'package:automoto/services/Garages/garages_service.dart';
 import 'package:automoto/widgets/Garages/AllGarages/all_garages.dart';
+import 'package:automoto/widgets/Garages/menu_floating_garage.dart';
 import 'package:flutter/material.dart';
 import 'package:automoto/screens/Garages/garage_detail_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -26,17 +27,22 @@ class _GaragesListScreenState extends State<GaragesListScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: MyAppBarGarages(),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SearchSection(),
-            AllGarageWidget(),
-            Container(
-              height: 1300,
-              color: Colors.yellow,
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            child: Column(
+              children: [
+                SearchSection(),
+                AllGarageWidget(),
+              ],
             ),
-          ],
-        ),
+          ),
+          Positioned(
+            bottom: 10, // Position du bouton à partir du bas
+            right: 10, // Position du bouton à partir de la droite
+            child: MenuFloatingButton(), // Ajouter le menu flottant ici
+          ),
+        ],
       ),
     );
   }
