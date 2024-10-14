@@ -84,7 +84,7 @@ class ApiVehicle {
   Future<List<dynamic>> fetchVehicles() async {
     try {
       // final response = await http.get(Uri.parse(apiUrl));
-      final response = await http.get(Uri.parse('$apiUrl/vehicules'));
+      final response = await http.get(Uri.parse('$apiUrl/vehicules/last'));
 
       return _handleResponse(response);
     } catch (error) {

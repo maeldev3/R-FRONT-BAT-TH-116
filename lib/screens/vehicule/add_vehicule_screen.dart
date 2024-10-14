@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter/material.dart';
 import '../../repositories/vehicle_repository.dart';
-import '../../repositories/brand_respository.dart';
+import '../../repositories/brand_repository.dart';
 import '../../models/vehicle.dart';
 import '../../models/brand.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -15,7 +15,7 @@ class AddVehicleScreen extends StatefulWidget {
 class _AddVehicleScreenState extends State<AddVehicleScreen> {
   final _formKey = GlobalKey<FormState>();
   final _vehicleRepository = VehicleRepository();
-  final _brandRepository = BrandRespository();
+  final _brandRepository = BrandRepository();
   List<Brand> brands = [];
   bool isLoading = true;
 
@@ -115,19 +115,6 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                // Use custom style for each text field
-                // _buildTextField(_marqueController, 'Marque'),
-                // // _buildBrandDropdown(),
-                // _buildTextField(_modeleController, 'Modèle'),
-                // _buildTextField(_anneeController, 'Année'),
-                // _buildTextField(_immatriculationController, 'Immatriculation'),
-                // _buildTextField(_kilometrageController, 'Kilométrage'),
-                // _buildTextField(_moteurController, 'Moteur'),
-                // _buildTextField(_puissanceController, 'Puissance'),
-                // _buildTextField(
-                //     _historiqueServicesController, 'Historique des Services'),
-                // _buildTextField(_descriptionController, 'Description'),
-
                 _buildTextField(_marqueController, 'Marque'),
                 _buildTextField(_anneeController, 'Année', validator: (value) {
                   if (value == null || value.isEmpty) {

@@ -12,9 +12,11 @@ class Brand {
   });
   factory Brand.fromJson(Map<String, dynamic> json) {
     return Brand(
-        id: json['id'],
-        name: json['name'],
-        image: json['image'],
-        url: json['url']);
+      id: json['id'] is String ? json['id'] : json['id']?.toString(),
+      name: json['name'] is String ? json['name'] : json['name']?.toString(),
+      image:
+          json['image'] is String ? json['image'] : json['image']?.toString(),
+      url: json['url'] is String ? json['url'] : json['url']?.toString(),
+    );
   }
 }

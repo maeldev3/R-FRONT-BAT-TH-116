@@ -105,7 +105,7 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
             label: 'Acceuil',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.miscellaneous_services),
+            icon: Icon(Icons.car_repair),
             label: 'Garages',
           ),
           BottomNavigationBarItem(
@@ -121,7 +121,7 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
             label: '',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.car_repair),
+            icon: Icon(Icons.directions_car),
             label: 'Vehicules',
           ),
           BottomNavigationBarItem(
