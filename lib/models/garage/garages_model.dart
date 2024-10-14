@@ -4,59 +4,59 @@ import 'package:automoto/models/user_model.dart';
 class Garage {
   final int id;
   final int userId;
-  final String name;
-  final String siret;
-  final String siren;
-  final String nif;
-  final String bio;
-  final String stat;
+  final String? name;
+  final String? siret;
+  final String? siren;
+  final String? nif;
+  final String? bio;
+  final String? stat;
   final String? codePostal;
   final double? latitude;
   final double? longitude;
   final String? ville;
-  final String address;
-  final String phone;
-  final String email;
-  final String openingHours;
-  final String closeHours;
-  final String technician;
-  final String responsibleName;
-  final String speciality;
-  final String pays;
-  final DateTime establishmentDate;
-  final String certifications;
-  final String insurance;
-  final String languages;
-  final bool isActive;
+  final String? address;
+  final String? phone;
+  final String? email;
+  final String? openingHours;
+  final String? closeHours;
+  final String? technician;
+  final String? responsibleName;
+  final String? speciality;
+  final String? pays;
+  final DateTime? establishmentDate;
+  final String? certifications;
+  final String? insurance;
+  final String? languages;
+  final bool? isActive;
   final User user;
   final List<ImageModel> images;
 
   Garage({
     required this.id,
     required this.userId,
-    required this.name,
-    required this.siret,
-    required this.siren,
-    required this.nif,
-    required this.bio,
-    required this.stat,
+    this.name,
+    this.siret,
+    this.siren,
+    this.nif,
+    this.bio,
+    this.stat,
     this.codePostal,
     this.latitude,
     this.longitude,
     this.ville,
-    required this.address,
-    required this.phone,
-    required this.email,
-    required this.openingHours,
-    required this.closeHours,
-    required this.technician,
-    required this.responsibleName,
-    required this.speciality,
-    required this.pays,
-    required this.establishmentDate,
-    required this.certifications,
-    required this.insurance,
-    required this.languages,
+    this.address,
+    this.phone,
+    this.email,
+    this.openingHours,
+    this.closeHours,
+    this.technician,
+    this.responsibleName,
+    this.speciality,
+    this.pays,
+    this.establishmentDate,
+    this.certifications,
+    this.insurance,
+    this.languages,
     required this.isActive,
     required this.user,
     required this.images,

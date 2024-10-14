@@ -1,6 +1,8 @@
+import 'package:automoto/config.dart';
 import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/screens/Garages/garage_detail_screen.dart';
 import 'package:automoto/services/Garages/garages_service.dart';
+import 'package:automoto/widgets/vehucle/list/menu_floating.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -72,13 +74,18 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                           height: 300,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(10),
-                                topRight: Radius.circular(10)),
+                              topLeft: Radius.circular(10),
+                              topRight: Radius.circular(10),
+                            ),
                             image: DecorationImage(
-                                image: NetworkImage(
-                                  garage.images[0].url,
-                                ),
-                                fit: BoxFit.cover),
+                              image: NetworkImage(
+                                garage.images.isNotEmpty
+                                    ? garage.images[0].url
+                                    : AppConfig
+                                        .defaultGarages, // URL par défaut
+                              ),
+                              fit: BoxFit.cover,
+                            ),
                           ),
                           child: Stack(
                             children: [
@@ -89,7 +96,7 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                                   color: Colors.white,
                                   shape: CircleBorder(),
                                   onPressed: () {
-                                    print("Mety==" + garage.name);
+                                    print((garage.name ?? "METY"));
                                   },
                                   child: Icon(
                                     Icons.favorite_outline_rounded,
@@ -107,12 +114,12 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                garage.name,
+                                (garage.name ?? "Aucun garage"),
                                 style: GoogleFonts.nunito(
                                     fontSize: 16, fontWeight: FontWeight.bold),
                               ),
                               Text(
-                                garage.speciality,
+                                (garage.speciality ?? 'Aucun Spécialité'),
                                 style: GoogleFonts.nunito(
                                     fontSize: 16, fontWeight: FontWeight.bold),
                               ),
@@ -126,7 +133,7 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  garage.address,
+                                  (garage.address ?? "Aucun Adresse"),
                                   style: GoogleFonts.nunito(
                                     fontSize: 14,
                                     color: Colors.grey[700],
@@ -149,7 +156,7 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                                     size: 14,
                                   ),
                                   Text(
-                                    garage.phone,
+                                    (garage.phone ?? "Aucun Téléphone"),
                                     style: GoogleFonts.nunito(
                                       fontSize: 14,
                                       color: Colors.grey[500],
@@ -203,7 +210,7 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                               )
                             ],
                           ),
-                        )
+                        ),
                       ],
                     ),
                   ),
