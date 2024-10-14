@@ -124,14 +124,23 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                garage.address,
-                                style: GoogleFonts.nunito(
-                                  fontSize: 14,
-                                  color: Colors.grey[500],
-                                  fontWeight: FontWeight.w400,
+                              Expanded(
+                                child: Text(
+                                  garage.address,
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 14,
+                                    color: Colors.grey[700],
+                                  ),
                                 ),
                               ),
+                              // Text(
+                              //   garage.address,
+                              //   style: GoogleFonts.nunito(
+                              //     fontSize: 14,
+                              //     color: Colors.grey[500],
+                              //     fontWeight: FontWeight.w400,
+                              //   ),
+                              // ),
                               Row(
                                 children: [
                                   Icon(
