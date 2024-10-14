@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../models/vehicle.dart';
 import '../../../screens/vehicule/VehicleDetailScreen.dart';
+import '../../../config.dart';
 
 class VehicleItem extends StatelessWidget {
   final Vehicle vehicle;
@@ -35,7 +36,7 @@ class VehicleItem extends StatelessWidget {
               width: 150,
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) {
-                return Image.asset('assets/images/car.jpg',
+                return Image.asset(AppConfig.defaultvehicule,
                     height: 100, width: 100);
               },
             ),
