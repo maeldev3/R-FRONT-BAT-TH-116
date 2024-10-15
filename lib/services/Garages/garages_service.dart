@@ -4,17 +4,18 @@ import 'package:automoto/models/garage/garages_model.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'package:mime/mime.dart';
+import '../../config.dart';
 
 // import 'dart:convert';
 // import 'package:automoto/models/garage/garages_model.dart';
 // import 'package:http/http.dart' as http;
 
 class GaragesService {
-  final String apiUrl = "http://localhost:8000/api/garages/all";
+  final String apiUrl = AppConfig.baseUrl;
 
   Future<List<Garage>> fetchAllGarages() async {
     try {
-      final response = await http.get(Uri.parse(apiUrl));
+      final response = await http.get(Uri.parse('$apiUrl/garages/all'));
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         List<dynamic> jsonResponse = json.decode(response.body);

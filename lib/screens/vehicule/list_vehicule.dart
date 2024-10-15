@@ -294,12 +294,12 @@ class _ListVehicleScreenState extends State<ListVehicleScreen> {
       appBar: AppBar(
         title: const Text('Liste des véhicules'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.add),
-            onPressed: () async {
-              // Ajoutez ici votre logique d'ajout de véhicule
-            },
-          ),
+          // IconButton(
+          //   icon: const Icon(Icons.add),
+          //   onPressed: () async {
+          //     // Ajoutez ici votre logique d'ajout de véhicule
+          //   },
+          // ),
         ],
       ),
       backgroundColor: Colors.white,

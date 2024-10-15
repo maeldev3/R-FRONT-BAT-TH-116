@@ -90,6 +90,7 @@
 
 import 'package:flutter/material.dart';
 import '../../models/vehicle.dart';
+import '../../config.dart';
 
 class VehicleDetailScreen extends StatelessWidget {
   final Vehicle vehicle;
@@ -102,16 +103,16 @@ class VehicleDetailScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('${vehicle.marque} ${vehicle.modele}'),
-        actions: [
-          IconButton(
-            icon: Icon(Icons.favorite_border),
-            onPressed: () {},
-          ),
-          IconButton(
-            icon: Icon(Icons.share),
-            onPressed: () {},
-          ),
-        ],
+        // actions: [
+        //   IconButton(
+        //     icon: Icon(Icons.favorite_border),
+        //     onPressed: () {},
+        //   ),
+        //   IconButton(
+        //     icon: Icon(Icons.share),
+        //     onPressed: () {},
+        //   ),
+        // ],
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -123,9 +124,26 @@ class VehicleDetailScreen extends StatelessWidget {
               Container(
                 height: 250,
                 child: PageView(
-                  children: vehicle.images.map((image) {
-                    return Image.network(image.url, fit: BoxFit.cover);
-                  }).toList(),
+                  children: vehicle.images.isNotEmpty
+                      ? vehicle.images.map((image) {
+                          return Image.network(
+                            image.url,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Image.network(
+                                AppConfig.defaultvehicule,
+                                fit: BoxFit.cover,
+                              );
+                            },
+                          );
+                        }).toList()
+                      : [
+                          Image.network(
+                            AppConfig
+                                .defaultvehicule, // Image par défaut si la liste est vide
+                            fit: BoxFit.cover,
+                          ),
+                        ],
                 ),
               ),
               SizedBox(height: 8),
@@ -143,12 +161,20 @@ class VehicleDetailScreen extends StatelessWidget {
               SizedBox(height: 16),
 
               // Vehicle Title and Rating
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    '${vehicle.marque} ${vehicle.modele}',
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      // Permettre le défilement
+                      scrollDirection: Axis.horizontal,
+                      child: Text(
+                        '${vehicle.marque} ${vehicle.modele}',
+                        style: TextStyle(
+                            fontSize: 24, fontWeight: FontWeight.bold),
+                      ),
+                    ),
                   ),
                   Row(
                     children: [
@@ -162,6 +188,7 @@ class VehicleDetailScreen extends StatelessWidget {
                   ),
                 ],
               ),
+
               SizedBox(height: 8),
 
               DefaultTabController(
@@ -271,9 +298,9 @@ class VehicleDetailScreen extends StatelessWidget {
               // Rent Partner Information
               ListTile(
                 leading: CircleAvatar(
-                  backgroundImage: AssetImage(
-                      'images/moto.jpg'), // Placeholder for partner image
+                  backgroundImage: NetworkImage(AppConfig.motos_1),
                 ),
+
                 title: Text(vehicle.kilometrage ?? 'Non spécifié'),
                 subtitle: Text('Owner'), // Assuming fixed text here
                 trailing: Row(
