@@ -84,7 +84,7 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
   final List<Widget> _screens = const [
     HomeScreen(),
     GaragesListScreen(),
-    AppointmentScreen(),
+    // AppointmentScreen(),
     VehicleScreen(),
     ServiceScreen(),
   ];
@@ -98,43 +98,34 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _screens[_selectedIndex],
+      body: _screens[_selectedIndex], // Le contenu de la page actuelle
       bottomNavigationBar: BottomNavigationBar(
         items: [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
-            label: 'Acceuil',
+            label: 'Accueil',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.car_repair),
             label: 'Garages',
           ),
           BottomNavigationBarItem(
-            icon: Container(
-              height: 50,
-              width: 50,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.blue,
-              ),
-              child: Icon(Icons.add, color: Colors.white),
-            ),
-            label: '',
-          ),
-          BottomNavigationBarItem(
             icon: Icon(Icons.directions_car),
-            label: 'Vehicules',
+            label: 'Véhicules',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.handyman),
             label: 'Services',
           ),
         ],
-        currentIndex: _selectedIndex,
-        onTap: _onItemTapped,
-        selectedItemColor: Colors.black,
-        unselectedItemColor: Colors.black,
-        backgroundColor: Colors.white,
+        currentIndex: _selectedIndex, // Index actuel de l'élément actif
+        onTap: _onItemTapped, // Méthode à appeler quand un élément est tapé
+        selectedItemColor: Colors.blue, // Couleur bleue pour l'élément actif
+        unselectedItemColor:
+            Colors.grey, // Couleur grise pour les éléments inactifs
+        backgroundColor: Colors.white, // Fond blanc pour la barre de navigation
+        type: BottomNavigationBarType
+            .fixed, // Fixe les éléments (pour garder tous les labels visibles)
       ),
     );
   }

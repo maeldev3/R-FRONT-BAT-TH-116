@@ -311,7 +311,7 @@ class _VehicleScreenState extends State<VehicleScreen> {
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) {
                 return Image.network(
-                  'assets/images/car.jpg',
+                  AppConfig.defaultvehicule,
                   height: 100,
                   width: 100,
                   fit: BoxFit.cover,

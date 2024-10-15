@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import '../../config.dart';
 import 'package:mime/mime.dart';
+import '../../config.dart';
 
 class GaragesService {
   final String apiUrl = AppConfig.baseUrl;
