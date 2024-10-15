@@ -44,12 +44,16 @@ class GaragesService {
 
       // Ajout des images
       for (var file in selectedImages) {
+        // Détermination du type MIME
         final mimeType = lookupMimeType(file.path) ?? 'image/jpeg';
+        final mimeParts = mimeType.split('/');
+
         request.files.add(
           await http.MultipartFile.fromPath(
             'images',
             file.path,
-            contentType: MediaType.parse(mimeType),
+            contentType: MediaType(
+                mimeParts[0], mimeParts[1]), // Séparation du type MIME
           ),
         );
       }
@@ -71,3 +75,25 @@ class GaragesService {
     }
   }
 }
+
+  // Future<void> createNewGarage(Map<String, dynamic> garageData) async {
+  //   try {
+  //     // Effectuer la requête POST
+  //     final response = await http.post(
+  //       Uri.parse('$apiUrl/garages'),
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //       },
+  //       body: jsonEncode(garageData),
+  //     );
+
+  //     if (response.statusCode == 201) {
+  //       print('Garage créé avec succès');
+  //     } else {
+  //       throw Exception(
+  //           'Erreur lors de la création du garage : ${response.body}');
+  //     }
+  //   } catch (e) {
+  //     throw Exception('Erreur de connexion : $e');
+  //   }
+  // }

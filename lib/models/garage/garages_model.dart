@@ -2,8 +2,8 @@ import 'package:automoto/models/images/images_model.dart';
 import 'package:automoto/models/user_model.dart';
 
 class Garage {
-  final int? id;
-  final int? userId;
+  // final int? id;
+  // final int? userId;
   final String? name;
   final String? siret;
   final String? siren;
@@ -23,17 +23,17 @@ class Garage {
   final String? responsibleName;
   final String? speciality;
   final String? pays;
-  final DateTime? establishmentDate;
+  final DateTime? establishment_date;
   final String? certifications;
   final String? insurance;
   final String? languages;
   final bool is_active; // Modifié pour le rendre non nullable
   final User? user; // User peut être nullable
-  final List<ImageModel> images; // Cette propriété doit être requise
+  final List<GarageImage> images; // Cette propriété doit être requise
 
   Garage({
-    this.id,
-    this.userId,
+    // this.id,
+    // this.userId,
     this.name,
     this.siret,
     this.siren,
@@ -53,23 +53,23 @@ class Garage {
     this.responsibleName,
     this.speciality,
     this.pays,
-    this.establishmentDate,
+    this.establishment_date,
     this.certifications,
     this.insurance,
     this.languages,
-    required this.is_active, // Doit être 'required'
+    required this.is_active,
     this.user,
-    required this.images, // Doit être 'required'
+    required this.images,
   });
 
   factory Garage.fromJson(Map<String, dynamic> json) {
     var imageList = json['images'] as List;
-    List<ImageModel> imagesList =
-        imageList.map((i) => ImageModel.fromJson(i)).toList();
+    List<GarageImage> imagesList =
+        imageList.map((i) => GarageImage.fromJson(i)).toList();
 
     return Garage(
-      id: json['id'],
-      userId: json['user_id'],
+      // id: json['id'],
+      // userId: json['user_id'],
       name: json['name'],
       siret: json['siret'],
       siren: json['siren'],
@@ -93,7 +93,7 @@ class Garage {
       responsibleName: json['responsible_name'],
       speciality: json['speciality'],
       pays: json['pays'],
-      establishmentDate: json['establishment_date'] != null
+      establishment_date: json['establishment_date'] != null
           ? DateTime.parse(json['establishment_date'])
           : null,
       certifications: json['certifications'],
@@ -101,14 +101,16 @@ class Garage {
       languages: json['languages'],
       is_active: json['is_active'] == 1,
       user: json['user'] != null ? User.fromJson(json['user']) : null,
-      images: imagesList, // Assurez-vous que cette liste est toujours fournie
+      images: (json['images'] as List<dynamic>? ?? [])
+          .map((imageJson) => GarageImage.fromJson(imageJson))
+          .toList(), // Assurez-vous que cette liste est toujours fournie
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
-      'user_id': userId,
+      // 'id': id,
+      // 'user_id': userId,
       'name': name,
       'siret': siret,
       'siren': siren,
@@ -128,7 +130,7 @@ class Garage {
       'responsible_name': responsibleName,
       'speciality': speciality,
       'pays': pays,
-      'establishment_date': establishmentDate?.toIso8601String(),
+      'establishment_date': establishment_date?.toIso8601String(),
       'certifications': certifications,
       'insurance': insurance,
       'languages': languages,
@@ -138,3 +140,87 @@ class Garage {
     };
   }
 }
+
+
+
+
+
+// class Garage {
+//   final String name;
+//   final String responsibleName;
+//   final String technician;
+//   final String pays;
+//   final String ville;
+//   final String codePostal;
+//   final String address;
+//   final String languages;
+//   final String phone;
+//   final String email;
+//   final String siret;
+//   final String siren;
+//   final String nif;
+//   final String stat;
+//   final String speciality;
+//   final String bio;
+//   final String certifications;
+//   final String insurance;
+//   final String openingHours;
+//   final String closeHours;
+//   final bool isActive;
+//   final List<GarageImage> images;
+
+//   Garage({
+//     required this.name,
+//     required this.responsibleName,
+//     required this.technician,
+//     required this.pays,
+//     required this.ville,
+//     required this.codePostal,
+//     required this.address,
+//     required this.languages,
+//     required this.phone,
+//     required this.email,
+//     required this.siret,
+//     required this.siren,
+//     required this.nif,
+//     required this.stat,
+//     required this.speciality,
+//     required this.bio,
+//     required this.certifications,
+//     required this.insurance,
+//     required this.openingHours,
+//     required this.closeHours,
+//     required this.isActive,
+//     required this.images,
+//   });
+
+//   // Conversion d'un Garage en JSON pour l'envoi via HTTP
+//   Map<String, dynamic> toJson() {
+//     return {
+//       'name': name,
+//       'responsibleName': responsibleName,
+//       'technician': technician,
+//       'pays': pays,
+//       'ville': ville,
+//       'codePostal': codePostal,
+//       'address': address,
+//       'languages': languages,
+//       'phone': phone,
+//       'email': email,
+//       'siret': siret,
+//       'siren': siren,
+//       'nif': nif,
+//       'stat': stat,
+//       'speciality': speciality,
+//       'bio': bio,
+//       'certifications': certifications,
+//       'insurance': insurance,
+//       'openingHours': openingHours,
+//       'closeHours': closeHours,
+//       'isActive': isActive,
+//       'images': images
+//           .map((image) => image.toJson())
+//           .toList(), // Envoi de la liste des URLs des images
+//     };
+//   }
+// }
