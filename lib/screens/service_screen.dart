@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import '../config.dart';
+import '../screens/reparation/reparation_screen.dart';
+import '../screens/controletechnique/controletechnique.dart';
+import '../screens/diagnostique/diagnostic_screen.dart';
+import '../screens/entretien/entretien_screen.dart';
 
 class ServiceScreen extends StatelessWidget {
   const ServiceScreen({super.key});
@@ -24,19 +28,90 @@ class ServiceScreen extends StatelessWidget {
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
+                // children: [
+                //   _buildOrderIcon(Icons.build, 'Entretien', Colors.orange),
+                //   SizedBox(width: 20),
+                //   _buildOrderIcon(
+                //       Icons.fact_check, 'Contrôle technique', Colors.green),
+                //   SizedBox(width: 20),
+                //   _buildOrderIcon(
+                //       Icons.engineering, 'Diagnostique', Colors.blue),
+                //   SizedBox(width: 20),
+                //   _buildOrderIcon(Icons.car_repair, 'Réparation', Colors.red),
+                //   SizedBox(width: 20),
+                //   _buildOrderIcon(
+                //       Icons.check_circle, 'AutoMoto Entretien', Colors.teal),
+                // ],
                 children: [
-                  _buildOrderIcon(Icons.build, 'Entretien', Colors.orange),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              EntretienScreen(), // Remplacer par la page de destination
+                        ),
+                      );
+                    },
+                    child: _buildOrderIcon(
+                        Icons.build, 'Entretien', Colors.orange),
+                  ),
                   SizedBox(width: 20),
-                  _buildOrderIcon(
-                      Icons.fact_check, 'Contrôle technique', Colors.green),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              ControleTechniqueScreen(), // Remplacer par la page de destination
+                        ),
+                      );
+                    },
+                    child: _buildOrderIcon(
+                        Icons.fact_check, 'Contrôle technique', Colors.green),
+                  ),
                   SizedBox(width: 20),
-                  _buildOrderIcon(
-                      Icons.engineering, 'Diagnostique', Colors.blue),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              DiagnosticScreen(), // Remplacer par la page de destination
+                        ),
+                      );
+                    },
+                    child: _buildOrderIcon(
+                        Icons.engineering, 'Diagnostique', Colors.blue),
+                  ),
                   SizedBox(width: 20),
-                  _buildOrderIcon(Icons.car_repair, 'Réparation', Colors.red),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              ControleTechniqueScreen(), // Remplacer par la page de destination
+                        ),
+                      );
+                    },
+                    child: _buildOrderIcon(
+                        Icons.car_repair, 'Réparation', Colors.red),
+                  ),
                   SizedBox(width: 20),
-                  _buildOrderIcon(
-                      Icons.check_circle, 'AutoMoto Entretien', Colors.teal),
+                  GestureDetector(
+                    onTap: () {
+                      // Navigator.push(
+                      //   context,
+                      //   MaterialPageRoute(
+                      //     builder: (context) =>
+                      //         AutoMotoEntretienPage(), // Remplacer par la page de destination
+                      //   ),
+                      // );
+                    },
+                    child: _buildOrderIcon(
+                        Icons.check_circle, 'AutoMoto Entretien', Colors.teal),
+                  ),
                 ],
               ),
             ),
