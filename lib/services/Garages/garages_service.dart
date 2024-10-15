@@ -75,25 +75,3 @@ class GaragesService {
     }
   }
 }
-
-  // Future<void> createNewGarage(Map<String, dynamic> garageData) async {
-  //   try {
-  //     // Effectuer la requête POST
-  //     final response = await http.post(
-  //       Uri.parse('$apiUrl/garages'),
-  //       headers: {
-  //         'Content-Type': 'application/json',
-  //       },
-  //       body: jsonEncode(garageData),
-  //     );
-
-  //     if (response.statusCode == 201) {
-  //       print('Garage créé avec succès');
-  //     } else {
-  //       throw Exception(
-  //           'Erreur lors de la création du garage : ${response.body}');
-  //     }
-  //   } catch (e) {
-  //     throw Exception('Erreur de connexion : $e');
-  //   }
-  // }
