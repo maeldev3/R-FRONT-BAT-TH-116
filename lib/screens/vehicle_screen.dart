@@ -121,9 +121,9 @@ class _VehicleScreenState extends State<VehicleScreen> {
             ),
           ),
           Positioned(
-            bottom: 10, // Position du bouton à partir du bas
-            right: 10, // Position du bouton à partir de la droite
-            child: MenuFloatingButton(), // Ajouter le menu flottant ici
+            bottom: 10,
+            right: 10,
+            child: MenuFloatingButton(),
           ),
         ],
       ),
@@ -202,9 +202,7 @@ class _VehicleScreenState extends State<VehicleScreen> {
 
   Widget _buildBrandButton(String imageUrl, String name) {
     return ElevatedButton(
-      onPressed: () {
-        // Action à réaliser lors du clic sur le bouton de la marque
-      },
+      onPressed: () {},
       style: ElevatedButton.styleFrom(
         backgroundColor: Colors.grey[200], // Couleur de fond
         foregroundColor: Colors.black, // Couleur du texte
@@ -228,9 +226,7 @@ class _VehicleScreenState extends State<VehicleScreen> {
                 width: 30, // Largeur de l'image
                 fit: BoxFit.cover, // Ajustement de l'image
                 errorBuilder: (context, error, stackTrace) {
-                  return Icon(Icons.error,
-                      size:
-                          30); // Afficher une icône d'erreur si l'image ne se charge pas
+                  return Icon(Icons.error, size: 30);
                 },
               ),
             ),
