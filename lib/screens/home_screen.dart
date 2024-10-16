@@ -627,7 +627,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Voitures Populaires',
+                    'Voitures',
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -646,25 +646,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
               SizedBox(height: 16),
 
-              // Section Garage
-              Text(
-                'Action Garage',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              SizedBox(height: 16),
-
               // Liste des actions de garage
-              ListView.builder(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemCount: garageActions.length,
-                itemBuilder: (context, index) {
-                  return GarageActionCard(action: garageActions[index]);
-                },
-              ),
+              // Liste des actions de garage
+              // ListView.builder(
+              //   shrinkWrap: true,
+              //   physics: NeverScrollableScrollPhysics(),
+              //   itemCount: garageActions.length,
+              //   itemBuilder: (context, index) {
+              //     return GarageActionCard(action: garageActions[index]);
+              //   },
+              // ),
+              GarageActionCard(),
             ],
           ),
         ),

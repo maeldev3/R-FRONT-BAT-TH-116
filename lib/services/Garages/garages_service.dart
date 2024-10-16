@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import '../../config.dart';
 import 'package:mime/mime.dart';
+import '../../config.dart';
 
 class GaragesService {
   final String apiUrl = AppConfig.baseUrl;
@@ -76,20 +77,26 @@ class GaragesService {
   // }
 
   Future<void> createNewGarage(
-      Map<String, dynamic> vehicleData, List<File> _selectedImages) async {
+      Map<String, dynamic> data, List<File> _selectedImages) async {
     try {
-      var uri = Uri.parse('$apiUrl/garages');
+      // var uri = Uri.parse('$apiUrl/garages');
+      var uri = Uri.parse('http://192.168.88.23:8000/api/garages');
       var request = http.MultipartRequest('POST', uri);
 
+      // print('Sending request to $uri');
+
+      // print('Images to upload: ${_selectedImages.map((e) => e.path)}');
+
       // Ajout des champs de texte
-      vehicleData.forEach((key, value) {
+      data.forEach((key, value) {
         request.fields[key] = value.toString();
       });
 
       // Ajout des images avec le bon type de contenu
       for (var file in _selectedImages) {
         final mimeType = lookupMimeType(file.path) ?? 'image/jpeg';
-        final mimeParts = mimeType.split('/');
+
+        // final mimeParts = mimeType.split('/');
 
         request.files.add(
           await http.MultipartFile.fromPath(
@@ -99,22 +106,49 @@ class GaragesService {
           ),
         );
       }
-
+      // print('Request fields: ${request.fields}');
       // Envoi de la requête
       final response = await request.send();
 
       // Gérer la réponse
       if (response.statusCode == 201) {
         final responseData = await http.Response.fromStream(response);
-        print('garages créé avec succès : ${responseData.body}');
+        // print('garages créé avec succès : ${responseData.body}');
       } else {
         final responseData = await http.Response.fromStream(response);
+        print('body erreur $responseData.body');
         throw Exception(
             'Erreur lors de la création du garages 1 : ${responseData.body}');
       }
     } catch (error) {
       // Renvoie l'erreur pour un traitement ultérieur
+      print('Erreur $error');
       throw Exception('Erreur lors de la création du garages : $error');
     }
   }
+
+  // Future<void> createNewGarage(Map<String, dynamic> vehicleData) async {
+  //   try {
+  //     // final headers = await authService.getHeaders(); // Appel à AuthService
+  //     final response = await http.post(
+  //       Uri.parse('$apiUrl/garages'),
+  //       headers: {'Content-Type': 'application/json'},
+  //       body: json.encode(vehicleData),
+  //     );
+
+  //     _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la création du véhicule : $error');
+  //   }
+  // }
+
+  // // Méthode pour gérer la réponse et les erreurs
+  // dynamic _handleResponse(http.Response response) {
+  //   if (response.statusCode >= 200 && response.statusCode < 300) {
+  //     return json.decode(response.body);
+  //   } else {
+  //     throw Exception(
+  //         'Erreur API: ${response.statusCode}, Message: ${response.reasonPhrase}');
+  //   }
+  // }
 }

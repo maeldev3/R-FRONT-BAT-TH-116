@@ -92,18 +92,33 @@ class _AddGaragePageState extends State<AddGarageScreen> {
   }
 
   // Fonction pour afficher le sélecteur de date
-  Future<void> _selectDate(BuildContext context) async {
+  Future<void> _selectDate(
+      BuildContext context, TextEditingController controller) async {
     final DateTime? pickedDate = await showDatePicker(
       context: context,
       initialDate: DateTime.now(),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2101),
     );
+
     if (pickedDate != null) {
-      setState(() {
-        _establishmentDateController.text =
-            DateFormat('yyyy-MM-dd').format(pickedDate); // Formater la date
-      });
+      final formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
+      controller.text = formattedDate;
+    }
+  }
+
+  Future<void> _selectTime(
+      BuildContext context, TextEditingController controller) async {
+    final TimeOfDay? pickedTime = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
+
+    if (pickedTime != null) {
+      final now = DateTime.now();
+      final formattedTime = DateFormat('HH:mm').format(DateTime(
+          now.year, now.month, now.day, pickedTime.hour, pickedTime.minute));
+      controller.text = formattedTime;
     }
   }
 
@@ -151,7 +166,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
 
               // Utilisation d'un champ de saisie non éditable pour la date, avec un bouton pour le sélecteur
               GestureDetector(
-                onTap: () => _selectDate(context),
+                onTap: () => _selectDate(context, _establishmentDateController),
                 child: AbsorbPointer(
                   child: _buildTextField(
                     controller: _establishmentDateController,
@@ -161,12 +176,34 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                 ),
               ),
 
-              _buildTextField(
-                  controller: _openingHoursController,
-                  label: 'Heure d\'Ouverture'),
-              _buildTextField(
-                  controller: _closeHoursController,
-                  label: 'Heure de Fermeture'),
+              // _buildTextField(
+              //     controller: _openingHoursController,
+              //     label: 'Heure d\'Ouverture'),
+              // _buildTextField(
+              //     controller: _closeHoursController,
+              //     label: 'Heure de Fermeture'),
+              GestureDetector(
+                onTap: () => _selectTime(context, _openingHoursController),
+                child: AbsorbPointer(
+                  child: _buildTextField(
+                    controller: _openingHoursController,
+                    label: 'Heure d\'Ouverture',
+                    inputType: TextInputType.datetime,
+                  ),
+                ),
+              ),
+
+// Champ pour l'heure de fermeture
+              GestureDetector(
+                onTap: () => _selectTime(context, _closeHoursController),
+                child: AbsorbPointer(
+                  child: _buildTextField(
+                    controller: _closeHoursController,
+                    label: 'Heure de Fermeture',
+                    inputType: TextInputType.datetime,
+                  ),
+                ),
+              ),
               _buildTextField(
                   controller: _bioController, label: 'Biographie', maxLines: 3),
               _buildTextField(
@@ -176,7 +213,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   controller: _insuranceController,
                   label: 'Assurance'), // Corrected spelling
 
-              // Rendu des images sélectionnées
+              // // Rendu des images sélectionnées
               SizedBox(
                 height: 20,
               ),
@@ -290,6 +327,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
         email: _emailController.text,
         openingHours: _openingHoursController.text,
         closeHours: _closeHoursController.text,
+        establishment_date: _establishmentDateController.text,
         technician: _technicianController.text,
         responsibleName: _responsibleNameController.text,
         speciality: _specialityController.text,
