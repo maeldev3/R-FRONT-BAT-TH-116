@@ -31,20 +31,63 @@ class GaragesService {
   }
 
   // Ajouter un nouveau garage avec images
+  // Future<void> createNewGarage(
+  //     Map<String, dynamic> garageData, List<File> selectedImages) async {
+  //   try {
+  //     final uri = Uri.parse('$apiUrl/garages');
+  //     var request = http.MultipartRequest('POST', uri);
+
+  //     // Ajout des champs de garage
+  //     garageData.forEach((key, value) {
+  //       request.fields[key] = value.toString();
+  //     });
+
+  //     // Ajout des images
+  //     for (var file in selectedImages) {
+  //       // Détermination du type MIME
+  //       final mimeType = lookupMimeType(file.path) ?? 'image/jpeg';
+  //       final mimeParts = mimeType.split('/');
+
+  //       request.files.add(
+  //         await http.MultipartFile.fromPath(
+  //           'images',
+  //           file.path,
+  //           contentType: MediaType(
+  //               mimeParts[0], mimeParts[1]), // Séparation du type MIME
+  //         ),
+  //       );
+  //     }
+
+  //     // Envoi de la requête
+  //     final response = await request.send();
+
+  //     // Gérer la réponse
+  //     if (response.statusCode == 201) {
+  //       final responseData = await http.Response.fromStream(response);
+  //       print('Garage créé avec succès : ${responseData.body}');
+  //     } else {
+  //       final responseData = await http.Response.fromStream(response);
+  //       throw Exception(
+  //           'Erreur lors de la création du garage : ${responseData.body}');
+  //     }
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la création du garage : $error');
+  //   }
+  // }
+
   Future<void> createNewGarage(
-      Map<String, dynamic> garageData, List<File> selectedImages) async {
+      Map<String, dynamic> vehicleData, List<File> _selectedImages) async {
     try {
-      final uri = Uri.parse('$apiUrl/garages');
+      var uri = Uri.parse('$apiUrl/garages');
       var request = http.MultipartRequest('POST', uri);
 
-      // Ajout des champs de garage
-      garageData.forEach((key, value) {
+      // Ajout des champs de texte
+      vehicleData.forEach((key, value) {
         request.fields[key] = value.toString();
       });
 
-      // Ajout des images
-      for (var file in selectedImages) {
-        // Détermination du type MIME
+      // Ajout des images avec le bon type de contenu
+      for (var file in _selectedImages) {
         final mimeType = lookupMimeType(file.path) ?? 'image/jpeg';
         final mimeParts = mimeType.split('/');
 
@@ -52,8 +95,7 @@ class GaragesService {
           await http.MultipartFile.fromPath(
             'images',
             file.path,
-            contentType: MediaType(
-                mimeParts[0], mimeParts[1]), // Séparation du type MIME
+            contentType: MediaType.parse(mimeType), // Utiliser la méthode parse
           ),
         );
       }
@@ -64,14 +106,15 @@ class GaragesService {
       // Gérer la réponse
       if (response.statusCode == 201) {
         final responseData = await http.Response.fromStream(response);
-        print('Garage créé avec succès : ${responseData.body}');
+        print('garages créé avec succès : ${responseData.body}');
       } else {
         final responseData = await http.Response.fromStream(response);
         throw Exception(
-            'Erreur lors de la création du garage : ${responseData.body}');
+            'Erreur lors de la création du garages 1 : ${responseData.body}');
       }
     } catch (error) {
-      throw Exception('Erreur lors de la création du garage : $error');
+      // Renvoie l'erreur pour un traitement ultérieur
+      throw Exception('Erreur lors de la création du garages : $error');
     }
   }
 }
