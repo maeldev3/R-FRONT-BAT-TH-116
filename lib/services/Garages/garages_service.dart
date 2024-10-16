@@ -46,7 +46,7 @@ class GaragesService {
       // Ajout des images
       for (var file in selectedImages) {
         // Détermination du type MIME
-        final mimeType = lookupMimeType(file.path) ?? 'image/jpeg';
+        final mimeType = lookupMimeType(file.path) ?? 'image/*';
         // final mimeParts = mimeType.split('/');
 
         request.files.add(

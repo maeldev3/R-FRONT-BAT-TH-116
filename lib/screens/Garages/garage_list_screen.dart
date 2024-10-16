@@ -96,56 +96,38 @@ class SearchSection extends StatelessWidget {
       child: Column(
         children: [
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                  child: Container(
-                padding: EdgeInsets.only(left: 5),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                        color: Colors.grey.shade300,
-                        blurRadius: 4,
-                        offset: Offset(0, 3))
-                  ],
-                ),
                 child: TextField(
                   decoration: InputDecoration(
-                      hintText: "Recherche d'un Garage",
-                      contentPadding: EdgeInsets.all(10),
-                      border: InputBorder.none),
+                    hintText: 'Recherche',
+                    prefixIcon: Icon(Icons.search),
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
+                    contentPadding:
+                        EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+                  ),
                 ),
-              )),
-              SizedBox(
-                width: 10,
               ),
+              SizedBox(width: 10),
+              // IconButton(
+              //   icon: Icon(Icons.tune, color: Colors.blue),
+              //   onPressed: () {},
+              // ),
               Container(
-                height: 50,
-                width: 50,
                 decoration: BoxDecoration(
-                  color: Colors.green,
-                  boxShadow: [
-                    BoxShadow(
-                        color: Colors.grey, blurRadius: 4, offset: Offset(0, 4))
-                  ],
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(25),
-                  ),
+                  color: Colors.grey[300], // Couleur de fond grise pour l'icône
+                  borderRadius: BorderRadius.circular(12), // Arrondir les coins
                 ),
-                child: ElevatedButton(
-                  onPressed: () {
-                    print("Mandeha");
-                  },
-                  child: Icon(
-                    Icons.search,
-                    color: const Color.fromARGB(255, 218, 14, 14),
-                    size: 25,
-                  ),
-                  style: ElevatedButton.styleFrom(
-                    shape: CircleBorder(),
-                    padding: EdgeInsets.all(1),
-                  ),
+                child: IconButton(
+                  icon: Icon(Icons.tune,
+                      color: Colors.blue), // Couleur de l'icône
+                  onPressed: () {},
                 ),
               ),
             ],
@@ -156,48 +138,48 @@ class SearchSection extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Container(
-                margin: EdgeInsets.all(10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Garage',
-                      style:
-                          GoogleFonts.nunito(color: Colors.grey, fontSize: 15),
-                    ),
-                    SizedBox(
-                      height: 8,
-                    ),
-                    Text(
-                      'Garage list',
-                      style:
-                          GoogleFonts.nunito(color: Colors.black, fontSize: 17),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                margin: EdgeInsets.all(10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Garage',
-                      style:
-                          GoogleFonts.nunito(color: Colors.grey, fontSize: 15),
-                    ),
-                    SizedBox(
-                      height: 8,
-                    ),
-                    Text(
-                      'Garage list',
-                      style:
-                          GoogleFonts.nunito(color: Colors.black, fontSize: 17),
-                    ),
-                  ],
-                ),
-              )
+              // Container(
+              //   margin: EdgeInsets.all(10),
+              //   child: Column(
+              //     crossAxisAlignment: CrossAxisAlignment.start,
+              //     children: [
+              //       Text(
+              //         'Garage',
+              //         style:
+              //             GoogleFonts.nunito(color: Colors.grey, fontSize: 15),
+              //       ),
+              //       SizedBox(
+              //         height: 8,
+              //       ),
+              //       Text(
+              //         'Garage list',
+              //         style:
+              //             GoogleFonts.nunito(color: Colors.black, fontSize: 17),
+              //       ),
+              //     ],
+              //   ),
+              // ),
+              // Container(
+              //   margin: EdgeInsets.all(10),
+              //   child: Column(
+              //     crossAxisAlignment: CrossAxisAlignment.start,
+              //     children: [
+              //       Text(
+              //         'Garage',
+              //         style:
+              //             GoogleFonts.nunito(color: Colors.grey, fontSize: 15),
+              //       ),
+              //       SizedBox(
+              //         height: 8,
+              //       ),
+              //       Text(
+              //         'Garage list',
+              //         style:
+              //             GoogleFonts.nunito(color: Colors.black, fontSize: 17),
+              //       ),
+              //     ],
+              //   ),
+              // )
             ],
           )
         ],

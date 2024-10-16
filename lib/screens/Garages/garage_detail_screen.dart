@@ -16,7 +16,7 @@ class GarageDetailScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, size: 15),
+          icon: Icon(Icons.arrow_back, size: 20),
           color: Colors.white,
           onPressed: () {
             Navigator.pop(context);
@@ -25,6 +25,7 @@ class GarageDetailScreen extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Image de fond avec overlay
             Stack(
@@ -41,6 +42,18 @@ class GarageDetailScreen extends StatelessWidget {
                   height: 300,
                   color: Colors.black.withOpacity(0.3),
                 ),
+                Positioned(
+                  bottom: 20,
+                  left: 20,
+                  child: Text(
+                    garage.name ?? "Aucun Nom de Garage",
+                    style: GoogleFonts.nunito(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
               ],
             ),
             // Détails du garage
@@ -49,45 +62,46 @@ class GarageDetailScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    (garage.name ?? "Aucun Nom de Garage"),
-                    style: GoogleFonts.nunito(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
-                    ),
-                  ),
-                  SizedBox(height: 10),
                   Row(
                     children: [
                       Icon(Icons.place, color: Colors.blue),
                       SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          (garage.address ?? "Aucun Adresse"),
+                          garage.address ?? "Aucune Adresse",
                           style: GoogleFonts.nunito(
                             fontSize: 14,
                             color: Colors.grey[700],
                           ),
                         ),
                       ),
+                      ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.blueAccent,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8)),
+                        ),
+                        icon: Icon(Icons.calendar_today, color: Colors.white),
+                        label: Text('Rendez-vous',
+                            style: TextStyle(color: Colors.white)),
+                        onPressed: () {
+                          print("Prise de rendez-vous!");
+                        },
+                      ),
                     ],
                   ),
                   SizedBox(height: 20),
-
-                  // Informations supplémentaires du garage
-                  _buildInfoCard("SIRET", (garage.siret ?? "SIRET")),
-                  _buildInfoCard("SIREN", (garage.siren ?? "SIREN")),
-                  _buildInfoCard("NIF", (garage.nif ?? "NIF")),
-                  _buildInfoCard("STAT", (garage.stat ?? "STAT")),
-                  _buildInfoCard(
-                      "ASSURANCE", (garage.insurance ?? "ASSURANCE")),
+                  _buildInfoCard("SIRET", garage.siret ?? "SIRET"),
+                  _buildInfoCard("SIREN", garage.siren ?? "SIREN"),
+                  _buildInfoCard("NIF", garage.nif ?? "NIF"),
+                  _buildInfoCard("STAT", garage.stat ?? "STAT"),
+                  _buildInfoCard("ASSURANCE", garage.insurance ?? "ASSURANCE"),
 
                   SizedBox(height: 20),
 
                   // Section responsable
                   Text(
-                    "A propos du Responsable",
+                    "À propos du Responsable",
                     style: GoogleFonts.nunito(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
@@ -108,7 +122,7 @@ class GarageDetailScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 10),
                   Text(
-                    (garage.bio ?? "BIOGRAPHIE"),
+                    garage.bio ?? "Aucune biographie disponible",
                     style: GoogleFonts.nunito(
                       fontSize: 14,
                       color: Colors.grey[700],
@@ -119,7 +133,7 @@ class GarageDetailScreen extends StatelessWidget {
 
                   // Détails supplémentaires
                   Text(
-                    "A propos du Garage",
+                    "À propos du Garage",
                     style: GoogleFonts.nunito(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
@@ -187,25 +201,29 @@ class GarageDetailScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              (garage.responsibleName ?? "NOM du RESPONSABLE"),
+              garage.responsibleName ?? "Nom du Responsable",
               style: GoogleFonts.nunito(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            Text("Partner", style: GoogleFonts.nunito(fontSize: 14)),
+            Text("Responsable", style: GoogleFonts.nunito(fontSize: 14)),
           ],
         ),
         Spacer(),
         IconButton(
           icon: Icon(Icons.message),
           color: Colors.blue,
-          onPressed: () {},
+          onPressed: () {
+            // Action pour envoyer un message
+          },
         ),
         IconButton(
           icon: Icon(Icons.call),
           color: Colors.green,
-          onPressed: () {},
+          onPressed: () {
+            // Action pour appeler
+          },
         ),
       ],
     );
@@ -215,13 +233,14 @@ class GarageDetailScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildInfoRow("Spécialité du garage", (garage.speciality ?? "AUCUN")),
-        _buildInfoRow("Heures de fermeture", (garage.closeHours ?? "AUCUN")),
-        _buildInfoRow("Heures de fermeture", (garage.closeHours ?? "AUCUN")),
-        _buildInfoRow("Télephone", (garage.phone ?? "AUCUN")),
-        _buildInfoRow("Pays", (garage.pays ?? "AUCUN")),
-        _buildInfoRow("Langue parlée", (garage.languages ?? "AUCUN")),
-        _buildInfoRow("Technicien", (garage.technician ?? "AUCUN")),
+        _buildInfoRow(
+            "Spécialité du garage", garage.speciality ?? "Non spécifié"),
+        _buildInfoRow(
+            "Heures de fermeture", garage.closeHours ?? "Non spécifié"),
+        _buildInfoRow("Téléphone", garage.phone ?? "Non spécifié"),
+        _buildInfoRow("Pays", garage.pays ?? "Non spécifié"),
+        _buildInfoRow("Langue parlée", garage.languages ?? "Non spécifié"),
+        _buildInfoRow("Technicien", garage.technician ?? "Non spécifié"),
       ],
     );
   }
