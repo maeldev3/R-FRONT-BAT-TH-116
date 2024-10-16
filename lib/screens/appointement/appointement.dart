@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../models/appointement.dart';
 import '../../services/api_appointement.dart';
+import '../../repositories/appointement_repository.dart';
 
 class ApppointementFormScreen extends StatefulWidget {
   @override
@@ -10,6 +11,7 @@ class ApppointementFormScreen extends StatefulWidget {
 class _AppointementFormScreenState extends State<ApppointementFormScreen> {
   final _formKey = GlobalKey<FormState>();
   Appointement newApointment = Appointement();
+  final _rdvRepository = ApointementRepository();
 
   @override
   Widget build(BuildContext context) {
@@ -64,12 +66,13 @@ class _AppointementFormScreenState extends State<ApppointementFormScreen> {
               ),
               SizedBox(height: 20),
               ElevatedButton(
-                onPressed: () {
+                onPressed: () async {
                   if (_formKey.currentState!.validate()) {
                     _formKey.currentState!.save();
 
                     // Appel de la fonction pour créer une réservation
-                    BookingService().createBooking(newApointment);
+                    // BookingService().createBooking(newApointment);
+                    await _rdvRepository.createRdv(newApointment);
                   }
                 },
                 child: Text('Créer la Réservation'),
