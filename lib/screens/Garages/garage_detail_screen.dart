@@ -1,5 +1,6 @@
 import 'package:automoto/config.dart';
 import 'package:automoto/models/garage/garages_model.dart';
+import 'package:automoto/screens/Appointement/add_appointment.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -84,8 +85,13 @@ class GarageDetailScreen extends StatelessWidget {
                         icon: Icon(Icons.calendar_today, color: Colors.white),
                         label: Text('Rendez-vous',
                             style: TextStyle(color: Colors.white)),
-                        onPressed: () {
-                          print("Prise de rendez-vous!");
+                        onPressed: () async {
+                          await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      AddAppointmentFromScreen()));
+                          // print(garage.id);
                         },
                       ),
                     ],

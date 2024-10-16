@@ -295,7 +295,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                 ),
               ),
 
-// Champ pour l'heure de fermeture
+              // Champ pour l'heure de fermeture
               GestureDetector(
                 onTap: () => _selectTime(context, _closeHoursController),
                 child: AbsorbPointer(
@@ -443,7 +443,6 @@ class _AddGaragePageState extends State<AddGarageScreen> {
 
       try {
         await _garageRepository.createGarage(garage, _selectedImages);
-        print("TONGAGAGAAGGA");
         Fluttertoast.showToast(
             msg: "Garage ajouté avec succès",
             toastLength: Toast.LENGTH_SHORT,
@@ -460,7 +459,6 @@ class _AddGaragePageState extends State<AddGarageScreen> {
           _selectedImages.clear(); // Reset la liste des images
         });
       } catch (e) {
-        print("Error details: ${e.toString()}");
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Erreur lors de l\'ajout du Garage: $e')),
         );

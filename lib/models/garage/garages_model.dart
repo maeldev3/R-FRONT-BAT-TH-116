@@ -2,7 +2,7 @@ import 'package:automoto/models/images/images_model.dart';
 import 'package:automoto/models/user_model.dart';
 
 class Garage {
-  // final int? id;
+  final int? id;
   // final int? userId;
   final String? name;
   final String? siret;
@@ -32,7 +32,7 @@ class Garage {
   final List<GarageImage> images; // Cette propriété doit être requise
 
   Garage({
-    // this.id,
+    this.id,
     // this.userId,
     this.name,
     this.siret,
@@ -64,7 +64,7 @@ class Garage {
 
   Map<String, dynamic> toJson() {
     return {
-      // 'id': id,
+      'id': id,
       // 'user_id': userId,
       'name': name,
       'siret': siret,
@@ -101,7 +101,7 @@ class Garage {
         imageList.map((i) => GarageImage.fromJson(i)).toList();
 
     return Garage(
-      // id: json['id'],
+      id: json['id'],
       // userId: json['user_id'],
       name: json['name'],
       siret: json['siret'],
