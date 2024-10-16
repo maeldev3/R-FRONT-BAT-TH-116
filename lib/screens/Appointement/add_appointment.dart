@@ -131,8 +131,10 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
 
   Future<void> _submitedAppointment() async {
     if (_formKey.currentState!.validate() ?? false) {
-      final appointment =
-          Appointment(name: _nameController.text, heure: _heureController.text);
+      final appointment = Appointment(
+          name: _nameController.text,
+          heure: _heureController.text,
+          date: _dateController.text);
       try {
         await _appointmentRepository.createRdv(appointment);
         Fluttertoast.showToast(
