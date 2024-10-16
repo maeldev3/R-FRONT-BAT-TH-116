@@ -47,14 +47,13 @@ class GaragesService {
       for (var file in selectedImages) {
         // Détermination du type MIME
         final mimeType = lookupMimeType(file.path) ?? 'image/jpeg';
-        final mimeParts = mimeType.split('/');
+        // final mimeParts = mimeType.split('/');
 
         request.files.add(
           await http.MultipartFile.fromPath(
             'images',
             file.path,
-            contentType: MediaType(
-                mimeParts[0], mimeParts[1]), // Séparation du type MIME
+            contentType: MediaType.parse(mimeType), // Utiliser la méthode parse
           ),
         );
       }
@@ -68,11 +67,35 @@ class GaragesService {
         print('Garage créé avec succès : ${responseData.body}');
       } else {
         final responseData = await http.Response.fromStream(response);
-        throw Exception(
-            'Erreur lors de la création du garage : ${responseData.body}');
+        throw Exception('${responseData.body}');
       }
     } catch (error) {
-      throw Exception('Erreur lors de la création du garage : $error');
+      throw Exception(' $error');
     }
   }
+
+  // Future<void> createNewGarage(Map<String, dynamic> vehicleData) async {
+  //   try {
+  //     // final headers = await authService.getHeaders(); // Appel à AuthService
+  //     final response = await http.post(
+  //       Uri.parse('$apiUrl/garages'),
+  //       headers: {'Content-Type': 'application/json'},
+  //       body: json.encode(vehicleData),
+  //     );
+
+  //     _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la création du véhicule : $error');
+  //   }
+  // }
+
+  // // Méthode pour gérer la réponse et les erreurs
+  // dynamic _handleResponse(http.Response response) {
+  //   if (response.statusCode >= 200 && response.statusCode < 300) {
+  //     return json.decode(response.body);
+  //   } else {
+  //     throw Exception(
+  //         'Erreur API: ${response.statusCode}, Message: ${response.reasonPhrase}');
+  //   }
+  // }
 }
