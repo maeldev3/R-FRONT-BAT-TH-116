@@ -597,7 +597,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
-              SizedBox(height: 20),
+              SizedBox(height: 10),
 
               // Section Marque
               Row(
@@ -619,7 +619,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
-              SizedBox(height: 16),
+              SizedBox(height: 10),
 
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
@@ -656,7 +656,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               CarCard(), // Utilisation du widget CarCard
 
-              SizedBox(height: 16),
+              SizedBox(height: 10),
 
               // Liste des actions de garage
               // Liste des actions de garage

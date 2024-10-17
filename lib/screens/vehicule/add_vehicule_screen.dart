@@ -8,8 +8,10 @@ import '../../models/brand.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter/services.dart'; // Nécessaire pour InputFormatter
 import 'package:fluttertoast/fluttertoast.dart';
-import '../../screens/vehicle_screen.dart';
 import '../../main.dart';
+import '../../repositories/model_repository.dart';
+import '../../models/model_marque.dart';
+import '../../widgets/vehucle/add/brand_dropdown.dart';
 
 class AddVehicleScreen extends StatefulWidget {
   @override
@@ -20,10 +22,15 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   final _formKey = GlobalKey<FormState>();
   final _vehicleRepository = VehicleRepository();
   final _brandRepository = BrandRepository();
+  final _modelbrandRepository = ModelBrandRepository();
   List<Brand> brands = [];
+  List<ModelBrand> modelsvehicule = [];
   bool isLoading = true;
+  String? selectedValue; // Valeur sélectionnée
 
-  // Controllers for the input fields
+  String? selectedMarque; // Stockage pour la marque sélectionnée
+  String? selectedModele;
+
   final TextEditingController _marqueController = TextEditingController();
   final TextEditingController _modeleController = TextEditingController();
   final TextEditingController _anneeController = TextEditingController();
@@ -45,6 +52,7 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
     super.initState();
     _requestPermissions();
     fetchBrands();
+    fetchModelbrand();
   }
 
   Future<void> _requestPermissions() async {
@@ -86,9 +94,6 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
       List<Brand> fetchedBrand = await _brandRepository.fetchBrands();
       setState(() {
         brands = fetchedBrand;
-        // Afficher la liste des noms de marques dans la console
-        print(
-            'Liste des marques: ${brands.map((brand) => brand.name).toList()}');
         isLoading = false;
       });
     } catch (error) {
@@ -98,6 +103,29 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Erreur lors du chargement des marques : $error'),
+        ),
+      );
+    }
+  }
+
+  void fetchModelbrand() async {
+    setState(() {
+      isLoading = true;
+    });
+    try {
+      List<ModelBrand> fetchedModelVehicule =
+          await _modelbrandRepository.fetchModelbrand();
+      setState(() {
+        modelsvehicule = fetchedModelVehicule;
+        isLoading = false;
+      });
+    } catch (error) {
+      setState(() {
+        isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Erreur lors du chargement des model marque : $error'),
         ),
       );
     }
@@ -117,7 +145,6 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                // Champ pour l'année et l'immatriculation
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -160,6 +187,18 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                       ),
                     ),
                   ],
+                ),
+                SearchChoicesExample(
+                  onBrandSelected: (marque) {
+                    setState(() {
+                      selectedMarque = marque;
+                    });
+                  },
+                  onModelSelected: (modele) {
+                    setState(() {
+                      selectedModele = modele;
+                    });
+                  },
                 ),
 
                 // Champ pour le kilométrage et le type de moteur
@@ -410,8 +449,8 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   void _submitForm() async {
     if (_formKey.currentState?.validate() ?? false) {
       final vehicle = Vehicle(
-        marque: _marqueController.text,
-        modele: _modeleController.text,
+        marque: selectedMarque,
+        modele: selectedModele,
         annee: _anneeController.text,
         immatriculation: _immatriculationController.text,
         kilometrage: _kilometrageController.text,

@@ -1,3 +1,17 @@
-2024/10/08-10:24:03.971 804 Reusing MANIFEST C:\Users\SBS\AppData\Local\Temp\flutter_tools.6f15c56b\flutter_tools_chrome_device.b727e70b\Default\Local Storage\leveldb/MANIFEST-000001
-2024/10/08-10:24:04.014 804 Recovering log #3
-2024/10/08-10:24:04.022 804 Reusing old log C:\Users\SBS\AppData\Local\Temp\flutter_tools.6f15c56b\flutter_tools_chrome_device.b727e70b\Default\Local Storage\leveldb/000003.log 
+2024/10/17-13:36:36.901 2dd8 Creating DB C:\Users\SBS\AppData\Local\Temp\flutter_tools.7902a82a\flutter_tools_chrome_device.4028bbbc\Default\Local Storage\leveldb since it was missing.
+2024/10/17-13:36:36.925 2dd8 Reusing MANIFEST C:\Users\SBS\AppData\Local\Temp\flutter_tools.7902a82a\flutter_tools_chrome_device.4028bbbc\Default\Local Storage\leveldb/MANIFEST-000001
+2024/10/17-13:41:18.488 199c Level-0 table #5: started
+2024/10/17-13:41:18.501 199c Level-0 table #5: 21737 bytes OK
+2024/10/17-13:41:18.508 199c Delete type=0 #3
+2024/10/17-14:02:34.349 199c Level-0 table #7: started
+2024/10/17-14:02:34.363 199c Level-0 table #7: 18655 bytes OK
+2024/10/17-14:02:34.370 199c Delete type=0 #4
+2024/10/17-14:43:34.331 199c Level-0 table #9: started
+2024/10/17-14:43:34.343 199c Level-0 table #9: 17206 bytes OK
+2024/10/17-14:43:34.347 199c Delete type=0 #6
+2024/10/17-15:24:34.347 199c Level-0 table #11: started
+2024/10/17-15:24:34.357 199c Level-0 table #11: 17213 bytes OK
+2024/10/17-15:24:34.361 199c Delete type=0 #8
+2024/10/17-16:05:34.342 199c Level-0 table #13: started
+2024/10/17-16:05:34.353 199c Level-0 table #13: 17210 bytes OK
+2024/10/17-16:05:34.356 199c Delete type=0 #10
