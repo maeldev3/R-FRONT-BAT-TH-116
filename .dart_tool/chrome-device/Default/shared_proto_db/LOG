@@ -1,4 +1,2 @@
-2024/10/08-10:24:04.005 2c18 Reusing MANIFEST C:\Users\SBS\AppData\Local\Temp\flutter_tools.6f15c56b\flutter_tools_chrome_device.b727e70b\Default\shared_proto_db/MANIFEST-000001
-2024/10/08-10:24:04.006 2c18 Recovering log #4
-2024/10/08-10:24:04.007 2c18 Reusing old log C:\Users\SBS\AppData\Local\Temp\flutter_tools.6f15c56b\flutter_tools_chrome_device.b727e70b\Default\shared_proto_db/000004.log 
-2024/10/08-10:24:04.007 2c18 Delete type=0 #3
+2024/10/17-17:14:56.505 2aa8 Creating DB C:\Users\user\AppData\Local\Temp\flutter_tools.9e5ad2f6\flutter_tools_chrome_device.f38a64c8\Default\shared_proto_db since it was missing.
+2024/10/17-17:14:56.558 2aa8 Reusing MANIFEST C:\Users\user\AppData\Local\Temp\flutter_tools.9e5ad2f6\flutter_tools_chrome_device.f38a64c8\Default\shared_proto_db/MANIFEST-000001
