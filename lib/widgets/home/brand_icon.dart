@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../config.dart';
+
 class BrandIcon extends StatelessWidget {
   final String imageUrl;
   final String brandName;

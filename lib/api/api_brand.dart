@@ -18,7 +18,7 @@ class ApiBrand {
   Future<List<dynamic>> fetchbrand() async {
     try {
       // final response = await http.get(Uri.parse(apiUrl));
-      final response = await http.get(Uri.parse('$apiUrl/brands'));
+      final response = await http.get(Uri.parse('$apiUrl/brands/limite'));
 
       return _handleResponse(response);
     } catch (error) {
