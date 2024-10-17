@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import './users/user_list_screen.dart';
-import './auth/register_screen.dart';
-import './chat/chat_screen.dart';
 
 class AppointmentScreen extends StatelessWidget {
   const AppointmentScreen({super.key});
@@ -12,28 +9,35 @@ class AppointmentScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Rendez-vous'),
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+      body: Padding(
+        padding:
+            const EdgeInsets.all(16.0), // Ajout d'un padding autour de la liste
+        child: ListView(
           children: [
-            const Text(
-              'Écran Rendez-vous',
-              style: TextStyle(fontSize: 24),
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () {
-                // Naviguer vers UserListScreen
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const UserListScreen()),
-                );
-              },
-              child: const Text('Afficher la Liste des Utilisateurs'),
-            ),
+            _buildAppointmentItem('Rendez-vous 1', '2024-10-15 à 14h00'),
+            _buildAppointmentItem('Rendez-vous 2', '2024-10-16 à 10h30'),
+            _buildAppointmentItem('Rendez-vous 3', '2024-10-17 à 11h45'),
+            _buildAppointmentItem('Rendez-vous 4', '2024-10-18 à 09h00'),
+            _buildAppointmentItem('Rendez-vous 5', '2024-10-19 à 16h15'),
           ],
         ),
+      ),
+    );
+  }
+
+  // Méthode pour construire un élément de rendez-vous
+  Widget _buildAppointmentItem(String title, String dateTime) {
+    return Card(
+      elevation: 2, // Légère élévation pour l'ombre
+      margin: const EdgeInsets.symmetric(vertical: 8), // Marges verticales
+      child: ListTile(
+        title: Text(title, style: const TextStyle(fontSize: 18)),
+        subtitle: Text(dateTime, style: const TextStyle(color: Colors.grey)),
+        trailing: const Icon(Icons.arrow_forward_ios),
+        onTap: () {
+          // Action à effectuer lors du tap sur l'élément
+          // Vous pouvez naviguer vers un autre écran si nécessaire
+        },
       ),
     );
   }
