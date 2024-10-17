@@ -1,5 +1,7 @@
 import 'package:automoto/models/appointment/appointment_model.dart';
+import 'package:automoto/models/motifs/motif_model.dart';
 import 'package:automoto/repositories/appointment/appointment_repository.dart';
+import 'package:automoto/services/Motifs/motifs_service.dart';
 import 'package:automoto/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -23,6 +25,7 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
   final _appointmentRepository = ApointmentRepository();
 
   final AuthService _authService = AuthService();
+  final MotifsService _motifsService = MotifsService();
 
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _dateController = TextEditingController();
@@ -36,6 +39,9 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
 
   String? _clientId;
 
+  List<Motifs> _motifsList = [];
+  Motifs? _selectedMotifs;
+
   @override
   void initState() {
     super.initState();
@@ -47,6 +53,24 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
         print("USERIDDD===$_clientId");
       });
     });
+
+    _loadMotifs();
+  }
+
+  //Lister tous les motifs
+  Future<void> _loadMotifs() async {
+    try {
+      List<Motifs> motifs = await _motifsService.fetchAllMotifs();
+      setState(() {
+        _motifsList = motifs;
+      });
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: 'Erreur lors de la récupération des Motifs: $e',
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+      );
+    }
   }
 
 // Fonction pour afficher le sélecteur de date
@@ -96,8 +120,32 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
               _buildTextField(
                   controller: _nameController, label: 'Nom du Client'),
               SizedBox(height: 10),
-              _buildTextField(
-                  controller: _motifController, label: 'Motif du rendez-vous'),
+              // _buildTextField(
+              //     controller: _motifController, label: 'Motif du rendez-vous'),
+
+              DropdownButtonFormField<Motifs>(
+                decoration: InputDecoration(
+                    labelText: 'Choisisez un Motif',
+                    border: OutlineInputBorder()),
+                value: _selectedMotifs,
+                items: _motifsList.map((Motifs motifs) {
+                  return DropdownMenuItem<Motifs>(
+                    value: motifs,
+                    child: Text(motifs.name ?? ''),
+                  );
+                }).toList(),
+                onChanged: (Motifs? newValue) {
+                  setState(() {
+                    _selectedMotifs = newValue;
+                  });
+                },
+                validator: (value) {
+                  if (value == null) {
+                    return "Veuillez sélectionner un motifs";
+                  }
+                  return null;
+                },
+              ),
               SizedBox(height: 10),
               _buildTextField(
                   controller: _serviceIdController, label: 'Service proposer'),
@@ -181,7 +229,10 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
 
   Future<void> _submitedAppointment() async {
     if (_formKey.currentState!.validate() ?? false) {
-      final motifId = int.tryParse(_motifController.text);
+      // final motifId = int.tryParse(_motifController.text);
+      final motifId = _selectedMotifs != null
+          ? int.tryParse(_selectedMotifs!.id ?? '')
+          : null;
       final serviceId = int.tryParse(_serviceIdController.text);
       // final clientId = int.tryParse(_clientIdController.text);
       final clientId = int.tryParse(_clientId!);
@@ -190,12 +241,12 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
       final tarif = double.tryParse(_tarifController.text);
 
       if (motifId == null) {
-        // Si la conversion échoue, afficher un message d'erreur
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Le motif doit être un nombre entier.')),
         );
-        return; // Arrêter le processus si la conversion échoue
+        return;
       }
+
       if (serviceId == null) {
         // Si la conversion échoue, afficher un message d'erreur
         ScaffoldMessenger.of(context).showSnackBar(
