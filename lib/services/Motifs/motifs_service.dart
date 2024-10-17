@@ -15,7 +15,6 @@ class MotifsService {
   Future<List<Motifs>> fetchAllMotifs() async {
     try {
       final response = await http.get(Uri.parse('$apiUrl/motif'));
-      print("MOTIFS");
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         List<dynamic> jsonResponse = json.decode(response.body);
@@ -36,7 +35,8 @@ class MotifsService {
   //>Service pour lister les service d'un seul motif
   Future<List<Services>> fetchAllServicesByMotifId(int motifId) async {
     try {
-      final response = await http.get(Uri.parse('$apiUrl/services/motif/id'));
+      final response =
+          await http.get(Uri.parse('$apiUrl/services/motif/$motifId'));
       print("SERVCIE BY MOTIFS");
       if (response.statusCode == 200 || response.statusCode == 201) {
         List<dynamic> jsonResponse = json.decode(response.body);
