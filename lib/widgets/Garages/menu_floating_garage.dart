@@ -1,5 +1,5 @@
+import 'package:automoto/screens/Garages/add_garages_screen.dart';
 import 'package:flutter/material.dart';
-import '../../../screens/vehicule/add_vehicule_screen.dart';
 
 class MenuFloatingButton extends StatefulWidget {
   @override
@@ -28,7 +28,7 @@ class _MenuFloatingButtonState extends State<MenuFloatingButton> {
               // Ouvre l'écran d'ajout d'utilisateur
               await Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => AddVehicleScreen()),
+                MaterialPageRoute(builder: (context) => AddGarageScreen()),
               );
             },
             child: Icon(Icons.add),
