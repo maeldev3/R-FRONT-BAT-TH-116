@@ -87,10 +87,12 @@ class GarageDetailScreen extends StatelessWidget {
                             style: TextStyle(color: Colors.white)),
                         onPressed: () async {
                           await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) =>
-                                      AddAppointmentFromScreen()));
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => AddAppointmentFromScreen(
+                                  garageId: garage.id!),
+                            ),
+                          );
                           // print(garage.id);
                         },
                       ),

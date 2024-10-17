@@ -1,9 +1,9 @@
 class Appointment {
   String? name;
-  int? clientId;
-  int? serviceId;
-  int? motifId;
-  int? garageId;
+  int? client_id;
+  int? service_id;
+  int? motif_id;
+  int? garage_id;
   String? date;
   String? heure;
   double? tarif;
@@ -12,10 +12,10 @@ class Appointment {
 
   Appointment({
     this.name,
-    this.clientId,
-    this.serviceId,
-    this.motifId,
-    this.garageId,
+    this.client_id,
+    this.service_id,
+    this.motif_id,
+    this.garage_id,
     this.date,
     this.heure,
     this.tarif,
@@ -27,10 +27,10 @@ class Appointment {
   factory Appointment.fromJson(Map<String, dynamic> json) {
     return Appointment(
       name: json['name'],
-      clientId: json['client_id'],
-      serviceId: json['service_id'],
-      motifId: json['motif_id'],
-      garageId: json['garage_id'],
+      client_id: json['client_id'],
+      service_id: json['service_id'],
+      motif_id: json['motif_id'],
+      garage_id: json['garage_id'],
       date: json['date'],
       heure: json['heure'],
       tarif: double.tryParse(json['tarif'].toString()) ?? 0.0,
@@ -43,10 +43,10 @@ class Appointment {
   Map<String, dynamic> toJson() {
     return {
       'name': name,
-      'client_id': clientId,
-      'service_id': serviceId,
-      'motif_id': motifId,
-      'garage_id': garageId,
+      'client_id': client_id,
+      'service_id': service_id,
+      'motif_id': motif_id,
+      'garage_id': garage_id,
       'date': date,
       'heure': heure,
       'tarif': tarif,
