@@ -53,10 +53,8 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                   },
                   child: Container(
                     margin: EdgeInsets.all(10),
-                    height: 420,
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: Colors.white,
                       borderRadius: BorderRadius.all(
                         Radius.circular(10),
                       ),
@@ -70,147 +68,149 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                     ),
                     child: Column(
                       children: [
-                        Container(
-                          height: 300,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(10),
-                              topRight: Radius.circular(10),
-                            ),
-                            image: DecorationImage(
-                              image: NetworkImage(
-                                garage.images.isNotEmpty
-                                    ? garage.images[0].url
-                                    : AppConfig
-                                        .defaultGarages, // URL par défaut
-                              ),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          child: Stack(
-                            children: [
-                              Positioned(
-                                top: 5,
-                                right: -15,
-                                child: MaterialButton(
-                                  color: Colors.white,
-                                  shape: CircleBorder(),
-                                  onPressed: () {
-                                    print((garage.name ?? "METY"));
-                                  },
-                                  child: Icon(
-                                    Icons.favorite_outline_rounded,
-                                    color: Colors.green,
-                                    size: 20,
-                                  ),
+                        Card(
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12)),
+                          child: Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Stack(
+                                  children: [
+                                    Image.network(garage.images.isNotEmpty
+                                        ? garage.images[0].url
+                                        : AppConfig.defaultGarages),
+                                    Positioned(
+                                      top: 5,
+                                      right: -15,
+                                      child: MaterialButton(
+                                        color: Colors.white,
+                                        shape: CircleBorder(),
+                                        onPressed: () {
+                                          print((garage.name ?? "METY"));
+                                        },
+                                        child: Icon(
+                                          Icons.favorite_outline_rounded,
+                                          color: Colors.green,
+                                          size: 20,
+                                        ),
+                                      ),
+                                    )
+                                  ],
                                 ),
-                              )
-                            ],
-                          ),
-                        ),
-                        Container(
-                          margin: EdgeInsets.fromLTRB(10, 10, 10, 0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                (garage.name ?? "Aucun garage"),
-                                style: GoogleFonts.nunito(
-                                    fontSize: 16, fontWeight: FontWeight.bold),
-                              ),
-                              Text(
-                                (garage.speciality ?? 'Aucun Spécialité'),
-                                style: GoogleFonts.nunito(
-                                    fontSize: 16, fontWeight: FontWeight.bold),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          margin: EdgeInsets.symmetric(horizontal: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  (garage.address ?? "Aucun Adresse"),
-                                  style: GoogleFonts.nunito(
-                                    fontSize: 14,
-                                    color: Colors.grey[700],
-                                  ),
+                                SizedBox(
+                                  height: 15,
                                 ),
-                              ),
-                              // Text(
-                              //   garage.address,
-                              //   style: GoogleFonts.nunito(
-                              //     fontSize: 14,
-                              //     color: Colors.grey[500],
-                              //     fontWeight: FontWeight.w400,
-                              //   ),
-                              // ),
-                              Row(
-                                children: [
-                                  Icon(
-                                    Icons.phone,
-                                    color: Colors.green,
-                                    size: 14,
-                                  ),
-                                  Text(
-                                    (garage.phone ?? "Aucun Téléphone"),
-                                    style: GoogleFonts.nunito(
-                                      fontSize: 14,
-                                      color: Colors.grey[500],
-                                      fontWeight: FontWeight.w400,
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      (garage.name ?? "Aucun garage"),
+                                      style: GoogleFonts.nunito(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold),
                                     ),
-                                  )
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          margin: EdgeInsets.fromLTRB(10, 6, 10, 5),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.star,
-                                size: 15,
-                                color: Colors.yellow,
-                              ),
-                              Icon(
-                                Icons.star,
-                                size: 15,
-                                color: Colors.yellow,
-                              ),
-                              Icon(
-                                Icons.star,
-                                size: 15,
-                                color: Colors.yellow,
-                              ),
-                              Icon(
-                                Icons.star,
-                                size: 15,
-                                color: Colors.yellow,
-                              ),
-                              Icon(
-                                Icons.star,
-                                size: 15,
-                                color: Colors.yellow,
-                              ),
-                              SizedBox(
-                                width: 20,
-                              ),
-                              Text(
-                                "Reviews",
-                                style: GoogleFonts.nunito(
-                                  fontSize: 14,
-                                  color: Colors.grey[500],
-                                  fontWeight: FontWeight.w400,
+                                    Text(
+                                      (garage.speciality ?? 'Aucun Spécialité'),
+                                      style: GoogleFonts.nunito(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ],
                                 ),
-                              )
-                            ],
+                                SizedBox(
+                                  height: 16,
+                                ),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        (garage.address ?? "Aucun Adresse"),
+                                        style: GoogleFonts.nunito(
+                                          fontSize: 14,
+                                          color: Colors.grey[700],
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      width: 10,
+                                    ),
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          Icons.phone,
+                                          color: Colors.green,
+                                          size: 14,
+                                        ),
+                                        Text(
+                                          (garage.phone ?? "Aucun Téléphone"),
+                                          style: GoogleFonts.nunito(
+                                            fontSize: 14,
+                                            color: Colors.grey[500],
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                    SizedBox(
+                                      height: 10,
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                Row(
+                                  children: [
+                                    Icon(
+                                      Icons.star,
+                                      size: 15,
+                                      color: const Color.fromARGB(
+                                          255, 235, 133, 38),
+                                    ),
+                                    Icon(
+                                      Icons.star,
+                                      size: 15,
+                                      color: const Color.fromARGB(
+                                          255, 235, 133, 38),
+                                    ),
+                                    Icon(
+                                      Icons.star,
+                                      size: 15,
+                                      color: const Color.fromARGB(
+                                          255, 235, 133, 38),
+                                    ),
+                                    Icon(
+                                      Icons.star,
+                                      size: 15,
+                                      color: const Color.fromARGB(
+                                          255, 235, 133, 38),
+                                    ),
+                                    Icon(
+                                      Icons.star,
+                                      size: 15,
+                                      color: const Color.fromARGB(
+                                          255, 235, 133, 38),
+                                    ),
+                                    SizedBox(
+                                      width: 20,
+                                    ),
+                                    Text(
+                                      "Reviews",
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 14,
+                                        color: Colors.grey[500],
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
+                        )
                       ],
                     ),
                   ),
