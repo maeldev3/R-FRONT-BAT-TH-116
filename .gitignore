@@ -57,3 +57,4 @@ android/gradle/wrapper/gradle-wrapper.properties
 
 #dart
 .dart_tool/
+.dart_tool/chrome-device/Default/*
