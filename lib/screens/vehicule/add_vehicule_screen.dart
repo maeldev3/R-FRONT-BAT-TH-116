@@ -780,42 +780,83 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          DropdownButtonFormField<String>(
-                            value: selectedEnergy,
-                            hint: Text('Energie'),
-                            items: energies.map((energy) {
-                              return DropdownMenuItem<String>(
-                                value: energy,
-                                child: Text(energy),
-                              );
-                            }).toList(),
-                            onChanged: (value) {
-                              setState(() {
-                                selectedEnergy = value;
-                                _historiqueServicesController.text =
-                                    selectedEnergy ?? '';
-                              });
-                            },
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Veuillez sélectionner une énergie';
-                              }
-                              return null;
-                            },
-                            decoration: InputDecoration(
-                              labelText: 'Énergie',
-                              filled: true,
-                              fillColor: Colors.grey[100],
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: BorderSide.none,
+                          // DropdownButtonFormField<String>(
+                          //   value: selectedEnergy,
+                          //   hint: Text('Energie'),
+                          //   items: energies.map((energy) {
+                          //     return DropdownMenuItem<String>(
+                          //       value: energy,
+                          //       child: Text(energy),
+                          //     );
+                          //   }).toList(),
+                          //   onChanged: (value) {
+                          //     setState(() {
+                          //       selectedEnergy = value;
+                          //       _historiqueServicesController.text =
+                          //           selectedEnergy ?? '';
+                          //     });
+                          //   },
+                          //   validator: (value) {
+                          //     if (value == null || value.isEmpty) {
+                          //       return 'Veuillez sélectionner une énergie';
+                          //     }
+                          //     return null;
+                          //   },
+                          //   decoration: InputDecoration(
+                          //     labelText: 'Énergie',
+                          //     filled: true,
+                          //     fillColor: Colors.grey[100],
+                          //     border: OutlineInputBorder(
+                          //       borderRadius: BorderRadius.circular(8),
+                          //       borderSide: BorderSide.none,
+                          //     ),
+                          //   ),
+                          // ),
+                          Container(
+                            width:
+                                300, // Ajustez cette largeur selon vos besoins
+                            child: DropdownButtonFormField<String>(
+                              value: selectedEnergy,
+                              hint: Text('Energie'),
+                              items: energies.map((energy) {
+                                return DropdownMenuItem<String>(
+                                  value: energy,
+                                  child: Text(
+                                    energy,
+                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
+                                  ),
+                                );
+                              }).toList(),
+                              onChanged: (value) {
+                                setState(() {
+                                  selectedEnergy = value;
+                                  _historiqueServicesController.text =
+                                      selectedEnergy ?? '';
+                                });
+                              },
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'Veuillez sélectionner une énergie';
+                                }
+                                return null;
+                              },
+                              decoration: InputDecoration(
+                                labelText: 'Énergie',
+                                filled: true,
+                                fillColor: Colors.grey[100],
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: BorderSide.none,
+                                ),
                               ),
+                              isExpanded: true,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    SizedBox(height: 20),
+                    // SizedBox(height: 20),
                     // Expanded(
                     //   child: _buildTextField(
                     //     controller: _historiqueServicesController,
