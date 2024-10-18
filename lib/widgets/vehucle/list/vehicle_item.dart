@@ -64,7 +64,7 @@ class VehicleItem extends StatelessWidget {
                   children: [
                     Icon(Icons.star, color: Colors.yellow, size: 16),
                     SizedBox(width: 5),
-                    Text('${vehicle.kilometrage ?? 0} km'),
+                    Text('${vehicle.modele ?? 0}'),
                   ],
                 ),
                 SizedBox(height: 10),

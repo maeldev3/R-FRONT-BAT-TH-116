@@ -2,8 +2,10 @@ import 'dart:io';
 import 'package:automoto/main.dart';
 import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/images/images_model.dart';
+import 'package:automoto/models/pays/pays_model.dart';
 import 'package:automoto/repositories/garages_repository.dart';
 import 'package:automoto/services/Garages/garages_service.dart';
+import 'package:automoto/services/Pays/pays_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -21,6 +23,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
   final GaragesService _garageService = GaragesService();
   final _garageRepository = GaragesRepository();
   final ImagePicker _picker = ImagePicker();
+  final CountriesService _countriesService = CountriesService();
   List<File> _selectedImages = [];
   bool isLoading = false;
 
@@ -53,10 +56,42 @@ class _AddGaragePageState extends State<AddGarageScreen> {
   final TextEditingController _establishmentDateController =
       TextEditingController();
 
+  List<Pays> _paysList = [];
+  Pays? _selectedPays; // Pays sélectionné
+
+  String? _selectedLanguages;
+  String? _selectedSpeciality;
+
+  final List<String> _languages = [
+    'Français',
+    'Anglais',
+    'Espagnol',
+    'Malgache'
+  ];
+
+  final List<String> _speciality = ['Auto', 'Moto', 'Auto et Moto'];
+
   @override
   void initState() {
     super.initState();
     _requestPermissions();
+    _loadPays();
+  }
+
+  Future<void> _loadPays() async {
+    try {
+      // Récupérer la liste des pays depuis le service
+      List<Pays> countries = await _countriesService.fetchAllCountries();
+      setState(() {
+        _paysList = countries;
+      });
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: 'Erreur lors de la récupération des pays: $e',
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+      );
+    }
   }
 
   Future<void> _requestPermissions() async {
@@ -142,13 +177,62 @@ class _AddGaragePageState extends State<AddGarageScreen> {
               _buildTextField(
                   controller: _technicianController,
                   label: 'Nom du Technicien'),
-              _buildTextField(controller: _paysController, label: 'Pays'),
+              // _buildTextField(controller: _paysController, label: 'Pays'),
+              // DropdownButton pour sélectionner un pays
+              DropdownButtonFormField<Pays>(
+                decoration: InputDecoration(
+                  labelText: 'Pays',
+                  border: OutlineInputBorder(),
+                ),
+                value: _selectedPays,
+                items: _paysList.map((Pays pays) {
+                  return DropdownMenuItem<Pays>(
+                    value: pays,
+                    child: Text(pays.name ?? ''),
+                  );
+                }).toList(),
+                onChanged: (Pays? newValue) {
+                  setState(() {
+                    _selectedPays = newValue;
+                  });
+                },
+                validator: (value) {
+                  if (value == null) {
+                    return 'Veuillez sélectionner un pays';
+                  }
+                  return null;
+                },
+              ),
               _buildTextField(controller: _villeController, label: 'Ville'),
               _buildTextField(
                   controller: _codePostalController, label: 'Code Postal'),
               _buildTextField(controller: _addressController, label: 'Adresse'),
-              _buildTextField(
-                  controller: _languageController, label: 'Langue Utilisée'),
+              // _buildTextField(
+              //     controller: _languageController, label: 'Langue Utilisée'),
+              DropdownButtonFormField(
+                decoration: InputDecoration(
+                  labelText: 'Langue',
+                  border: OutlineInputBorder(),
+                ),
+                value: _selectedLanguages,
+                items: _languages.map((String language) {
+                  return DropdownMenuItem<String>(
+                    value: language,
+                    child: Text(language),
+                  );
+                }).toList(),
+                onChanged: (String? newValue) {
+                  setState(() {
+                    _selectedLanguages = newValue;
+                  });
+                },
+                validator: (value) {
+                  if (value == null) {
+                    return 'Veuillez Sélectionner une language';
+                  }
+                  return null;
+                },
+              ),
               _buildTextField(
                   controller: _phoneController,
                   label: 'Téléphone',
@@ -161,8 +245,32 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   controller: _emailController,
                   label: 'E-mail',
                   inputType: TextInputType.emailAddress),
-              _buildTextField(
-                  controller: _specialityController, label: 'Spécialité'),
+              // _buildTextField(
+              //     controller: _specialityController, label: 'Spécialité'),
+              DropdownButtonFormField(
+                decoration: InputDecoration(
+                  labelText: 'Spécialité',
+                  border: OutlineInputBorder(),
+                ),
+                value: _selectedSpeciality,
+                items: _speciality.map((String speciality) {
+                  return DropdownMenuItem<String>(
+                    value: speciality,
+                    child: Text(speciality),
+                  );
+                }).toList(),
+                onChanged: (String? newValue) {
+                  setState(() {
+                    _selectedSpeciality = newValue;
+                  });
+                },
+                validator: (value) {
+                  if (value == null) {
+                    return 'Veuillez Sélectionner Votre Spécialité';
+                  }
+                  return null;
+                },
+              ),
 
               // Utilisation d'un champ de saisie non éditable pour la date, avec un bouton pour le sélecteur
               GestureDetector(
@@ -176,12 +284,6 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                 ),
               ),
 
-              // _buildTextField(
-              //     controller: _openingHoursController,
-              //     label: 'Heure d\'Ouverture'),
-              // _buildTextField(
-              //     controller: _closeHoursController,
-              //     label: 'Heure de Fermeture'),
               GestureDetector(
                 onTap: () => _selectTime(context, _openingHoursController),
                 child: AbsorbPointer(
@@ -193,7 +295,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                 ),
               ),
 
-// Champ pour l'heure de fermeture
+              // Champ pour l'heure de fermeture
               GestureDetector(
                 onTap: () => _selectTime(context, _closeHoursController),
                 child: AbsorbPointer(
@@ -320,7 +422,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
         stat: _statController.text,
         bio: _bioController.text,
         codePostal: _codePostalController.text,
-        languages: _languageController.text,
+        languages: _selectedLanguages,
         ville: _villeController.text,
         address: _addressController.text,
         phone: _phoneController.text,
@@ -330,8 +432,8 @@ class _AddGaragePageState extends State<AddGarageScreen> {
         establishment_date: _establishmentDateController.text,
         technician: _technicianController.text,
         responsibleName: _responsibleNameController.text,
-        speciality: _specialityController.text,
-        pays: _paysController.text,
+        speciality: _selectedSpeciality,
+        pays: _selectedPays?.name,
         certifications: _certificationController.text,
         insurance: _insuranceController.text,
         is_active: true,
@@ -341,7 +443,6 @@ class _AddGaragePageState extends State<AddGarageScreen> {
 
       try {
         await _garageRepository.createGarage(garage, _selectedImages);
-        print("TONGAGAGAAGGA");
         Fluttertoast.showToast(
             msg: "Garage ajouté avec succès",
             toastLength: Toast.LENGTH_SHORT,
@@ -358,7 +459,6 @@ class _AddGaragePageState extends State<AddGarageScreen> {
           _selectedImages.clear(); // Reset la liste des images
         });
       } catch (e) {
-        print("Error details: ${e.toString()}");
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Erreur lors de l\'ajout du Garage: $e')),
         );

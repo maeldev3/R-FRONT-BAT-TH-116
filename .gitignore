@@ -42,5 +42,29 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+
+# Ignorer les fichiers de construction Flutter
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+
+# Ignorer les fichiers de construction Android
+android/.gradle/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+android/gradle/wrapper/gradle-wrapper.properties
+
+
 #lib
 /lib/config.dart
+
+
+#dart
+.dart_tool/
+.dart_tool/chrome-device/Default/*
+
+
