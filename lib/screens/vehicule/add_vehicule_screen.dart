@@ -6,7 +6,7 @@ import '../../repositories/brand_repository.dart';
 import '../../models/vehicle.dart';
 import '../../models/brand.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:flutter/services.dart'; // Nécessaire pour InputFormatter
+import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import '../../main.dart';
 import '../../repositories/model_repository.dart';
@@ -31,8 +31,6 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   String? selectedMarque; // Stockage pour la marque sélectionnée
   String? selectedModele;
 
-  final TextEditingController _marqueController = TextEditingController();
-  final TextEditingController _modeleController = TextEditingController();
   final TextEditingController _anneeController = TextEditingController();
   final TextEditingController _immatriculationController =
       TextEditingController();
@@ -46,6 +44,19 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   final ImagePicker _picker = ImagePicker();
   Brand? _selectedBrand;
   List<File> _selectedImages = [];
+  String? selectedEnergy; // Variable pour stocker l'énergie sélectionnée
+
+  final List<String> energies = [
+    'Diesel',
+    'Essence',
+    'Électrique',
+    'Hybrides',
+    'Hybrides rechargeables',
+    'Hybrides non rechargeables',
+    'Bicarburation essence / GPL',
+    'Bicarburation essence bioéthanol',
+    'Autres énergies alternatives'
+  ];
 
   @override
   void initState() {
@@ -264,18 +275,59 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                       ),
                     ),
                     SizedBox(width: 10),
+
                     Expanded(
-                      child: _buildTextField(
-                        controller: _historiqueServicesController,
-                        label: 'Historique des Services',
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Veuillez entrer l\'historique des services';
-                          }
-                          return null;
-                        },
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          DropdownButtonFormField<String>(
+                            value: selectedEnergy,
+                            hint: Text('Energie'),
+                            items: energies.map((energy) {
+                              return DropdownMenuItem<String>(
+                                value: energy,
+                                child: Text(energy),
+                              );
+                            }).toList(),
+                            onChanged: (value) {
+                              setState(() {
+                                selectedEnergy = value;
+                                _historiqueServicesController.text =
+                                    selectedEnergy ?? '';
+                              });
+                            },
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'Veuillez sélectionner une énergie';
+                              }
+                              return null;
+                            },
+                            decoration: InputDecoration(
+                              labelText: 'Énergie',
+                              filled: true,
+                              fillColor: Colors.grey[100],
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide.none,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
+                    SizedBox(height: 20),
+                    // Expanded(
+                    //   child: _buildTextField(
+                    //     controller: _historiqueServicesController,
+                    //     label: 'Energie',
+                    //     validator: (value) {
+                    //       if (value == null || value.isEmpty) {
+                    //         return 'Veuillez entrer l\'historique des services';
+                    //       }
+                    //       return null;
+                    //     },
+                    //   ),
+                    // ),
                   ],
                 ),
 
@@ -360,8 +412,7 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                         borderRadius: BorderRadius.circular(10)),
                   ),
                   onPressed: _submitForm,
-                  child: Text('Ajouter le Véhicule',
-                      style: TextStyle(color: Colors.white)),
+                  child: Text('Envoyer', style: TextStyle(color: Colors.white)),
                 ),
               ],
             ),

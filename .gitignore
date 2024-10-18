@@ -42,5 +42,18 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+
+android/.gradle/
+android/app/build/
+android/.idea/
+android/local.properties
+android/*.iml
+android/captures/
+android/gradle/wrapper/gradle-wrapper.properties
+
 #lib
 /lib/config.dart
+
+
+#dart
+.dart_tool/

@@ -43,6 +43,23 @@ class AuthService {
     };
   }
 
+  //Recuperer l'iD de l'user connecter
+  Future<int?> getUserId() async {
+    final prefs = await SharedPreferences.getInstance();
+    final userString =
+        prefs.getString('user'); // Récupérer la chaîne JSON de l'utilisateur
+
+    if (userString != null) {
+      // Convertir la chaîne en objet JSON
+      final userMap = jsonDecode(userString);
+      // Convertir l'ID utilisateur en entier
+      return userMap['id'] is String
+          ? int.tryParse(userMap['id'])
+          : userMap['id'];
+    }
+    return null; // Retourner null si aucun utilisateur n'est connecté
+  }
+
   Future<User?> register(String username, String email, String password) async {
     final response = await http.post(
       Uri.parse(
