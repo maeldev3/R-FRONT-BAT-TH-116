@@ -24,7 +24,7 @@ class ApiVehicle {
 
       // Ajout des images avec le bon type de contenu
       for (var file in _selectedImages) {
-        final mimeType = lookupMimeType(file.path) ?? 'image/jpeg';
+        final mimeType = lookupMimeType(file.path) ?? 'image/*';
         // final mimeParts = mimeType.split('/');
 
         request.files.add(
