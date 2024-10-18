@@ -26,7 +26,6 @@ class _GaragesListScreenState extends State<GaragesListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: MyAppBarGarages(),
       body: Stack(
         children: [
           SingleChildScrollView(
@@ -44,43 +43,6 @@ class _GaragesListScreenState extends State<GaragesListScreen> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class MyAppBarGarages extends StatelessWidget implements PreferredSizeWidget {
-  Size get preferredSize => new Size.fromHeight(50);
-
-  @override
-  Widget build(BuildContext context) {
-    return AppBar(
-      actions: [
-        IconButton(
-            onPressed: null,
-            icon: Icon(
-              Icons.favorite_outline_rounded,
-              color: Colors.black,
-              size: 20,
-            )),
-        IconButton(
-          onPressed: () {
-            // Redirection vers une nouvelle page lorsque l'utilisateur clique sur l'icône place
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => Location(),
-              ),
-            );
-          },
-          icon: Icon(
-            Icons.place,
-            color: Colors.black,
-            size: 20,
-          ),
-        ),
-      ],
-      centerTitle: true,
-      backgroundColor: Colors.white,
     );
   }
 }
@@ -115,10 +77,6 @@ class SearchSection extends StatelessWidget {
                 ),
               ),
               SizedBox(width: 10),
-              // IconButton(
-              //   icon: Icon(Icons.tune, color: Colors.blue),
-              //   onPressed: () {},
-              // ),
               Container(
                 decoration: BoxDecoration(
                   color: Colors.grey[300], // Couleur de fond grise pour l'icône
@@ -130,58 +88,36 @@ class SearchSection extends StatelessWidget {
                   onPressed: () {},
                 ),
               ),
+              SizedBox(
+                width: 10,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  color: Colors.grey[300], // Couleur de fond grise pour l'icône
+                  borderRadius: BorderRadius.circular(12), // Arrondir les coins
+                ),
+                child: IconButton(
+                  onPressed: () {
+                    // Redirection vers une nouvelle page lorsque l'utilisateur clique sur l'icône place
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => Location(),
+                      ),
+                    );
+                  },
+                  icon: Icon(
+                    Icons.place,
+                    color: Colors.black,
+                    size: 20,
+                  ),
+                ),
+              ),
             ],
           ),
-          // SizedBox(
-          //   height: 30,
-          // ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Container(
-              //   margin: EdgeInsets.all(10),
-              //   child: Column(
-              //     crossAxisAlignment: CrossAxisAlignment.start,
-              //     children: [
-              //       Text(
-              //         'Garage',
-              //         style:
-              //             GoogleFonts.nunito(color: Colors.grey, fontSize: 15),
-              //       ),
-              //       SizedBox(
-              //         height: 8,
-              //       ),
-              //       Text(
-              //         'Garage list',
-              //         style:
-              //             GoogleFonts.nunito(color: Colors.black, fontSize: 17),
-              //       ),
-              //     ],
-              //   ),
-              // ),
-              // Container(
-              //   margin: EdgeInsets.all(10),
-              //   child: Column(
-              //     crossAxisAlignment: CrossAxisAlignment.start,
-              //     children: [
-              //       Text(
-              //         'Garage',
-              //         style:
-              //             GoogleFonts.nunito(color: Colors.grey, fontSize: 15),
-              //       ),
-              //       SizedBox(
-              //         height: 8,
-              //       ),
-              //       Text(
-              //         'Garage list',
-              //         style:
-              //             GoogleFonts.nunito(color: Colors.black, fontSize: 17),
-              //       ),
-              //     ],
-              //   ),
-              // )
-            ],
-          )
+          SizedBox(
+            height: 15,
+          ),
         ],
       ),
     );
