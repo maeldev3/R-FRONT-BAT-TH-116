@@ -1,3 +1,4 @@
-2024/10/18-10:24:21.904 2258 Reusing MANIFEST C:\Users\user\AppData\Local\Temp\flutter_tools.56cb9a25\flutter_tools_chrome_device.416bc071\Default\Session Storage/MANIFEST-000001
-2024/10/18-10:24:21.920 2258 Recovering log #3
-2024/10/18-10:24:21.930 2258 Reusing old log C:\Users\user\AppData\Local\Temp\flutter_tools.56cb9a25\flutter_tools_chrome_device.416bc071\Default\Session Storage/000003.log 
+2024/10/18-10:53:15.881 31ec Creating DB C:\Users\user\AppData\Local\Temp\flutter_tools.945e63f9\flutter_tools_chrome_device.10f116d0\Default\Session Storage since it was missing.
+2024/10/18-10:53:15.945 31ec Reusing MANIFEST C:\Users\user\AppData\Local\Temp\flutter_tools.945e63f9\flutter_tools_chrome_device.10f116d0\Default\Session Storage/MANIFEST-000001
+2024/10/18-10:53:15.956 31ec Recovering log #3
+2024/10/18-10:53:15.964 31ec Reusing old log C:\Users\user\AppData\Local\Temp\flutter_tools.945e63f9\flutter_tools_chrome_device.10f116d0\Default\Session Storage/000003.log 
