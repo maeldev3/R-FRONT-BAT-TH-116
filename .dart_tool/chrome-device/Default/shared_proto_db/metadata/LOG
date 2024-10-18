@@ -1,2 +1,4 @@
-2024/10/17-17:32:37.197 41c Creating DB C:\Users\user\AppData\Local\Temp\flutter_tools.8c78e22b\flutter_tools_chrome_device.9011fac\Default\shared_proto_db\metadata since it was missing.
-2024/10/17-17:32:37.255 41c Reusing MANIFEST C:\Users\user\AppData\Local\Temp\flutter_tools.8c78e22b\flutter_tools_chrome_device.9011fac\Default\shared_proto_db\metadata/MANIFEST-000001
+2024/10/18-10:53:15.543 613c Creating DB C:\Users\user\AppData\Local\Temp\flutter_tools.945e63f9\flutter_tools_chrome_device.10f116d0\Default\shared_proto_db\metadata since it was missing.
+2024/10/18-10:53:15.720 613c Reusing MANIFEST C:\Users\user\AppData\Local\Temp\flutter_tools.945e63f9\flutter_tools_chrome_device.10f116d0\Default\shared_proto_db\metadata/MANIFEST-000001
+2024/10/18-10:53:15.721 613c Recovering log #3
+2024/10/18-10:53:15.722 613c Reusing old log C:\Users\user\AppData\Local\Temp\flutter_tools.945e63f9\flutter_tools_chrome_device.10f116d0\Default\shared_proto_db\metadata/000003.log 

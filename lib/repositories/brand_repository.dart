@@ -9,4 +9,9 @@ class BrandRepository {
     List<dynamic> brandList = await apiBrand.fetchbrand();
     return brandList.map((item) => Brand.fromJson(item)).toList();
   }
+
+  Future<List<Brand>> fetchbrandAll() async {
+    List<dynamic> brandList = await apiBrand.fetchbrandAll();
+    return brandList.map((item) => Brand.fromJson(item)).toList();
+  }
 }

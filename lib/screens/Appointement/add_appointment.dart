@@ -439,7 +439,7 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Ajouter Rendez-vous"),
+        title: Text("Demande de rendez-vous"),
         backgroundColor: Colors.white,
       ),
       body: Padding(
@@ -448,8 +448,7 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
           key: _formKey,
           child: ListView(
             children: [
-              _buildTextField(
-                  controller: _nameController, label: 'Nom du Client'),
+              _buildTextField(controller: _nameController, label: 'Votre Nom'),
               SizedBox(height: 10),
               _buildDropdown(
                 label: 'Choisir un Motif',
@@ -578,6 +577,7 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 1.0),
       child: DropdownButtonFormField<T>(
+        isExpanded: true,
         decoration: InputDecoration(
           labelText: label,
           filled: true,
