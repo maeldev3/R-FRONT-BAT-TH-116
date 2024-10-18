@@ -458,6 +458,12 @@
       "languageVersion": "3.0"
     },
     {
+      "name": "search_choices",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/search_choices-2.2.11",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "shared_preferences",
       "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/shared_preferences-2.3.2",
       "packageUri": "lib/",
@@ -656,7 +662,7 @@
       "languageVersion": "3.5"
     }
   ],
-  "generated": "2024-10-18T07:45:18.535877Z",
+  "generated": "2024-10-18T07:49:44.909680Z",
   "generator": "pub",
   "generatorVersion": "3.5.3",
   "flutterRoot": "file:///C:/flutter",

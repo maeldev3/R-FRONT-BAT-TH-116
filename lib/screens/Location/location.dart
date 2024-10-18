@@ -62,6 +62,21 @@ class Location extends StatelessWidget {
       ),
       home: const MapScreen(),
     );
+
+    // return Scaffold(
+    //   extendBodyBehindAppBar: true,
+    //   appBar: AppBar(
+    //     backgroundColor: Colors.transparent,
+    //     elevation: 0,
+    //     leading: IconButton(
+    //       icon: Icon(Icons.arrow_back, size: 20),
+    //       color: Colors.red,
+    //       onPressed: () {
+    //         Navigator.pop(context);
+    //       },
+    //     ),
+    //   ),
+    // );
   }
 }
 
@@ -86,44 +101,15 @@ class _MapScreenState extends State<MapScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: Colors.black),
+          icon: Icon(Icons.arrow_back, size: 20),
+          color: Colors.red,
           onPressed: () {
-            Navigator.pushReplacement(context,
-                MaterialPageRoute(builder: (context) => GaragesListScreen()));
+            Navigator.pop(context);
           },
         ),
-        title: Text(
-          "Localisation",
-          style: GoogleFonts.nunito(
-              color: Colors.black, fontSize: 22, fontWeight: FontWeight.w500),
-        ),
-        actions: [
-          IconButton(
-            onPressed: null,
-            icon: Icon(
-              Icons.favorite_outline_rounded,
-              color: Colors.black,
-              size: 20,
-            ),
-          ),
-          IconButton(
-            onPressed: () {
-              // Redirection vers une nouvelle page lorsque l'utilisateur clique sur l'icône place
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => Location(),
-                ),
-              );
-            },
-            icon: Icon(
-              Icons.place,
-              color: Colors.black,
-              size: 20,
-            ),
-          )
-        ],
       ),
       body: FutureBuilder<List<Garage>>(
         future: futureGarages,
