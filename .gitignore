@@ -71,3 +71,19 @@ android/gradle/wrapper/gradle-wrapper.properties
 .dart_tool/chrome-device/Default/*
 
 
+# Ignorer les fichiers et dossiers spécifiques dans .dart_tool
+.dart_tool/chrome-device/
+.dart_tool/package_config.json
+.dart_tool/package_config_subset
+
+# Ignorer le dossier de build
+build/
+
+# Ignorer tous les fichiers .log
+*.log
+
+# Ignorer les fichiers générés
+*.dill
+
+
+

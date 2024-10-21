@@ -55,7 +55,7 @@ class ApiCheckings {
               .add(await http.MultipartFile.fromPath('file[]', filePath));
         }
       }
-
+      print('data $tmpData');
       // Envoyer la requête
       var response = await request.send();
       _handleResponse(await http.Response.fromStream(response));
