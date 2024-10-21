@@ -43,15 +43,6 @@ app.*.map.json
 /android/app/release
 
 
-# Ignorer les fichiers de construction Flutter
-build/
-.dart_tool/
-.dart_tool/chrome-device/
-.dar_tool/chrome-device/Default/
-.flutter-plugins
-.flutter-plugins-dependencies
-.packages
-flutter_assets/
 
 # Ignorer les fichiers de construction Android
 android/.gradle/
@@ -66,24 +57,17 @@ android/gradle/wrapper/gradle-wrapper.properties
 /lib/config.dart
 
 
-#dart
+# Ignorer les fichiers de construction Flutter
 .dart_tool/
-.dart_tool/chrome-device/Default/*
-
-
-# Ignorer les fichiers et dossiers spécifiques dans .dart_tool
 .dart_tool/chrome-device/
-.dart_tool/package_config.json
-.dart_tool/package_config_subset
-
-# Ignorer le dossier de build
+.dar_tool/chrome-device/Default/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+flutter_assets/
 build/
 
-# Ignorer tous les fichiers .log
-*.log
 
-# Ignorer les fichiers générés
-*.dill
 
 
 
