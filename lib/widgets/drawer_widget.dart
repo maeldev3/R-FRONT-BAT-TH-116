@@ -2,13 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/users/user_list_screen.dart';
-<<<<<<< HEAD
-import '../screens/appointement/appointement.dart';
+import '../screens/appointment_screen.dart';
 import '../screens/inspections/inspection_list_screen.dart';
 import '../screens/checking/add_checking.dart';
-=======
 import '../screens/appointement/appointement_list_screen.dart';
->>>>>>> ef2e357ff6c06dcc857239a1e433101894427534
 
 class DrawerWidget extends StatelessWidget {
   const DrawerWidget({super.key});
