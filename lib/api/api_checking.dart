@@ -5,10 +5,109 @@ import '../services/auth_service.dart';
 import 'package:mime/mime.dart';
 import 'package:http_parser/http_parser.dart';
 import 'dart:io';
+import '../models/checking/checking.dart';
 
 class ApiCheckings {
   final String apiUrl = AppConfig.baseUrl;
   final AuthService authService = AuthService();
+
+  Future<void> createCheckingSansMedia(List<Map<String, dynamic>> data) async {
+    try {
+      print('data $data');
+
+      // Créer une liste temporaire pour stocker les éléments à envoyer
+      final List<Map<String, dynamic>> tmpData = [];
+
+      for (var item in data) {
+        // Créer un nouvel objet pour chaque item à envoyer
+        Map<String, dynamic> newItem = {
+          'color': item['color'],
+          'category_id': item['category_id'],
+          'inspection_id': item['inspection_id'],
+          'file': [], // Initialiser une liste pour les fichiers
+        };
+
+        // Ajouter les fichiers à l'objet
+        List<File> files = item['file'];
+        for (var file in files) {
+          // Vérifier que le fichier existe
+          if (await file.exists()) {
+            newItem['file'].add(file.path); // Ajouter le chemin du fichier
+          }
+        }
+
+        tmpData.add(newItem); // Ajouter l'objet à la liste temporaire
+      }
+
+      // Créer une nouvelle requête multipart
+      var request =
+          http.MultipartRequest('POST', Uri.parse('$apiUrl/checking'));
+
+      // Ajouter les données textuelles à la requête
+      request.fields['data'] =
+          json.encode(tmpData); // Convertir la liste en JSON
+
+      // Ajouter les fichiers à la requête
+      for (var item in tmpData) {
+        for (var filePath in item['file']) {
+          // Ajouter le fichier à la requête
+          request.files
+              .add(await http.MultipartFile.fromPath('file[]', filePath));
+        }
+      }
+
+      // Envoyer la requête
+      var response = await request.send();
+      _handleResponse(await http.Response.fromStream(response));
+    } catch (error) {
+      throw Exception('Erreur lors de la création : $error');
+    }
+  }
+
+  // Future<void> createCheckingSansMedia(data) async {
+  //   try {
+  //     print('data $data');
+  //     final response = await http.post(
+  //       Uri.parse('$apiUrl/checking'),
+  //       headers: {'Content-Type': 'application/json'},
+  //       body: json.encode(data),
+  //     );
+
+  //     _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la création : $error');
+  //   }
+  // }
+
+  // Future<void> createCheckingSansMedia(List<Checking> checkings) async {
+  //   try {
+  //     // Créez une liste pour stocker les données à envoyer
+  //     List<Map<String, dynamic>> dataToSend = [];
+
+  //     for (var checking in checkings) {
+  //       // Assurez-vous que checking n'est pas null
+  //       if (checking != null) {
+  //         dataToSend
+  //             .add(checking.toJson()); // Ajoutez le JSON de chaque checking
+  //       } else {
+  //         print('Un des objets Checking est null');
+  //       }
+  //     }
+
+  //     // Envoyer chaque objet sous forme de JSON
+  //     for (var item in dataToSend) {
+  //       final response = await http.post(
+  //         Uri.parse('$apiUrl/checking'),
+  //         headers: {'Content-Type': 'application/json'},
+  //         body: json.encode(item),
+  //       );
+
+  //       _handleResponse(response);
+  //     }
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la création : $error');
+  //   }
+  // }
 
   /// Créer un nouveau "Checking" avec les données et les fichiers associés.
   Future<void> createCheckings(

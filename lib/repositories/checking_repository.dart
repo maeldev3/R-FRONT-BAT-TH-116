@@ -19,6 +19,32 @@ class CheckingRepository {
     }
   }
 
+  Future<void> createCheckingRepository(checkings) async {
+    try {
+      print('information : $checkings');
+      // Convertir l'objet Checking en JSON et envoyer à l'API avec les images
+      await _apiChecking.createCheckingSansMedia(checkings);
+    } catch (e) {
+      // Gestion des erreurs lors de la création du checking
+      throw Exception('Erreur lors de la création du checking : $e');
+    }
+  }
+
+// Modification de la méthode pour accepter une liste de Checking
+  // Future<void> createCheckingRepository(List<Checking> checkings) async {
+  //   try {
+  //     for (var checking in checkings) {
+  //       print(
+  //           'Information : ${checking.toJson()}'); // Affichez les informations de chaque checking
+  //       // Convertir l'objet Checking en JSON et envoyer à l'API avec les images
+  //       // await _apiChecking.createCheckingSansMedia(checking.toJson());
+  //     }
+  //   } catch (e) {
+  //     // Gestion des erreurs lors de la création du checking
+  //     throw Exception('Erreur lors de la création du checking : $e');
+  //   }
+  // }
+
   /// Récupère la liste des checkings depuis l'API.
   Future<List<Checking>> fetchCheckings() async {
     try {

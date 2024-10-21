@@ -5,6 +5,8 @@ class Inspections {
   String? type;
   String? rapport;
   double? prix;
+  int? automotoId; // Nouveau champ
+  String? automotoType; // Nouveau champ
 
   Inspections({
     this.id,
@@ -13,6 +15,8 @@ class Inspections {
     this.type,
     this.rapport,
     this.prix,
+    this.automotoId, // Initialiser dans le constructeur
+    this.automotoType, // Initialiser dans le constructeur
   });
 
   // Conversion de JSON à l'objet Inspections
@@ -24,6 +28,9 @@ class Inspections {
       type: json['type'],
       rapport: json['rapport'],
       prix: json['prix']?.toDouble(),
+      automotoId: json['automoto_id'], // Ajouter la conversion pour automotoId
+      automotoType:
+          json['automoto_type'], // Ajouter la conversion pour automotoType
     );
   }
 
@@ -36,6 +43,8 @@ class Inspections {
       'type': type,
       'rapport': rapport,
       'prix': prix,
+      'automoto_id': automotoId, // Inclure automotoId
+      'automoto_type': automotoType, // Inclure automotoType
     };
   }
 }

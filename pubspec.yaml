@@ -47,6 +47,8 @@ dependencies:
   google_fonts: ^6.2.1
   fluttertoast: ^8.0.9  # Ajoutez cette ligne
   search_choices: ^2.0.0 # Vérifiez la dernière version sur pub.dev
+  video_player: ^2.5.0  # Remplacez par la version la plus récente si disponible
+
 
 
 
