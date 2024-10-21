@@ -17,13 +17,6 @@ class AllAppoitment extends StatefulWidget {
   State<AllAppoitment> createState() => _AllAppoitmentState();
 }
 
-class ServiceInfo {
-  final String name;
-  final String tarif;
-
-  ServiceInfo({required this.name, required this.tarif});
-}
-
 class _AllAppoitmentState extends State<AllAppoitment> {
   late Future<List<Appointment>> futureAppoitments;
   List<Motifs> allMotifs = [];
@@ -56,14 +49,18 @@ class _AllAppoitmentState extends State<AllAppoitment> {
     return motif.name ?? 'Motif inconnu';
   }
 
-  ServiceInfo getServiceInfo(String? serviceId) {
+  String getServiceInfo(String? serviceId) {
     final service = allServices.firstWhere(
       (s) => s.id == serviceId, // Comparaison avec l'ID sous forme de chaîne
       orElse: () => Services(name: 'Service Inconnu', tarif: '0'),
     );
 
-    return ServiceInfo(
-        name: service.name ?? 'Inconnu', tarif: service.tarif ?? '0');
+    if (service.name != null && service.tarif != null) {
+      // return "${service.name} - Tarif: ${service.tarif} €";
+      return "${service.name} - Tarif: ${service.tarif} €";
+    } else {
+      return "Informations sur le service indisponibles";
+    }
   }
 
   @override
