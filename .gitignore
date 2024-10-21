@@ -67,6 +67,7 @@ android/gradle/wrapper/gradle-wrapper.properties
 flutter_assets/
 build/
 
+rsync --exclude '.dart_tool/chrome-device/Default/Cache/**/*' . /mounted/drive
 
 
 
