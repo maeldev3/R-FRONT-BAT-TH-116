@@ -167,12 +167,12 @@ class _AllAppoitmentState extends State<AllAppoitment> {
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      CircleAvatar(
+                                      const CircleAvatar(
                                         backgroundColor: Colors.grey,
                                         child: Icon(Icons.person,
                                             color: Colors.black),
                                       ),
-                                      SizedBox(width: 10),
+                                      const SizedBox(width: 10),
                                       Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
@@ -194,12 +194,14 @@ class _AllAppoitmentState extends State<AllAppoitment> {
                                       Spacer(),
                                     ],
                                   ),
-                                  SizedBox(height: 15),
+                                  const SizedBox(height: 15),
                                   Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             "DATE",
@@ -229,6 +231,8 @@ class _AllAppoitmentState extends State<AllAppoitment> {
                                         ],
                                       ),
                                       Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             "Heure",

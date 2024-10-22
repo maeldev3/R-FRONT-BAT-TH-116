@@ -32,12 +32,11 @@ class MotifsService {
     }
   }
 
-  //>Service pour lister les service d'un seul motif
+  //Service pour lister les service d'un seul motif
   Future<List<Services>> fetchAllServicesByMotifId(int motifId) async {
     try {
       final response =
           await http.get(Uri.parse('$apiUrl/services/motif/$motifId'));
-      print("SERVCIE BY MOTIFS");
       if (response.statusCode == 200 || response.statusCode == 201) {
         List<dynamic> jsonResponse = json.decode(response.body);
 
