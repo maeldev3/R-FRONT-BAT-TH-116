@@ -5,7 +5,7 @@ import '../services/auth_service.dart';
 import 'package:mime/mime.dart';
 import 'package:http_parser/http_parser.dart';
 import 'dart:io';
-import '../models/checking/checking.dart';
+// import '../models/checking/checking.dart';
 
 class ApiCheckings {
   final String apiUrl = AppConfig.baseUrl;
@@ -13,12 +13,14 @@ class ApiCheckings {
 
   Future<void> createCheckingSansMedia(List<Map<String, dynamic>> data) async {
     try {
-      print('data $data');
+      print('Étape 1: Data reçue $data');
 
       // Créer une liste temporaire pour stocker les éléments à envoyer
       final List<Map<String, dynamic>> tmpData = [];
 
       for (var item in data) {
+        print('Étape 2: Traitement de l\'item $item');
+
         // Créer un nouvel objet pour chaque item à envoyer
         Map<String, dynamic> newItem = {
           'color': item['color'],
@@ -32,34 +34,48 @@ class ApiCheckings {
         for (var file in files) {
           // Vérifier que le fichier existe
           if (await file.exists()) {
+            print('Étape 3: Le fichier ${file.path} existe');
             newItem['file'].add(file.path); // Ajouter le chemin du fichier
+          } else {
+            print('Étape 3: Le fichier ${file.path} n\'existe pas');
           }
         }
 
         tmpData.add(newItem); // Ajouter l'objet à la liste temporaire
+        print('Étape 4: Item temporaire ajouté: $newItem');
       }
 
       // Créer une nouvelle requête multipart
       var request =
           http.MultipartRequest('POST', Uri.parse('$apiUrl/checking'));
 
+      print('Étape 5: Requête Multipart créée');
+
       // Ajouter les données textuelles à la requête
-      request.fields['data'] =
-          json.encode(tmpData); // Convertir la liste en JSON
+      request.fields['data'] = json.encode(tmpData);
+      print('Étape 6: Champs de la requête ajoutés avec les données $tmpData');
 
       // Ajouter les fichiers à la requête
       for (var item in tmpData) {
         for (var filePath in item['file']) {
-          // Ajouter le fichier à la requête
+          print('Étape 7: Ajout du fichier $filePath à la requête');
+          // request.files
+          //     .add(await http.MultipartFile.fromPath('file[]', filePath));
           request.files
               .add(await http.MultipartFile.fromPath('file[]', filePath));
         }
       }
-      print('data $tmpData');
+
       // Envoyer la requête
+      print('Étape 8: Envoi de la requête');
       var response = await request.send();
-      _handleResponse(await http.Response.fromStream(response));
+
+      print('Étape 9: Réponse reçue');
+      var jsonResponse = await http.Response.fromStream(response);
+      _handleResponse(
+          jsonResponse); // Appelez votre méthode de gestion de la réponse
     } catch (error) {
+      print('Erreur: $error');
       throw Exception('Erreur lors de la création : $error');
     }
   }
