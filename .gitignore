@@ -70,5 +70,4 @@ build/
 rsync --exclude '.dart_tool/chrome-device/Default/Cache/**/*' . /mounted/drive
 
 
-rsync --exclude '.dart_tool/package_config/**/*' . /mounted/drive
-
+rsync --exclude '.dart_tool/package_config.json/**/*' . /mounted/drive
