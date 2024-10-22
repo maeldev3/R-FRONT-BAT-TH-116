@@ -34,6 +34,8 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
     _checkingRepository = CheckingRepository(ApiCheckings());
 
     _categories.then((categories) {
+      print('_categories $categories');
+
       setState(() {
         _checkings = List.generate(categories.length, (index) {
           return Checking(categoryId: index + 1);
@@ -51,7 +53,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
     bool allCategoriesChecked = true;
 
     final currentCategories =
-        _checkings.skip(_currentCategoryIndex).take(3).toList();
+        _checkings.skip(_currentCategoryIndex).take(2).toList();
     for (var checking in currentCategories) {
       if (checking.color == null) {
         allCategoriesChecked = false;
@@ -61,8 +63,8 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
 
     if (allCategoriesChecked) {
       setState(() {
-        if (_currentCategoryIndex + 3 < _checkings.length) {
-          _currentCategoryIndex += 3;
+        if (_currentCategoryIndex + 2 < _checkings.length) {
+          _currentCategoryIndex += 2;
         } else {
           _currentCategoryIndex = 0;
         }
@@ -79,8 +81,8 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
 
   void _previousCategory() {
     setState(() {
-      if (_currentCategoryIndex - 3 >= 0) {
-        _currentCategoryIndex -= 3;
+      if (_currentCategoryIndex - 2 >= 0) {
+        _currentCategoryIndex -= 2;
       } else {
         _currentCategoryIndex = 0;
       }
@@ -92,7 +94,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
     bool allColorsSelected = true;
 
     final currentCategories =
-        _checkings.skip(_currentCategoryIndex).take(3).toList();
+        _checkings.skip(_currentCategoryIndex).take(2).toList();
     for (var checking in currentCategories) {
       if (checking.color == null) {
         allColorsSelected = false;
@@ -217,7 +219,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
 
             final categories = snapshot.data!;
             final List<Checking> currentCategories =
-                _checkings.skip(_currentCategoryIndex).take(3).toList();
+                _checkings.skip(_currentCategoryIndex).take(2).toList();
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -280,7 +282,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
                           ? null
                           : () {
                               // Vérifie si une catégorie a été cochée avant de continuer
-                              if (_currentCategoryIndex + 3 >=
+                              if (_currentCategoryIndex + 2 >=
                                   _checkings.length) {
                                 _finishSelection();
                               } else {
@@ -293,7 +295,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
                                   AlwaysStoppedAnimation<Color>(Colors.white),
                             )
                           : Text(
-                              _currentCategoryIndex + 3 >= _checkings.length
+                              _currentCategoryIndex + 2 >= _checkings.length
                                   ? 'Envoyer'
                                   : 'Suivant',
                             ),
