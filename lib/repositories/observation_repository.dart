@@ -1,14 +1,15 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/observation.dart';
+import '../../config.dart';
 
 class ObservationRepository {
-  final String baseUrl;
+  final String apiUrl;
 
-  ObservationRepository(this.baseUrl);
+  ObservationRepository() : apiUrl = AppConfig.baseUrl;
 
   Future<List<Observation>> fetchObservations() async {
-    final response = await http.get(Uri.parse('$baseUrl/observations'));
+    final response = await http.get(Uri.parse('$apiUrl/observations'));
 
     if (response.statusCode == 200) {
       List jsonResponse = json.decode(response.body);
@@ -19,7 +20,7 @@ class ObservationRepository {
   }
 
   Future<List<Observation>> fetchObservationsCategory(int id) async {
-    final response = await http.get(Uri.parse('$baseUrl/observations/$id'));
+    final response = await http.get(Uri.parse('$apiUrl/observations/$id'));
 
     if (response.statusCode == 200) {
       List jsonResponse = json.decode(response.body);
