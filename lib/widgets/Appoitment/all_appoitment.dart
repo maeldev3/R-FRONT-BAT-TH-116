@@ -1,10 +1,11 @@
 import 'package:automoto/models/appointement.dart';
 import 'package:automoto/models/appointment/appointment_model.dart';
+import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/motifs/motif_model.dart';
 import 'package:automoto/models/services/services_model.dart';
-import 'package:automoto/screens/Garages/garage_detail_screen.dart';
 import 'package:automoto/screens/appointement/appointment_detail_screen.dart';
 import 'package:automoto/services/Appointment/appointment_service.dart';
+import 'package:automoto/services/Garages/garages_service.dart';
 import 'package:automoto/services/Motifs/motifs_service.dart';
 import 'package:automoto/services/ServicesMotifs/services_motifs_services.dart';
 import 'package:flutter/material.dart';
@@ -21,10 +22,12 @@ class _AllAppoitmentState extends State<AllAppoitment> {
   late Future<List<Appointment>> futureAppoitments;
   List<Motifs> allMotifs = [];
   List<Services> allServices = [];
+  List<Garage> allGarages = [];
 
   final MotifsService _motifsService = MotifsService();
   final ServicesMotifsServices _servicesMotifsServices =
       ServicesMotifsServices();
+  final GaragesService _garagesService = GaragesService();
 
   @override
   void initState() {
@@ -41,6 +44,12 @@ class _AllAppoitmentState extends State<AllAppoitment> {
         allServices = services;
       });
     });
+
+    _garagesService.fetchAllGarages().then((garages) {
+      setState(() {
+        allGarages = garages;
+      });
+    });
   }
 
   String getMotifName(int? motifId) {
@@ -49,18 +58,35 @@ class _AllAppoitmentState extends State<AllAppoitment> {
     return motif.name ?? 'Motif inconnu';
   }
 
-  String getServiceInfo(String? serviceId) {
+  Map<String, String> getServiceInfo(String? serviceId) {
     final service = allServices.firstWhere(
       (s) => s.id == serviceId, // Comparaison avec l'ID sous forme de chaîne
       orElse: () => Services(name: 'Service Inconnu', tarif: '0'),
     );
 
-    if (service.name != null && service.tarif != null) {
-      // return "${service.name} - Tarif: ${service.tarif} €";
-      return "${service.name} - Tarif: ${service.tarif} €";
-    } else {
-      return "Informations sur le service indisponibles";
-    }
+    return {
+      'name': service.name ?? 'Inconnu',
+      'tarif': service.tarif ?? '0',
+    };
+  }
+
+  Map<String, String> getGarageInfo(String? garageId) {
+    final garage = allGarages.firstWhere(
+      (g) => g.id.toString() == garageId?.toString(),
+      orElse: () => Garage(
+          is_active: true,
+          images: [],
+          name: 'Nom introuvable',
+          speciality: 'Aucun Specialité',
+          responsibleName: 'Aucun responsable'),
+    );
+
+    return {
+      'name': garage.name ?? 'Inconnu',
+      'responsibleName': garage.responsibleName ?? "Aucun responsable",
+      'speciality': garage.speciality ?? "Aucun speciality",
+      'email': garage.email ?? "Aucun E-mail"
+    };
   }
 
   @override
@@ -82,10 +108,17 @@ class _AllAppoitmentState extends State<AllAppoitment> {
                 final appointment = snapshot.data![index];
                 final motifName = getMotifName(appointment.motif_id);
 
+                // Récupérer séparément le nom et le tarif du service
                 final serviceInfo =
                     getServiceInfo(appointment.service_id?.toString());
+                final serviceName = serviceInfo['name'];
+                final serviceTarif = serviceInfo['tarif'];
 
-                print("SERVGUICESSSS====$serviceInfo");
+                // Recuperer séparrement les infos du garage
+                final garageInfo =
+                    getGarageInfo(appointment.garage_id?.toString());
+                final garageName = garageInfo['name'];
+                final garageSpeciality = garageInfo['speciality'];
 
                 return GestureDetector(
                   onTap: () {
@@ -93,9 +126,14 @@ class _AllAppoitmentState extends State<AllAppoitment> {
                       context,
                       MaterialPageRoute(
                           builder: (context) => AppoitmentDetailScreen(
-                                appointment: appointment,
-                                motifName: motifName,
-                              )),
+                              appointment: appointment,
+                              motifName: motifName,
+                              serviceName: serviceName ?? "Pas de service",
+                              serviceTarif: serviceTarif ?? "Aucun Tarif",
+                              garageName:
+                                  garageName ?? "Aucun nom pour le garage",
+                              garageSpeciality:
+                                  garageSpeciality ?? "Aucun Spécialité")),
                     );
                   },
                   child: Container(
@@ -227,23 +265,56 @@ class _AllAppoitmentState extends State<AllAppoitment> {
                                     children: [
                                       // Badge pour le motif
                                       Container(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 8, vertical: 4),
-                                        decoration: BoxDecoration(
-                                          color: Colors.blueAccent,
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                        ),
-                                        child: Text(
-                                          motifName,
-                                          style: GoogleFonts.nunito(
-                                              fontSize: 14,
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w600),
-                                        ),
-                                      ),
-                                      Text(serviceInfo),
-                                      Text("data"),
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 8, vertical: 4),
+                                          // decoration: BoxDecoration(
+                                          //   color: Colors.blueAccent,
+                                          //   borderRadius:
+                                          //       BorderRadius.circular(12),
+                                          // ),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                motifName,
+                                                style: GoogleFonts.nunito(
+                                                    fontSize: 14,
+                                                    color: Colors.black,
+                                                    fontWeight:
+                                                        FontWeight.bold),
+                                              ),
+                                              SizedBox(
+                                                width: 50,
+                                              ),
+                                              Text(
+                                                "Tarif : $serviceTarif €",
+                                                style: GoogleFonts.nunito(
+                                                    fontSize: 14,
+                                                    fontWeight:
+                                                        FontWeight.w600),
+                                              ),
+                                            ],
+                                          )),
+                                      // Affichage du nom et du tarif du service
+                                      // Column(
+                                      //   crossAxisAlignment:
+                                      //       CrossAxisAlignment.start,
+                                      //   children: [
+                                      //     // Text(
+                                      //     //   "Service : $serviceName",
+                                      //     //   style: GoogleFonts.nunito(
+                                      //     //       fontSize: 14,
+                                      //     //       fontWeight: FontWeight.w600),
+                                      //     // ),
+                                      //     Text(
+                                      //       "Tarif : $serviceTarif €",
+                                      //       style: GoogleFonts.nunito(
+                                      //           fontSize: 14,
+                                      //           fontWeight: FontWeight.w600),
+                                      //     ),
+                                      //   ],
+                                      // ),
                                     ],
                                   ),
                                 ],
@@ -293,6 +364,7 @@ class BottomRightCurveClipper extends CustomClipper<Path> {
     var path = Path();
     path.lineTo(0, size.height);
     path.lineTo(size.width, size.height);
+
     // Créez la courbure vers le haut
     path.quadraticBezierTo(
         size.width, size.height - 30, size.width, size.height - 50);
