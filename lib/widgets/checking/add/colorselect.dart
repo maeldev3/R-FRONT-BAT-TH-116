@@ -26,7 +26,7 @@ class _ColorSelectionGridState extends State<ColorSelectionGrid> {
         return GestureDetector(
           onTap: () {
             widget.onColorSelected(color);
-            setState(() {}); // Met à jour l'affichage de la sélection
+            setState(() {});
           },
           child: Container(
             width: 40,
@@ -71,7 +71,7 @@ class _ColorSelectionGridState extends State<ColorSelectionGrid> {
   int _getColorFromHex(String hexColor) {
     hexColor = hexColor.replaceAll('#', '');
     if (hexColor.length == 6) {
-      hexColor = 'FF' + hexColor; // Ajoute l'opacité maximale si manquante
+      hexColor = 'FF' + hexColor;
     }
     return int.parse(hexColor, radix: 16);
   }

@@ -22,6 +22,8 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
   final ImagePicker _picker = ImagePicker();
   int _currentCategoryIndex = 0;
   final List<Map<String, dynamic>> _selectedItems = [];
+  bool _isLoading = false; // Nouvel état de chargement
+  bool _isCheckboxChecked = false;
 
   @override
   void initState() {
@@ -45,13 +47,34 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
   }
 
   void _nextCategory() {
-    setState(() {
-      if (_currentCategoryIndex + 3 < _checkings.length) {
-        _currentCategoryIndex += 3;
-      } else {
-        _currentCategoryIndex = 0;
+    // Vérifier que toutes les catégories visibles ont une couleur sélectionnée
+    bool allCategoriesChecked = true;
+
+    final currentCategories =
+        _checkings.skip(_currentCategoryIndex).take(3).toList();
+    for (var checking in currentCategories) {
+      if (checking.color == null) {
+        allCategoriesChecked = false;
+        break;
       }
-    });
+    }
+
+    if (allCategoriesChecked) {
+      setState(() {
+        if (_currentCategoryIndex + 3 < _checkings.length) {
+          _currentCategoryIndex += 3;
+        } else {
+          _currentCategoryIndex = 0;
+        }
+      });
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content:
+              Text('Veuillez sélectionner une couleur pour chaque catégorie.'),
+        ),
+      );
+    }
   }
 
   void _previousCategory() {
@@ -65,6 +88,43 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
   }
 
   Future<void> _finishSelection() async {
+    // Vérifiez que chaque catégorie visible a une couleur sélectionnée
+    bool allColorsSelected = true;
+
+    final currentCategories =
+        _checkings.skip(_currentCategoryIndex).take(3).toList();
+    for (var checking in currentCategories) {
+      if (checking.color == null) {
+        allColorsSelected = false;
+        break;
+      }
+    }
+
+    // Si toutes les couleurs sont sélectionnées, continuez avec l'envoi
+    if (!allColorsSelected) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+              'Veuillez sélectionner une couleur pour chaque catégorie visible.'),
+        ),
+      );
+      return; // Sortir de la méthode si une couleur est manquante
+    }
+
+    if (_selectedItems.isEmpty) {
+      // Avertissement si aucune catégorie n'est sélectionnée
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Veuillez sélectionner au moins une catégorie.'),
+        ),
+      );
+      return;
+    }
+
+    setState(() {
+      _isLoading = true; // Démarre l'animation de chargement
+    });
+
     List<Checking> checkingsToSend = [];
 
     try {
@@ -104,6 +164,10 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
       );
     } catch (e) {
       print('Erreur lors de l\'envoi des informations : $e');
+    } finally {
+      setState(() {
+        _isLoading = false; // Arrête l'animation de chargement
+      });
     }
   }
 
@@ -125,6 +189,11 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
         'file': checking.mediaFiles,
       });
     }
+
+    // Vérification si des items sont sélectionnés
+    setState(() {
+      _isCheckboxChecked = _selectedItems.isNotEmpty;
+    });
   }
 
   @override
@@ -178,6 +247,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
                                 '${category?.name ?? 'Inconnue'}',
                                 style: TextStyle(fontSize: 15),
                               ),
+                              SizedBox(height: 8.0),
                               ColorSelectionGrid(
                                 colorOptions: Checking.colorOptions,
                                 selectedColor: checking.color,
@@ -200,23 +270,33 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    ElevatedButton(
-                      onPressed: _previousCategory,
-                      child: Text('Précédent'),
-                    ),
-                    ElevatedButton(
-                      onPressed: () {
-                        if (_currentCategoryIndex + 3 >= _checkings.length) {
-                          _finishSelection();
-                        } else {
-                          _nextCategory();
-                        }
-                      },
-                      child: Text(
-                        _currentCategoryIndex + 3 >= _checkings.length
-                            ? 'Envoyer'
-                            : 'Suivant',
+                    if (_currentCategoryIndex > 0)
+                      ElevatedButton(
+                        onPressed: _previousCategory,
+                        child: Text('Précédent'),
                       ),
+                    ElevatedButton(
+                      onPressed: _isLoading
+                          ? null
+                          : () {
+                              // Vérifie si une catégorie a été cochée avant de continuer
+                              if (_currentCategoryIndex + 3 >=
+                                  _checkings.length) {
+                                _finishSelection();
+                              } else {
+                                _nextCategory();
+                              }
+                            },
+                      child: _isLoading
+                          ? CircularProgressIndicator(
+                              valueColor:
+                                  AlwaysStoppedAnimation<Color>(Colors.white),
+                            )
+                          : Text(
+                              _currentCategoryIndex + 3 >= _checkings.length
+                                  ? 'Envoyer'
+                                  : 'Suivant',
+                            ),
                     ),
                   ],
                 ),

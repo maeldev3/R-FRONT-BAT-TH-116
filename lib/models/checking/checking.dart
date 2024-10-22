@@ -72,7 +72,7 @@ class Checking {
     'Attention',
     'require immediate attention'
   ];
-  static const List<String> colorOptions = ['green', 'yellow', 'red', 'black'];
+  static const List<String> colorOptions = ['green', 'yellow', 'red'];
 
   Checking({
     this.status,
