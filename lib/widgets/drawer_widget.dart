@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/users/user_list_screen.dart';
-import '../screens/appointement/appointement.dart';
+import '../screens/appointment_screen.dart';
+import '../screens/inspections/inspection_list_screen.dart';
+import '../screens/checking/add_checking.dart';
+import '../screens/appointement/appointement_list_screen.dart';
 
 class DrawerWidget extends StatelessWidget {
   const DrawerWidget({super.key});
@@ -140,7 +143,21 @@ class DrawerWidget extends StatelessWidget {
             leading: const Icon(Icons.check),
             title: const Text('Inspections'),
             onTap: () {
-              // Naviguer vers la page des inspections
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => InspectionListScreen()),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.check),
+            title: const Text('Checking'),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => CategoryCheckingScreen()),
+              );
             },
           ),
           // Annonces

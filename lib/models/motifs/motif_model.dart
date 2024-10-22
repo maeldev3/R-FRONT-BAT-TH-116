@@ -1,15 +1,19 @@
 class Motifs {
-  final String? id;
+  final int? id; // Utiliser un int ici
   final String? name;
 
   Motifs({
     this.id,
     this.name,
   });
+
   factory Motifs.fromJson(Map<String, dynamic> json) {
     return Motifs(
-      id: json['id'] is String ? json['id'] : json['id']?.toString(),
-      name: json['name'] is String ? json['name'] : json['name']?.toString(),
+      id: json['id'] is int
+          ? json['id']
+          : int.tryParse(json['id']
+              .toString()), // Vérifier si c'est un int ou convertir depuis une chaîne
+      name: json['name'],
     );
   }
 }

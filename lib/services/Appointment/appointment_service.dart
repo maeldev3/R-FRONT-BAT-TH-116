@@ -1,3 +1,4 @@
+import 'package:automoto/models/appointment/appointment_model.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
@@ -18,6 +19,29 @@ class AppointmentService {
       _handleResponse(response);
     } catch (error) {
       throw Exception('Erreur lors de la création du Rendez-vous : $error');
+    }
+  }
+
+  // Service pour lister les Rendez_-vous
+  Future<List<Appointment>> fetchAllAppoitments() async {
+    try {
+      final response = await http.get(Uri.parse('$apiUrl/appointments'));
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        List<dynamic> jsonResponse = json.decode(response.body);
+
+        if (jsonResponse.isEmpty) {
+          return []; // Retourner une liste vide si aucune donnée
+        }
+
+        return jsonResponse
+            .map((appoitment) => Appointment.fromJson(appoitment))
+            .toList();
+      } else {
+        throw Exception("Failed to load appoitments: ${response.statusCode}");
+      }
+    } catch (e) {
+      throw Exception("Error fetching appoitments: $e");
     }
   }
 

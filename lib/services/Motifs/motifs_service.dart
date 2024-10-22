@@ -55,4 +55,15 @@ class MotifsService {
       throw Exception("Error fetching Services: $e");
     }
   }
+
+  Future<String> fetchMotifNameById(int motifId) async {
+    try {
+      final motifs = await fetchAllMotifs();
+      return motifs.firstWhere((motif) => motif.id == motifId).name ??
+          'Motif inconnu';
+    } catch (e) {
+      print("Erreur lors de la récupération du motif : $e");
+      return 'Motif inconnu'; // Valeur par défaut en cas d'erreur
+    }
+  }
 }

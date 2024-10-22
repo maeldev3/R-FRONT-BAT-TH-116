@@ -1,0 +1,310 @@
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
+import '../../models/checking/checking.dart';
+import '../../repositories/category_repository.dart';
+import '../../models/category/category.dart';
+import '../../../widgets/checking/add/media_buttons.dart';
+import '../../../widgets/checking/add/colorselect.dart';
+import '../../repositories/checking_repository.dart';
+import '../../api/api_checking.dart';
+import 'dart:io';
+
+class CategoryCheckingScreen extends StatefulWidget {
+  @override
+  _CategoryCheckingScreenState createState() => _CategoryCheckingScreenState();
+}
+
+class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
+  late Future<List<Category>> _categories;
+  late CheckingRepository _checkingRepository;
+  List<Checking> _checkings = [];
+  final ImagePicker _picker = ImagePicker();
+  int _currentCategoryIndex = 0;
+  final List<Map<String, dynamic>> _selectedItems = [];
+  bool _isLoading = false; // Nouvel état de chargement
+  bool _isCheckboxChecked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _requestPermissions();
+    final categoryRepository = CategoryRepository();
+    _categories = categoryRepository.fetchCategories();
+    _checkingRepository = CheckingRepository(ApiCheckings());
+
+    _categories.then((categories) {
+      setState(() {
+        _checkings = List.generate(categories.length, (index) {
+          return Checking(categoryId: index + 1);
+        });
+      });
+    });
+  }
+
+  Future<void> _requestPermissions() async {
+    await [Permission.camera, Permission.storage].request();
+  }
+
+  void _nextCategory() {
+    // Vérifier que toutes les catégories visibles ont une couleur sélectionnée
+    bool allCategoriesChecked = true;
+
+    final currentCategories =
+        _checkings.skip(_currentCategoryIndex).take(3).toList();
+    for (var checking in currentCategories) {
+      if (checking.color == null) {
+        allCategoriesChecked = false;
+        break;
+      }
+    }
+
+    if (allCategoriesChecked) {
+      setState(() {
+        if (_currentCategoryIndex + 3 < _checkings.length) {
+          _currentCategoryIndex += 3;
+        } else {
+          _currentCategoryIndex = 0;
+        }
+      });
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content:
+              Text('Veuillez sélectionner une couleur pour chaque catégorie.'),
+        ),
+      );
+    }
+  }
+
+  void _previousCategory() {
+    setState(() {
+      if (_currentCategoryIndex - 3 >= 0) {
+        _currentCategoryIndex -= 3;
+      } else {
+        _currentCategoryIndex = 0;
+      }
+    });
+  }
+
+  Future<void> _finishSelection() async {
+    // Vérifiez que chaque catégorie visible a une couleur sélectionnée
+    bool allColorsSelected = true;
+
+    final currentCategories =
+        _checkings.skip(_currentCategoryIndex).take(3).toList();
+    for (var checking in currentCategories) {
+      if (checking.color == null) {
+        allColorsSelected = false;
+        break;
+      }
+    }
+
+    // Si toutes les couleurs sont sélectionnées, continuez avec l'envoi
+    if (!allColorsSelected) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+              'Veuillez sélectionner une couleur pour chaque catégorie visible.'),
+        ),
+      );
+      return; // Sortir de la méthode si une couleur est manquante
+    }
+
+    if (_selectedItems.isEmpty) {
+      // Avertissement si aucune catégorie n'est sélectionnée
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Veuillez sélectionner au moins une catégorie.'),
+        ),
+      );
+      return;
+    }
+
+    setState(() {
+      _isLoading = true; // Démarre l'animation de chargement
+    });
+
+    List<Checking> checkingsToSend = [];
+
+    try {
+      for (var item in _selectedItems) {
+        if (item != null) {
+          final checking = Checking(
+            color: item['color'],
+            categoryId: item['category_id'],
+            inspectionId: item['inspection_id'],
+            mediaFiles:
+                item['file'] != null ? List<File>.from(item['file']) : [],
+          );
+          checkingsToSend.add(checking);
+        }
+      }
+
+      List<Map<String, dynamic>> jsonList =
+          checkingsToSend.map((checking) => checking.toJson()).toList();
+      await _checkingRepository.createCheckingRepository(jsonList);
+
+      showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: Text("Terminé"),
+            content: Text("Les informations ont été envoyées avec succès."),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: Text("OK"),
+              ),
+            ],
+          );
+        },
+      );
+    } catch (e) {
+      print('Erreur lors de l\'envoi des informations : $e');
+    } finally {
+      setState(() {
+        _isLoading = false; // Arrête l'animation de chargement
+      });
+    }
+  }
+
+  void _addToSelectedItems(Checking checking) {
+    final inspectionId = checking.inspectionId ?? 7;
+
+    final existingItemIndex = _selectedItems.indexWhere((item) =>
+        item['category_id'] == checking.categoryId &&
+        item['inspection_id'] == inspectionId);
+
+    if (existingItemIndex >= 0) {
+      _selectedItems[existingItemIndex]['color'] = checking.color;
+      _selectedItems[existingItemIndex]['file'] = checking.mediaFiles;
+    } else {
+      _selectedItems.add({
+        'color': checking.color,
+        'category_id': checking.categoryId,
+        'inspection_id': inspectionId,
+        'file': checking.mediaFiles,
+      });
+    }
+
+    // Vérification si des items sont sélectionnés
+    setState(() {
+      _isCheckboxChecked = _selectedItems.isNotEmpty;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Vérification des Catégories'),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: FutureBuilder<List<Category>>(
+          future: _categories,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Center(child: CircularProgressIndicator());
+            } else if (snapshot.hasError) {
+              return Center(child: Text('Erreur: ${snapshot.error}'));
+            } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+              return Center(child: Text('Aucune catégorie trouvée.'));
+            }
+
+            final categories = snapshot.data!;
+            final List<Checking> currentCategories =
+                _checkings.skip(_currentCategoryIndex).take(3).toList();
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: currentCategories.length,
+                    itemBuilder: (context, index) {
+                      final checking = currentCategories[index];
+                      Category? category;
+                      if (checking.categoryId != null) {
+                        final categoryIndex = checking.categoryId! - 1;
+                        if (categoryIndex >= 0 &&
+                            categoryIndex < categories.length) {
+                          category = categories[categoryIndex];
+                        }
+                      }
+
+                      return Card(
+                        margin: EdgeInsets.symmetric(vertical: 8.0),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${category?.name ?? 'Inconnue'}',
+                                style: TextStyle(fontSize: 15),
+                              ),
+                              SizedBox(height: 8.0),
+                              ColorSelectionGrid(
+                                colorOptions: Checking.colorOptions,
+                                selectedColor: checking.color,
+                                onColorSelected: (newColor) {
+                                  setState(() {
+                                    checking.color = newColor;
+                                    _addToSelectedItems(checking);
+                                  });
+                                },
+                              ),
+                              SizedBox(height: 8.0),
+                              MediaButtons(checking: checking, picker: _picker),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    if (_currentCategoryIndex > 0)
+                      ElevatedButton(
+                        onPressed: _previousCategory,
+                        child: Text('Précédent'),
+                      ),
+                    ElevatedButton(
+                      onPressed: _isLoading
+                          ? null
+                          : () {
+                              // Vérifie si une catégorie a été cochée avant de continuer
+                              if (_currentCategoryIndex + 3 >=
+                                  _checkings.length) {
+                                _finishSelection();
+                              } else {
+                                _nextCategory();
+                              }
+                            },
+                      child: _isLoading
+                          ? CircularProgressIndicator(
+                              valueColor:
+                                  AlwaysStoppedAnimation<Color>(Colors.white),
+                            )
+                          : Text(
+                              _currentCategoryIndex + 3 >= _checkings.length
+                                  ? 'Envoyer'
+                                  : 'Suivant',
+                            ),
+                    ),
+                  ],
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
