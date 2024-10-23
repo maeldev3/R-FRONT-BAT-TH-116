@@ -733,10 +733,6 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
     }
   }
 
-  int _getSubCategoryCount() {
-    return _checkings.where((checking) => checking.categoryId != null).length;
-  }
-
   void _previousCategory() {
     setState(() {
       _currentCategoryIndex =
@@ -865,22 +861,10 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
             final subCategories =
                 categories.where((cat) => cat.parentId != null).toList();
 
-            final listchildCategory = subCategories.toList();
-            // Convertir la liste de catégories en JSON
-            final jsonList = jsonEncode(listchildCategory
-                .map((category) => {
-                      'id': category.id,
-                      'name': category.name,
-                      // Ajoutez d'autres champs de catégorie ici si nécessaire
-                    })
-                .toList());
-
-            print('premier liste: $jsonList');
-
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildParentCategory(currentCategories, categories),
+                _buildParentCategory(currentCategories, subCategories),
                 Expanded(
                   child: ListView.builder(
                     itemCount: currentCategories.length,
@@ -918,16 +902,92 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
       orElse: () => Category(id: -1, name: 'Catégorie Parent Inconnue'),
     );
 
+    final listchildCategory = categories.toList();
+    // Convertir la liste de catégories en JSON
+    final jsonList = jsonEncode(listchildCategory
+        .map((category) => {
+              'id': category.id,
+              'name': category.name,
+              // Ajoutez d'autres champs de catégorie ici si nécessaire
+            })
+        .toList());
+
+    print('premier liste Categories parent: $jsonList');
+
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: Text(
         parentCategory.id != -1
-            ? '${parentCategory.name}'
-            : '${childCategory.name}',
+            ? 'Éclairage, Lentilles, Commandes et Divers'
+            : 'Éclairage, Lentilles, Commandes et Divers',
         style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
       ),
     );
   }
+
+// Widget pour afficher la catégorie parente
+  // Widget _buildParentCategory(
+  //     List<Checking> currentCategories, List<Category> categories) {
+  //   if (currentCategories.isEmpty) return SizedBox.shrink();
+
+  //   final categoryRepository = CategoryRepository();
+
+  //   // Utilisation de FutureBuilder pour gérer le Future retourné par fetchParentCategories
+  //   return FutureBuilder<List<Category>>(
+  //     future: categoryRepository.fetchParentCategories(),
+  //     builder: (context, snapshot) {
+  //       if (snapshot.connectionState == ConnectionState.waiting) {
+  //         // Afficher un texte par défaut pendant le chargement
+  //         return Padding(
+  //           padding: const EdgeInsets.all(16.0),
+  //           child: Text(
+  //             'Chargement des catégories parent...',
+  //             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+  //           ),
+  //         );
+  //       } else if (snapshot.hasError) {
+  //         // Afficher l'erreur s'il y en a une
+  //         return Padding(
+  //           padding: const EdgeInsets.all(16.0),
+  //           child: Text(
+  //             'Erreur: ${snapshot.error}',
+  //             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+  //           ),
+  //         );
+  //       } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+  //         // Gérer le cas où il n'y a pas de données
+  //         return Padding(
+  //           padding: const EdgeInsets.all(16.0),
+  //           child: Text(
+  //             'Aucune catégorie parente trouvée.',
+  //             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+  //           ),
+  //         );
+  //       }
+
+  //       // Si les catégories parent sont chargées
+  //       final parentCategories = snapshot.data!;
+
+  //       // Récupérer la catégorie parente correspondant à la catégorie enfant
+  //       final checking = currentCategories[0];
+  //       final parentCategory = parentCategories.firstWhere(
+  //         (cat) => cat.id == checking.categoryId,
+  //         orElse: () => Category(id: -1, name: 'Catégorie Parent Inconnue'),
+  //       );
+
+  //       // Retourner l'affichage du nom de la catégorie parente
+  //       return Padding(
+  //         padding: const EdgeInsets.all(16.0),
+  //         child: Text(
+  //           parentCategory.id != -1
+  //               ? 'Catégorie parente : ${parentCategory.name}'
+  //               : 'Éclairage, Lentilles, Commandes et Divers',
+  //           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
 
   Widget _buildCheckingCard(Checking checking, List<Category> categories) {
     Category? category;
