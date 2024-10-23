@@ -134,7 +134,7 @@ class Garage {
       // user: json['user'] != null ? User.fromJson(json['user']) : null,
       images: (json['images'] as List<dynamic>? ?? [])
           .map((imageJson) => GarageImage.fromJson(imageJson))
-          .toList(), // Assurez-vous que cette liste est toujours fournie
+          .toList(),
     );
   }
 }

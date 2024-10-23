@@ -1,3 +1,7 @@
+import 'package:automoto/models/garage/garages_model.dart';
+import 'package:automoto/models/client/client_model.dart';
+import 'package:automoto/models/vehicle.dart'; // Import client
+
 class Inspections {
   int? id;
   int? garageId;
@@ -5,8 +9,12 @@ class Inspections {
   String? type;
   String? rapport;
   double? prix;
-  int? automotoId; // Nouveau champ
-  String? automotoType; // Nouveau champ
+  int? automotoId;
+  String? automotoType;
+
+  Client? client; // Nouveau champ pour le client
+  Garage? garage;
+  Vehicle? automoto; // Nouveau champ pour le Vehicule
 
   Inspections({
     this.id,
@@ -15,11 +23,13 @@ class Inspections {
     this.type,
     this.rapport,
     this.prix,
-    this.automotoId, // Initialiser dans le constructeur
-    this.automotoType, // Initialiser dans le constructeur
+    this.automotoId,
+    this.automotoType,
+    this.client, // Initialiser dans le constructeur
+    this.garage, // Initialiser dans le constructeur
+    this.automoto,
   });
 
-  // Conversion de JSON à l'objet Inspections
   factory Inspections.fromJson(Map<String, dynamic> json) {
     return Inspections(
       id: json['id'],
@@ -27,14 +37,20 @@ class Inspections {
       clientId: json['client_id'],
       type: json['type'],
       rapport: json['rapport'],
-      prix: json['prix']?.toDouble(),
-      automotoId: json['automoto_id'], // Ajouter la conversion pour automotoId
-      automotoType:
-          json['automoto_type'], // Ajouter la conversion pour automotoType
+      prix: (json['prix'] != null)
+          ? double.tryParse(json['prix'].toString())
+          : 0.0,
+      automotoId: json['automoto_id'],
+      automotoType: json['automoto_type'],
+      client: json['client'] != null ? Client.fromJson(json['client']) : null,
+      garage: json['garage'] != null && json['garage']['images'] != null
+          ? Garage.fromJson(json['garage'])
+          : null,
+      automoto:
+          json['automoto'] != null ? Vehicle.fromJson(json['automoto']) : null,
     );
   }
 
-  // Conversion de l'objet Inspections en JSON
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -43,8 +59,10 @@ class Inspections {
       'type': type,
       'rapport': rapport,
       'prix': prix,
-      'automoto_id': automotoId, // Inclure automotoId
-      'automoto_type': automotoType, // Inclure automotoType
+      'automoto_id': automotoId,
+      'automoto_type': automotoType,
+      'client': client?.toJson(),
+      'garage': garage?.toJson(),
     };
   }
 }
