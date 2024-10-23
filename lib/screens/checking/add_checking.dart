@@ -677,7 +677,7 @@ import '../../repositories/checking_repository.dart';
 import '../../api/api_checking.dart';
 import 'dart:io';
 import '../../../widgets/checking/add/Observation.dart';
-import '../../../repositories/observation_repository.dart';
+import 'dart:convert'; // Importer le package pour la conversion JSON
 
 class CategoryCheckingScreen extends StatefulWidget {
   @override
@@ -717,12 +717,12 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
   void _nextCategory() {
     bool allCategoriesChecked = _checkings
         .skip(_currentCategoryIndex)
-        .take(2)
+        .take(1)
         .every((checking) => checking.color != null);
 
     if (allCategoriesChecked) {
       setState(() {
-        _currentCategoryIndex = (_currentCategoryIndex + 2) % _checkings.length;
+        _currentCategoryIndex = (_currentCategoryIndex + 1) % _checkings.length;
       });
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -733,17 +733,21 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
     }
   }
 
+  int _getSubCategoryCount() {
+    return _checkings.where((checking) => checking.categoryId != null).length;
+  }
+
   void _previousCategory() {
     setState(() {
       _currentCategoryIndex =
-          (_currentCategoryIndex - 2).clamp(0, _checkings.length - 1);
+          (_currentCategoryIndex - 1).clamp(0, _checkings.length - 1);
     });
   }
 
   Future<void> _finishSelection() async {
     bool allColorsSelected = _checkings
         .skip(_currentCategoryIndex)
-        .take(2)
+        .take(1)
         .every((checking) => checking.color != null);
 
     if (!allColorsSelected) {
@@ -773,6 +777,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
       for (var item in _selectedItems) {
         final checking = Checking(
           color: item['color'],
+          observation: item['observation'],
           categoryId: item['category_id'],
           inspectionId: item['inspection_id'],
           mediaFiles: item['file'] != null ? List<File>.from(item['file']) : [],
@@ -813,7 +818,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
   }
 
   void _addToSelectedItems(Checking checking) {
-    final inspectionId = checking.inspectionId ?? 7;
+    final inspectionId = checking.inspectionId ?? 1;
 
     final existingItemIndex = _selectedItems.indexWhere((item) =>
         item['category_id'] == checking.categoryId &&
@@ -821,10 +826,12 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
 
     if (existingItemIndex >= 0) {
       _selectedItems[existingItemIndex]['color'] = checking.color;
+      _selectedItems[existingItemIndex]['observation'] = checking.observation;
       _selectedItems[existingItemIndex]['file'] = checking.mediaFiles;
     } else {
       _selectedItems.add({
         'color': checking.color,
+        'observation': checking.observation, // Ajoutez cette ligne
         'category_id': checking.categoryId,
         'inspection_id': inspectionId,
         'file': checking.mediaFiles,
@@ -853,9 +860,22 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
 
             final categories = snapshot.data!;
             final currentCategories =
-                _checkings.skip(_currentCategoryIndex).take(2).toList();
+                _checkings.skip(_currentCategoryIndex).take(1).toList();
+
             final subCategories =
                 categories.where((cat) => cat.parentId != null).toList();
+
+            final listchildCategory = subCategories.toList();
+            // Convertir la liste de catégories en JSON
+            final jsonList = jsonEncode(listchildCategory
+                .map((category) => {
+                      'id': category.id,
+                      'name': category.name,
+                      // Ajoutez d'autres champs de catégorie ici si nécessaire
+                    })
+                .toList());
+
+            print('premier liste: $jsonList');
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -871,11 +891,6 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
                   ),
                 ),
                 _buildNavigationButtons(),
-                if (_isLoading) CircularProgressIndicator(),
-                ElevatedButton(
-                  onPressed: _finishSelection,
-                  child: Text('Terminer la Sélection'),
-                ),
               ],
             );
           },
@@ -896,16 +911,12 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
       (cat) => cat.id == categoryId,
       orElse: () => Category(id: -1, name: 'Catégorie Enfant Inconnue'),
     );
-    print(childCategory.id);
-    print(childCategory.name);
-    print(childCategory.parentId);
 
     // Rechercher la catégorie parent
     final parentCategory = categories.firstWhere(
       (cat) => cat.id == childCategory.parentId,
       orElse: () => Category(id: -1, name: 'Catégorie Parent Inconnue'),
     );
-    print(parentCategory.name);
 
     return Padding(
       padding: const EdgeInsets.all(16.0),
@@ -922,9 +933,18 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
     Category? category;
 
     if (checking.categoryId != null) {
+      print('checking.categoryId: ${checking.categoryId}');
       final categoryIndex = checking.categoryId! - 1;
+      print('categoryIndex: $categoryIndex');
+
+      // Vérifier si categoryIndex est valide
       if (categoryIndex >= 0 && categoryIndex < categories.length) {
         category = categories[categoryIndex];
+      } else {
+        // Gérer le cas où categoryId est en dehors des limites
+        print('categoryIndex out of bounds: $categoryIndex');
+        // Ici, tu peux assigner une valeur par défaut ou afficher un message
+        category = Category(id: -1, name: 'Catégorie Inconnue');
       }
     }
 
@@ -935,11 +955,9 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('${category?.name ?? 'Inconnue'}',
+            Text('${category?.name ?? 'unconnu'}',
                 style: TextStyle(fontSize: 15)),
-            Text('${category?.id ?? 'Inconnue'}',
-                style: TextStyle(fontSize: 15)),
-            SizedBox(height: 8.0),
+            SizedBox(height: 20),
             ColorSelectionGrid(
               colorOptions: Checking.colorOptions,
               selectedColor: checking.color,
@@ -950,8 +968,17 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
                 });
               },
             ),
-            ObservationList(categoryId: category?.id ?? 0),
-            SizedBox(height: 8.0),
+            SizedBox(height: 20),
+            ObservationList(
+              categoryId: category?.id ?? 0,
+              onObservationSelected: (observation) {
+                setState(() {
+                  checking.observation = observation.description;
+                  _addToSelectedItems(checking);
+                });
+              },
+            ),
+            SizedBox(height: 20),
             MediaButtons(checking: checking, picker: _picker),
           ],
         ),
@@ -963,15 +990,40 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
+        // Bouton précédent uniquement si l'index n'est pas 0
         if (_currentCategoryIndex > 0)
           ElevatedButton(
             onPressed: _previousCategory,
             child: Text('Précédent'),
           ),
-        ElevatedButton(
-          onPressed: _nextCategory,
-          child: Text('Suivant'),
-        ),
+
+        // Si la catégorie actuelle est la dernière, afficher le bouton "Envoyer"
+        if (_currentCategoryIndex >= _checkings.length - 1)
+          ElevatedButton(
+            onPressed: _isLoading
+                ? null
+                : _finishSelection, // Désactiver si en chargement
+            child: _isLoading
+                ? Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                      SizedBox(width: 10),
+                      Text('Envoi en cours...'),
+                    ],
+                  )
+                : Text('Envoyer'),
+          )
+        else
+          // Si ce n'est pas la dernière catégorie, afficher le bouton "Suivant"
+          ElevatedButton(
+            onPressed: _nextCategory,
+            child: Text('Suivant'),
+          ),
       ],
     );
   }

@@ -25,6 +25,7 @@ class ApiCheckings {
         Map<String, dynamic> newItem = {
           'color': item['color'],
           'category_id': item['category_id'],
+          'observation': item['observation'],
           'inspection_id': item['inspection_id'],
           'file': [], // Initialiser une liste pour les fichiers
         };

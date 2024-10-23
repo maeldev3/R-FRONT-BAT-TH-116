@@ -3,6 +3,7 @@ import 'dart:io';
 class Checking {
   String? status;
   String? color;
+  String? observation;
   int? categoryId;
   int? inspectionId;
   List<File> mediaFiles;
@@ -18,6 +19,7 @@ class Checking {
   Checking({
     this.status,
     this.color,
+    this.observation,
     this.categoryId,
     this.inspectionId,
     List<File>? mediaFiles, // Paramètre optionnel
@@ -28,6 +30,7 @@ class Checking {
     return Checking(
       // status: json['status'] as String?,
       color: json['color'] as String?,
+      observation: json['observation'] as String?,
       categoryId: json['category_id'] as int?,
       inspectionId: json['inspection_id'] as int?,
     );
@@ -36,6 +39,7 @@ class Checking {
   Map<String, dynamic> toJson() {
     return {
       'color': color,
+      'observation': observation,
       'category_id': categoryId,
       'inspection_id': inspectionId,
       'file': mediaFiles
