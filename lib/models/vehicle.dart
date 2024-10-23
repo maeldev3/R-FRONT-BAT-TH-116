@@ -1,3 +1,5 @@
+import 'package:automoto/models/client/client_model.dart';
+
 class Vehicle {
   final int? clientId;
   final String? marque;
@@ -94,28 +96,28 @@ class VehicleImage {
 }
 
 // Classe pour gérer les informations du client
-class Client {
-  final String? name;
-  final String? firstName;
-  final String? address;
-  final String? ville;
-  final String? phone;
+// class Client {
+//   final String? name;
+//   final String? firstName;
+//   final String? address;
+//   final String? ville;
+//   final String? phone;
 
-  Client({
-    this.name,
-    this.firstName,
-    this.address,
-    this.ville,
-    this.phone,
-  });
+//   Client({
+//     this.name,
+//     this.firstName,
+//     this.address,
+//     this.ville,
+//     this.phone,
+//   });
 
-  factory Client.fromJson(Map<String, dynamic> json) {
-    return Client(
-      name: json['name'],
-      firstName: json['first_name'],
-      address: json['address'],
-      ville: json['ville'],
-      phone: json['phone'],
-    );
-  }
-}
+//   factory Client.fromJson(Map<String, dynamic> json) {
+//     return Client(
+//       name: json['name'],
+//       firstName: json['first_name'],
+//       address: json['address'],
+//       ville: json['ville'],
+//       phone: json['phone'],
+//     );
+//   }
+// }

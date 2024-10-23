@@ -100,8 +100,9 @@ class AppoitmentDetailScreen extends StatelessWidget {
                               padding: EdgeInsets.symmetric(
                                   horizontal: 20, vertical: 15),
                               backgroundColor: Colors.green),
-                          child:
-                              Text("Accepter", style: TextStyle(fontSize: 18)))
+                          child: Text("Accepter",
+                              style:
+                                  TextStyle(fontSize: 18, color: Colors.white)))
                     ],
                   ),
                   SizedBox(
@@ -115,8 +116,9 @@ class AppoitmentDetailScreen extends StatelessWidget {
                               padding: EdgeInsets.symmetric(
                                   horizontal: 20, vertical: 15),
                               backgroundColor: Colors.blue),
-                          child:
-                              Text("Confirmer", style: TextStyle(fontSize: 18)))
+                          child: Text("Confirmer",
+                              style:
+                                  TextStyle(fontSize: 18, color: Colors.white)))
                     ],
                   ),
                   SizedBox(
@@ -130,8 +132,9 @@ class AppoitmentDetailScreen extends StatelessWidget {
                               padding: EdgeInsets.symmetric(
                                   horizontal: 20, vertical: 15),
                               backgroundColor: Colors.red),
-                          child:
-                              Text("Refuser", style: TextStyle(fontSize: 18)))
+                          child: Text("Refuser",
+                              style:
+                                  TextStyle(fontSize: 18, color: Colors.white)))
                     ],
                   )
                 ],
@@ -176,47 +179,6 @@ class AppoitmentDetailScreen extends StatelessWidget {
 
   // Helper method to build client or garage information
   Widget _buildClientGarageInfo(String title, String? name, String subtitle) {
-    // return Column(
-    //   crossAxisAlignment: CrossAxisAlignment.start,
-    //   children: [
-    //     Text(
-    //       title,
-    //       style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-    //     ),
-    //     SizedBox(height: 10),
-    //     SingleChildScrollView(
-    //       scrollDirection: Axis.horizontal,
-    //       child: Row(
-    //         children: [
-    //           CircleAvatar(
-    //             backgroundColor: const Color.fromARGB(255, 25, 62, 88),
-    //             radius: 30,
-    //             child: Image.network(
-    //               'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg',
-    //               width: 16,
-    //             ),
-    //           ),
-    //           SizedBox(width: 20),
-    //           Column(
-    //             crossAxisAlignment: CrossAxisAlignment.start,
-    //             children: [
-    //               Text(
-    //                 name ?? "Aucun Nom",
-    //                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-    //               ),
-    //               SizedBox(height: 5),
-    //               Text(
-    //                 subtitle,
-    //                 style: TextStyle(fontSize: 16, color: Colors.grey[700]),
-    //               ),
-    //             ],
-    //           ),
-    //         ],
-    //       ),
-    //     )
-    //   ],
-    // );
-
     return Container(
       margin: EdgeInsets.symmetric(vertical: 8),
       padding: EdgeInsets.all(12),
