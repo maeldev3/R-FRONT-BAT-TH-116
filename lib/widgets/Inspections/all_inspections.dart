@@ -190,16 +190,17 @@ class _AllInspectionsState extends State<AllInspections> {
                                                   ),
                                                 ),
                                                 onPressed: () async {
-                                                  await Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          InspectionDetailScreen(
-                                                        inspections:
-                                                            inspections,
-                                                      ),
-                                                    ),
-                                                  );
+                                                  print(inspections.id);
+                                                  // await Navigator.push(
+                                                  //   context,
+                                                  //   MaterialPageRoute(
+                                                  //     builder: (context) =>
+                                                  //         InspectionDetailScreen(
+                                                  //       inspections:
+                                                  //           inspections,
+                                                  //     ),
+                                                  //   ),
+                                                  // );
                                                 },
                                               ),
                                             ],
