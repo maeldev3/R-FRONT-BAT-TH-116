@@ -6,6 +6,7 @@ class Checking {
   String? observation;
   int? categoryId;
   int? inspectionId;
+  int? parentId;
   List<File> mediaFiles;
 
   // Liste des valeurs possibles pour 'status' et 'color'
@@ -22,6 +23,7 @@ class Checking {
     this.observation,
     this.categoryId,
     this.inspectionId,
+    this.parentId,
     List<File>? mediaFiles, // Paramètre optionnel
   }) : mediaFiles = mediaFiles ?? [];
 
@@ -30,6 +32,7 @@ class Checking {
     return Checking(
       // status: json['status'] as String?,
       color: json['color'] as String?,
+      parentId: json['parentId'] as int?,
       observation: json['observation'] as String?,
       categoryId: json['category_id'] as int?,
       inspectionId: json['inspection_id'] as int?,
