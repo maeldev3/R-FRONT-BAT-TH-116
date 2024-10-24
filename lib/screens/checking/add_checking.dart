@@ -1236,7 +1236,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
     } else {
       _selectedItems.add({
         'color': checking.color,
-        'observation': checking.observation, // Ajoutez cette ligne
+        'observation': checking.observation,
         'category_id': checking.categoryId,
         'inspection_id': inspectionId,
         'file': checking.mediaFiles,
@@ -1349,8 +1349,23 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
             Text('${category?.name ?? 'unconnu'}',
                 style: TextStyle(fontSize: 15)),
             SizedBox(height: 20),
+            // ColorSelectionGrid(
+            //   colorOptions: Checking.colorOptions,
+            //   selectedColor: checking.color,
+            //   onColorSelected: (newColor) {
+            //     setState(() {
+            //       checking.color = newColor;
+            //       _addToSelectedItems(checking);
+            //     });
+            //   },
+            // ),
             ColorSelectionGrid(
               colorOptions: Checking.colorOptions,
+              colorLabels: [
+                'Bon État',
+                'Contrôle Nécessaire',
+                'Urgent à Réparer'
+              ], // Ajoutez ici les étiquettes correspondantes
               selectedColor: checking.color,
               onColorSelected: (newColor) {
                 setState(() {
@@ -1359,6 +1374,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
                 });
               },
             ),
+
             SizedBox(height: 20),
             ObservationList(
               // categoryId: checking.categoryId ?? 0, // Updated here
@@ -1370,7 +1386,9 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
                 });
               },
             ),
+            SizedBox(height: 10),
             MediaButtons(checking: checking, picker: _picker),
+            SizedBox(height: 20),
           ],
         ),
       ),
