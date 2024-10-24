@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/users/user_list_screen.dart';
-import '../screens/appointment_screen.dart';
 import '../screens/inspections/inspection_list_screen.dart';
 import '../screens/checking/add_checking.dart';
 import '../screens/appointement/appointement_list_screen.dart';
@@ -11,10 +10,8 @@ class DrawerWidget extends StatelessWidget {
   const DrawerWidget({super.key});
 
   Future<void> _logout(BuildContext context) async {
-    // Récupérez les préférences partagées
+    // Effacement du token et de l'utilisateur
     final prefs = await SharedPreferences.getInstance();
-
-    // Effacez le token et l'utilisateur
     await prefs.remove('token');
     await prefs.remove('user');
     Navigator.of(context).pushReplacement(
@@ -30,106 +27,69 @@ class DrawerWidget extends StatelessWidget {
         children: [
           const DrawerHeader(
             decoration: BoxDecoration(
-              color: Colors.deepPurple,
               gradient: LinearGradient(
-                colors: [Colors.deepPurple, Colors.blueAccent],
+                colors: [Colors.deepPurple, Colors.lightBlueAccent],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
             ),
             child: Center(
               child: Text(
-                'Menu Garages',
+                'Menus Garages',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 20,
+                  fontSize: 22,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ),
           ),
           // Accueil
-          ListTile(
-            leading: const Icon(Icons.home),
-            title: const Text('Accueil'),
-            onTap: () {
-              Navigator.pop(context);
-            },
+          _buildListTile(
+            context,
+            title: 'Accueil',
+            icon: Icons.home,
+            onTap: () => Navigator.pop(context),
           ),
           // Gestion des voitures
-          ExpansionTile(
-            leading: const Icon(Icons.directions_car),
-            title: const Text('Voitures'),
+          _buildExpansionTile(
+            title: 'Voitures',
+            icon: Icons.directions_car,
             children: [
-              ListTile(
-                leading: const Icon(Icons.build),
-                title: const Text('Réparations'),
-                onTap: () {
-                  // Naviguer vers la page de réparations voitures
-                },
+              _buildListTile(context, title: 'Réparations', icon: Icons.build),
+              _buildListTile(context,
+                  title: 'Maintenance', icon: Icons.car_repair),
+              _buildListTile(
+                context,
+                title: 'Checking Information',
+                icon: Icons.check_circle_outline,
               ),
-              ListTile(
-                leading: const Icon(Icons.car_repair),
-                title: const Text('Maintenance'),
-                onTap: () {
-                  // Naviguer vers la page de maintenance voitures
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.check_circle_outline),
-                title: const Text('Checking Information'),
-                onTap: () {
-                  // Naviguer vers la page de checking information pour les voitures
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.attach_money),
-                title: const Text('Ventes'),
-                onTap: () {
-                  // Naviguer vers la page de ventes de voitures
-                },
-              ),
+              _buildListTile(context,
+                  title: 'Ventes', icon: Icons.attach_money),
             ],
           ),
           // Gestion des motos
-          ExpansionTile(
-            leading: const Icon(Icons.motorcycle),
-            title: const Text('Motos'),
+          _buildExpansionTile(
+            title: 'Motos',
+            icon: Icons.motorcycle,
             children: [
-              ListTile(
-                leading: const Icon(Icons.build),
-                title: const Text('Réparations'),
-                onTap: () {
-                  // Naviguer vers la page de réparations motos
-                },
+              _buildListTile(context, title: 'Réparations', icon: Icons.build),
+              _buildListTile(context,
+                  title: 'Maintenance', icon: Icons.motorcycle_outlined),
+              _buildListTile(
+                context,
+                title: 'Checking Information',
+                icon: Icons.check_circle_outline,
               ),
-              ListTile(
-                leading: const Icon(Icons.motorcycle_outlined),
-                title: const Text('Maintenance'),
-                onTap: () {
-                  // Naviguer vers la page de maintenance motos
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.check_circle_outline),
-                title: const Text('Checking Information'),
-                onTap: () {
-                  // Naviguer vers la page de checking information pour les motos
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.attach_money),
-                title: const Text('Ventes'),
-                onTap: () {
-                  // Naviguer vers la page de ventes de motos
-                },
-              ),
+              _buildListTile(context,
+                  title: 'Ventes', icon: Icons.attach_money),
             ],
           ),
           // Menu des rendez-vous
-          ListTile(
-            leading: const Icon(Icons.calendar_today),
-            title: const Text('Rendez-vous'),
+          _buildListTile(
+            context,
+            title: 'Rendez-vous',
+            icon: Icons.calendar_today,
             onTap: () {
               Navigator.push(
                 context,
@@ -139,9 +99,10 @@ class DrawerWidget extends StatelessWidget {
             },
           ),
           // Menu des inspections
-          ListTile(
-            leading: const Icon(Icons.check),
-            title: const Text('Inspections'),
+          _buildListTile(
+            context,
+            title: 'Inspections',
+            icon: Icons.check,
             onTap: () {
               Navigator.push(
                 context,
@@ -149,9 +110,11 @@ class DrawerWidget extends StatelessWidget {
               );
             },
           ),
-          ListTile(
-            leading: const Icon(Icons.check),
-            title: const Text('Checking'),
+          // Checking
+          _buildListTile(
+            context,
+            title: 'Checking',
+            icon: Icons.check_circle,
             onTap: () {
               Navigator.push(
                 context,
@@ -161,17 +124,19 @@ class DrawerWidget extends StatelessWidget {
             },
           ),
           // Annonces
-          ListTile(
-            leading: const Icon(Icons.announcement),
-            title: const Text('Annonces'),
+          _buildListTile(
+            context,
+            title: 'Annonces',
+            icon: Icons.announcement,
             onTap: () {
-              // Naviguer vers la page des annonces
+              // Naviguer vers les annonces
             },
           ),
           // Gestion des utilisateurs
-          ListTile(
-            leading: const Icon(Icons.person),
-            title: const Text('Utilisateurs'),
+          _buildListTile(
+            context,
+            title: 'Utilisateurs',
+            icon: Icons.person,
             onTap: () {
               Navigator.push(
                 context,
@@ -180,15 +145,50 @@ class DrawerWidget extends StatelessWidget {
             },
           ),
           // Déconnexion
-          ListTile(
-            leading: const Icon(Icons.exit_to_app),
-            title: const Text('Déconnexion'),
-            onTap: () {
-              _logout(context); // Appeler la méthode de déconnexion
-            },
+          _buildListTile(
+            context,
+            title: 'Déconnexion',
+            icon: Icons.exit_to_app,
+            onTap: () => _logout(context),
           ),
         ],
       ),
+    );
+  }
+
+  // Widget pour un ListTile personnalisé
+  ListTile _buildListTile(BuildContext context,
+      {required String title, required IconData icon, Function()? onTap}) {
+    return ListTile(
+      leading: Icon(icon, color: Colors.deepPurple),
+      title: Text(
+        title,
+        style: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w500,
+          color: Colors.black87,
+        ),
+      ),
+      onTap: onTap,
+    );
+  }
+
+  // Widget pour un ExpansionTile personnalisé
+  ExpansionTile _buildExpansionTile(
+      {required String title,
+      required IconData icon,
+      required List<Widget> children}) {
+    return ExpansionTile(
+      leading: Icon(icon, color: Colors.deepPurple),
+      title: Text(
+        title,
+        style: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w500,
+          color: Colors.black87,
+        ),
+      ),
+      children: children,
     );
   }
 }
