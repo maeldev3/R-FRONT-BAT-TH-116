@@ -35,6 +35,9 @@ class InspectionDetailScreen extends StatelessWidget {
             SizedBox(height: 5),
             _buildInfoGarage("Responsable: ",
                 inspections.garage?.responsibleName ?? "Pas de Responsable"),
+            SizedBox(height: 5),
+            _buildInfoGarage("Spécialité: ",
+                inspections.garage?.speciality ?? "Pas de Spécialité"),
             SizedBox(height: 10),
             Text(
               "A propos du client",
@@ -46,6 +49,9 @@ class InspectionDetailScreen extends StatelessWidget {
             SizedBox(height: 10),
             _buildInfoClient(
                 "Nom du client: ", inspections.client?.name ?? "Pas de nom"),
+            SizedBox(height: 10),
+            _buildInfoClient("Télephone du client: ",
+                inspections.client?.phone ?? "Pas de télephone"),
             SizedBox(height: 10),
             Text(
               "A propos du Vehicule",

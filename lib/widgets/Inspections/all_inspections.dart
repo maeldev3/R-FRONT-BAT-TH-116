@@ -31,7 +31,6 @@ class _AllInspectionsState extends State<AllInspections> {
           future: futureInspections,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
-              print("ATOOO");
               return const Center(
                 child: CircularProgressIndicator(),
               );
@@ -40,20 +39,12 @@ class _AllInspectionsState extends State<AllInspections> {
                 child: Text("Erreur de chargement:${snapshot.error}"),
               );
             } else if (snapshot.hasData && snapshot.data!.isNotEmpty) {
-              print("object");
               return ListView.builder(
                 itemCount: snapshot.data!.length,
                 itemBuilder: (context, index) {
                   final inspections = snapshot.data![index];
 
                   return GestureDetector(
-                    // onTap: () {
-                    //   Navigator.push(
-                    //       context,
-                    //       MaterialPageRoute(
-                    //           builder: (context) => InspectionDetailScreen(
-                    //               inspections: inspections)));
-                    // },
                     child: Container(
                       margin: const EdgeInsets.all(10),
                       width: double.infinity,
@@ -121,29 +112,47 @@ class _AllInspectionsState extends State<AllInspections> {
                                         children: [
                                           Column(
                                             children: [
-                                              ElevatedButton(
-                                                  onPressed: () {
-                                                    Navigator.push(
-                                                        context,
-                                                        MaterialPageRoute(
-                                                            builder: (context) =>
-                                                                InspectionDetailScreen(
-                                                                    inspections:
-                                                                        inspections)));
-                                                  },
-                                                  style:
-                                                      ElevatedButton.styleFrom(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  horizontal:
-                                                                      10,
-                                                                  vertical: 10),
-                                                          backgroundColor:
-                                                              Colors.green),
-                                                  child: Text("Détails",
-                                                      style: TextStyle(
-                                                          fontSize: 15,
-                                                          color: Colors.white)))
+                                              ElevatedButton.icon(
+                                                style: ElevatedButton.styleFrom(
+                                                  backgroundColor: Colors.green,
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8),
+                                                  ),
+                                                  padding: EdgeInsets.symmetric(
+                                                    vertical: 5, // Hauteur
+                                                    horizontal: 8, // Largeur
+                                                  ),
+                                                  minimumSize: Size(50,
+                                                      20), // Largeur et hauteur minimum
+                                                ),
+                                                icon: Icon(
+                                                  Icons.details,
+                                                  color: Colors.white,
+                                                  size: 24, // Taille de l'icône
+                                                ),
+                                                label: Text(
+                                                  'Détail',
+                                                  style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontSize:
+                                                        16, // Taille du texte
+                                                  ),
+                                                ),
+                                                onPressed: () async {
+                                                  await Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          InspectionDetailScreen(
+                                                        inspections:
+                                                            inspections,
+                                                      ),
+                                                    ),
+                                                  );
+                                                },
+                                              ),
                                             ],
                                           ),
                                           SizedBox(
@@ -152,29 +161,47 @@ class _AllInspectionsState extends State<AllInspections> {
                                           ),
                                           Column(
                                             children: [
-                                              ElevatedButton(
-                                                  onPressed: () {
-                                                    Navigator.push(
-                                                        context,
-                                                        MaterialPageRoute(
-                                                            builder: (context) =>
-                                                                InspectionDetailScreen(
-                                                                    inspections:
-                                                                        inspections)));
-                                                  },
-                                                  style:
-                                                      ElevatedButton.styleFrom(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  horizontal:
-                                                                      10,
-                                                                  vertical: 10),
-                                                          backgroundColor:
-                                                              Colors.blue),
-                                                  child: Text("Checking",
-                                                      style: TextStyle(
-                                                          fontSize: 15,
-                                                          color: Colors.white)))
+                                              ElevatedButton.icon(
+                                                style: ElevatedButton.styleFrom(
+                                                  backgroundColor: Colors.blue,
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8),
+                                                  ),
+                                                  padding: EdgeInsets.symmetric(
+                                                    vertical: 5, // Hauteur
+                                                    horizontal: 8, // Largeur
+                                                  ),
+                                                  minimumSize: Size(50,
+                                                      20), // Largeur et hauteur minimum
+                                                ),
+                                                icon: Icon(
+                                                  Icons.check,
+                                                  color: Colors.white,
+                                                  size: 24, // Taille de l'icône
+                                                ),
+                                                label: Text(
+                                                  'Checking',
+                                                  style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontSize:
+                                                        16, // Taille du texte
+                                                  ),
+                                                ),
+                                                onPressed: () async {
+                                                  await Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          InspectionDetailScreen(
+                                                        inspections:
+                                                            inspections,
+                                                      ),
+                                                    ),
+                                                  );
+                                                },
+                                              ),
                                             ],
                                           ),
                                           SizedBox(
@@ -182,21 +209,47 @@ class _AllInspectionsState extends State<AllInspections> {
                                           ),
                                           Column(
                                             children: [
-                                              ElevatedButton(
-                                                  onPressed: () {},
-                                                  style:
-                                                      ElevatedButton.styleFrom(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  horizontal:
-                                                                      10,
-                                                                  vertical: 10),
-                                                          backgroundColor:
-                                                              Colors.red),
-                                                  child: Text("Rapport",
-                                                      style: TextStyle(
-                                                          fontSize: 15,
-                                                          color: Colors.white)))
+                                              ElevatedButton.icon(
+                                                style: ElevatedButton.styleFrom(
+                                                  backgroundColor: Colors.red,
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8),
+                                                  ),
+                                                  padding: EdgeInsets.symmetric(
+                                                    vertical: 5, // Hauteur
+                                                    horizontal: 8, // Largeur
+                                                  ),
+                                                  minimumSize: Size(50,
+                                                      20), // Largeur et hauteur minimum
+                                                ),
+                                                icon: Icon(
+                                                  Icons.report,
+                                                  color: Colors.white,
+                                                  size: 24, // Taille de l'icône
+                                                ),
+                                                label: Text(
+                                                  'Rapport',
+                                                  style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontSize:
+                                                        16, // Taille du texte
+                                                  ),
+                                                ),
+                                                onPressed: () async {
+                                                  await Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          InspectionDetailScreen(
+                                                        inspections:
+                                                            inspections,
+                                                      ),
+                                                    ),
+                                                  );
+                                                },
+                                              ),
                                             ],
                                           )
                                         ],
