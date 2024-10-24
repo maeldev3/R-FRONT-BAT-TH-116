@@ -35,7 +35,7 @@ class DrawerWidget extends StatelessWidget {
             ),
             child: Center(
               child: Text(
-                'Menus Garages',
+                'AutoMotos',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 22,
