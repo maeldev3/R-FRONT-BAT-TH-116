@@ -1149,32 +1149,6 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
     });
   }
 
-  // void _nextCategory() {
-  //   bool allCategoriesChecked = _checkings
-  //       .skip(_currentCategoryIndex)
-  //       .take(1)
-  //       .every((checking) => checking.color != null);
-
-  //   if (allCategoriesChecked) {
-  //     setState(() {
-  //       _currentCategoryIndex = (_currentCategoryIndex + 1) % _checkings.length;
-  //     });
-  //   } else {
-  //     ScaffoldMessenger.of(context).showSnackBar(
-  //       SnackBar(
-  //           content: Text(
-  //               'Veuillez sélectionner une couleur pour chaque catégorie.')),
-  //     );
-  //   }
-  // }
-
-  // void _previousCategory() {
-  //   setState(() {
-  //     _currentCategoryIndex =
-  //         (_currentCategoryIndex - 1).clamp(0, _checkings.length - 1);
-  //   });
-  // }
-
   Future<void> _finishSelection() async {
     bool allColorsSelected = _checkings
         .skip(_currentCategoryIndex)
@@ -1324,13 +1298,15 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
     if (currentCategories.isEmpty) return SizedBox.shrink();
 
     final checking = currentCategories[0];
-    final categoryId = checking.categoryId ?? 0;
+    // final categoryId = checking.categoryId ?? 0;
     final parentId = checking.parentId ?? 0; // Récupération du parentId ici
 
-    List<Map<String, dynamic>> jsonList =
-        parentCategories.map((category) => category.toJson()).toList();
-    // Convertit la liste de maps en JSON
-    String jsonString = jsonEncode(jsonList);
+    // List<Map<String, dynamic>> jsonList =
+    //     parentCategories.map((category) => category.toJson()).toList();
+    // // Convertit la liste de maps en JSON
+    // String jsonString = jsonEncode(jsonList);
+    // // print('jsonString $jsonString');
+    // print('parentId $parentId');
 
     final parentCategory = parentCategories.firstWhere(
       (category) => category.id == parentId,
@@ -1348,62 +1324,6 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
       ),
     );
   }
-
-  // Widget _buildCheckingCard(Checking checking, List<Category> categories) {
-  //   Category? category;
-
-  //   if (checking.categoryId != null) {
-  //     final categoryIndex = checking.categoryId! - 1;
-
-  //     // Vérifier si categoryIndex est valide
-  //     if (categoryIndex >= 0 && categoryIndex < categories.length) {
-  //       category = categories[categoryIndex];
-  //     } else {
-  //       category = Category(id: -1, name: 'Catégorie Inconnue');
-  //     }
-  //   }
-
-  //   return Card(
-  //     margin: EdgeInsets.symmetric(vertical: 8.0),
-  //     child: Padding(
-  //       padding: const EdgeInsets.all(16.0),
-  //       child: Column(
-  //         crossAxisAlignment: CrossAxisAlignment.start,
-  //         children: [
-  //           Text('${category?.name ?? 'unconnu'}',
-  //               style: TextStyle(fontSize: 15)),
-  //           Text('${category?.id ?? 'unconnu'}',
-  //               style: TextStyle(fontSize: 15)),
-  //           SizedBox(height: 20),
-  //           ColorSelectionGrid(
-  //             colorOptions: Checking.colorOptions,
-  //             selectedColor: checking.color,
-  //             onColorSelected: (newColor) {
-  //               setState(() {
-  //                 checking.color = newColor;
-  //                 _addToSelectedItems(checking);
-  //               });
-  //             },
-  //           ),
-  //           SizedBox(height: 20),
-  //           ObservationList(
-  //             categoryId: category?.id ?? 0,
-  //             onObservationSelected: (observation) {
-  //               setState(() {
-  //                 checking.observation = observation.description;
-  //                 _addToSelectedItems(checking);
-  //               });
-  //             },
-  //           ),
-  //           Text('${category?.id ?? 'unconnu'}',
-  //               style: TextStyle(fontSize: 15)),
-  //           SizedBox(height: 20),
-  //           MediaButtons(checking: checking, picker: _picker),
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
 
   Widget _buildCheckingCard(Checking checking, List<Category> categories) {
     Category? category;
