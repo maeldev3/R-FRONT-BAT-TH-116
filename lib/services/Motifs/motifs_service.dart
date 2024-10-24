@@ -32,12 +32,11 @@ class MotifsService {
     }
   }
 
-  //>Service pour lister les service d'un seul motif
+  //Service pour lister les service d'un seul motif
   Future<List<Services>> fetchAllServicesByMotifId(int motifId) async {
     try {
       final response =
           await http.get(Uri.parse('$apiUrl/services/motif/$motifId'));
-      print("SERVCIE BY MOTIFS");
       if (response.statusCode == 200 || response.statusCode == 201) {
         List<dynamic> jsonResponse = json.decode(response.body);
 
@@ -53,6 +52,17 @@ class MotifsService {
       }
     } catch (e) {
       throw Exception("Error fetching Services: $e");
+    }
+  }
+
+  Future<String> fetchMotifNameById(int motifId) async {
+    try {
+      final motifs = await fetchAllMotifs();
+      return motifs.firstWhere((motif) => motif.id == motifId).name ??
+          'Motif inconnu';
+    } catch (e) {
+      print("Erreur lors de la récupération du motif : $e");
+      return 'Motif inconnu'; // Valeur par défaut en cas d'erreur
     }
   }
 }

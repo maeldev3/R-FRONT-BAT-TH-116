@@ -56,18 +56,18 @@ class ApiVehicle {
 
   // Créer un nouveau véhicule
   // Future<void> createVehicle(Map<String, dynamic> vehicleData) async {
-  //   try {
-  //     // final headers = await authService.getHeaders(); // Appel à AuthService
-  //     final response = await http.post(
-  //       Uri.parse('$apiUrl/vehicules'),
-  //       headers: {'Content-Type': 'application/json'},
-  //       body: json.encode(vehicleData),
-  //     );
+  // try {
+  //   // final headers = await authService.getHeaders(); // Appel à AuthService
+  //   final response = await http.post(
+  //     Uri.parse('$apiUrl/vehicules'),
+  //     headers: {'Content-Type': 'application/json'},
+  //     body: json.encode(vehicleData),
+  //   );
 
-  //     _handleResponse(response);
-  //   } catch (error) {
-  //     throw Exception('Erreur lors de la création du véhicule : $error');
-  //   }
+  //   _handleResponse(response);
+  // } catch (error) {
+  //   throw Exception('Erreur lors de la création du véhicule : $error');
+  // }
   // }
 
   // Méthode pour gérer la réponse et les erreurs

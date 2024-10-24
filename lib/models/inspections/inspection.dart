@@ -1,0 +1,68 @@
+import 'package:automoto/models/garage/garages_model.dart';
+import 'package:automoto/models/client/client_model.dart';
+import 'package:automoto/models/vehicle.dart'; // Import client
+
+class Inspections {
+  int? id;
+  int? garageId;
+  int? clientId;
+  String? type;
+  String? rapport;
+  double? prix;
+  int? automotoId;
+  String? automotoType;
+
+  Client? client; // Nouveau champ pour le client
+  Garage? garage;
+  Vehicle? automoto; // Nouveau champ pour le Vehicule
+
+  Inspections({
+    this.id,
+    this.garageId,
+    this.clientId,
+    this.type,
+    this.rapport,
+    this.prix,
+    this.automotoId,
+    this.automotoType,
+    this.client, // Initialiser dans le constructeur
+    this.garage, // Initialiser dans le constructeur
+    this.automoto,
+  });
+
+  factory Inspections.fromJson(Map<String, dynamic> json) {
+    return Inspections(
+      id: json['id'],
+      garageId: json['garage_id'],
+      clientId: json['client_id'],
+      type: json['type'],
+      rapport: json['rapport'],
+      prix: (json['prix'] != null)
+          ? double.tryParse(json['prix'].toString())
+          : 0.0,
+      automotoId: json['automoto_id'],
+      automotoType: json['automoto_type'],
+      client: json['client'] != null ? Client.fromJson(json['client']) : null,
+      garage: json['garage'] != null && json['garage']['images'] != null
+          ? Garage.fromJson(json['garage'])
+          : null,
+      automoto:
+          json['automoto'] != null ? Vehicle.fromJson(json['automoto']) : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'garage_id': garageId,
+      'client_id': clientId,
+      'type': type,
+      'rapport': rapport,
+      'prix': prix,
+      'automoto_id': automotoId,
+      'automoto_type': automotoType,
+      'client': client?.toJson(),
+      'garage': garage?.toJson(),
+    };
+  }
+}

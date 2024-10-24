@@ -1,12 +1,63 @@
+import 'package:automoto/models/motifs/motif_model.dart';
+import 'package:automoto/models/services/services_model.dart';
+import 'package:automoto/screens/motifsServices/motifService_detail_screen.dart';
+import 'package:automoto/services/Motifs/motifs_service.dart';
+import 'package:automoto/widgets/MotifServices/AllMotifServiceDetail.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import '../config.dart';
 import '../screens/reparation/reparation_screen.dart';
 import '../screens/controletechnique/controletechnique.dart';
 import '../screens/diagnostique/diagnostic_screen.dart';
 import '../screens/entretien/entretien_screen.dart';
 
-class ServiceScreen extends StatelessWidget {
+class ServiceScreen extends StatefulWidget {
   const ServiceScreen({super.key});
+
+  @override
+  State<ServiceScreen> createState() => _ServiceScreenState();
+}
+
+class _ServiceScreenState extends State<ServiceScreen> {
+  late Future<List<Motifs>> futureMotifs;
+  final MotifsService _motifsService = MotifsService();
+
+  List<Motifs> _motifsList = [];
+
+  @override
+  void initState() {
+    super.initState();
+    futureMotifs = _motifsService.fetchAllMotifs();
+    _loadMotifs();
+  }
+
+//Load listes des motifs
+  Future<void> _loadMotifs() async {
+    try {
+      List<Motifs> motifs = await _motifsService.fetchAllMotifs();
+      setState(() {
+        _motifsList = motifs;
+      });
+    } catch (e) {
+      Fluttertoast.showToast(
+          msg: 'Erreur lors de la récupération des Motifs: $e',
+          toastLength: Toast.LENGTH_LONG,
+          gravity: ToastGravity.BOTTOM);
+    }
+  }
+
+  Future<List<Services>> _loadServicesByMotif(int motifId) async {
+    try {
+      return await _motifsService.fetchAllServicesByMotifId(motifId);
+    } catch (e) {
+      Fluttertoast.showToast(
+        msg: 'Erreur lors de la récupération des Services d\'un Motif: $e',
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+      );
+      return [];
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,116 +69,81 @@ class ServiceScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildProfileSection(),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             _buildServiceCard('Garage', 'Service exclusif pour nos membres'),
-
-            SizedBox(height: 20),
-            Text('Services',
+            const SizedBox(height: 20),
+            const Text('Services',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            SizedBox(height: 10),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                // children: [
-                //   _buildOrderIcon(Icons.build, 'Entretien', Colors.orange),
-                //   SizedBox(width: 20),
-                //   _buildOrderIcon(
-                //       Icons.fact_check, 'Contrôle technique', Colors.green),
-                //   SizedBox(width: 20),
-                //   _buildOrderIcon(
-                //       Icons.engineering, 'Diagnostique', Colors.blue),
-                //   SizedBox(width: 20),
-                //   _buildOrderIcon(Icons.car_repair, 'Réparation', Colors.red),
-                //   SizedBox(width: 20),
-                //   _buildOrderIcon(
-                //       Icons.check_circle, 'AutoMoto Entretien', Colors.teal),
-                // ],
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              EntretienScreen(), // Remplacer par la page de destination
-                        ),
-                      );
-                    },
-                    child: _buildOrderIcon(
-                        Icons.build, 'Entretien', Colors.orange),
-                  ),
-                  SizedBox(width: 20),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              ControleTechniqueScreen(), // Remplacer par la page de destination
-                        ),
-                      );
-                    },
-                    child: _buildOrderIcon(
-                        Icons.fact_check, 'Contrôle technique', Colors.green),
-                  ),
-                  SizedBox(width: 20),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              DiagnosticScreen(), // Remplacer par la page de destination
-                        ),
-                      );
-                    },
-                    child: _buildOrderIcon(
-                        Icons.engineering, 'Diagnostique', Colors.blue),
-                  ),
-                  SizedBox(width: 20),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              ControleTechniqueScreen(), // Remplacer par la page de destination
-                        ),
-                      );
-                    },
-                    child: _buildOrderIcon(
-                        Icons.car_repair, 'Réparation', Colors.red),
-                  ),
-                  SizedBox(width: 20),
-                  GestureDetector(
-                    onTap: () {
-                      // Navigator.push(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //     builder: (context) =>
-                      //         AutoMotoEntretienPage(), // Remplacer par la page de destination
-                      //   ),
-                      // );
-                    },
-                    child: _buildOrderIcon(
-                        Icons.check_circle, 'AutoMoto Entretien', Colors.teal),
-                  ),
-                ],
-              ),
+            const SizedBox(height: 10),
+
+            // FutureBuilder pour afficher les motifs
+            FutureBuilder<List<Motifs>>(
+              future: futureMotifs,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                } else if (snapshot.hasError) {
+                  return Center(
+                    child: Text("Erreur de chargement: ${snapshot.error}"),
+                  );
+                } else if (snapshot.hasData && snapshot.data!.isNotEmpty) {
+                  return SizedBox(
+                    height: 100, // Ajuster selon les besoins
+                    child: ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: snapshot.data!.length,
+                      itemBuilder: (context, index) {
+                        final motif = snapshot.data![index];
+                        IconData icon = _getMotifIcon(
+                            motif.name ?? ""); // Obtention de l'icône
+                        Color color = _getMotifColor(motif.name ?? "");
+                        return GestureDetector(
+                          onTap: () async {
+                            List<Services> services =
+                                await _loadServicesByMotif(motif.id!);
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => AllMotifServiceDetail(
+                                        motif: motif, services: services)));
+                            // MotifServiceDetailScreen(
+                            //     motif: motif, services: services)));
+                          },
+                          child: Row(
+                            children: [
+                              _buildOrderIcon(
+                                icon, // Icône dynamique
+                                motif.name ?? "Aucun nom", // Nom du motif
+                                color,
+                              ),
+                              SizedBox(
+                                width: 20,
+                              )
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                } else {
+                  return const Center(
+                    child: Text("Aucun Motif disponible"),
+                  );
+                }
+              },
             ),
-            SizedBox(height: 20),
-            Text('Voiture en entretien',
+            const SizedBox(height: 20),
+            const Text('Voiture en entretien',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            SizedBox(width: 20),
+            const SizedBox(width: 20),
             _buildVehiclesInServiceSection(),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             _buildInterventionsSection(),
-            SizedBox(height: 20),
-            Text('Motos en entretien',
+            const SizedBox(height: 20),
+            const Text('Motos en entretien',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            SizedBox(width: 20),
-
-            _buildMotorcyclesSection(), // Ajout de la section motos
+            const SizedBox(width: 20),
+            _buildMotorcyclesSection(),
           ],
         ),
       ),
@@ -387,21 +403,57 @@ class ServiceScreen extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
-          width: 60, // Largeur du carré
-          height: 60, // Hauteur du carré
+          width: 60,
+          height: 60,
           decoration: BoxDecoration(
-            color: color, // Couleur de fond
-            borderRadius:
-                BorderRadius.circular(8), // Coins arrondis (facultatif)
+            color: color,
+            borderRadius: BorderRadius.circular(8),
           ),
           child: Center(
-            child: Icon(icon, color: Colors.white), // Icône centrée
+            child:
+                Icon(icon, color: Colors.white, size: 30), // Ajout de la taille
           ),
         ),
-        SizedBox(height: 5),
-        Text(label, textAlign: TextAlign.center),
+        const SizedBox(height: 10),
+        Text(label,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 12)), // Texte plus petit
       ],
     );
+  }
+
+  IconData _getMotifIcon(String motifName) {
+    switch (motifName) {
+      case 'Entretien':
+        return Icons.build;
+      case 'Réparation':
+        return Icons.car_repair;
+      case 'Contrôle technique':
+        return Icons.fact_check;
+      case 'Diagnostic':
+        return Icons.engineering;
+      case 'Autres Services':
+        return Icons.check_circle;
+      default:
+        return Icons.settings; // Icône par défaut
+    }
+  }
+
+  Color _getMotifColor(String motifName) {
+    switch (motifName) {
+      case 'Entretien':
+        return Colors.orange;
+      case 'Réparation':
+        return Colors.blueAccent;
+      case 'Contrôle technique':
+        return Colors.green;
+      case 'Diagnostic':
+        return Colors.red;
+      case 'Autres Services':
+        return Colors.blue;
+      default:
+        return Colors.grey; // Couleur par défaut
+    }
   }
 
   // Méthode pour construire un statut de profil
