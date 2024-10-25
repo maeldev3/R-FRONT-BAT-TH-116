@@ -1,4 +1,5 @@
 import 'package:automoto/models/inspections/inspection.dart';
+import 'package:automoto/screens/RapportChecking/rapport_checking_by_inspection.dart';
 import 'package:automoto/screens/checking/add_checking.dart';
 import 'package:automoto/screens/inspections/inspection_detail_screen.dart';
 import 'package:automoto/screens/motifsServices/motifService_detail_screen.dart';
@@ -242,14 +243,13 @@ class _AllInspectionsState extends State<AllInspections> {
                                                   ),
                                                 ),
                                                 onPressed: () async {
+                                                  final inspectionId =
+                                                      inspections.id;
                                                   await Navigator.push(
                                                     context,
                                                     MaterialPageRoute(
                                                       builder: (context) =>
-                                                          InspectionDetailScreen(
-                                                        inspections:
-                                                            inspections,
-                                                      ),
+                                                          RapportCheckingByInspection(),
                                                     ),
                                                   );
                                                 },

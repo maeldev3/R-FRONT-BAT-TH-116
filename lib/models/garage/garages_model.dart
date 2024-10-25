@@ -101,7 +101,7 @@ class Garage {
         imageList.map((i) => GarageImage.fromJson(i)).toList();
 
     return Garage(
-      id: json['id'],
+      // id: json['id'],
       // userId: json['user_id'],
       name: json['name'],
       siret: json['siret'],
