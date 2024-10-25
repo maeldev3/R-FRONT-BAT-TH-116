@@ -7,15 +7,19 @@ import 'package:http_parser/http_parser.dart';
 import 'dart:io'; // Ajoutez ceci si ce n'est pas déjà fait
 
 class ApiVehicle {
-  // final String apiUrl = "http://localhost:8000/api/vehicules";
   final String apiUrl = AppConfig.baseUrl;
   final AuthService authService = AuthService();
 
+// Méthode pour créer un véhicule
   Future<void> createVehicle(
       Map<String, dynamic> vehicleData, List<File> _selectedImages) async {
     try {
       var uri = Uri.parse('$apiUrl/vehicules');
       var request = http.MultipartRequest('POST', uri);
+
+      // Ajout des en-têtes avec le token
+      final headers = await authService.getHeaders();
+      request.headers.addAll(headers);
 
       // Ajout des champs de texte
       vehicleData.forEach((key, value) {
@@ -25,13 +29,11 @@ class ApiVehicle {
       // Ajout des images avec le bon type de contenu
       for (var file in _selectedImages) {
         final mimeType = lookupMimeType(file.path) ?? 'image/*';
-        // final mimeParts = mimeType.split('/');
-
         request.files.add(
           await http.MultipartFile.fromPath(
             'images',
             file.path,
-            contentType: MediaType.parse(mimeType), // Utiliser la méthode parse
+            contentType: MediaType.parse(mimeType),
           ),
         );
       }
@@ -46,13 +48,55 @@ class ApiVehicle {
       } else {
         final responseData = await http.Response.fromStream(response);
         throw Exception(
-            'Erreur lors de la création du véhicule 1 : ${responseData.body}'); // Utilisez le corps de la réponse pour plus d'informations
+            'Erreur lors de la création du véhicule : ${responseData.body}');
       }
     } catch (error) {
-      // Renvoie l'erreur pour un traitement ultérieur
       throw Exception('Erreur lors de la création du véhicule : $error');
     }
   }
+
+  // Future<void> createVehicle(
+  //     Map<String, dynamic> vehicleData, List<File> _selectedImages) async {
+  //   try {
+  //     var uri = Uri.parse('$apiUrl/vehicules');
+  //     var request = http.MultipartRequest('POST', uri);
+
+  //     // Ajout des champs de texte
+  //     vehicleData.forEach((key, value) {
+  //       request.fields[key] = value.toString();
+  //     });
+
+  //     // Ajout des images avec le bon type de contenu
+  //     for (var file in _selectedImages) {
+  //       final mimeType = lookupMimeType(file.path) ?? 'image/*';
+  //       // final mimeParts = mimeType.split('/');
+
+  //       request.files.add(
+  //         await http.MultipartFile.fromPath(
+  //           'images',
+  //           file.path,
+  //           contentType: MediaType.parse(mimeType), // Utiliser la méthode parse
+  //         ),
+  //       );
+  //     }
+
+  //     // Envoi de la requête
+  //     final response = await request.send();
+
+  //     // Gérer la réponse
+  //     if (response.statusCode == 201) {
+  //       final responseData = await http.Response.fromStream(response);
+  //       print('Véhicule créé avec succès : ${responseData.body}');
+  //     } else {
+  //       final responseData = await http.Response.fromStream(response);
+  //       throw Exception(
+  //           'Erreur lors de la création du véhicule 1 : ${responseData.body}'); // Utilisez le corps de la réponse pour plus d'informations
+  //     }
+  //   } catch (error) {
+  //     // Renvoie l'erreur pour un traitement ultérieur
+  //     throw Exception('Erreur lors de la création du véhicule : $error');
+  //   }
+  // }
 
   // Créer un nouveau véhicule
   // Future<void> createVehicle(Map<String, dynamic> vehicleData) async {
@@ -81,10 +125,47 @@ class ApiVehicle {
   }
 
   // Récupérer tous les véhicules
+  // Future<List<dynamic>> fetchVehicles() async {
+  //   try {
+  //     // final response = await http.get(Uri.parse(apiUrl));
+  //     final response = await http.get(Uri.parse('$apiUrl/vehicules/last'));
+
+  //     return _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la récupération des véhicules : $error');
+  //   }
+  // }
+
+  // Méthode pour récupérer les véhicules
   Future<List<dynamic>> fetchVehicles() async {
     try {
+      // Préparez l'URL de l'API
+      final uri = Uri.parse('$apiUrl/vehicules/last');
+
+      // Récupérer les en-têtes avec le token
+      final headers = await authService.getHeaders();
+
+      // Envoyer la requête GET avec les en-têtes
+      final response = await http.get(uri, headers: headers);
+
+      // Traiter la réponse
+      return _handleResponse(response);
+    } catch (error) {
+      throw Exception('Erreur lors de la récupération des véhicules : $error');
+    }
+  }
+
+  Future<List<dynamic>> fetchallVehicles() async {
+    try {
       // final response = await http.get(Uri.parse(apiUrl));
-      final response = await http.get(Uri.parse('$apiUrl/vehicules/last'));
+
+      final uri = Uri.parse('$apiUrl/vehicules');
+
+      // Récupérer les en-têtes avec le token
+      final headers = await authService.getHeaders();
+      final response = await http.get(uri, headers: headers);
+
+      // final response = await http.get(Uri.parse('$apiUrl/vehicules'));
 
       return _handleResponse(response);
     } catch (error) {
@@ -93,16 +174,16 @@ class ApiVehicle {
   }
 
   // Récupérer tous les véhicules
-  Future<List<dynamic>> fetchallVehicles() async {
-    try {
-      // final response = await http.get(Uri.parse(apiUrl));
-      final response = await http.get(Uri.parse('$apiUrl/vehicules'));
+  // Future<List<dynamic>> fetchallVehicles() async {
+  //   try {
+  //     // final response = await http.get(Uri.parse(apiUrl));
+  //     final response = await http.get(Uri.parse('$apiUrl/vehicules'));
 
-      return _handleResponse(response);
-    } catch (error) {
-      throw Exception('Erreur lors de la récupération des véhicules : $error');
-    }
-  }
+  //     return _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la récupération des véhicules : $error');
+  //   }
+  // }
 
   // Mettre à jour un véhicule
   Future<void> updateVehicle(int id, Map<String, dynamic> vehicleData) async {
