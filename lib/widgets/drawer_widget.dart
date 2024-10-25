@@ -111,18 +111,18 @@ class DrawerWidget extends StatelessWidget {
             },
           ),
           // Checking
-          _buildListTile(
-            context,
-            title: 'Checking',
-            icon: Icons.check_circle,
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => CategoryCheckingScreen()),
-              );
-            },
-          ),
+          // _buildListTile(
+          //   context,
+          //   title: 'Checking',
+          //   icon: Icons.check_circle,
+          //   onTap: () {
+          //     Navigator.push(
+          //       context,
+          //       MaterialPageRoute(
+          //           builder: (context) => CategoryCheckingScreen()),
+          //     );
+          //   },
+          // ),
           // Annonces
           _buildListTile(
             context,
