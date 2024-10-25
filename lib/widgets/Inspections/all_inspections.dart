@@ -1,4 +1,5 @@
 import 'package:automoto/models/inspections/inspection.dart';
+import 'package:automoto/screens/checking/add_checking.dart';
 import 'package:automoto/screens/inspections/inspection_detail_screen.dart';
 import 'package:automoto/screens/motifsServices/motifService_detail_screen.dart';
 import 'package:automoto/services/Inspections/inspection_service.dart';
@@ -190,17 +191,18 @@ class _AllInspectionsState extends State<AllInspections> {
                                                   ),
                                                 ),
                                                 onPressed: () async {
-                                                  print(inspections.id);
-                                                  // await Navigator.push(
-                                                  //   context,
-                                                  //   MaterialPageRoute(
-                                                  //     builder: (context) =>
-                                                  //         InspectionDetailScreen(
-                                                  //       inspections:
-                                                  //           inspections,
-                                                  //     ),
-                                                  //   ),
-                                                  // );
+                                                  final inspectionId =
+                                                      inspections.id;
+                                                  print(inspectionId);
+                                                  await Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          CategoryCheckingScreen(
+                                                              InspectionId:
+                                                                  InspectionId),
+                                                    ),
+                                                  );
                                                 },
                                               ),
                                             ],
@@ -219,7 +221,7 @@ class _AllInspectionsState extends State<AllInspections> {
                                                             8),
                                                   ),
                                                   padding: EdgeInsets.symmetric(
-                                                    vertical: 5, // Hauteur
+                                                    vertical: 6, // Hauteur
                                                     horizontal: 8, // Largeur
                                                   ),
                                                   minimumSize: Size(50,
