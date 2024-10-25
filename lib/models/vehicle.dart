@@ -1,6 +1,7 @@
 import 'package:automoto/models/client/client_model.dart';
 
 class Vehicle {
+  final int? id;
   final int? clientId;
   final String? marque;
   final String? modele;
@@ -17,6 +18,7 @@ class Vehicle {
   // final int? brandId;
 
   Vehicle({
+    this.id,
     this.clientId,
     this.marque,
     this.modele,
@@ -55,6 +57,7 @@ class Vehicle {
 
   factory Vehicle.fromJson(Map<String, dynamic> json) {
     return Vehicle(
+      id: json['id'], // Ajoutez cette ligne
       clientId: json['client_id'],
       marque: json['marque'],
       modele: json['modele'],

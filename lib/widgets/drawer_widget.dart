@@ -5,6 +5,7 @@ import '../screens/users/user_list_screen.dart';
 import '../screens/inspections/inspection_list_screen.dart';
 import '../screens/checking/add_checking.dart';
 import '../screens/appointement/appointement_list_screen.dart';
+import '../screens/inspections/add_inspection_screen.dart';
 
 class DrawerWidget extends StatelessWidget {
   const DrawerWidget({super.key});
@@ -110,19 +111,35 @@ class DrawerWidget extends StatelessWidget {
               );
             },
           ),
-          // Checking
-          // _buildListTile(
-          //   context,
-          //   title: 'Checking',
-          //   icon: Icons.check_circle,
-          //   onTap: () {
-          //     Navigator.push(
-          //       context,
-          //       MaterialPageRoute(
-          //           builder: (context) => CategoryCheckingScreen()),
-          //     );
-          //   },
-          // ),
+
+          // Gestion des motos
+          _buildExpansionTile(
+            title: 'Inspections',
+            icon: Icons.motorcycle,
+            children: [
+              _buildListTile(
+                context,
+                title: 'list',
+                icon: Icons.list,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => InspectionListScreen()),
+                  );
+                },
+              ),
+              _buildListTile(context, title: 'Ajouter', icon: Icons.add,
+                  onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => AddInspectionScreen()),
+                );
+              }),
+            ],
+          ),
+
           // Annonces
           _buildListTile(
             context,

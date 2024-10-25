@@ -11,37 +11,39 @@ class Inspections {
   double? prix;
   int? automotoId;
   String? automotoType;
+  int? vehicleId;
 
   Client? client; // Nouveau champ pour le client
   Garage? garage;
   Vehicle? automoto; // Nouveau champ pour le Vehicule
 
-  Inspections({
-    this.id,
-    this.garageId,
-    this.clientId,
-    this.type,
-    this.rapport,
-    this.prix,
-    this.automotoId,
-    this.automotoType,
-    this.client, // Initialiser dans le constructeur
-    this.garage, // Initialiser dans le constructeur
-    this.automoto,
-  });
+  Inspections(
+      {this.id,
+      this.garageId,
+      this.clientId,
+      this.type,
+      this.rapport,
+      this.prix,
+      this.automotoId,
+      this.automotoType,
+      this.client, // Initialiser dans le constructeur
+      this.garage, // Initialiser dans le constructeur
+      this.automoto,
+      this.vehicleId});
 
   factory Inspections.fromJson(Map<String, dynamic> json) {
     return Inspections(
       id: json['id'],
       garageId: json['garage_id'],
       clientId: json['client_id'],
-      type: json['type'],
-      rapport: json['rapport'],
-      prix: (json['prix'] != null)
-          ? double.tryParse(json['prix'].toString())
-          : 0.0,
+      // type: json['type'],
+      // rapport: json['rapport'],
+      // prix: (json['prix'] != null)
+      //     ? double.tryParse(json['prix'].toString())
+      //     : 0.0,
       automotoId: json['automoto_id'],
       automotoType: json['automoto_type'],
+      // vehicleId: json['vehicule_id'],
       client: json['client'] != null ? Client.fromJson(json['client']) : null,
       garage: json['garage'] != null && json['garage']['images'] != null
           ? Garage.fromJson(json['garage'])
@@ -53,16 +55,30 @@ class Inspections {
 
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
-      'garage_id': garageId,
+      // 'id': id,
+      // 'garage_id': garageId,
       'client_id': clientId,
-      'type': type,
-      'rapport': rapport,
-      'prix': prix,
+      // 'type': type,
+      // 'rapport': rapport,
+      // 'prix': prix,
       'automoto_id': automotoId,
-      'automoto_type': automotoType,
-      'client': client?.toJson(),
-      'garage': garage?.toJson(),
+      'automoto_type': 'App\Models\Vehicule',
+      // 'client': client?.toJson(),
+      // 'garage': garage?.toJson(),
     };
+  }
+
+  @override
+  String toString() {
+    return 'Inspections { '
+        'garageId: $garageId, '
+        'clientId: $clientId, '
+        // 'vehicleId: $vehicleId, '
+        // 'type: $type, '
+        // 'rapport: $rapport, '
+        // 'prix: $prix, '
+        'automotoType: $automotoType, '
+        'automotoId: $automotoId'
+        '}';
   }
 }
