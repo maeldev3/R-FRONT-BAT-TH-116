@@ -13,6 +13,9 @@ import '../../../widgets/checking/add/Observation.dart';
 import 'dart:convert'; // Importer le package pour la conversion JSON
 
 class CategoryCheckingScreen extends StatefulWidget {
+  final int inspectionId;
+
+  CategoryCheckingScreen({required this.inspectionId});
   @override
   _CategoryCheckingScreenState createState() => _CategoryCheckingScreenState();
 }
@@ -181,8 +184,8 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
   }
 
   void _addToSelectedItems(Checking checking) {
-    final inspectionId = checking.inspectionId ?? 1;
-
+    // final inspectionId = checking.inspectionId ?? 1;
+    final inspectionId = widget.inspectionId;
     final existingItemIndex = _selectedItems.indexWhere((item) =>
         item['category_id'] == checking.categoryId &&
         item['inspection_id'] == inspectionId);

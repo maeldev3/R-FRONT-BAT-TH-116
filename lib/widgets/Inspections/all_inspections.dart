@@ -199,8 +199,9 @@ class _AllInspectionsState extends State<AllInspections> {
                                                     MaterialPageRoute(
                                                       builder: (context) =>
                                                           CategoryCheckingScreen(
-                                                              InspectionId:
-                                                                  InspectionId),
+                                                              inspectionId:
+                                                                  inspectionId ??
+                                                                      1),
                                                     ),
                                                   );
                                                 },
