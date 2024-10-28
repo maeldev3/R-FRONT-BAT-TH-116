@@ -50,6 +50,8 @@ dependencies:
   video_player: ^2.5.0  # Remplacez par la version la plus récente si disponible
   video_compress: ^3.1.3  # Utilisez la version 3.1.3
   image: ^3.0.1  # Vérifiez la dernière version sur pub.dev
+  provider: ^6.0.0  # Add this line (you can check for the latest version)
+
 
 
 
