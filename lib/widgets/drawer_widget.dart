@@ -6,6 +6,7 @@ import '../screens/inspections/inspection_list_screen.dart';
 import '../screens/checking/add_checking.dart';
 import '../screens/appointement/appointement_list_screen.dart';
 import '../screens/inspections/add_inspection_screen.dart';
+import '../screens/annonce/list_annonce_screen.dart';
 
 class DrawerWidget extends StatelessWidget {
   const DrawerWidget({super.key});
@@ -146,7 +147,10 @@ class DrawerWidget extends StatelessWidget {
             title: 'Annonces',
             icon: Icons.announcement,
             onTap: () {
-              // Naviguer vers les annonces
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => AnnonceListScreen()),
+              );
             },
           ),
           // Gestion des utilisateurs

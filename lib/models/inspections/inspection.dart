@@ -56,11 +56,11 @@ class Inspections {
   Map<String, dynamic> toJson() {
     return {
       // 'id': id,
-      // 'garage_id': garageId,
+      'garage_id': 2,
       'client_id': clientId,
-      // 'type': type,
-      // 'rapport': rapport,
-      // 'prix': prix,
+      'type': 'type',
+      'rapport': 'rapport',
+      'prix': 203,
       'automoto_id': automotoId,
       'automoto_type': 'App\Models\Vehicule',
       // 'client': client?.toJson(),

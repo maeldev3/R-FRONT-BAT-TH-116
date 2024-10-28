@@ -2,10 +2,6 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../../config.dart';
 import '../services/auth_service.dart';
-import 'package:mime/mime.dart'; //
-import 'package:http_parser/http_parser.dart';
-import 'dart:io';
-import '../services/auth_service.dart';
 
 class ApiInspections {
   final String apiUrl = AppConfig.baseUrl;
@@ -86,14 +82,31 @@ class ApiInspections {
     }
   }
 
-  // Récupérer tous les véhicules
+  // Récupérer toutes les inspections
   Future<List<dynamic>> fetchInspection() async {
     try {
-      // final response = await http.get(Uri.parse(apiUrl));
-      final response = await http.get(Uri.parse('$apiUrl/inspections'));
+      // Préparez l'URL de l'API
+      final uri = Uri.parse('$apiUrl/inspections');
 
-      return _handleResponse(response);
+      // Récupérer les en-têtes avec le token
+      final headers = await authService.getHeaders();
+
+      // Envoyer la requête GET avec les en-têtes
+      final response = await http.get(uri, headers: headers);
+
+      // Vérifier le statut de la réponse HTTP
+      if (response.statusCode == 201) {
+        print('Réponse reçue : ${response.body}');
+
+        // Traiter et renvoyer la réponse
+        return _handleResponse(response);
+      } else {
+        // Gérer les erreurs HTTP autres que 200
+        throw Exception(
+            'Erreur lors de la récupération des Inspections. Statut : ${response.statusCode}');
+      }
     } catch (error) {
+      // Gérer les erreurs lors de l'envoi de la requête
       throw Exception(
           'Erreur lors de la récupération des Inspections : $error');
     }

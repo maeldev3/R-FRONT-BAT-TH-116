@@ -373,6 +373,7 @@ import 'package:automoto/models/client/client_model.dart';
 import '../../repositories/client_repository.dart';
 import '../../models/vehicle.dart';
 import '../../repositories/vehicle_repository.dart';
+import './inspection_list_screen.dart';
 
 class AddInspectionScreen extends StatefulWidget {
   @override
@@ -450,6 +451,10 @@ class _AddInspectionScreenState extends State<AddInspectionScreen> {
       print(inspection);
       await _inspectionRepository.createInspection(inspection);
       _showSnackBar('Inspection ajoutée avec succès !');
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => InspectionListScreen()),
+      );
       _clearFormFields();
     } catch (e) {
       _showSnackBar('Erreur lors de l\'ajout de l\'inspection : $e');
@@ -541,26 +546,93 @@ class _AddInspectionScreenState extends State<AddInspectionScreen> {
         padding: const EdgeInsets.all(16.0),
         child: ListView(
           children: [
-            _buildTextField(
-                _garageIdController, 'Garage ID', TextInputType.number),
+            // _buildTextField(
+            //     _garageIdController, 'Garage ID', TextInputType.number),
             SizedBox(height: 20),
+            // ElevatedButton(
+            //   onPressed: _showClientDialog,
+            //   child: Text(selectedClient == null
+            //       ? 'Sélectionner un client'
+            //       : 'Client : ${selectedClient!.name}'),
+            // ),
+            // SizedBox(height: 20),
+            // ElevatedButton(
+            //   onPressed: _showVehicleDialog,
+            //   child: Text(selectedVehicle == null
+            //       ? 'Sélectionner un véhicule'
+            //       : 'Véhicule : ${selectedVehicle!.modele} - ${selectedVehicle!.marque}'),
+            // ),
+            // SizedBox(height: 20),
+            // ElevatedButton(
+            //   onPressed: _saveInspection,
+            //   child: Text('Enregistrer'),
+            // ),
+
             ElevatedButton(
               onPressed: _showClientDialog,
-              child: Text(selectedClient == null
-                  ? 'Sélectionner un client'
-                  : 'Client : ${selectedClient!.name}'),
+              style: ElevatedButton.styleFrom(
+                padding: EdgeInsets.symmetric(
+                    horizontal: 30, vertical: 15), // Add padding for the button
+                backgroundColor:
+                    Colors.blueAccent, // Change the background color
+                textStyle: TextStyle(
+                  fontSize: 18, // Increase font size
+                  fontWeight: FontWeight.bold, // Make text bold
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10), // Rounded corners
+                ),
+                elevation: 5, // Add shadow effect
+              ),
+              child: Text(
+                selectedClient == null
+                    ? 'Sélectionner un client'
+                    : 'Client : ${selectedClient!.name}',
+                style: TextStyle(color: Colors.white), // Set text color
+              ),
             ),
             SizedBox(height: 20),
             ElevatedButton(
               onPressed: _showVehicleDialog,
-              child: Text(selectedVehicle == null
-                  ? 'Sélectionner un véhicule'
-                  : 'Véhicule : ${selectedVehicle!.modele} - ${selectedVehicle!.marque}'),
+              style: ElevatedButton.styleFrom(
+                padding: EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                backgroundColor: Colors.greenAccent,
+                textStyle: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                elevation: 5,
+              ),
+              child: Text(
+                selectedVehicle == null
+                    ? 'Sélectionner un véhicule'
+                    : 'Véhicule : ${selectedVehicle!.modele} - ${selectedVehicle!.marque}',
+                style: TextStyle(color: Colors.white),
+              ),
             ),
+
             SizedBox(height: 20),
             ElevatedButton(
               onPressed: _saveInspection,
-              child: Text('Enregistrer'),
+              style: ElevatedButton.styleFrom(
+                padding: EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                backgroundColor: Colors.orangeAccent,
+                textStyle: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                elevation: 5,
+              ),
+              child: Text(
+                'Enregistrer',
+                style: TextStyle(color: Colors.white),
+              ),
             ),
           ],
         ),
