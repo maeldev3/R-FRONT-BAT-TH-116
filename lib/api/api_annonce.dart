@@ -23,6 +23,7 @@ class AnnonceApiService {
       final response = await http.get(Uri.parse('$apiUrl/annonces'));
 
       if (response.statusCode == 200) {
+        print(response.body);
         final List<dynamic> data =
             json.decode(response.body); // Parse the response body
         return data

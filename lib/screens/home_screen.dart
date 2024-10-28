@@ -4,6 +4,8 @@ import '../repositories/brand_repository.dart';
 import '../widgets/home/brand_icon.dart';
 import '../widgets/home/car_card.dart';
 import '../widgets/home/garage_action_card.dart';
+import '../widgets/home/brand_skeleton.dart';
+import '../screens/brand/list_brand.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -169,23 +171,40 @@ class _HomeScreenState extends State<HomeScreen> {
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.blue,
+                      // BrandIconAll
                     ),
                   ),
                 ],
               ),
               SizedBox(height: 10),
 
+              // SingleChildScrollView(
+              //   scrollDirection: Axis.horizontal,
+              //   child: Row(
+              //     children: listbrands
+              //         .map<Widget>((brand) => BrandIcon(
+              //               imageUrl: brand.url ?? '',
+              //               brandName: brand.name ?? '',
+              //             ))
+              //         .toList(),
+              //   ),
+              // ),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
-                  children: listbrands
-                      .map<Widget>((brand) => BrandIcon(
-                            imageUrl: brand.url ?? '',
-                            brandName: brand.name ?? '',
-                          ))
-                      .toList(),
+                  children: isLoading
+                      ? List.generate(
+                          5, (index) => BrandSkeleton()) // Affiche 5 skeletons
+                      : listbrands
+                          .map<Widget>((brand) => BrandIcon(
+                                imageUrl: brand.url ?? '',
+                                brandName: brand.name ?? '',
+                              ))
+                          .toList(),
                 ),
               ),
+              SizedBox(height: 24),
+
               SizedBox(height: 24),
 
               // Section Voiture Populaire
@@ -212,16 +231,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
               SizedBox(height: 10),
 
-              // Liste des actions de garage
-              // Liste des actions de garage
-              // ListView.builder(
-              //   shrinkWrap: true,
-              //   physics: NeverScrollableScrollPhysics(),
-              //   itemCount: garageActions.length,
-              //   itemBuilder: (context, index) {
-              //     return GarageActionCard(action: garageActions[index]);
-              //   },
-              // ),
               GarageActionCard(),
             ],
           ),

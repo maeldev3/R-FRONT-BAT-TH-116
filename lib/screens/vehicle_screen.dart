@@ -8,6 +8,7 @@ import '../widgets/vehucle/list/menu_floating.dart';
 import '../../config.dart';
 import '../screens/vehicule/list_vehicule.dart';
 import '../../widgets/vehucle/list/vehicle_item.dart';
+import '../widgets/vehucle/list/skeleton_loading.dart';
 
 class VehicleScreen extends StatefulWidget {
   const VehicleScreen({Key? key}) : super(key: key);
@@ -112,9 +113,10 @@ class _VehicleScreenState extends State<VehicleScreen> {
                 SizedBox(height: 10),
 
                 if (isLoading)
-                  Center(child: CircularProgressIndicator())
+                  // Affichage de l'état de chargement
+                  SkeletonLoading()
                 else if (vehicles.isEmpty)
-                  Center(child: Text('Aucun véhicule trouvé.'))
+                  SkeletonLoading()
                 else
                   ...vehicles
                       .map((vehicle) => VehicleItem(vehicle: vehicle))
@@ -147,13 +149,46 @@ class _VehicleScreenState extends State<VehicleScreen> {
           title,
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
+        // GestureDetector(
+        //   onTap: () {
+        //     // Remplacez cette ligne par votre logique de navigation
+        //     Navigator.push(
+        //       context,
+        //       MaterialPageRoute(
+        //           builder: (context) => const ListVehicleScreen()),
+        //     );
+        //   },
+        //   child: Text(
+        //     'Voir Tout',
+        //     style: TextStyle(color: Colors.blue),
+        //   ),
+        // ),
         GestureDetector(
           onTap: () {
-            // Remplacez cette ligne par votre logique de navigation
+            // Utiliser PageRouteBuilder pour appliquer la transition
             Navigator.push(
               context,
-              MaterialPageRoute(
-                  builder: (context) => const ListVehicleScreen()),
+              PageRouteBuilder(
+                pageBuilder: (context, animation, secondaryAnimation) =>
+                    const ListVehicleScreen(),
+                transitionsBuilder:
+                    (context, animation, secondaryAnimation, child) {
+                  const begin = Offset(0.0, 1.0); // Commence en bas
+                  const end = Offset.zero; // Se termine à la position d'origine
+                  const curve = Curves.ease;
+
+                  final tween = Tween(begin: begin, end: end);
+                  final curvedAnimation = CurvedAnimation(
+                    parent: animation,
+                    curve: curve,
+                  );
+
+                  return SlideTransition(
+                    position: tween.animate(curvedAnimation),
+                    child: child, // La nouvelle page
+                  );
+                },
+              ),
             );
           },
           child: Text(
