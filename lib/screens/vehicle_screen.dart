@@ -9,6 +9,7 @@ import '../../config.dart';
 import '../screens/vehicule/list_vehicule.dart';
 import '../../widgets/vehucle/list/vehicle_item.dart';
 import '../widgets/vehucle/list/skeleton_loading.dart';
+import '../widgets/vehucle/list/brand_skeleton.dart';
 
 class VehicleScreen extends StatefulWidget {
   const VehicleScreen({Key? key}) : super(key: key);
@@ -21,6 +22,8 @@ class _VehicleScreenState extends State<VehicleScreen> {
   final VehicleRepository vehicleRepository = VehicleRepository();
   List<Vehicle> vehicles = [];
   bool isLoading = true;
+  bool isBrandLoading =
+      true; // Nouvelle variable pour le chargement des marques
 
   final _brandRepository = BrandRepository();
   List<Brand> listbrands = [];
@@ -54,9 +57,33 @@ class _VehicleScreenState extends State<VehicleScreen> {
     }
   }
 
+  // void fetchBrands() async {
+  //   setState(() {
+  //     isLoading = true;
+  //   });
+  //   try {
+  //     List<Brand> fetchedBrand = await _brandRepository.fetchBrands();
+  //     setState(() {
+  //       listbrands = fetchedBrand;
+  //       print(
+  //           'Liste des marques: ${listbrands.map((brand) => brand.name).toList()}');
+  //       isLoading = false;
+  //     });
+  //   } catch (error) {
+  //     setState(() {
+  //       isLoading = false;
+  //     });
+  //     print('Erreur lors du chargement des marques : $error');
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       SnackBar(
+  //         content: Text('Erreur lors du chargement des marques : $error'),
+  //       ),
+  //     );
+  //   }
+  // }
   void fetchBrands() async {
     setState(() {
-      isLoading = true;
+      isBrandLoading = true; // Commence le chargement des marques
     });
     try {
       List<Brand> fetchedBrand = await _brandRepository.fetchBrands();
@@ -64,11 +91,11 @@ class _VehicleScreenState extends State<VehicleScreen> {
         listbrands = fetchedBrand;
         print(
             'Liste des marques: ${listbrands.map((brand) => brand.name).toList()}');
-        isLoading = false;
+        isBrandLoading = false; // Fin du chargement des marques
       });
     } catch (error) {
       setState(() {
-        isLoading = false;
+        isBrandLoading = false; // En cas d'erreur, arrêtez le chargement
       });
       print('Erreur lors du chargement des marques : $error');
       ScaffoldMessenger.of(context).showSnackBar(
@@ -105,7 +132,34 @@ class _VehicleScreenState extends State<VehicleScreen> {
                   ],
                 ),
                 SizedBox(height: 10),
-                _buildBrandFilter(),
+                // _buildBrandFilter(),
+                // if (isBrandLoading) // Affichez un indicateur de chargement pour les marques
+                //   // Center(child: CircularProgressIndicator())
+                //   ...List.generate(
+                //       5,
+                //       (index) => Padding(
+                //             padding: const EdgeInsets.only(right: 16),
+                //             child: BrandSkeleton(),
+                //           )),
+                // _buildBrandFilter(),
+                if (isBrandLoading)
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: List.generate(5, (index) {
+                        return Padding(
+                          padding: const EdgeInsets.only(
+                              right: 16), // Espacement entre les BrandSkeleton
+                          child: BrandSkeleton(),
+                        );
+                      }),
+                    ),
+                  )
+                else
+                  // Affiche les marques réelles si le chargement est terminé
+                  _buildBrandFilter(),
+
                 SizedBox(height: 20),
 
                 // Top Rated Section
@@ -155,20 +209,6 @@ class _VehicleScreenState extends State<VehicleScreen> {
           title,
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
-        // GestureDetector(
-        //   onTap: () {
-        //     // Remplacez cette ligne par votre logique de navigation
-        //     Navigator.push(
-        //       context,
-        //       MaterialPageRoute(
-        //           builder: (context) => const ListVehicleScreen()),
-        //     );
-        //   },
-        //   child: Text(
-        //     'Voir Tout',
-        //     style: TextStyle(color: Colors.blue),
-        //   ),
-        // ),
         GestureDetector(
           onTap: () {
             // Utiliser PageRouteBuilder pour appliquer la transition
@@ -214,11 +254,9 @@ class _VehicleScreenState extends State<VehicleScreen> {
           // Ajoutez le bouton "All" ici
           _buildAllButton(),
           SizedBox(width: 16), // Espacement entre "All" et les marques
-          // Affichez chaque marque
           ...listbrands.map<Widget>((brand) {
             return Row(
               children: [
-                // Appeler _buildBrandButton pour chaque marque
                 _buildBrandButton(brand.url ?? '', brand.name ?? ''),
                 SizedBox(width: 16), // Espacement entre les marques
               ],

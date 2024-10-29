@@ -15,6 +15,7 @@ class Vehicle {
   final String? imageUrl; // Image principale
   final List<VehicleImage> images; // Liste des images supplémentaires
   final Client? client; // Informations du client
+  final int? modelId;
   // final int? brandId;
 
   Vehicle({
@@ -32,7 +33,8 @@ class Vehicle {
     this.imageUrl,
     required this.images,
     this.client,
-    // this.brandId,
+    this.modelId,
+    // this.brandId
   });
 
   // Méthode toJson
@@ -47,6 +49,7 @@ class Vehicle {
       'puissance': puissance,
       'historique_services': historique_services,
       'description': description,
+      'model_id': modelId,
       // 'brand_id': brandId,
       //'image_url': imageUrl, // Image principale
       'images': images
@@ -73,7 +76,8 @@ class Vehicle {
           .map((imageJson) => VehicleImage.fromJson(imageJson))
           .toList(),
       client: json['client'] != null ? Client.fromJson(json['client']) : null,
-      // brandId: json['brand_id'],
+      modelId: json['model_id'],
+      // brandId: json['brand_id']
     );
   }
 }
