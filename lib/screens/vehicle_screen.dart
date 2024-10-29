@@ -114,9 +114,15 @@ class _VehicleScreenState extends State<VehicleScreen> {
 
                 if (isLoading)
                   // Affichage de l'état de chargement
-                  SkeletonLoading()
+                  Column(
+                    children:
+                        List.generate(3, (index) => const SkeletonLoading()),
+                  )
                 else if (vehicles.isEmpty)
-                  SkeletonLoading()
+                  Column(
+                    children:
+                        List.generate(3, (index) => const SkeletonLoading()),
+                  )
                 else
                   ...vehicles
                       .map((vehicle) => VehicleItem(vehicle: vehicle))

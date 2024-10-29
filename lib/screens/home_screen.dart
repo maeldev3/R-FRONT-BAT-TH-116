@@ -166,14 +166,31 @@ class _HomeScreenState extends State<HomeScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  Text(
-                    'Voir Tout',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.blue,
-                      // BrandIconAll
+                  // Text(
+                  //   'Voir Tout',
+                  //   style: TextStyle(
+                  //     fontSize: 16,
+                  //     color: Colors.blue,
+                  //     // BrandIconAll
+                  //   ),
+                  // ),
+                  GestureDetector(
+                    onTap: () {
+                      // Naviguer vers la page BrandIconAll
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => BrandListScreen()),
+                      );
+                    },
+                    child: Text(
+                      'Voir Tout',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.blue,
+                      ),
                     ),
-                  ),
+                  )
                 ],
               ),
               SizedBox(height: 10),

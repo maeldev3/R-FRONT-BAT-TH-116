@@ -2,34 +2,6 @@ import 'package:flutter/material.dart';
 import '../../models/brand.dart';
 import '../../repositories/brand_repository.dart';
 
-class BrandIconAll extends StatelessWidget {
-  final String imageUrl;
-  final String brandName;
-
-  const BrandIconAll(
-      {Key? key, required this.imageUrl, required this.brandName})
-      : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-          horizontal: 8.0), // Ajoute de l'espace à gauche et à droite
-      child: Column(
-        children: [
-          CircleAvatar(
-            backgroundColor: Colors.grey[200],
-            radius: 30,
-            child: Image.network(imageUrl, height: 35, width: 35),
-          ),
-          SizedBox(height: 8),
-          Text(brandName),
-        ],
-      ),
-    );
-  }
-}
-
 class BrandListScreen extends StatefulWidget {
   @override
   _BrandListScreenState createState() => _BrandListScreenState();
@@ -39,17 +11,18 @@ class _BrandListScreenState extends State<BrandListScreen> {
   List<Brand> listbrands = []; // Liste des marques
   bool isLoading = true; // État de chargement
   final _brandRepository = BrandRepository();
+
   @override
   void initState() {
     super.initState();
-    fetchBrands(); // Charge les marques lors de l'initialisation
+    fetchBrands();
   }
 
   void fetchBrands() async {
     try {
-      List<Brand> fetchedBrand = await _brandRepository.fetchBrands();
+      List<Brand> fetchedBrands = await _brandRepository.fetchBrands();
       setState(() {
-        listbrands = fetchedBrand; // Met à jour la liste des marques
+        listbrands = fetchedBrands; // Met à jour la liste des marques
         isLoading = false; // Met à jour l'état de chargement
       });
     } catch (error) {
@@ -73,16 +46,45 @@ class _BrandListScreenState extends State<BrandListScreen> {
       body: isLoading
           ? Center(
               child: CircularProgressIndicator()) // Indicateur de chargement
-          : SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: listbrands
-                    .map<Widget>((brand) => BrandIconAll(
-                          imageUrl: brand.url ?? '', // Gérer les URL null
-                          brandName: brand.name ?? '', // Gérer les noms null
-                        ))
-                    .toList(),
+          : GridView.builder(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2, // Nombre de colonnes
+                childAspectRatio: 1, // Aspect ratio pour chaque élément
+                crossAxisSpacing: 8, // Espacement horizontal
+                mainAxisSpacing: 8, // Espacement vertical
               ),
+              itemCount: listbrands.length,
+              itemBuilder: (context, index) {
+                Brand brand = listbrands[index];
+                return Card(
+                  elevation: 4, // Élévation de la carte
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      CircleAvatar(
+                        backgroundColor: Colors.grey[200],
+                        radius: 30,
+                        child: brand.image != null
+                            ? ClipOval(
+                                child: Image.network(
+                                  brand.image!,
+                                  height: 35,
+                                  width: 35,
+                                  fit: BoxFit.cover,
+                                ),
+                              )
+                            : Icon(Icons.image, size: 35), // Icône par défaut
+                      ),
+                      SizedBox(height: 8),
+                      Text(
+                        brand.name ?? 'Nom inconnu',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
     );
   }
