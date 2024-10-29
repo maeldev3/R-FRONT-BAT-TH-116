@@ -60,7 +60,7 @@ class Category {
   // Méthode pour convertir une instance de Category en map JSON
   Map<String, dynamic> toJson() {
     return {
-      'id': id, // Inclure l'id dans la conversion
+      // 'id': id, // Inclure l'id dans la conversion
       'name': name,
       'description': description,
       'parent_id': parentId,
