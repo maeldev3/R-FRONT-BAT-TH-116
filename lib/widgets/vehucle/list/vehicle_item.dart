@@ -72,9 +72,22 @@ class VehicleItem extends StatelessWidget {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) =>
+                      PageRouteBuilder(
+                        pageBuilder: (context, animation, secondaryAnimation) =>
                             VehicleDetailScreen(vehicle: vehicle),
+                        transitionsBuilder:
+                            (context, animation, secondaryAnimation, child) {
+                          const begin = Offset(1.0, 0.0); // Commence à droite
+                          const end =
+                              Offset.zero; // Se termine à la position d'origine
+                          final tween = Tween(begin: begin, end: end);
+                          final offsetAnimation = animation.drive(tween);
+
+                          return SlideTransition(
+                            position: offsetAnimation,
+                            child: child, // La nouvelle page
+                          );
+                        },
                       ),
                     );
                   },
@@ -93,7 +106,6 @@ class VehicleItem extends StatelessWidget {
                     mainAxisSize:
                         MainAxisSize.min, // S'adapte à la taille du contenu
                     children: [
-                      // Icône cœur
                       Container(
                         width: 40, // Largeur
                         height: 16, // Hauteur
@@ -105,12 +117,12 @@ class VehicleItem extends StatelessWidget {
                             fontSize: 12, // Taille du texte
                           ),
                         ),
-                      )
-
+                      ),
+                      // Vous pouvez ajouter une icône si nécessaire
                       // Icon(Icons.favorite, size: 20, color: Colors.white),
                     ],
                   ),
-                )
+                ),
               ],
             ),
           ),

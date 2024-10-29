@@ -174,18 +174,53 @@ class _MediaButtonsState extends State<MediaButtons> {
         SizedBox(height: 8.0),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          // children: [
+          //   ElevatedButton(
+          //     onPressed: () => _addMediaFile(context),
+          //     child: Icon(Icons.photo_library,
+          //         color: const Color.fromARGB(255, 65, 124, 9)),
+          //   ),
+          //   ElevatedButton(
+          //     onPressed: () => _captureImage(context),
+          //     child: Icon(Icons.camera_alt,
+          //         color: const Color.fromARGB(255, 190, 5, 5)),
+          //   ),
+          //   ElevatedButton(
+          //     onPressed: () => _captureVideo(context),
+          //     child: Icon(Icons.videocam,
+          //         color: const Color.fromARGB(255, 6, 196, 206)),
+          //   ),
+          // ],
           children: [
             ElevatedButton(
               onPressed: () => _addMediaFile(context),
-              child: Icon(Icons.photo_library, color: Colors.white),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color.fromARGB(255, 50, 44, 44), //
+              ),
+              child: Icon(
+                Icons.photo_library,
+                color: Colors.white, // Couleur de l'icône
+              ),
             ),
             ElevatedButton(
               onPressed: () => _captureImage(context),
-              child: Icon(Icons.camera_alt, color: Colors.white),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color.fromARGB(255, 50, 44, 44),
+              ),
+              child: Icon(
+                Icons.camera_alt,
+                color: Colors.white, // Couleur de l'icône
+              ),
             ),
             ElevatedButton(
               onPressed: () => _captureVideo(context),
-              child: Icon(Icons.videocam, color: Colors.white),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color.fromARGB(255, 50, 44, 44),
+              ),
+              child: Icon(
+                Icons.videocam,
+                color: Colors.white, // Couleur de l'icône
+              ),
             ),
           ],
         ),
