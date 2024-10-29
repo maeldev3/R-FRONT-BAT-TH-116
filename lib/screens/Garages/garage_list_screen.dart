@@ -188,9 +188,25 @@ class _GaragesListScreenState extends State<GaragesListScreen> {
                             onTap: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
+                                PageRouteBuilder(
+                                  pageBuilder: (context, animation,
+                                          secondaryAnimation) =>
                                       GarageDetailScreen(garage: garage),
+                                  transitionsBuilder: (context, animation,
+                                      secondaryAnimation, child) {
+                                    const begin =
+                                        Offset(1.0, 0.0); // Commence à droite
+                                    const end = Offset
+                                        .zero; // Se termine à la position d'origine
+                                    final tween = Tween(begin: begin, end: end);
+                                    final offsetAnimation =
+                                        animation.drive(tween);
+
+                                    return SlideTransition(
+                                      position: offsetAnimation,
+                                      child: child, // La nouvelle page
+                                    );
+                                  },
                                 ),
                               );
                             },
