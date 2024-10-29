@@ -355,7 +355,7 @@ class AnnonceCard extends StatelessWidget {
         ),
         CircleAvatar(
           radius: 12,
-          backgroundColor: Colors.blueAccent,
+          backgroundColor: Colors.yellow,
           child: Icon(
             Icons.build,
             color: Colors.white,
