@@ -122,8 +122,6 @@ class _AllAppoitmentState extends State<AllAppoitment>
       orElse: () => Client(name: 'Nom introuvable', phone: 'Aucun Télephone'),
     );
 
-    print(customer);
-
     return {
       'name': customer.name ?? 'Inconnu',
       'phone': customer.phone ?? "Aucun Télephone"
