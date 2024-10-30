@@ -30,7 +30,7 @@ class ApiModelMarque {
     try {
       // final response = await http.get(Uri.parse(apiUrl));
       final response = await http.get(Uri.parse('$apiUrl/models/${id}'));
-
+      print('response ${response.body}');
       return _handleResponse(response);
     } catch (error) {
       throw Exception('Erreur lors de la récupération des brands : $error');

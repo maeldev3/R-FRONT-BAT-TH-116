@@ -10,6 +10,7 @@ import '../screens/vehicule/list_vehicule.dart';
 import '../../widgets/vehucle/list/vehicle_item.dart';
 import '../widgets/vehucle/list/skeleton_loading.dart';
 import '../widgets/vehucle/list/brand_skeleton.dart';
+import '../screens/brand/model_vehicule.dart';
 
 class VehicleScreen extends StatefulWidget {
   const VehicleScreen({Key? key}) : super(key: key);
@@ -266,6 +267,55 @@ class _VehicleScreenState extends State<VehicleScreen> {
       ),
     );
   }
+
+  // Widget _buildBrandFilter() {
+  //   return SingleChildScrollView(
+  //     scrollDirection: Axis.horizontal,
+  //     child: Row(
+  //       children: [
+  //         // Add the "All" button here
+  //         _buildAllButton(),
+  //         SizedBox(width: 16), // Space between "All" and the brands
+  //         ...listbrands.map<Widget>((brand) {
+  //           return Row(
+  //             children: [
+  //               // Use GestureDetector to navigate on tap
+  //               GestureDetector(
+  //                 onTap: () {
+  //                   Navigator.push(
+  //                     context,
+  //                     PageRouteBuilder(
+  //                       pageBuilder: (context, animation, secondaryAnimation) =>
+  //                           BrandModelVehiculScreen(
+  //                               brandId: int.parse(brand.id!)),
+  //                       transitionsBuilder:
+  //                           (context, animation, secondaryAnimation, child) {
+  //                         const begin = Offset(1.0, 0.0);
+  //                         const end = Offset.zero;
+  //                         const curve = Curves.ease;
+
+  //                         var tween = Tween(begin: begin, end: end)
+  //                             .chain(CurveTween(curve: curve));
+  //                         var offsetAnimation = animation.drive(tween);
+
+  //                         return SlideTransition(
+  //                           position: offsetAnimation,
+  //                           child: child,
+  //                         );
+  //                       },
+  //                     ),
+  //                   );
+  //                 },
+  //                 child: _buildBrandButton(brand.url ?? '', brand.name ?? ''),
+  //               ),
+  //               SizedBox(width: 16), // Space between brands
+  //             ],
+  //           );
+  //         }).toList(),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   Widget _buildAllButton() {
     return ElevatedButton(

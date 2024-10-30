@@ -15,16 +15,25 @@ class ApiModels {
   }
 
   // Récupérer tous les véhicules
-  Future<List<dynamic>> fetchModelswithVehicule(id) async {
-    try {
-      // final response = await http.get(Uri.parse(apiUrl));
-      final response = await http.get(Uri.parse('$apiUrl/brands/vehicule/${id}'));
+  // Future<List<dynamic>> fetchModelswithVehicule(id) async {
+  //   try {
+  //     // final response = await http.get(Uri.parse(apiUrl));
+  //     final response =
+  //         await http.get(Uri.parse('$apiUrl/brands/vehicule/${id}'));
 
+  //     return _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la récupération des brands : $error');
+  //   }
+  // }
+  Future<Map<String, dynamic>> fetchModelswithVehicule(id) async {
+    try {
+      final response = await http.get(Uri.parse('$apiUrl/brands/vehicule/$id'));
+
+      // Assuming _handleResponse returns a Map
       return _handleResponse(response);
     } catch (error) {
       throw Exception('Erreur lors de la récupération des brands : $error');
     }
   }
-
-  
 }
