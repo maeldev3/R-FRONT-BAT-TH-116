@@ -54,4 +54,24 @@ class AppointmentService {
           'Erreur API: ${response.statusCode}, Message: ${response.reasonPhrase}');
     }
   }
+
+  //Service to update status of appointment
+  Future<void> updateAppointmentStatus(int id, String statut) async {
+    try {
+      // final headers = await authService.getHeaders(); // Appel à AuthService
+      final response = await http.post(
+        Uri.parse('$apiUrl/appointments/validate'),
+        headers: {'Content-Type': 'application/json'},
+        body: json.encode({'id': id, 'statut': statut}),
+      );
+
+      if (response.statusCode == 200) {
+        print('Statut mis à jour avec succès');
+      } else {
+        print('Échec de la mise à jour du statut : ${response.body}');
+      }
+    } catch (error) {
+      throw Exception('Erreur lors de la création du Rendez-vous : $error');
+    }
+  }
 }

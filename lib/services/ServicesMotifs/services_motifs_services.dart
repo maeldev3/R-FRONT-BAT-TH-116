@@ -22,9 +22,6 @@ class ServicesMotifsServices {
           return []; // Retourne une liste vide si aucune donnée n'est disponible
         }
 
-        // Log pour vérifier le contenu de la réponse
-        print("Services data: $jsonResponse");
-
         return jsonResponse
             .map((services) => Services.fromJson(services))
             .toList();
