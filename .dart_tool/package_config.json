@@ -746,7 +746,11 @@
       "languageVersion": "3.5"
     }
   ],
+<<<<<<< HEAD
   "generated": "2024-10-29T14:24:07.696679Z",
+=======
+  "generated": "2024-10-29T14:26:10.299393Z",
+>>>>>>> cc6ca60d68ce4fcb531749e7940e8a5265239e01
   "generator": "pub",
   "generatorVersion": "3.5.3",
   "flutterRoot": "file:///C:/flutter",
