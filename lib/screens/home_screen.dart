@@ -1,3 +1,5 @@
+import 'package:automoto/widgets/MotifServices/allMotifWidget.dart';
+import 'package:automoto/widgets/SpecialOffertCar/special_offert_car.dart';
 import 'package:flutter/material.dart';
 import '../models/brand.dart';
 import '../repositories/brand_repository.dart';
@@ -100,20 +102,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
-                    // child: TextField(
-                    //   decoration: InputDecoration(
-                    //     hintText: 'Recherche',
-                    //     prefixIcon: Icon(Icons.search),
-                    //     filled: true,
-                    //     fillColor: Colors.grey[200],
-                    //     border: OutlineInputBorder(
-                    //       borderRadius: BorderRadius.circular(12),
-                    //       borderSide: BorderSide.none,
-                    //     ),
-                    //     contentPadding:
-                    //         EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-                    //   ),
-                    // ),
                     child: TextField(
                       decoration: InputDecoration(
                         hintText: 'Recherche',
@@ -153,7 +141,52 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
+              SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Les services du garages',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.blueGrey[800],
+                    ),
+                  ),
+                ],
+              ),
               SizedBox(height: 10),
+
+              const AllMotifWidget(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Ofrres',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.blueGrey[800],
+                    ),
+                  ),
+                  TextButton(
+                      onPressed: () {},
+                      child: Text('Voir Tout',
+                          style: TextStyle(color: Colors.blue))),
+                ],
+              ),
+              SizedBox(height: 10),
+              // Section Voiture Populaire
+              SizedBox(
+                height: 250,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    SpecialOfferCard(),
+                  ],
+                ),
+              ),
+              SizedBox(height: 15),
 
               // Section Marque
               Row(
@@ -222,14 +255,11 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               SizedBox(height: 24),
 
-              SizedBox(height: 24),
-
-              // Section Voiture Populaire
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Voitures',
+                    'Annonces',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -249,6 +279,92 @@ class _HomeScreenState extends State<HomeScreen> {
               SizedBox(height: 10),
 
               GarageActionCard(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget serviceCard(String title, String mechanic, double price, double rating,
+      String tag, String imageUrl) {
+    return Container(
+      width: 200,
+      margin: EdgeInsets.symmetric(horizontal: 8),
+      child: Card(
+        elevation: 4, // Adding elevation for shadow effect
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        child: Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Service Image
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.network(
+                  imageUrl,
+                  height: 100,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              SizedBox(height: 8),
+
+              // Service Information
+              Text(
+                title,
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                overflow: TextOverflow.ellipsis,
+              ),
+              SizedBox(height: 4),
+              Text(
+                mechanic,
+                style: TextStyle(color: Colors.grey, fontSize: 14),
+              ),
+              SizedBox(height: 8),
+
+              // Rating and Price
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.star, color: Colors.orange, size: 18),
+                      SizedBox(width: 2),
+                      Text('$rating', style: TextStyle(fontSize: 16)),
+                    ],
+                  ),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: Colors.green.shade300,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      '\$$price',
+                      style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 4),
+
+              // Tag
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: Colors.yellow.shade700,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  tag,
+                  style: TextStyle(color: Colors.white, fontSize: 12),
+                ),
+              ),
             ],
           ),
         ),
