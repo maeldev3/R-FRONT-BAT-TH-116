@@ -40,6 +40,8 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   final TextEditingController _kilometrageController = TextEditingController();
   // final TextEditingController _equipementController = TextEditingController();
   final TextEditingController _garantieController = TextEditingController();
+  final TextEditingController _equipementController = TextEditingController();
+  final TextEditingController _securityController = TextEditingController();
   final TextEditingController _dated_achatController = TextEditingController();
   final TextEditingController _noteController = TextEditingController();
 
@@ -450,13 +452,79 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                       ),
                     ),
                     SizedBox(width: 10),
+                    // Expanded(
+                    //   child: Column(
+                    //     crossAxisAlignment: CrossAxisAlignment.start,
+                    //     children: [
+                    //       Container(
+                    //         width:
+                    //             300, // Ajustez cette largeur selon vos besoins
+                    //         child: DropdownButtonFormField<String>(
+                    //           value: selectedEnergy,
+                    //           hint: Text('Energie'),
+                    //           items: energies.map((energy) {
+                    //             return DropdownMenuItem<String>(
+                    //               value: energy,
+                    //               child: Text(
+                    //                 energy,
+                    //                 overflow: TextOverflow.ellipsis,
+                    //                 softWrap: true,
+                    //               ),
+                    //             );
+                    //           }).toList(),
+                    //           onChanged: (value) {
+                    //             setState(() {
+                    //               selectedEnergy = value;
+                    //               _typeCarburantServicesController.text =
+                    //                   selectedEnergy ?? '';
+                    //             });
+                    //           },
+                    //           validator: (value) {
+                    //             if (value == null || value.isEmpty) {
+                    //               return 'Veuillez sélectionner une énergie';
+                    //             }
+                    //             return null;
+                    //           },
+                    //           decoration: InputDecoration(
+                    //             labelText: 'Énergie',
+                    //             filled: true,
+                    //             fillColor: Colors.grey[100],
+                    //             border: OutlineInputBorder(
+                    //               borderRadius: BorderRadius.circular(8),
+                    //               borderSide: BorderSide.none,
+                    //             ),
+                    //           ),
+                    //           isExpanded: true,
+                    //         ),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _garantieController,
+                        label: 'Garantie',
+                        // validator: (value) {
+                        //   if (value == null || value.isEmpty) {
+                        //     return 'Veuillez entrer le Garantie';
+                        //   }
+                        //   return null;
+                        // },
+                      ),
+                    ),
+                  ],
+                ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
                             width:
-                                300, // Ajustez cette largeur selon vos besoins
+                                400, // Ajustez cette largeur selon vos besoins
                             child: DropdownButtonFormField<String>(
                               value: selectedEnergy,
                               hint: Text('Energie'),
@@ -507,8 +575,8 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                   children: [
                     Expanded(
                       child: _buildTextField(
-                        controller: _garantieController,
-                        label: 'Garantie',
+                        controller: _equipementController,
+                        label: 'Equipements',
                         // validator: (value) {
                         //   if (value == null || value.isEmpty) {
                         //     return 'Veuillez entrer le Garantie';
@@ -517,19 +585,24 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                         // },
                       ),
                     ),
-                    SizedBox(width: 10),
-                    // Expanded(
-                    //   child: _buildTextField(
-                    //     controller: _equipementController,
-                    //     label: 'Equipement',
-                    //     // validator: (value) {
-                    //     //   if (value == null || value.isEmpty) {
-                    //     //     return 'Veuillez entrer le type de moteur';
-                    //     //   }
-                    //     //   return null;
-                    //     // },
-                    //   ),
-                    // ),
+                  ],
+                ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _securityController,
+                        label: 'Services',
+                        // validator: (value) {
+                        //   if (value == null || value.isEmpty) {
+                        //     return 'Veuillez entrer le Garantie';
+                        //   }
+                        //   return null;
+                        // },
+                      ),
+                    ),
                   ],
                 ),
 
