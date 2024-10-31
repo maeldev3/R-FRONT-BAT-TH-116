@@ -1,5 +1,6 @@
 // import 'package:flutter/material.dart';
 // import '../../models/vehicle.dart';
+// import '../../config.dart';
 
 // class VehicleDetailScreen extends StatelessWidget {
 //   final Vehicle vehicle;
@@ -13,75 +14,240 @@
 //       appBar: AppBar(
 //         title: Text('${vehicle.marque} ${vehicle.modele}'),
 //       ),
-//       body: Padding(
-//         padding: const EdgeInsets.all(16.0),
-//         child: ListView(
-//           children: <Widget>[
-//             AspectRatio(
-//               aspectRatio: 18.0 / 11.0,
-//               child: Image.network(
-//                 vehicle.images.isNotEmpty
-//                     ? vehicle.images[0].url
-//                     : 'https://via.placeholder.com/150',
-//                 fit: BoxFit.cover,
+//       body: SingleChildScrollView(
+//         child: Padding(
+//           padding: const EdgeInsets.all(16.0),
+//           child: Column(
+//             crossAxisAlignment: CrossAxisAlignment.start,
+//             children: <Widget>[
+//               // Car Image Carousel and Thumbnails
+//               Container(
+//                 height: 250,
+//                 child: PageView(
+//                   children: vehicle.images.isNotEmpty
+//                       ? vehicle.images.map((image) {
+//                           return Image.network(
+//                             image.url,
+//                             fit: BoxFit.cover,
+//                             errorBuilder: (context, error, stackTrace) {
+//                               return Image.network(
+//                                 AppConfig.defaultvehicule,
+//                                 fit: BoxFit.cover,
+//                               );
+//                             },
+//                           );
+//                         }).toList()
+//                       : [
+//                           Image.network(
+//                             AppConfig
+//                                 .defaultvehicule, // Image par défaut si la liste est vide
+//                             fit: BoxFit.cover,
+//                           ),
+//                         ],
+//                 ),
 //               ),
-//             ),
-//             const SizedBox(height: 16.0),
-//             Text(
-//               'Marque: ${vehicle.marque ?? 'Non spécifiée'}',
-//               style: Theme.of(context).textTheme.headlineSmall,
-//             ),
-//             const SizedBox(height: 8.0),
-//             Text(
-//               'Modèle: ${vehicle.modele ?? 'Non spécifié'}',
-//               style: Theme.of(context).textTheme.titleMedium,
-//             ),
-//             const SizedBox(height: 8.0),
-//             Text(
-//               'Année: ${vehicle.annee ?? 'Non spécifiée'}',
-//               style: Theme.of(context).textTheme.titleMedium,
-//             ),
-//             const SizedBox(height: 8.0),
-//             Text(
-//               'Kilométrage: ${vehicle.kilometrage ?? 'Non spécifié'}',
-//               style: Theme.of(context).textTheme.titleMedium,
-//             ),
-//             const SizedBox(height: 8.0),
-//             Text(
-//               'Description: ${vehicle.description ?? 'Pas de description disponible'}',
-//               style: Theme.of(context).textTheme.bodyLarge,
-//             ),
-//             const SizedBox(height: 16.0),
-//             Divider(),
-//             const SizedBox(height: 16.0),
-//             Text(
-//               'Informations du client:',
-//               style: Theme.of(context).textTheme.headlineSmall,
-//             ),
-//             const SizedBox(height: 8.0),
-//             if (vehicle.client != null) ...[
-//               Text(
-//                 'Nom: ${vehicle.client!.name ?? 'Non spécifié'}',
-//                 style: Theme.of(context).textTheme.titleMedium,
+//               SizedBox(height: 8),
+//               // Thumbnails (Replace with a proper carousel indicator if needed)
+//               Row(
+//                 mainAxisAlignment: MainAxisAlignment.center,
+//                 children: [
+//                   CircleAvatar(radius: 4, backgroundColor: Colors.blue),
+//                   SizedBox(width: 4),
+//                   CircleAvatar(radius: 4, backgroundColor: Colors.grey),
+//                   SizedBox(width: 4),
+//                   CircleAvatar(radius: 4, backgroundColor: Colors.grey),
+//                 ],
 //               ),
-//               Text(
-//                 'Adresse: ${vehicle.client!.address ?? 'Non spécifiée'}',
-//                 style: Theme.of(context).textTheme.titleMedium,
+//               SizedBox(height: 16),
+
+//               // Vehicle Title and Rating
+
+//               Row(
+//                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//                 children: [
+//                   Expanded(
+//                     child: SingleChildScrollView(
+//                       // Permettre le défilement
+//                       scrollDirection: Axis.horizontal,
+//                       child: Text(
+//                         '${vehicle.marque} ${vehicle.modele}',
+//                         style: TextStyle(
+//                             fontSize: 24, fontWeight: FontWeight.bold),
+//                       ),
+//                     ),
+//                   ),
+//                   Row(
+//                     children: [
+//                       Icon(Icons.star, color: Colors.orange, size: 20),
+//                       SizedBox(width: 4),
+//                       Text(
+//                         vehicle.moteur.toString(),
+//                         style: TextStyle(fontSize: 18),
+//                       ),
+//                     ],
+//                   ),
+//                 ],
 //               ),
-//               Text(
-//                 'Ville: ${vehicle.client!.ville ?? 'Non spécifiée'}',
-//                 style: Theme.of(context).textTheme.titleMedium,
+
+//               SizedBox(height: 8),
+
+//               DefaultTabController(
+//                 length:
+//                     4, // Modifier la longueur pour correspondre au nombre d'onglets
+//                 child: Column(
+//                   children: [
+//                     TabBar(
+//                       labelColor: Colors.blue,
+//                       unselectedLabelColor: Colors.grey,
+//                       indicatorColor: Colors.blue,
+//                       tabs: [
+//                         Tab(text: 'INFORMATIONS GÉNÉRALES'),
+//                         Tab(text: 'Galerie'),
+//                         Tab(text: 'Équipement'),
+//                         Tab(text: 'Sécurité'),
+//                       ],
+//                     ),
+//                     Container(
+//                       height:
+//                           400, // Augmenter la hauteur pour accueillir plus de contenu
+//                       child: TabBarView(
+//                         children: [
+//                           // Onglet 1 : Informations Générales
+//                           Padding(
+//                             padding: const EdgeInsets.all(8.0),
+//                             child: Text(
+//                               'Energie : ${vehicle.typeCarburant ?? ""} ch\n'
+//                               'Marque : ${vehicle.marque}\n'
+//                               'Modèle : ${vehicle.modele}\n'
+//                               'Boîte de vitesse : ${vehicle.transmission}\n'
+//                               'Puissance fiscale : ${vehicle.puissanceFiscale}\n'
+//                               'Puissance DIN : ${vehicle.puissance} ch\n'
+//                               'Type de moteur : ${vehicle.moteur}\n'
+//                               'Nombre de places : ${vehicle.nombreDePlace}\n'
+//                               'Couleur : ${vehicle.couleur ?? "Pas de couleur disponible."}',
+//                               style: TextStyle(fontSize: 16),
+//                             ),
+//                           ),
+
+//                           // Onglet 2 : Galerie
+//                           vehicle.images.isNotEmpty
+//                               ? GridView.builder(
+//                                   gridDelegate:
+//                                       SliverGridDelegateWithFixedCrossAxisCount(
+//                                     crossAxisCount: 2,
+//                                     crossAxisSpacing: 4.0,
+//                                     mainAxisSpacing: 4.0,
+//                                   ),
+//                                   itemCount: vehicle.images.length,
+//                                   itemBuilder: (context, index) {
+//                                     return Image.network(
+//                                       vehicle.images[index].url,
+//                                       fit: BoxFit.cover,
+//                                     );
+//                                   },
+//                                 )
+//                               : Center(child: Text('Aucune image disponible')),
+
+//                           // Onglet 3 : Équipement
+//                           Padding(
+//                             padding: const EdgeInsets.all(8.0),
+//                             child: Text(
+//                               'Toit panoramique\n'
+//                               'Cuir (volant)\n'
+//                               'Régulateur de vitesse\n'
+//                               'Feux à LED\n'
+//                               'Bluetooth\n'
+//                               'Climatisation électronique\n'
+//                               'Démarrage sans clé\n'
+//                               'Navigation GPS\n'
+//                               'Volant réglable en hauteur\n'
+//                               'Système d\'assistance au démarrage en côte',
+//                               style: TextStyle(fontSize: 16),
+//                             ),
+//                           ),
+
+//                           // Onglet 4 : Sécurité
+//                           Padding(
+//                             padding: const EdgeInsets.all(8.0),
+//                             child: Text(
+//                               'Airbags conducteur et passager\n'
+//                               'Assistance au freinage d’urgence\n'
+//                               'Caméra de recul Haute Définition\n'
+//                               'Ceintures de sécurité avec prétensionneur\n'
+//                               'Feux de jour à LED\n'
+//                               'Système antiblocage des freins (ABS)\n'
+//                               'Système de stabilité électronique (ESP)\n'
+//                               'Système de surveillance de la pression des pneumatiques (TPMS)\n'
+//                               'Points d’ancrage ISOFIX',
+//                               style: TextStyle(fontSize: 16),
+//                             ),
+//                           ),
+//                         ],
+//                       ),
+//                     ),
+//                   ],
+//                 ),
 //               ),
-//               Text(
-//                 'Téléphone: ${vehicle.client!.phone ?? 'Non spécifié'}',
-//                 style: Theme.of(context).textTheme.titleMedium,
+
+//               SizedBox(height: 16),
+
+//               // Rent Partner Information
+//               ListTile(
+//                 leading: CircleAvatar(
+//                   backgroundImage: NetworkImage(AppConfig.motos_1),
+//                 ),
+
+//                 title: Text(vehicle.kilometrage ?? 'Non spécifié'),
+//                 subtitle: Text('Owner'), // Assuming fixed text here
+//                 trailing: Row(
+//                   mainAxisSize: MainAxisSize.min,
+//                   children: [
+//                     IconButton(
+//                       icon: Icon(Icons.message),
+//                       color: Colors.white,
+//                       style: ButtonStyle(
+//                         backgroundColor:
+//                             MaterialStateProperty.all(Colors.blueAccent),
+//                       ),
+//                       onPressed: () {},
+//                     ),
+//                     IconButton(
+//                       icon: Icon(Icons.call),
+//                       color: Colors.white,
+//                       style: ButtonStyle(
+//                         backgroundColor:
+//                             MaterialStateProperty.all(Colors.blueAccent),
+//                       ),
+//                       onPressed: () {},
+//                     ),
+//                   ],
+//                 ),
 //               ),
-//             ] else
-//               Text(
-//                 'Informations sur le client non disponibles.',
-//                 style: Theme.of(context).textTheme.bodyLarge,
+//               SizedBox(height: 16),
+
+//               // Price and Book Now Button
+//               Row(
+//                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//                 children: [
+//                   Text(
+//                     '\$${vehicle.puissance} / day',
+//                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+//                   ),
+//                   ElevatedButton(
+//                     onPressed: () {
+//                       // Handle book now
+//                     },
+//                     child: Text('Book Now'),
+//                     style: ElevatedButton.styleFrom(
+//                         padding:
+//                             EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+//                         backgroundColor: Colors.blueAccent,
+//                         foregroundColor: Colors.white),
+//                   ),
+//                 ],
 //               ),
-//           ],
+//             ],
+//           ),
 //         ),
 //       ),
 //     );
@@ -92,27 +258,26 @@ import 'package:flutter/material.dart';
 import '../../models/vehicle.dart';
 import '../../config.dart';
 
-class VehicleDetailScreen extends StatelessWidget {
+class VehicleDetailScreen extends StatefulWidget {
   final Vehicle vehicle;
 
   const VehicleDetailScreen({Key? key, required this.vehicle})
       : super(key: key);
 
   @override
+  _VehicleDetailScreenState createState() => _VehicleDetailScreenState();
+}
+
+class _VehicleDetailScreenState extends State<VehicleDetailScreen> {
+  PageController _pageController = PageController();
+  int _currentPage = 0;
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('${vehicle.marque} ${vehicle.modele}'),
-        // actions: [
-        //   IconButton(
-        //     icon: Icon(Icons.favorite_border),
-        //     onPressed: () {},
-        //   ),
-        //   IconButton(
-        //     icon: Icon(Icons.share),
-        //     onPressed: () {},
-        //   ),
-        // ],
+        title: Text(
+            '${widget.vehicle.marque ?? ''} ${widget.vehicle.modele ?? ''}'),
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -120,57 +285,70 @@ class VehicleDetailScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              // Car Image Carousel and Thumbnails
+              // Car Image Carousel
               Container(
                 height: 250,
-                child: PageView(
-                  children: vehicle.images.isNotEmpty
-                      ? vehicle.images.map((image) {
-                          return Image.network(
-                            image.url,
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) {
-                              return Image.network(
-                                AppConfig.defaultvehicule,
-                                fit: BoxFit.cover,
-                              );
-                            },
-                          );
-                        }).toList()
-                      : [
-                          Image.network(
-                            AppConfig
-                                .defaultvehicule, // Image par défaut si la liste est vide
-                            fit: BoxFit.cover,
-                          ),
-                        ],
+                child: PageView.builder(
+                  controller: _pageController,
+                  onPageChanged: (int index) {
+                    setState(() {
+                      _currentPage = index;
+                    });
+                  },
+                  itemCount: widget.vehicle.images.isNotEmpty
+                      ? widget.vehicle.images.length
+                      : 1,
+                  physics:
+                      BouncingScrollPhysics(), // Ajout de la propriété physics
+                  itemBuilder: (context, index) {
+                    return Image.network(
+                      widget.vehicle.images.isNotEmpty
+                          ? widget.vehicle.images[index].url
+                          : AppConfig.defaultvehicule, // Image par défaut
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Image.network(
+                          AppConfig.defaultmotos, // Image de secours
+                          fit: BoxFit.cover,
+                        );
+                      },
+                    );
+                  },
                 ),
               ),
               SizedBox(height: 8),
-              // Thumbnails (Replace with a proper carousel indicator if needed)
+              // Carousel indicators
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CircleAvatar(radius: 4, backgroundColor: Colors.blue),
-                  SizedBox(width: 4),
-                  CircleAvatar(radius: 4, backgroundColor: Colors.grey),
-                  SizedBox(width: 4),
-                  CircleAvatar(radius: 4, backgroundColor: Colors.grey),
-                ],
+                children: List.generate(
+                  widget.vehicle.images.isNotEmpty
+                      ? widget.vehicle.images.length
+                      : 1,
+                  (index) => AnimatedContainer(
+                    duration: Duration(milliseconds: 300),
+                    margin: EdgeInsets.symmetric(horizontal: 4.0),
+                    height: 8.0,
+                    width: _currentPage == index ? 12.0 : 8.0,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: _currentPage == index
+                          ? Colors.blue
+                          : Colors.grey, // Active or inactive color
+                    ),
+                  ),
+                ),
               ),
               SizedBox(height: 16),
 
               // Vehicle Title and Rating
-
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
                     child: SingleChildScrollView(
-                      // Permettre le défilement
                       scrollDirection: Axis.horizontal,
                       child: Text(
-                        '${vehicle.marque} ${vehicle.modele}',
+                        '${widget.vehicle.marque ?? ''} ${widget.vehicle.modele ?? ''}',
                         style: TextStyle(
                             fontSize: 24, fontWeight: FontWeight.bold),
                       ),
@@ -181,7 +359,7 @@ class VehicleDetailScreen extends StatelessWidget {
                       Icon(Icons.star, color: Colors.orange, size: 20),
                       SizedBox(width: 4),
                       Text(
-                        vehicle.moteur.toString(),
+                        widget.vehicle.moteur.toString(),
                         style: TextStyle(fontSize: 18),
                       ),
                     ],
@@ -192,7 +370,7 @@ class VehicleDetailScreen extends StatelessWidget {
               SizedBox(height: 8),
 
               DefaultTabController(
-                length: 3,
+                length: 4, // Correspond au nombre d'onglets
                 child: Column(
                   children: [
                     TabBar(
@@ -200,30 +378,35 @@ class VehicleDetailScreen extends StatelessWidget {
                       unselectedLabelColor: Colors.grey,
                       indicatorColor: Colors.blue,
                       tabs: [
-                        Tab(text: 'À propos'),
+                        Tab(text: 'INFORMATIONS GÉNÉRALES'),
                         Tab(text: 'Galerie'),
-                        Tab(text: 'Avis'),
+                        Tab(text: 'Équipement'),
+                        Tab(text: 'Sécurité'),
                       ],
                     ),
                     Container(
-                      height: 200, // Ajustez la hauteur selon vos besoins
+                      height: 400, // Ajuster selon le contenu
                       child: TabBarView(
                         children: [
-                          // À propos
+                          // Onglet 1 : Informations Générales
                           Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Text(
-                              'Marque : ${vehicle.marque}\n'
-                              'Modèle : ${vehicle.modele}\n'
-                              'Puissance : ${vehicle.puissance} ch\n'
-                              'Type de moteur : ${vehicle.moteur}\n'
-                              'Description : ${vehicle.description ?? "Pas de description disponible."}',
+                              'Energie : ${widget.vehicle.typeCarburant ?? ""}\n'
+                              'Marque : ${widget.vehicle.marque ?? ''}\n'
+                              'Modèle : ${widget.vehicle.modele ?? ''}\n'
+                              'Boîte de vitesse : ${widget.vehicle.transmission ?? ''}\n'
+                              'Puissance fiscale : ${widget.vehicle.puissanceFiscale ?? ''}\n'
+                              'Puissance DIN : ${widget.vehicle.puissance ?? ''} ch\n'
+                              'Type de moteur : ${widget.vehicle.moteur ?? ''}\n'
+                              'Nombre de places : ${widget.vehicle.nombreDePlace ?? ''}\n'
+                              'Couleur : ${widget.vehicle.couleur ?? ""}',
                               style: TextStyle(fontSize: 16),
                             ),
                           ),
 
-                          // Galerie
-                          vehicle.images.isNotEmpty
+                          // Onglet 2 : Galerie
+                          widget.vehicle.images.isNotEmpty
                               ? GridView.builder(
                                   gridDelegate:
                                       SliverGridDelegateWithFixedCrossAxisCount(
@@ -231,60 +414,49 @@ class VehicleDetailScreen extends StatelessWidget {
                                     crossAxisSpacing: 4.0,
                                     mainAxisSpacing: 4.0,
                                   ),
-                                  itemCount: vehicle.images.length,
+                                  itemCount: widget.vehicle.images.length,
                                   itemBuilder: (context, index) {
                                     return Image.network(
-                                      vehicle.images[index].url,
+                                      widget.vehicle.images[index].url,
                                       fit: BoxFit.cover,
                                     );
                                   },
                                 )
                               : Center(child: Text('Aucune image disponible')),
 
-                          // Avis
-                          ListView(
-                            children: [
-                              ListTile(
-                                leading: Icon(Icons.person),
-                                title: Text('Jean Dupont'),
-                                subtitle: Text(
-                                    'Super véhicule, très agréable à conduire.'),
-                                trailing: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(Icons.star,
-                                        color: Colors.orange, size: 20),
-                                    Icon(Icons.star,
-                                        color: Colors.orange, size: 20),
-                                    Icon(Icons.star,
-                                        color: Colors.orange, size: 20),
-                                    Icon(Icons.star,
-                                        color: Colors.orange, size: 20),
-                                    Icon(Icons.star_border, size: 20),
-                                  ],
-                                ),
-                              ),
-                              ListTile(
-                                leading: Icon(Icons.person),
-                                title: Text('Marie Claire'),
-                                subtitle: Text('Bon rapport qualité/prix.'),
-                                trailing: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(Icons.star,
-                                        color: Colors.orange, size: 20),
-                                    Icon(Icons.star,
-                                        color: Colors.orange, size: 20),
-                                    Icon(Icons.star,
-                                        color: Colors.orange, size: 20),
-                                    Icon(Icons.star_half,
-                                        color: Colors.orange, size: 20),
-                                    Icon(Icons.star_border, size: 20),
-                                  ],
-                                ),
-                              ),
-                              // Ajoutez d'autres avis si nécessaire
-                            ],
+                          // Onglet 3 : Équipement
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Text(
+                              'Toit panoramique\n'
+                              'Cuir (volant)\n'
+                              'Régulateur de vitesse\n'
+                              'Feux à LED\n'
+                              'Bluetooth\n'
+                              'Climatisation électronique\n'
+                              'Démarrage sans clé\n'
+                              'Navigation GPS\n'
+                              'Volant réglable en hauteur\n'
+                              'Système d\'assistance au démarrage en côte',
+                              style: TextStyle(fontSize: 16),
+                            ),
+                          ),
+
+                          // Onglet 4 : Sécurité
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Text(
+                              'Airbags conducteur et passager\n'
+                              'Assistance au freinage d’urgence\n'
+                              'Caméra de recul Haute Définition\n'
+                              'Ceintures de sécurité avec prétensionneur\n'
+                              'Feux de jour à LED\n'
+                              'Système antiblocage des freins (ABS)\n'
+                              'Système de stabilité électronique (ESP)\n'
+                              'Système de surveillance de la pression des pneumatiques (TPMS)\n'
+                              'Points d’ancrage ISOFIX',
+                              style: TextStyle(fontSize: 16),
+                            ),
                           ),
                         ],
                       ),
@@ -300,29 +472,24 @@ class VehicleDetailScreen extends StatelessWidget {
                 leading: CircleAvatar(
                   backgroundImage: NetworkImage(AppConfig.motos_1),
                 ),
-
-                title: Text(vehicle.kilometrage ?? 'Non spécifié'),
-                subtitle: Text('Owner'), // Assuming fixed text here
+                title: Text(widget.vehicle.kilometrage ?? 'Non spécifié'),
+                subtitle: Text('Propriétaire'),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     IconButton(
                       icon: Icon(Icons.message),
-                      color: Colors.white,
-                      style: ButtonStyle(
-                        backgroundColor:
-                            MaterialStateProperty.all(Colors.blueAccent),
-                      ),
-                      onPressed: () {},
+                      color: Colors.blueAccent,
+                      onPressed: () {
+                        // Action sur le message
+                      },
                     ),
                     IconButton(
                       icon: Icon(Icons.call),
-                      color: Colors.white,
-                      style: ButtonStyle(
-                        backgroundColor:
-                            MaterialStateProperty.all(Colors.blueAccent),
-                      ),
-                      onPressed: () {},
+                      color: Colors.blueAccent,
+                      onPressed: () {
+                        // Action sur l'appel
+                      },
                     ),
                   ],
                 ),
@@ -334,14 +501,14 @@ class VehicleDetailScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    '\$${vehicle.puissance} / day',
+                    '\$${widget.vehicle.puissance} / jour',
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      // Handle book now
+                      // Gérer la réservation
                     },
-                    child: Text('Book Now'),
+                    child: Text('Réserver maintenant'),
                     style: ElevatedButton.styleFrom(
                         padding:
                             EdgeInsets.symmetric(horizontal: 32, vertical: 12),
@@ -355,5 +522,11 @@ class VehicleDetailScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
   }
 }

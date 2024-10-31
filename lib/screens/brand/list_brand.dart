@@ -57,85 +57,16 @@ class _BrandListScreenState extends State<BrandListScreen> {
               itemCount: listbrands.length,
               itemBuilder: (context, index) {
                 Brand brand = listbrands[index];
-                // return Center(
-                //   child: Column(
-                //     mainAxisAlignment: MainAxisAlignment.center,
-                //     children: [
-                //       ClipOval(
-                //         child: brand.url != null
-                //             ? Image.network(
-                //                 brand.url!,
-                //                 height: 100, // Hauteur de l'image
-                //                 width: 100, // Largeur de l'image
-                //                 fit: BoxFit.cover,
-                //                 errorBuilder: (context, error, stackTrace) {
-                //                   return Icon(Icons.error,
-                //                       size: 100); // Icône d'erreur
-                //                 },
-                //               )
-                //             : Icon(Icons.image, size: 100), // Icône par défaut
-                //       ),
-                //       SizedBox(
-                //           height: 8), // Espacement entre l'image et le texte
-                //       Text(
-                //         brand.name ?? 'Nom inconnu',
-                //         textAlign: TextAlign.center,
-                //         style: TextStyle(
-                //           fontWeight: FontWeight.bold,
-                //           fontSize: 14, // Taille de la police
-                //         ),
-                //       ),
-                //     ],
-                //   ),
-                // );
                 return Center(
                   child: GestureDetector(
                     onTap: () {
-                      // Navigator.push(
-                      //   context,
-                      //   PageRouteBuilder(
-                      //     pageBuilder:
-                      //         (context, animation, secondaryAnimation) =>
-                      //             BrandModelVehiculScreen(),
-                      //     transitionsBuilder:
-                      //         (context, animation, secondaryAnimation, child) {
-                      //       const begin = Offset(1.0, 0.0); // Commence à droite
-                      //       const end = Offset
-                      //           .zero; // Se termine à la position d'origine
-                      //       final tween = Tween(begin: begin, end: end);
-                      //       final offsetAnimation = animation.drive(tween);
-
-                      //       return SlideTransition(
-                      //         position: offsetAnimation,
-                      //         child: child, // La nouvelle page
-                      //       );
-                      //     },
-                      //   ),
-                      // );
-
-                      // Navigator.push(
-                      //   context,
-                      //   PageRouteBuilder(
-                      //     pageBuilder:
-                      //         (context, animation, secondaryAnimation) =>
-                      //             BrandModelVehiculScreen(),
-                      //     transitionsBuilder:
-                      //         (context, animation, secondaryAnimation, child) {
-                      //       // Animation de fondu
-                      //       return FadeTransition(
-                      //         opacity: animation,
-                      //         child: child,
-                      //       );
-                      //     },
-                      //   ),
-                      // );
-
                       Navigator.push(
                         context,
                         PageRouteBuilder(
                           pageBuilder:
                               (context, animation, secondaryAnimation) =>
-                                  BrandModelVehiculScreen(),
+                                  BrandModelVehiculScreen(
+                                      brandId: int.parse(brand.id!)),
                           transitionsBuilder:
                               (context, animation, secondaryAnimation, child) {
                             // Animation de zoom (scale)

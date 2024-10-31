@@ -210,10 +210,31 @@ class _HomeScreenState extends State<HomeScreen> {
                   GestureDetector(
                     onTap: () {
                       // Naviguer vers la page BrandIconAll
-                      Navigator.push(
+                      // Navigator.push(
+                      //   context,
+                      //   MaterialPageRoute(
+                      //       builder: (context) => BrandListScreen()),
+                      // );
+                       Navigator.push(
                         context,
-                        MaterialPageRoute(
-                            builder: (context) => BrandListScreen()),
+                        PageRouteBuilder(
+                          pageBuilder:
+                              (context, animation, secondaryAnimation) =>
+                                  BrandListScreen(),
+                          transitionsBuilder:
+                              (context, animation, secondaryAnimation, child) {
+                            const begin = Offset(1.0, 0.0); // Commence à droite
+                            const end = Offset
+                                .zero; // Se termine à la position d'origine
+                            final tween = Tween(begin: begin, end: end);
+                            final offsetAnimation = animation.drive(tween);
+
+                            return SlideTransition(
+                              position: offsetAnimation,
+                              child: child, // La nouvelle page
+                            );
+                          },
+                        ),
                       );
                     },
                     child: Text(
