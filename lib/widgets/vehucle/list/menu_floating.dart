@@ -23,7 +23,7 @@ class _MenuFloatingButtonState extends State<MenuFloatingButton> {
       children: [
         if (isMenuOpen) ...[
           FloatingActionButton(
-            heroTag: 'Ajouter garages',
+            heroTag: 'Ajouter Vehicule',
             onPressed: () async {
               // Ouvre l'écran d'ajout d'utilisateur
               await Navigator.push(
@@ -34,14 +34,14 @@ class _MenuFloatingButtonState extends State<MenuFloatingButton> {
             child: Icon(Icons.add),
           ),
           SizedBox(height: 10),
-          FloatingActionButton(
-            heroTag: 'Liste Garages',
-            onPressed: () {
-              print("Twitter action");
-            },
-            child: Icon(Icons.list),
-          ),
-          SizedBox(height: 10),
+          // FloatingActionButton(
+          //   heroTag: 'Liste Garages',
+          //   onPressed: () {
+          //     print("Twitter action");
+          //   },
+          //   child: Icon(Icons.list),
+          // ),
+          // SizedBox(height: 10),
         ],
         SizedBox(
           width: 55.0, // Largeur personnalisée
@@ -54,7 +54,7 @@ class _MenuFloatingButtonState extends State<MenuFloatingButton> {
               color: Colors.white,
               size: 20.0, // Taille de l'icône ajustée
             ),
-            backgroundColor: Colors.red,
+            backgroundColor: Colors.blueAccent,
           ),
         )
       ],

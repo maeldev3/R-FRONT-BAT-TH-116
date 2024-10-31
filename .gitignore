@@ -89,3 +89,15 @@ rsync --exclude '.dart_tool/chrome-device/Default/Cache/**/*' . /mounted/drive
 
 
 rsync --exclude '.dart_tool/package_config.json/**/*' . /mounted/drive
+
+
+# Ignorer les fichiers de configuration Android
+android/local.properties
+
+# Ignorer les fichiers de configuration iOS
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+
+# Ignorer les fichiers de configuration macOS
+macos/Flutter/ephemeral/Flutter-Generated.xcconfig
+macos/Flutter/ephemeral/flutter_export_environment.sh

@@ -1,3 +1,5 @@
+import 'package:automoto/models/images/images_model.dart';
+
 class Client {
   int? id;
   final String? name;
@@ -5,6 +7,7 @@ class Client {
   final String? address;
   final String? ville;
   final String? phone;
+  // final List<GarageImage> images;
 
   Client({
     this.id,
@@ -13,6 +16,7 @@ class Client {
     this.address,
     this.ville,
     this.phone,
+    // required this.images,
   });
 
   factory Client.fromJson(Map<String, dynamic> json) {
@@ -23,6 +27,9 @@ class Client {
       address: json['address'],
       ville: json['ville'],
       phone: json['phone'],
+      // images: (json['images'] as List<dynamic>? ?? [])
+      //     .map((imageJson) => GarageImage.fromJson(imageJson))
+      //     .toList(),
     );
   }
 
@@ -34,6 +41,7 @@ class Client {
       'firstName': firstName,
       'ville': ville,
       'phone': phone,
+      // 'images': images.map((image) => image.toJson()).toList(),
     };
   }
 }

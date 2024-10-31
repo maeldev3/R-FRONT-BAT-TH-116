@@ -1,4 +1,5 @@
 class Appointment {
+  int? id;
   String? name;
   int? client_id;
   int? service_id;
@@ -11,6 +12,7 @@ class Appointment {
   String? description;
 
   Appointment({
+    this.id,
     this.name,
     this.client_id,
     this.service_id,
@@ -26,6 +28,7 @@ class Appointment {
   // Convertir un objet JSON en instance de Booking
   factory Appointment.fromJson(Map<String, dynamic> json) {
     return Appointment(
+      id: json['id'],
       name: json['name'],
       client_id: json['client_id'],
       service_id: json['service_id'],

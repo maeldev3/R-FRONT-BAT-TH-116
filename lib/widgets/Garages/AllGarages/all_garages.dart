@@ -78,9 +78,21 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                               children: [
                                 Stack(
                                   children: [
-                                    Image.network(garage.images.isNotEmpty
-                                        ? garage.images[0].url
-                                        : AppConfig.defaultGarages),
+                                    Container(
+                                      height: 200, // Hauteur fixe pour l'image
+                                      width: double
+                                          .infinity, // Largeur pour qu'elle occupe toute la largeur disponible
+                                      child: Image.network(
+                                        garage.images.isNotEmpty
+                                            ? garage.images[0].url
+                                            : AppConfig.defaultGarages,
+                                        fit: BoxFit
+                                            .cover, // Permet à l'image de s'adapter au conteneur tout en conservant ses proportions
+                                      ),
+                                    ),
+                                    // Image.network(garage.images.isNotEmpty
+                                    //     ? garage.images[0].url
+                                    //     : AppConfig.defaultGarages),
                                     Positioned(
                                       top: 5,
                                       right: -15,

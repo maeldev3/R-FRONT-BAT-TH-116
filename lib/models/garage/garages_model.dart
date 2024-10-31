@@ -64,7 +64,7 @@ class Garage {
 
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
+      // 'id': id,
       // 'user_id': userId,
       'name': name,
       'siret': siret,

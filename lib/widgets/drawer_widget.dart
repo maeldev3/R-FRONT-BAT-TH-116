@@ -5,6 +5,8 @@ import '../screens/users/user_list_screen.dart';
 import '../screens/inspections/inspection_list_screen.dart';
 import '../screens/checking/add_checking.dart';
 import '../screens/appointement/appointement_list_screen.dart';
+import '../screens/inspections/add_inspection_screen.dart';
+import '../screens/annonce/list_annonce_screen.dart';
 
 class DrawerWidget extends StatelessWidget {
   const DrawerWidget({super.key});
@@ -25,23 +27,33 @@ class DrawerWidget extends StatelessWidget {
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          const DrawerHeader(
-            decoration: BoxDecoration(
+          DrawerHeader(
+            decoration: const BoxDecoration(
               gradient: LinearGradient(
                 colors: [Colors.deepPurple, Colors.lightBlueAccent],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
             ),
-            child: Center(
-              child: Text(
-                'Menus Garages',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Ajouter le logo ici
+                Image.asset(
+                  'assets/images/logo.png',
+                  height: 70,
                 ),
-              ),
+                const SizedBox(
+                    height: 10), // Espacement entre le logo et le texte
+                const Text(
+                  'Auto & Motos',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
             ),
           ),
           // Accueil
@@ -110,26 +122,45 @@ class DrawerWidget extends StatelessWidget {
               );
             },
           ),
-          // Checking
-          _buildListTile(
-            context,
-            title: 'Checking',
-            icon: Icons.check_circle,
-            onTap: () {
-              Navigator.push(
+
+          // Gestion des motos
+          _buildExpansionTile(
+            title: 'Inspections',
+            icon: Icons.motorcycle,
+            children: [
+              _buildListTile(
                 context,
-                MaterialPageRoute(
-                    builder: (context) => CategoryCheckingScreen()),
-              );
-            },
+                title: 'list',
+                icon: Icons.list,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => InspectionListScreen()),
+                  );
+                },
+              ),
+              _buildListTile(context, title: 'Ajouter', icon: Icons.add,
+                  onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => AddInspectionScreen()),
+                );
+              }),
+            ],
           ),
+
           // Annonces
           _buildListTile(
             context,
             title: 'Annonces',
             icon: Icons.announcement,
             onTap: () {
-              // Naviguer vers les annonces
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => AnnonceListScreen()),
+              );
             },
           ),
           // Gestion des utilisateurs

@@ -12,6 +12,8 @@ import '../../main.dart';
 import '../../repositories/model_repository.dart';
 import '../../models/model_marque.dart';
 import '../../widgets/vehucle/add/brand_dropdown.dart';
+import '../../widgets/color/flutter_colorpicker.dart';
+import 'package:intl/intl.dart';
 
 class AddVehicleScreen extends StatefulWidget {
   @override
@@ -28,16 +30,30 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   bool isLoading = true;
   String? selectedValue; // Valeur sélectionnée
 
-  String? selectedMarque; // Stockage pour la marque sélectionnée
+  String? selectedMarque;
+  String? selectedBrandId;
   String? selectedModele;
 
   final TextEditingController _anneeController = TextEditingController();
   final TextEditingController _immatriculationController =
       TextEditingController();
   final TextEditingController _kilometrageController = TextEditingController();
+  // final TextEditingController _equipementController = TextEditingController();
+  final TextEditingController _garantieController = TextEditingController();
+  final TextEditingController _dated_achatController = TextEditingController();
+  final TextEditingController _noteController = TextEditingController();
+
+  final TextEditingController _emissionController = TextEditingController();
+  final TextEditingController _couleurController = TextEditingController();
+  final TextEditingController _carosserieController = TextEditingController();
+  final TextEditingController _nbrPlaceController = TextEditingController();
+  final TextEditingController _boiteVitesseController = TextEditingController();
+  final TextEditingController _typePortController = TextEditingController();
+  final TextEditingController _puissanceFiscalController =
+      TextEditingController();
   final TextEditingController _moteurController = TextEditingController();
   final TextEditingController _puissanceController = TextEditingController();
-  final TextEditingController _historiqueServicesController =
+  final TextEditingController _typeCarburantServicesController =
       TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
 
@@ -142,6 +158,22 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
     }
   }
 
+  Future<void> _selectDate(BuildContext context) async {
+    final DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2101),
+    );
+    if (pickedDate != null) {
+      setState(() {
+        // Formatter la date en YYYY-MM-DD
+        _dated_achatController.text =
+            DateFormat('yyyy-MM-dd').format(pickedDate);
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -166,8 +198,7 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                         inputType: TextInputType.number,
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(
-                              4), // Limite à 4 chiffres
+                          LengthLimitingTextInputFormatter(4),
                         ],
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -178,7 +209,7 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                           if (year == null ||
                               year < 1700 ||
                               year > currentYear) {
-                            return 'Veuillez entrer une année valide (1700 - $currentYear)';
+                            return '(1700 - $currentYear)';
                           }
                           return null;
                         },
@@ -208,6 +239,11 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                   onModelSelected: (modele) {
                     setState(() {
                       selectedModele = modele;
+                    });
+                  },
+                  onBrandIdSelected: (modele) {
+                    setState(() {
+                      selectedBrandId = modele;
                     });
                   },
                 ),
@@ -251,6 +287,145 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                   ],
                 ),
 
+                // Champ pour le kilométrage et le type de moteur
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _typePortController,
+                        label: 'Nombre port',
+                        inputType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Veuillez entrer le type port';
+                          }
+                          if (int.tryParse(value) == null) {
+                            return 'Veuillez entrer un nombre valide';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _puissanceFiscalController,
+                        label: 'Puissance fiscal',
+                        inputType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Veuillez entrer puissance fiscal';
+                          }
+                          if (int.tryParse(value) == null) {
+                            return 'Veuillez entrer un nombre valide';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+
+                // Champ pour le kilométrage et le type de moteur
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _nbrPlaceController,
+                        label: 'Nombre de place',
+                        inputType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Veuillez entrer Nombre de place';
+                          }
+                          if (int.tryParse(value) == null) {
+                            return 'Veuillez entrer un nombre valide';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    SizedBox(width: 10),
+                    // Expanded(
+                    //   child: _buildTextField(
+                    //     controller: _boiteVitesseController,
+                    //     label: 'Boite de vitesse',
+                    //     validator: (value) {
+                    //       if (value == null || value.isEmpty) {
+                    //         return 'Veuillez entrer le type de moteur';
+                    //       }
+                    //       return null;
+                    //     },
+                    //   ),
+                    // ),
+
+                    Expanded(
+                      child: DropdownButtonFormField<String>(
+                        value: _boiteVitesseController.text.isNotEmpty
+                            ? _boiteVitesseController.text
+                            : null,
+                        decoration: InputDecoration(
+                          labelText: 'Boite de vitesse',
+                          border: OutlineInputBorder(),
+                        ),
+                        items: [
+                          DropdownMenuItem(
+                            value: 'Automatique',
+                            child: Text('Automatique'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'Manuelle',
+                            child: Text('Manuelle'),
+                          ),
+                        ],
+                        onChanged: (value) {
+                          setState(() {
+                            _boiteVitesseController.text = value!;
+                          });
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Veuillez choisir un type de boite de vitesse';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+
+                // Champ pour le kilométrage et le type de moteur
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _couleurController,
+                        label: 'Couleur',
+                      ),
+                    ),
+                    // ColorPickerDemo(couleurController: _couleurController),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _carosserieController,
+                        label: 'Carosserie',
+                      ),
+                    ),
+                  ],
+                ),
+
                 // Champ pour la puissance et l'historique des services
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -275,43 +450,10 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                       ),
                     ),
                     SizedBox(width: 10),
-
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // DropdownButtonFormField<String>(
-                          //   value: selectedEnergy,
-                          //   hint: Text('Energie'),
-                          //   items: energies.map((energy) {
-                          //     return DropdownMenuItem<String>(
-                          //       value: energy,
-                          //       child: Text(energy),
-                          //     );
-                          //   }).toList(),
-                          //   onChanged: (value) {
-                          //     setState(() {
-                          //       selectedEnergy = value;
-                          //       _historiqueServicesController.text =
-                          //           selectedEnergy ?? '';
-                          //     });
-                          //   },
-                          //   validator: (value) {
-                          //     if (value == null || value.isEmpty) {
-                          //       return 'Veuillez sélectionner une énergie';
-                          //     }
-                          //     return null;
-                          //   },
-                          //   decoration: InputDecoration(
-                          //     labelText: 'Énergie',
-                          //     filled: true,
-                          //     fillColor: Colors.grey[100],
-                          //     border: OutlineInputBorder(
-                          //       borderRadius: BorderRadius.circular(8),
-                          //       borderSide: BorderSide.none,
-                          //     ),
-                          //   ),
-                          // ),
                           Container(
                             width:
                                 300, // Ajustez cette largeur selon vos besoins
@@ -331,7 +473,7 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                               onChanged: (value) {
                                 setState(() {
                                   selectedEnergy = value;
-                                  _historiqueServicesController.text =
+                                  _typeCarburantServicesController.text =
                                       selectedEnergy ?? '';
                                 });
                               },
@@ -356,33 +498,139 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                         ],
                       ),
                     ),
-                    // SizedBox(height: 20),
+                  ],
+                ),
+
+                // Champ pour le kilométrage et le type de moteur
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _garantieController,
+                        label: 'Garantie',
+                        // validator: (value) {
+                        //   if (value == null || value.isEmpty) {
+                        //     return 'Veuillez entrer le Garantie';
+                        //   }
+                        //   return null;
+                        // },
+                      ),
+                    ),
+                    SizedBox(width: 10),
                     // Expanded(
                     //   child: _buildTextField(
-                    //     controller: _historiqueServicesController,
-                    //     label: 'Energie',
-                    //     validator: (value) {
-                    //       if (value == null || value.isEmpty) {
-                    //         return 'Veuillez entrer l\'historique des services';
-                    //       }
-                    //       return null;
-                    //     },
+                    //     controller: _equipementController,
+                    //     label: 'Equipement',
+                    //     // validator: (value) {
+                    //     //   if (value == null || value.isEmpty) {
+                    //     //     return 'Veuillez entrer le type de moteur';
+                    //     //   }
+                    //     //   return null;
+                    //     // },
                     //   ),
                     // ),
                   ],
                 ),
 
+                // Champ pour le kilométrage et le type de moteur
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // Expanded(
+                    //   child: _buildTextField(
+                    //     controller: _dated_achatController,
+                    //     label: 'Date d\'achat',
+                    //     validator: (value) {
+                    //       if (value == null || value.isEmpty) {
+                    //         return 'Veuillez entrer le Garantie';
+                    //       }
+                    //       return null;
+                    //     },
+                    //   ),
+                    // ),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => _selectDate(context),
+                        child: AbsorbPointer(
+                          child: TextFormField(
+                            controller: _dated_achatController,
+                            decoration: InputDecoration(
+                              labelText: 'Date d\'achat',
+                              hintText: 'Sélectionnez une date',
+                              border: OutlineInputBorder(),
+                            ),
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'Veuillez entrer la date d\'achat';
+                              }
+                              return null;
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _emissionController,
+                        label: 'Emission C02',
+                        // validator: (value) {
+                        //   if (value == null || value.isEmpty) {
+                        //     return 'Veuillez entrer le type de moteur';
+                        //   }
+                        //   return null;
+                        // },
+                      ),
+                    ),
+                  ],
+                ),
+
                 // Champ pour la description
-                _buildTextField(
-                  controller: _descriptionController,
-                  label: 'Description',
-                  maxLines: 3,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Veuillez entrer une description';
-                    }
-                    return null;
-                  },
+                // _buildTextField(
+                //   controller: _descriptionController,
+                //   label: 'Description',
+                //   maxLines: 3,
+                //   validator: (value) {
+                //     if (value == null || value.isEmpty) {
+                //       return 'Veuillez entrer une description';
+                //     }
+                //     return null;
+                //   },
+                // ),
+                Row(
+                  children: [
+                    // Champ Description
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _descriptionController,
+                        label: 'Description',
+                        maxLines: 3,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Veuillez entrer une description';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    SizedBox(width: 16), // Espacement entre les champs
+
+                    // Champ Note
+                    Expanded(
+                      child: _buildTextField(
+                        controller: _noteController,
+                        label: 'Note',
+                        maxLines: 3,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Veuillez entrer une note';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                  ],
                 ),
 
                 SizedBox(height: 20),
@@ -542,14 +790,27 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
     if (_formKey.currentState?.validate() ?? false) {
       final vehicle = Vehicle(
         marque: selectedMarque,
+        // brandId: selectedBrandId,
+        modelId: int.tryParse(selectedBrandId ?? '') ?? 0,
         modele: selectedModele,
         annee: _anneeController.text,
         immatriculation: _immatriculationController.text,
         kilometrage: _kilometrageController.text,
+        typePort: _typePortController.text,
+        puissanceFiscale: _puissanceFiscalController.text,
         moteur: _moteurController.text,
         puissance: _puissanceController.text,
-        historique_services: _historiqueServicesController.text,
+        typeCarburant: _typeCarburantServicesController.text,
         description: _descriptionController.text,
+        nombreDePlace: int.tryParse(_nbrPlaceController.text),
+        transmission: _boiteVitesseController.text,
+        carrosserie: _carosserieController.text,
+        couleur: _couleurController.text,
+        garantie: _garantieController.text,
+        // equipements: _equipementController.text,
+        emissionCO2: _emissionController.text,
+        dateAchat: _dated_achatController.text,
+        notes: _noteController.text,
         images: _selectedImages
             .map((file) => VehicleImage(url: file.path))
             .toList(),

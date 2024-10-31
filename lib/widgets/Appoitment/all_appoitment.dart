@@ -1,13 +1,18 @@
+import 'dart:async';
+
 import 'package:automoto/models/appointement.dart';
 import 'package:automoto/models/appointment/appointment_model.dart';
+import 'package:automoto/models/client/client_model.dart';
 import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/motifs/motif_model.dart';
 import 'package:automoto/models/services/services_model.dart';
 import 'package:automoto/screens/appointement/appointment_detail_screen.dart';
 import 'package:automoto/services/Appointment/appointment_service.dart';
+import 'package:automoto/services/Customers/customers_service.dart';
 import 'package:automoto/services/Garages/garages_service.dart';
 import 'package:automoto/services/Motifs/motifs_service.dart';
 import 'package:automoto/services/ServicesMotifs/services_motifs_services.dart';
+import 'package:automoto/widgets/Appoitment/appoitment_skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -18,21 +23,37 @@ class AllAppoitment extends StatefulWidget {
   State<AllAppoitment> createState() => _AllAppoitmentState();
 }
 
-class _AllAppoitmentState extends State<AllAppoitment> {
+class _AllAppoitmentState extends State<AllAppoitment>
+    with WidgetsBindingObserver {
   late Future<List<Appointment>> futureAppoitments;
+
   List<Motifs> allMotifs = [];
   List<Services> allServices = [];
   List<Garage> allGarages = [];
+  List<Client> allCustomers = [];
 
   final MotifsService _motifsService = MotifsService();
   final ServicesMotifsServices _servicesMotifsServices =
       ServicesMotifsServices();
   final GaragesService _garagesService = GaragesService();
+  final CustomersService _customersService = CustomersService();
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _fetchData();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this); // Retirer l'observateur
+    super.dispose();
+  }
+
+  void _fetchData() {
     futureAppoitments = AppointmentService().fetchAllAppoitments();
+
     _motifsService.fetchAllMotifs().then((motifs) {
       setState(() {
         allMotifs = motifs;
@@ -48,6 +69,12 @@ class _AllAppoitmentState extends State<AllAppoitment> {
     _garagesService.fetchAllGarages().then((garages) {
       setState(() {
         allGarages = garages;
+      });
+    });
+
+    _customersService.fetchAllClients().then((customers) {
+      setState(() {
+        allCustomers = customers;
       });
     });
   }
@@ -89,6 +116,32 @@ class _AllAppoitmentState extends State<AllAppoitment> {
     };
   }
 
+  Map<String, String> getCustomerInfo(String? customerId) {
+    final customer = allCustomers.firstWhere(
+      (c) => c.id.toString() == customerId?.toString(),
+      orElse: () => Client(name: 'Nom introuvable', phone: 'Aucun Télephone'),
+    );
+
+    return {
+      'name': customer.name ?? 'Inconnu',
+      'phone': customer.phone ?? "Aucun Télephone"
+    };
+  }
+
+  // Méthode pour obtenir la couleur en fonction du statut
+  Color getStatusColor(String? status) {
+    switch (status) {
+      case 'En attente':
+        return Colors.blue; // Couleur pour 'En attente'
+      case 'Accepter':
+        return Colors.green; // Couleur pour 'Confirmer'
+      case 'Refuser':
+        return Colors.red; // Couleur pour 'Refuser'
+      default:
+        return Colors.grey; // Couleur par défaut pour les statuts inconnus
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -97,7 +150,16 @@ class _AllAppoitmentState extends State<AllAppoitment> {
         future: futureAppoitments,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
+            // return const Center(child: CircularProgressIndicator());
+            return Center(
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 20.0),
+                child: Column(
+                  children:
+                      List.generate(4, (index) => const AppoitmentSkeleton()),
+                ),
+              ),
+            );
           } else if (snapshot.hasError) {
             return Center(
                 child: Text("Erreur de chargement: ${snapshot.error}"));
@@ -120,20 +182,31 @@ class _AllAppoitmentState extends State<AllAppoitment> {
                 final garageName = garageInfo['name'];
                 final garageSpeciality = garageInfo['speciality'];
 
+                // Recuperer séparrement les infos du client
+                final customerInfo =
+                    getCustomerInfo(appointment.client_id?.toString());
+                final customerName = customerInfo['name'];
+                final customerPhone = customerInfo['phone'];
+
                 return GestureDetector(
                   onTap: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => AppoitmentDetailScreen(
-                              appointment: appointment,
-                              motifName: motifName,
-                              serviceName: serviceName ?? "Pas de service",
-                              serviceTarif: serviceTarif ?? "Aucun Tarif",
-                              garageName:
-                                  garageName ?? "Aucun nom pour le garage",
-                              garageSpeciality:
-                                  garageSpeciality ?? "Aucun Spécialité")),
+                        builder: (context) => AppoitmentDetailScreen(
+                          appointment: appointment,
+                          motifName: motifName,
+                          serviceName: serviceName ?? "Pas de service",
+                          serviceTarif: serviceTarif ?? "Aucun Tarif",
+                          garageName: garageName ?? "Aucun nom pour le garage",
+                          garageSpeciality:
+                              garageSpeciality ?? "Aucun Spécialité",
+                          customerName:
+                              customerName ?? "Aucun nom pour le client",
+                          customerPhone:
+                              customerPhone ?? "Aucun télephone pour le client",
+                        ),
+                      ),
                     );
                   },
                   child: Container(
@@ -167,18 +240,12 @@ class _AllAppoitmentState extends State<AllAppoitment> {
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      const CircleAvatar(
-                                        backgroundColor: Colors.grey,
-                                        child: Icon(Icons.person,
-                                            color: Colors.black),
-                                      ),
-                                      const SizedBox(width: 10),
                                       Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            appointment.name ??
+                                            customerName ??
                                                 "Nom du Responsable",
                                             style: GoogleFonts.nunito(
                                               fontSize: 18,
@@ -186,12 +253,47 @@ class _AllAppoitmentState extends State<AllAppoitment> {
                                               fontWeight: FontWeight.w800,
                                             ),
                                           ),
-                                          Text("Responsable",
+                                          Text(
+                                              customerPhone ??
+                                                  "Aucun Télephone",
                                               style: GoogleFonts.nunito(
                                                   fontSize: 14)),
                                         ],
                                       ),
-                                      Spacer(),
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          ElevatedButton.icon(
+                                            style: ElevatedButton.styleFrom(
+                                              backgroundColor: getStatusColor(
+                                                  appointment.statut),
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                              ),
+                                              padding: EdgeInsets.symmetric(
+                                                vertical: 5,
+                                                horizontal: 8,
+                                              ),
+                                              minimumSize: Size(50, 20),
+                                            ),
+                                            // icon: Icon(
+                                            //   Icons.check,
+                                            //   color: Colors.white,
+                                            //   size: 24,
+                                            // ),
+                                            label: Text(
+                                              appointment.statut ?? "Statut",
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 14,
+                                              ),
+                                            ),
+                                            onPressed: () async {},
+                                          ),
+                                        ],
+                                      ),
                                     ],
                                   ),
                                   const SizedBox(height: 15),
@@ -300,51 +402,32 @@ class _AllAppoitmentState extends State<AllAppoitment> {
                                               ),
                                             ],
                                           )),
-                                      // Affichage du nom et du tarif du service
-                                      // Column(
-                                      //   crossAxisAlignment:
-                                      //       CrossAxisAlignment.start,
-                                      //   children: [
-                                      //     // Text(
-                                      //     //   "Service : $serviceName",
-                                      //     //   style: GoogleFonts.nunito(
-                                      //     //       fontSize: 14,
-                                      //     //       fontWeight: FontWeight.w600),
-                                      //     // ),
-                                      //     Text(
-                                      //       "Tarif : $serviceTarif €",
-                                      //       style: GoogleFonts.nunito(
-                                      //           fontSize: 14,
-                                      //           fontWeight: FontWeight.w600),
-                                      //     ),
-                                      //   ],
-                                      // ),
                                     ],
                                   ),
                                 ],
                               ),
                             ),
                             // Icône placée en bas à droite
-                            Positioned(
-                              bottom: 0,
-                              right: 0,
-                              child: Container(
-                                height: 50,
-                                width: 50,
-                                decoration: BoxDecoration(
-                                  color: const Color.fromARGB(255, 0, 102, 3),
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(30)),
-                                ),
-                                child: IconButton(
-                                  icon: Icon(Icons.arrow_forward,
-                                      color: Colors.white),
-                                  onPressed: () {
-                                    print((appointment.name ?? "METY"));
-                                  },
-                                ),
-                              ),
-                            ),
+                            // Positioned(
+                            //   bottom: 0,
+                            //   right: 0,
+                            //   child: Container(
+                            //     height: 50,
+                            //     width: 50,
+                            //     decoration: BoxDecoration(
+                            //       color: const Color.fromARGB(255, 0, 102, 3),
+                            //       borderRadius: const BorderRadius.all(
+                            //           Radius.circular(30)),
+                            //     ),
+                            //     child: IconButton(
+                            //       icon: Icon(Icons.arrow_forward,
+                            //           color: Colors.white),
+                            //       onPressed: () {
+                            //         print((appointment.name ?? "METY"));
+                            //       },
+                            //     ),
+                            //   ),
+                            // ),
                           ],
                         ),
                       ),

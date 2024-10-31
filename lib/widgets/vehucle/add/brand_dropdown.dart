@@ -6,11 +6,13 @@ import '../../../repositories/model_repository.dart';
 class SearchChoicesExample extends StatefulWidget {
   final Function(String) onBrandSelected;
   final Function(String) onModelSelected;
+  final Function(String) onBrandIdSelected;
 
   const SearchChoicesExample({
     Key? key,
     required this.onBrandSelected,
     required this.onModelSelected,
+    required this.onBrandIdSelected,
   }) : super(key: key);
 
   @override
@@ -19,6 +21,7 @@ class SearchChoicesExample extends StatefulWidget {
 
 class _SearchChoicesExampleState extends State<SearchChoicesExample> {
   String? selectedBrand;
+  String? selectedBrandId;
   String? selectedModel;
   List<ModelBrand> brands = [];
   List<ModelBrand> modelsVehicule = [];
@@ -136,6 +139,9 @@ class _SearchChoicesExampleState extends State<SearchChoicesExample> {
                           if (selectedBrandObj != null) {
                             widget.onBrandSelected(selectedBrandObj.name!);
                             selectedBrand = selectedBrandObj.name;
+
+                            // widget.onBrandIdSelected(selectedBrandObj.id!);
+                            // selectedBrandId = selectedBrandObj.id;
                           } else {
                             print(
                                 'Aucune marque correspondante trouvée pour l\'ID: $selectedBrand');
@@ -174,7 +180,7 @@ class _SearchChoicesExampleState extends State<SearchChoicesExample> {
                           child: SearchChoices.single(
                             items: modelsVehicule
                                 .map((model) => DropdownMenuItem<String>(
-                                      value: model.name,
+                                      value: model.id,
                                       child: Text(
                                         model.name ?? 'Nom non disponible',
                                         style: TextStyle(
@@ -189,8 +195,19 @@ class _SearchChoicesExampleState extends State<SearchChoicesExample> {
                             onChanged: (value) {
                               setState(() {
                                 selectedModel = value;
-                                widget.onModelSelected(
-                                    value!); // Notifier le parent
+                                // widget.onModelSelected(value!);
+
+                                // widget.onBrandIdSelected(value.id!);
+                                // selectedBrandId = value.id;
+                                var selectedModelObject =
+                                    modelsVehicule.firstWhere((model) =>
+                                        model.id.toString() == value);
+                                widget
+                                    .onModelSelected(selectedModelObject.name!);
+
+                                widget
+                                    .onBrandIdSelected(selectedModelObject.id!);
+                                selectedBrandId = selectedModelObject.id;
                               });
                             },
                             isExpanded: true,
@@ -199,12 +216,7 @@ class _SearchChoicesExampleState extends State<SearchChoicesExample> {
                             style: TextStyle(
                                 color: Colors
                                     .black), // Couleur du texte sélectionné
-                            underline:
-                                SizedBox(), // Enlève la ligne en dessous du champ
-                            // searchIcon: Icon(Icons.search,
-                            //     color: Colors.black), // Icône de recherche
-                            // closeIcon: Icon(Icons.close,
-                            //     color: Colors.black), // Icône de fermeture
+                            underline: SizedBox(),
                           ),
                         ),
                 ),
