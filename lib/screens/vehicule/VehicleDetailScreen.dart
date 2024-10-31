@@ -13,16 +13,6 @@ class VehicleDetailScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('${vehicle.marque} ${vehicle.modele}'),
-        // actions: [
-        //   IconButton(
-        //     icon: Icon(Icons.favorite_border),
-        //     onPressed: () {},
-        //   ),
-        //   IconButton(
-        //     icon: Icon(Icons.share),
-        //     onPressed: () {},
-        //   ),
-        // ],
       ),
       body: SingleChildScrollView(
         child: Padding(
