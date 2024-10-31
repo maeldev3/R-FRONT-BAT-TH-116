@@ -52,6 +52,7 @@ dependencies:
   image: ^3.0.1 # Vérifiez la dernière version sur pub.dev
   provider: ^6.0.0 # Add this line (you can check for the latest version)
   smooth_page_indicator: ^1.2.0+3
+  flutter_swiper_view: ^1.1.6
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
