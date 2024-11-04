@@ -532,10 +532,6 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                       child: CustomTextField(
                         controller: _emissionController,
                         label: 'Consommation',
-                        inputType: TextInputType.number,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                        ],
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return 'Veuillez entrer le Consommation';
@@ -714,7 +710,7 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
         consommation: _emissionController.text,
         dateAchat: _dated_achatController.text,
         // notes: _assuranceController.text,
-        capacite_batterie: int.tryParse(_capaciteBateryController.text),
+        capacite_batterie: double.tryParse(_capaciteBateryController.text),
         assurance: _assuranceController.text,
         equipements: _selectedEquipments,
         security: _selectedSecurity,
