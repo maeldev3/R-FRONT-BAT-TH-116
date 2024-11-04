@@ -70,7 +70,6 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
 
   void _editAnnonce(Annonce annonce) {
     // Navigate to edit screen or open an edit dialog
-    print("Editing ${annonce.title}");
   }
 
   void _deleteAnnonce(Annonce annonce) {

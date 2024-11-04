@@ -1,305 +1,10 @@
-// import 'package:flutter/material.dart';
-// import '../../models/annonce.dart';
-// import 'package:intl/intl.dart';
-
-// class AnnonceDetailPage extends StatelessWidget {
-//   final Annonce annonce;
-
-//   AnnonceDetailPage({required this.annonce});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(
-//         title: Text(annonce.title ?? 'Détails de l\'Annonce'),
-//       ),
-//       body: SingleChildScrollView(
-//         child: Padding(
-//           padding: const EdgeInsets.all(16.0),
-//           child: Column(
-//             crossAxisAlignment: CrossAxisAlignment.start,
-//             children: [
-//               _buildImage(context), // Passer le contexte ici
-//               SizedBox(height: 16),
-//               _buildTitle(),
-//               SizedBox(height: 8),
-//               _buildDescription(),
-//               SizedBox(height: 8),
-//               _buildPublicationDate(),
-//               SizedBox(height: 16),
-//               // _buildActions(),
-//             ],
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-
-//   Widget _buildImage(BuildContext context) {
-//     return GestureDetector(
-//       onTap: () {
-//         // Afficher l'image dans un dialog
-//         showDialog(
-//           context: context,
-//           builder: (context) {
-//             return Dialog(
-//               child: Container(
-//                 // Vous pouvez ajuster la taille ici
-//                 height: 400,
-//                 width: double.infinity,
-//                 child: ClipRRect(
-//                   borderRadius: BorderRadius.circular(8),
-//                   child: Image.network(
-//                     annonce.imageUrl != null && annonce.imageUrl!.isNotEmpty
-//                         ? annonce.imageUrl!
-//                         : 'https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0',
-//                     fit: BoxFit.cover,
-//                   ),
-//                 ),
-//               ),
-//             );
-//           },
-//         );
-//       },
-//       child: ClipRRect(
-//         borderRadius: BorderRadius.circular(8),
-//         child: Image.network(
-//           annonce.imageUrl != null && annonce.imageUrl!.isNotEmpty
-//               ? annonce.imageUrl!
-//               : 'https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0', // Fallback image URL
-//           height: 300,
-//           width: double.infinity,
-//           fit: BoxFit.cover,
-//         ),
-//       ),
-//     );
-//   }
-
-//   Widget _buildTitle() {
-//     return Text(
-//       annonce.title ?? 'No Title',
-//       style: TextStyle(
-//         fontSize: 24,
-//         fontWeight: FontWeight.bold,
-//         color: Colors.blueAccent,
-//       ),
-//     );
-//   }
-
-//   Widget _buildDescription() {
-//     return Text(
-//       annonce.description ?? 'No Description',
-//       style: TextStyle(fontSize: 16),
-//     );
-//   }
-
-//   Widget _buildPublicationDate() {
-//     return Text(
-//       'Publié le : ${annonce.datePublication != null ? DateFormat.yMMMd().format(annonce.datePublication!) : 'Date inconnue'}',
-//       style: TextStyle(fontSize: 12, color: Colors.grey),
-//     );
-//   }
-
-//   Widget _buildActions() {
-//     return Row(
-//       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//       children: [
-//         ElevatedButton.icon(
-//           onPressed: () {
-//             // Logique pour aimer l'annonce
-//           },
-//           icon: Icon(Icons.thumb_up),
-//           label: Text('J\'aime'),
-//         ),
-//         ElevatedButton.icon(
-//           onPressed: () {
-//             // Logique pour commenter l'annonce
-//           },
-//           icon: Icon(Icons.comment),
-//           label: Text('Commenter'),
-//         ),
-//       ],
-//     );
-//   }
-// }
-
-// import 'package:flutter/material.dart';
-// import 'package:flutter_swiper_view/flutter_swiper_view.dart';
-// import 'package:intl/intl.dart';
-
-// import '../../models/annonce.dart';
-
-// class AnnonceDetailPage extends StatelessWidget {
-//   final Annonce annonce;
-//   final List<String> carImages = [
-//     'assets/car1.jpg', // Remplacez par les chemins de vos images
-//     'assets/car2.jpg',
-//     'assets/car3.jpg',
-//   ];
-
-//   AnnonceDetailPage({required this.annonce});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       extendBodyBehindAppBar: true,
-//       appBar: AppBar(
-//         backgroundColor: Colors.transparent,
-//         elevation: 0,
-//         leading: IconButton(
-//           icon: Icon(Icons.arrow_back, size: 20),
-//           color: Colors.white,
-//           onPressed: () {
-//             Navigator.pop(context);
-//           },
-//         ),
-//         actions: [
-//           CircleAvatar(
-//             backgroundColor: Colors.white, // Fond blanc
-//             child: IconButton(
-//               icon: Icon(Icons.favorite_border, color: Colors.red),
-//               onPressed: () {},
-//             ),
-//           ),
-//           SizedBox(width: 5),
-//           CircleAvatar(
-//             backgroundColor: Colors.white, // Fond blanc
-//             child: IconButton(
-//               icon: Icon(Icons.share, color: Colors.black),
-//               onPressed: () {},
-//             ),
-//           ),
-//         ],
-//       ),
-//       body: SingleChildScrollView(
-//         child: Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             Stack(
-//               children: [
-//                 Image.network(annonce.title),
-//                 Container(
-//                   height: 300,
-//                   color: Colors.black.withOpacity(0.3),
-//                 ),
-//               ],
-//             ),
-//             // Swiper d'images
-//             // SizedBox(
-//             //   height: 250,
-//             //   child: Swiper(
-//             //     itemCount: carImages.length,
-//             //     itemBuilder: (BuildContext context, int index) {
-//             //       return Image.asset(
-//             //         carImages[index],
-//             //         fit: BoxFit.cover,
-//             //       );
-//             //     },
-//             //     autoplay: true, // Défiler automatiquement les images
-//             //     pagination: SwiperPagination(),
-//             //   ),
-//             // ),
-//             SizedBox(height: 10),
-//             // Détails de la voiture
-//             Padding(
-//               padding: const EdgeInsets.all(16.0),
-//               child: Column(
-//                 crossAxisAlignment: CrossAxisAlignment.start,
-//                 children: [
-//                   Text(
-//                     "BMW 5 Series 2023",
-//                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-//                   ),
-//                   SizedBox(height: 10),
-//                   Row(
-//                     children: [
-//                       Icon(Icons.star, color: Colors.amber),
-//                       SizedBox(width: 5),
-//                       Text("5.0 (20 avis)"),
-//                       Spacer(),
-//                       Icon(Icons.location_on),
-//                       Text("Londres, Royaume-Uni"),
-//                     ],
-//                   ),
-//                   SizedBox(height: 20),
-//                   // Informations principales
-//                   Row(
-//                     mainAxisAlignment: MainAxisAlignment.spaceAround,
-//                     children: [
-//                       _infoTile(
-//                           Icons.local_gas_station, "Essence", "Carburant"),
-//                       _infoTile(Icons.settings, "Automatique", "Transmission"),
-//                       _infoTile(Icons.event_seat, "5 Places", "Capacité"),
-//                     ],
-//                   ),
-//                   Divider(height: 30, thickness: 1),
-//                   // Informations supplémentaires
-//                   _additionalInfoTile("Consommation", "10-12 L/100km"),
-//                   _additionalInfoTile("Kilométrage", "15,000 km"),
-//                   _additionalInfoTile("Couleur", "Gris Métallique"),
-//                   _additionalInfoTile("Assurance", "Incluse"),
-//                   _additionalInfoTile("GPS", "Inclus"),
-//                   SizedBox(height: 20),
-//                   // Bouton de réservation
-//                   Center(
-//                     child: Column(
-//                       children: [
-//                         Text("\$1450",
-//                             style: TextStyle(
-//                                 fontSize: 24, fontWeight: FontWeight.bold)),
-//                         SizedBox(height: 10),
-//                         ElevatedButton(
-//                           onPressed: () {},
-//                           child: Text("Réserver maintenant"),
-//                           style: ElevatedButton.styleFrom(
-//                             padding: EdgeInsets.symmetric(
-//                                 horizontal: 40, vertical: 15),
-//                             textStyle: TextStyle(fontSize: 16),
-//                           ),
-//                         ),
-//                       ],
-//                     ),
-//                   ),
-//                 ],
-//               ),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-
-//   Widget _infoTile(IconData icon, String title, String subtitle) {
-//     return Column(
-//       children: [
-//         Icon(icon, size: 30),
-//         SizedBox(height: 5),
-//         Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
-//         SizedBox(height: 2),
-//         Text(subtitle),
-//       ],
-//     );
-//   }
-
-//   Widget _additionalInfoTile(String title, String value) {
-//     return Padding(
-//       padding: const EdgeInsets.symmetric(vertical: 8.0),
-//       child: Row(
-//         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//         children: [
-//           Text(title,
-//               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-//           Text(value, style: TextStyle(fontSize: 16)),
-//         ],
-//       ),
-//     );
-//   }
-// }
-
+import 'package:automoto/config.dart';
 import 'package:automoto/models/client/client_model.dart';
+import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/vehicle.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper_view/flutter_swiper_view.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 import '../../models/annonce.dart';
@@ -308,20 +13,38 @@ class AnnonceDetailPage extends StatefulWidget {
   final Annonce annonce;
   final Client? client;
   final Vehicle? vehicle;
+  final Garage? garage;
 
-  AnnonceDetailPage(
-      {required this.annonce, required this.client, required this.vehicle});
+  AnnonceDetailPage({
+    required this.annonce,
+    required this.client,
+    required this.vehicle,
+    required this.garage,
+  });
 
   @override
   _AnnonceDetailPageState createState() => _AnnonceDetailPageState();
 }
 
 class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
-  final List<String> carImages = [
-    'assets/car1.jpg', // Remplacez par les chemins de vos images
-    'assets/car2.jpg',
-    'assets/car3.jpg',
-  ];
+  PageController _pageController = PageController();
+  int _currentPage = 0;
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    // Simulez un chargement de données asynchrone ici
+    await Future.delayed(Duration(seconds: 1));
+    setState(() {
+      _isLoading = false; // Données chargées
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -355,86 +78,170 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
           ),
         ],
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Stack(
-              children: [
-                Image.network(widget.annonce.title),
-                Container(
-                  height: 300,
-                  color: Colors.black.withOpacity(0.3),
-                ),
-              ],
-            ),
-            // Swiper d'images
-            // SizedBox(
-            //   height: 250,
-            //   child: Swiper(
-            //     itemCount: carImages.length,
-            //     itemBuilder: (BuildContext context, int index) {
-            //       return Image.asset(
-            //         carImages[index],
-            //         fit: BoxFit.cover,
-            //       );
-            //     },
-            //     autoplay: true,
-            //     pagination: SwiperPagination(),
-            //   ),
-            // ),
-            SizedBox(height: 10),
-            Padding(
-              padding: const EdgeInsets.all(16.0),
+      body: _isLoading
+          ? Center(child: CircularProgressIndicator())
+          : SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    widget.vehicle?.marque ?? "Aucun vehicule",
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  Column(
+                    children: [
+                      Container(
+                        height: 300,
+                        color: Colors.black.withOpacity(0.8),
+                        child: PageView.builder(
+                          controller: _pageController,
+                          onPageChanged: (int index) {
+                            setState(() {
+                              _currentPage = index;
+                            });
+                          },
+                          itemCount: widget.vehicle?.images.isNotEmpty == true
+                              ? widget.vehicle!.images.length
+                              : 1,
+                          physics: BouncingScrollPhysics(),
+                          itemBuilder: (context, index) {
+                            return Image.network(
+                              widget.vehicle?.images.isNotEmpty == true
+                                  ? widget.vehicle!.images[index].url
+                                  : AppConfig
+                                      .defaultvehicule, // Image par défaut
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Image.network(
+                                  AppConfig.defaultmotos, // Image de secours
+                                  fit: BoxFit.cover,
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      ),
+                      SizedBox(height: 8),
+                      // Carousel indicators
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: List.generate(
+                          widget.vehicle?.images.isNotEmpty == true
+                              ? widget.vehicle!.images.length
+                              : 1,
+                          (index) => AnimatedContainer(
+                            duration: Duration(milliseconds: 300),
+                            margin: EdgeInsets.symmetric(horizontal: 4.0),
+                            height: 8.0,
+                            width: _currentPage == index ? 12.0 : 8.0,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: _currentPage == index
+                                  ? Colors.blue
+                                  : Colors.grey, // Active or inactive color
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 16),
+                    ],
                   ),
                   SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Icon(Icons.star, color: Colors.amber),
-                      SizedBox(width: 5),
-                      Text("5.0 (20 avis)"),
-                      Spacer(),
-                      Icon(Icons.location_on),
-                      Text(widget.client?.address ?? "Aucun addresse"),
-                    ],
-                  ),
-                  SizedBox(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      _infoTile(Icons.local_gas_station, "Essence",
-                          widget.vehicle?.typeCarburant ?? "Aucun Type"),
-                      _infoTile(Icons.settings, "Automatique", "Transmission"),
-                      _infoTile(Icons.event_seat, "5 Places", "Capacité"),
-                    ],
-                  ),
-                  Divider(height: 30, thickness: 1),
-                  _additionalInfoTile("Consommation", "10-12 L/100km"),
-                  _additionalInfoTile("Kilométrage", "15,000 km"),
-                  _additionalInfoTile("Couleur", "Gris Métallique"),
-                  _additionalInfoTile("Assurance", "Incluse"),
-                  _additionalInfoTile("GPS", "Inclus"),
-                  SizedBox(height: 20),
-                  Center(
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text("\$1450",
-                            style: TextStyle(
-                                fontSize: 24, fontWeight: FontWeight.bold)),
+                        Row(
+                          children: [
+                            Text(
+                              widget.vehicle?.marque ?? "Aucun vehicule",
+                              style: GoogleFonts.nunito(
+                                  fontSize: 24, fontWeight: FontWeight.bold),
+                            ),
+                            Spacer(),
+                          ],
+                        ),
                         SizedBox(height: 10),
-                        ElevatedButton(
-                          onPressed: () {},
-                          child: Text("Réserver maintenant"),
-                          style: ElevatedButton.styleFrom(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 40, vertical: 15),
-                            textStyle: TextStyle(fontSize: 16),
+                        Row(
+                          children: [
+                            Text(
+                              widget.garage != null
+                                  ? 'Labelisé par: ${widget.garage!.name}'
+                                  : "Aucun Garage",
+                              style: GoogleFonts.nunito(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.red),
+                            ),
+                            Spacer(),
+                          ],
+                        ),
+                        SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Icon(Icons.star, color: Colors.amber),
+                            SizedBox(width: 5),
+                            Text("5.0 (20 avis)"),
+                            Spacer(),
+                            Icon(Icons.location_on),
+                            Text(
+                              widget.client?.address ?? "Aucun addresse",
+                              style: GoogleFonts.nunito(
+                                  fontSize: 16, fontWeight: FontWeight.w500),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 20),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            _infoTile(
+                                Icons.local_gas_station,
+                                "Type de Carburant",
+                                widget.vehicle?.typeCarburant ?? "Aucun Type"),
+                            _infoTile(Icons.settings, "Boite de vitesse",
+                                widget.vehicle?.boite_de_vitesse ?? "Aucun"),
+                            _infoTile(
+                                Icons.event_seat,
+                                "Nb de places",
+                                widget.vehicle?.nombreDePlace.toString() ??
+                                    "Pas de places"),
+                          ],
+                        ),
+                        Divider(height: 30, thickness: 1),
+                        _additionalInfoTile("Consommation",
+                            '${widget.vehicle?.consommation ?? 0} L/100 Km'),
+                        _additionalInfoTile(
+                            "Année", '${widget.vehicle?.annee ?? "0000"}'),
+                        _additionalInfoTile("Kilométrage",
+                            '${widget.vehicle?.kilometrage ?? "0 Km"} Km '),
+                        _additionalInfoTile(
+                            "Couleur", widget.vehicle?.couleur ?? "Aucun"),
+                        _additionalInfoTile("Puissance",
+                            '${widget.vehicle?.puissance ?? "0 Ch"} Ch'),
+                        _additionalInfoTile("Nombres de portes",
+                            '${widget.vehicle?.nombreDePlace} Places'),
+                        _additionalInfoTile("Assurance", "ARO"),
+                        _additionalInfoTile("Garantie",
+                            '${widget.vehicle?.garantie ?? "Aucun"} mois'),
+                        _additionalInfoTile("Capacité batterie",
+                            '${widget.vehicle?.capacite_batterie ?? "1"} A'),
+                        SizedBox(height: 20),
+                        Center(
+                          child: Column(
+                            children: [
+                              Text('${widget.annonce.price ?? 0.0} €',
+                                  style: TextStyle(
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.bold)),
+                              SizedBox(height: 10),
+                              ElevatedButton(
+                                onPressed: () {},
+                                child: Text("Réserver maintenant"),
+                                style: ElevatedButton.styleFrom(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 40, vertical: 15),
+                                  textStyle: TextStyle(fontSize: 16),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -443,9 +250,6 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                 ],
               ),
             ),
-          ],
-        ),
-      ),
     );
   }
 
@@ -454,9 +258,16 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
       children: [
         Icon(icon, size: 30),
         SizedBox(height: 5),
-        Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
+        Text(title,
+            style: GoogleFonts.nunito(
+                fontSize: 14,
+                color: Colors.black,
+                fontWeight: FontWeight.bold)),
         SizedBox(height: 2),
-        Text(subtitle),
+        Text(
+          subtitle,
+          style: GoogleFonts.nunito(fontSize: 14, color: Colors.grey[700]),
+        ),
       ],
     );
   }
@@ -468,8 +279,11 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(title,
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-          Text(value, style: TextStyle(fontSize: 16)),
+              style: GoogleFonts.nunito(
+                  fontSize: 16, fontWeight: FontWeight.w600)),
+          Text(value,
+              style: GoogleFonts.nunito(
+                  fontSize: 16, fontWeight: FontWeight.w300)),
         ],
       ),
     );

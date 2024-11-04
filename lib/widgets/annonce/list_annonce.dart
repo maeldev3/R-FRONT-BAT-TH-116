@@ -437,6 +437,7 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
   // List<Client> allCustomers = [];
   Client? _client;
   Vehicle? _vehicle;
+  Garage? _garage;
 
   final GaragesService _garagesService = GaragesService();
   final CustomersService _customersService = CustomersService();
@@ -449,6 +450,7 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
     _fetchData();
     _fetchClient();
     _fetchVehicle();
+    _fetchGarage();
   }
 
   void _fetchData() {
@@ -475,7 +477,7 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
         _client = client;
       });
     } catch (error) {
-      print(error); // Debug: print error message
+      print(error);
     }
   }
 
@@ -487,7 +489,19 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
         _vehicle = vehicle;
       });
     } catch (error) {
-      print(error); // Debug: print error message
+      print(error);
+    }
+  }
+
+  Future<void> _fetchGarage() async {
+    try {
+      final garage =
+          await _garagesService.getGarageById(widget.annonce.garage_id!);
+      setState(() {
+        _garage = garage;
+      });
+    } catch (error) {
+      print(error);
     }
   }
 
@@ -500,9 +514,11 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
           PageRouteBuilder(
             pageBuilder: (context, animation, secondaryAnimation) =>
                 AnnonceDetailPage(
-                    annonce: widget.annonce,
-                    client: _client,
-                    vehicle: _vehicle),
+              annonce: widget.annonce,
+              client: _client,
+              vehicle: _vehicle,
+              garage: _garage,
+            ),
             transitionsBuilder:
                 (context, animation, secondaryAnimation, child) {
               const begin = Offset(0.0, 1.0);

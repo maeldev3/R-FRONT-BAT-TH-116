@@ -84,6 +84,18 @@ class GaragesService {
     }
   }
 
+  Future<Garage> getGarageById(int garageId) async {
+    final uri = Uri.parse('$apiUrl/garages/$garageId');
+    final headers = await authService.getHeaders();
+    final response = await http.get(uri, headers: headers);
+
+    if (response.statusCode == 200) {
+      return Garage.fromJson(json.decode(response.body));
+    } else {
+      throw Exception('Failed to load garage');
+    }
+  }
+
   // Service pour lister les garages
   // Future<List<Garage>> fetchAllGarages() async {
   //   try {
