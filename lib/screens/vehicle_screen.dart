@@ -133,16 +133,7 @@ class _VehicleScreenState extends State<VehicleScreen> {
                   ],
                 ),
                 SizedBox(height: 10),
-                // _buildBrandFilter(),
-                // if (isBrandLoading) // Affichez un indicateur de chargement pour les marques
-                //   // Center(child: CircularProgressIndicator())
-                //   ...List.generate(
-                //       5,
-                //       (index) => Padding(
-                //             padding: const EdgeInsets.only(right: 16),
-                //             child: BrandSkeleton(),
-                //           )),
-                // _buildBrandFilter(),
+
                 if (isBrandLoading)
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,

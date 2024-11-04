@@ -49,7 +49,7 @@
 //   final TextEditingController _equipementController = TextEditingController();
 //   final TextEditingController _securityController = TextEditingController();
 //   final TextEditingController _dated_achatController = TextEditingController();
-//   final TextEditingController _noteController = TextEditingController();
+//   final TextEditingController _assuranceController = TextEditingController();
 
 //   final TextEditingController _emissionController = TextEditingController();
 //   final TextEditingController _couleurController = TextEditingController();
@@ -63,7 +63,7 @@
 //   final TextEditingController _puissanceController = TextEditingController();
 //   final TextEditingController _typeCarburantServicesController =
 //       TextEditingController();
-//   final TextEditingController _descriptionController = TextEditingController();
+//   final TextEditingController _capaciteBateryController = TextEditingController();
 
 //   final ImagePicker _picker = ImagePicker();
 //   Brand? _selectedBrand;
@@ -621,7 +621,7 @@
 
 //                 // Champ pour la description
 //                 // _buildTextField(
-//                 //   controller: _descriptionController,
+//                 //   controller: _capaciteBateryController,
 //                 //   label: 'Description',
 //                 //   maxLines: 3,
 //                 //   validator: (value) {
@@ -636,7 +636,7 @@
 //                     // Champ Description
 //                     Expanded(
 //                       child: CustomTextField(
-//                         controller: _descriptionController,
+//                         controller: _capaciteBateryController,
 //                         label: 'Description',
 //                         maxLines: 3,
 //                         validator: (value) {
@@ -652,7 +652,7 @@
 //                     // Champ Note
 //                     Expanded(
 //                       child: CustomTextField(
-//                         controller: _noteController,
+//                         controller: _assuranceController,
 //                         label: 'Note',
 //                         maxLines: 3,
 //                         validator: (value) {
@@ -713,7 +713,7 @@
 //         moteur: _moteurController.text,
 //         puissance: _puissanceController.text,
 //         typeCarburant: _typeCarburantServicesController.text,
-//         description: _descriptionController.text,
+//         description: _capaciteBateryController.text,
 //         nombreDePlace: int.tryParse(_nbrPlaceController.text),
 //         transmission: _boiteVitesseController.text,
 //         carrosserie: _carosserieController.text,
@@ -722,7 +722,7 @@
 //         // equipements: _equipementController.text,
 //         emissionCO2: _emissionController.text,
 //         dateAchat: _dated_achatController.text,
-//         notes: _noteController.text,
+//         notes: _assuranceController.text,
 //         images: _selectedImages
 //             .map((file) => VehicleImage(url: file.path))
 //             .toList(),
@@ -782,6 +782,11 @@ import '../../widgets/vehucle/add/image_grid.dart';
 import '../../widgets/vehucle/add/image_buttons.dart';
 import '../../services/image_service.dart'; // Import the new service
 import '../../widgets/equipements/equipments.dart';
+import 'dart:convert';
+import '../../widgets/vehucle/add/energy_selection.dart';
+
+import '../../widgets/security/security.dart';
+import 'package:automoto/widgets/vehucle/add/multiselectesecurity.dart';
 
 class AddVehicleScreen extends StatefulWidget {
   @override
@@ -795,25 +800,8 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   final _modelbrandRepository = ModelBrandRepository();
   final ImageService _imageService = ImageService(); // Initialize the service
 
-  // final List<Map<String, dynamic>> _allEquipments = [
-  //   {'id': 1, 'name': 'Climatisation'},
-  //   {'id': 2, 'name': 'GPS'},
-  //   {'id': 3, 'name': 'Sièges chauffants'},
-  //   {'id': 4, 'name': 'Bluetooth'},
-  //   {'id': 5, 'name': 'auto'},
-  //   {'id': 6, 'name': 'auto 1'},
-  //   {'id': 7, 'name': 'uatoo 3'},
-  // ];
-
-  // final List<String> _allEquipments = [
-  //   'Climatisation',
-  //   'GPS',
-  //   'Sièges chauffants',
-  //   'Bluetooth'
-  // ];
-
   List<Map<String, dynamic>> _selectedEquipments = [];
-
+  List<Map<String, dynamic>> _selectedSecurity = [];
   List<Brand> brands = [];
   List<ModelBrand> modelsvehicule = [];
   bool isLoading = true;
@@ -832,7 +820,7 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   final TextEditingController _equipementController = TextEditingController();
   final TextEditingController _securityController = TextEditingController();
   final TextEditingController _dated_achatController = TextEditingController();
-  final TextEditingController _noteController = TextEditingController();
+  final TextEditingController _assuranceController = TextEditingController();
 
   final TextEditingController _emissionController = TextEditingController();
   final TextEditingController _couleurController = TextEditingController();
@@ -846,7 +834,8 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   final TextEditingController _puissanceController = TextEditingController();
   final TextEditingController _typeCarburantServicesController =
       TextEditingController();
-  final TextEditingController _descriptionController = TextEditingController();
+  final TextEditingController _capaciteBateryController =
+      TextEditingController();
 
   final ImagePicker _picker = ImagePicker();
   Brand? _selectedBrand;
@@ -1157,7 +1146,12 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                             : null,
                         decoration: InputDecoration(
                           labelText: 'Boite de vitesse',
-                          border: OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.grey[100],
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            borderSide: BorderSide.none,
+                          ),
                         ),
                         items: [
                           DropdownMenuItem(
@@ -1248,52 +1242,66 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+                    // Expanded(
+                    //   child: Column(
+                    //     crossAxisAlignment: CrossAxisAlignment.start,
+                    //     children: [
+                    //       Container(
+                    //         width:
+                    //             400, // Ajustez cette largeur selon vos besoins
+                    //         child: DropdownButtonFormField<String>(
+                    //           value: selectedEnergy,
+                    //           hint: Text('Energie'),
+                    //           items: energies.map((energy) {
+                    //             return DropdownMenuItem<String>(
+                    //               value: energy,
+                    //               child: Text(
+                    //                 energy,
+                    //                 overflow: TextOverflow.ellipsis,
+                    //                 softWrap: true,
+                    //               ),
+                    //             );
+                    //           }).toList(),
+                    //           onChanged: (value) {
+                    //             setState(() {
+                    //               selectedEnergy = value;
+                    //               _typeCarburantServicesController.text =
+                    //                   selectedEnergy ?? '';
+                    //             });
+                    //           },
+                    //           validator: (value) {
+                    //             if (value == null || value.isEmpty) {
+                    //               return 'Veuillez sélectionner une énergie';
+                    //             }
+                    //             return null;
+                    //           },
+                    //           decoration: InputDecoration(
+                    //             labelText: 'Énergie',
+                    //             filled: true,
+                    //             fillColor: Colors.grey[100],
+                    //             border: OutlineInputBorder(
+                    //               borderRadius: BorderRadius.circular(8),
+                    //               borderSide: BorderSide.none,
+                    //             ),
+                    //           ),
+                    //           isExpanded: true,
+                    //         ),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            width:
-                                400, // Ajustez cette largeur selon vos besoins
-                            child: DropdownButtonFormField<String>(
-                              value: selectedEnergy,
-                              hint: Text('Energie'),
-                              items: energies.map((energy) {
-                                return DropdownMenuItem<String>(
-                                  value: energy,
-                                  child: Text(
-                                    energy,
-                                    overflow: TextOverflow.ellipsis,
-                                    softWrap: true,
-                                  ),
-                                );
-                              }).toList(),
-                              onChanged: (value) {
-                                setState(() {
-                                  selectedEnergy = value;
-                                  _typeCarburantServicesController.text =
-                                      selectedEnergy ?? '';
-                                });
-                              },
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Veuillez sélectionner une énergie';
-                                }
-                                return null;
-                              },
-                              decoration: InputDecoration(
-                                labelText: 'Énergie',
-                                filled: true,
-                                fillColor: Colors.grey[100],
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                  borderSide: BorderSide.none,
-                                ),
-                              ),
-                              isExpanded: true,
-                            ),
-                          ),
-                        ],
+                      child: EnergySelection(
+                        selectedEnergy: selectedEnergy,
+                        energies: energies,
+                        onChanged: (value) {
+                          setState(() {
+                            selectedEnergy = value;
+                            // Set the text controller or handle the selection accordingly
+                            _typeCarburantServicesController.text =
+                                selectedEnergy ?? '';
+                          });
+                        },
                       ),
                     ),
                   ],
@@ -1312,7 +1320,12 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                             decoration: InputDecoration(
                               labelText: 'Date d\'achat',
                               hintText: 'Sélectionnez une date',
-                              border: OutlineInputBorder(),
+                              filled: true,
+                              fillColor: Colors.grey[100],
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide.none,
+                              ),
                             ),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
@@ -1328,7 +1341,20 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                     Expanded(
                       child: CustomTextField(
                         controller: _emissionController,
-                        label: 'Emission C02',
+                        label: 'Consommation',
+                        inputType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Veuillez entrer le Consommation';
+                          }
+                          if (int.tryParse(value) == null) {
+                            return 'Veuillez entrer un nombre';
+                          }
+                          return null;
+                        },
                       ),
                     ),
                   ],
@@ -1339,12 +1365,15 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                     // Champ Description
                     Expanded(
                       child: CustomTextField(
-                        controller: _descriptionController,
-                        label: 'Description',
-                        maxLines: 3,
+                        controller: _capaciteBateryController,
+                        label: 'Capaticité batterie',
+                        inputType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Veuillez entrer une description';
+                            return 'Veuillez entrer une Capaticité batterie';
                           }
                           return null;
                         },
@@ -1355,12 +1384,12 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                     // Champ Note
                     Expanded(
                       child: CustomTextField(
-                        controller: _noteController,
-                        label: 'Note',
-                        maxLines: 3,
+                        controller: _assuranceController,
+                        label: 'Assurance',
+                        // maxLines: 3,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Veuillez entrer une note';
+                            return 'Veuillez entrer une assurance';
                           }
                           return null;
                         },
@@ -1371,14 +1400,21 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
 
                 SizedBox(width: 10),
 
-              
-
                 MultiSelectEquipments(
                   allEquipments: allEquipments,
                   onSelectionChanged: (selected) {
                     setState(() {
                       _selectedEquipments =
                           selected.cast<Map<String, dynamic>>();
+                    });
+                  },
+                ),
+
+                MultiSelectSecurity(
+                  allSecurity: allSecurity,
+                  onSelectionChanged: (selected) {
+                    setState(() {
+                      _selectedSecurity = selected.cast<Map<String, dynamic>>();
                     });
                   },
                 ),
@@ -1430,16 +1466,18 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
         moteur: _moteurController.text,
         puissance: _puissanceController.text,
         typeCarburant: _typeCarburantServicesController.text,
-        description: _descriptionController.text,
         nombreDePlace: int.tryParse(_nbrPlaceController.text),
         transmission: _boiteVitesseController.text,
         carrosserie: _carosserieController.text,
         couleur: _couleurController.text,
         garantie: _garantieController.text,
-        // equipements: _equipementController.text,
-        emissionCO2: _emissionController.text,
+        consommation: _emissionController.text,
         dateAchat: _dated_achatController.text,
-        notes: _noteController.text,
+        // notes: _assuranceController.text,
+        capacite_batterie: int.tryParse(_capaciteBateryController.text),
+        assurance: _assuranceController.text,
+        equipements: _selectedEquipments,
+        security: _selectedSecurity,
 
         images: _selectedImages
             .map((file) => VehicleImage(url: file.path))

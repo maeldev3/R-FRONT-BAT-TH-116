@@ -275,6 +275,7 @@
 // }
 
 import 'package:automoto/models/client/client_model.dart';
+import 'dart:convert'; // Assurez-vous d'importer ceci
 
 class Vehicle {
   final int? id;
@@ -304,9 +305,12 @@ class Vehicle {
   final String? emissionCO2; // CO2 emissions
   final String? dateAchat;
   final String? notes;
-  final List<int>? equipementIds; // Liste des identifiants d'équipements
-  final List<int>? serviceIds; // Liste des identifiants de services
+  final String? consommation;
+  final String? assurance;
+  final int? capacite_batterie;
 
+  final List<Map<String, dynamic>> equipements;
+  final List<Map<String, dynamic>> security;
   Vehicle(
       {this.id,
       this.clientId,
@@ -335,8 +339,13 @@ class Vehicle {
       this.emissionCO2,
       this.dateAchat,
       this.notes,
-      this.equipementIds, // Ajout de l'attribut pour les équipements
-      this.serviceIds, // Ajout de l'attribut pour les services
+      this.consommation,
+      this.assurance,
+      required this.equipements,
+      this.capacite_batterie,
+      required this.security,
+
+      // this.serviceIds, // Ajout de l'attribut pour les services
       this.typePort});
 
   // Méthode toJson
@@ -350,8 +359,10 @@ class Vehicle {
       'moteur': moteur,
       'puissance': puissance,
       // 'historique_services': historique_services,
-      'description': description,
+      // 'description': description,
       'model_id': modelId,
+      'consommation': consommation,
+      'assurance': assurance,
       // 'brand_id': brandId,
       //'image_url': imageUrl, // Image principale
       'images': images
@@ -365,12 +376,12 @@ class Vehicle {
       'carrosserie': carrosserie,
       'couleur': couleur,
       'garantie': garantie,
-      // 'equipements': equipements,
-      'emission_co2': emissionCO2,
+      // 'emission_co2': emissionCO2,
       'date_achat': dateAchat,
-      'notes': notes,
-      'equipements': equipementIds, // Ajouter ici
-      // 'service_ids': serviceIds, // Ajouter ici
+      // 'notes': notes,
+      'capacite_batterie': capacite_batterie,
+      'equipements': jsonEncode(equipements), // Ajouter ici
+      'security': jsonEncode(security)
     };
   }
 
@@ -386,7 +397,8 @@ class Vehicle {
       moteur: json['moteur'],
       puissance: json['puissance'],
       historique_services: json['historique_services'],
-      description: json['description'],
+      // description: json['description'],
+      consommation: json['consommation'],
       imageUrl: json['image_url'], // Pour une image principale
       images: (json['images'] as List<dynamic>? ?? [])
           .map((imageJson) => VehicleImage.fromJson(imageJson))
@@ -405,13 +417,33 @@ class Vehicle {
       // equipements: json['equipements'],
       emissionCO2: json['emission_co2'],
       dateAchat: json['date_achat'],
+      assurance: json['assurance'],
       notes: json['notes'],
-      equipementIds: (json['equipement_ids'] as List<dynamic>?)
-          ?.map((id) => id as int)
-          .toList(),
-      serviceIds: (json['service_ids'] as List<dynamic>?)
-          ?.map((id) => id as int)
-          .toList(),
+      capacite_batterie: json['capacite_batterie'],
+
+      equipements: (json['equipements'] is String)
+          ? List<Map<String, dynamic>>.from(
+              jsonDecode(json['equipements']) // Décode la chaîne JSON
+              )
+          : (json['equipements'] as List<dynamic>? ?? [])
+                  .map((e) => {
+                        'id': e['id'],
+                        'name': e['name'],
+                      })
+                  .toList() ??
+              [],
+
+      security: (json['security'] is String)
+          ? List<Map<String, dynamic>>.from(
+              jsonDecode(json['security']) // Décode la chaîne JSON
+              )
+          : (json['security'] as List<dynamic>? ?? [])
+                  .map((e) => {
+                        'id': e['id'],
+                        'name': e['name'],
+                      })
+                  .toList() ??
+              [],
 
       // dateAchat: json['date_achat'] != null
       //     ? DateTime.parse(json['date_achat'])

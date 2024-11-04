@@ -387,10 +387,6 @@
 //   }
 // }
 
-
-
-
-
 // import 'package:flutter/material.dart';
 
 // class MultiSelectEquipments extends StatefulWidget {
@@ -519,18 +515,12 @@
 //   }
 // }
 
-
-
-
-
-
-
-
 import 'package:flutter/material.dart';
 
 class MultiSelectEquipments extends StatefulWidget {
   final List<Map<String, dynamic>> allEquipments; // Updated type
-  final Function(List<Map<String, dynamic>>) onSelectionChanged; // Updated callback type
+  final Function(List<Map<String, dynamic>>)
+      onSelectionChanged; // Updated callback type
 
   MultiSelectEquipments({
     required this.allEquipments,
@@ -554,12 +544,19 @@ class _MultiSelectEquipmentsState extends State<MultiSelectEquipments> {
           onTap: _showMultiSelectDialog,
           child: AbsorbPointer(
             child: TextFormField(
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: 'Sélectionner des équipements',
-                border: OutlineInputBorder(),
+                filled: true,
+                fillColor: Colors.grey[100],
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide.none,
+                ),
               ),
               controller: TextEditingController(
-                text: _selectedEquipments.map((e) => e['name']).join(', '), // Display names
+                text: _selectedEquipments
+                    .map((e) => e['name'])
+                    .join(', '), // Display names
               ),
             ),
           ),
@@ -577,13 +574,15 @@ class _MultiSelectEquipmentsState extends State<MultiSelectEquipments> {
               initiallySelected: _selectedEquipments,
             );
           },
-        ) ?? []; // Ensure a list is returned
+        ) ??
+        []; // Ensure a list is returned
 
     if (selected.isNotEmpty) {
       setState(() {
         _selectedEquipments = selected;
       });
-      widget.onSelectionChanged(_selectedEquipments); // Pass the selected maps back
+      widget.onSelectionChanged(
+          _selectedEquipments); // Pass the selected maps back
     }
   }
 }
