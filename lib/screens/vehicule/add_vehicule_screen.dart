@@ -220,11 +220,12 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                           LengthLimitingTextInputFormatter(4),
                         ],
                         validator: (value) {
+                           int currentYear = DateTime.now().year;
                           if (value == null || value.isEmpty) {
-                            return 'Veuillez entrer une année';
+                            return '(1700 - $currentYear)';
                           }
                           int? year = int.tryParse(value);
-                          int currentYear = DateTime.now().year;
+                         
                           if (year == null ||
                               year < 1700 ||
                               year > currentYear) {
@@ -599,6 +600,8 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                   },
                 ),
 
+                SizedBox(height: 10),
+
                 MultiSelectSecurity(
                   allSecurity: allSecurity,
                   onSelectionChanged: (selected) {
@@ -641,6 +644,54 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   }
 
   void _submitForm() async {
+
+     if (selectedMarque == null || selectedMarque!.isEmpty) {
+    Fluttertoast.showToast(
+      msg: "Veuillez sélectionner une marque",
+      toastLength: Toast.LENGTH_SHORT,
+      gravity: ToastGravity.BOTTOM,
+    );
+    return;
+  }
+
+  if (selectedModele == null || selectedModele!.isEmpty) {
+    Fluttertoast.showToast(
+      msg: "Veuillez sélectionner un modèle",
+      toastLength: Toast.LENGTH_SHORT,
+      gravity: ToastGravity.BOTTOM,
+    );
+    return;
+  }
+
+   if (_typeCarburantServicesController == null || _typeCarburantServicesController.text.isEmpty) {
+      Fluttertoast.showToast(
+        msg: "Veuillez sélectionner un type de carburant",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
+      return;
+    }
+
+    if (_selectedEquipments == null || _selectedEquipments!.isEmpty) {
+      Fluttertoast.showToast(
+        msg: "Veuillez sélectionner un equipement",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
+      return;
+    }
+
+    if (_selectedSecurity == null || _selectedSecurity!.isEmpty) {
+      Fluttertoast.showToast(
+        msg: "Veuillez sélectionner un securité",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
+      return;
+    }
+
+
+
     if (_formKey.currentState?.validate() ?? false) {
       final vehicle = Vehicle(
         marque: selectedMarque,
