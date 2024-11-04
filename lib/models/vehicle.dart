@@ -307,6 +307,7 @@ class Vehicle {
   final String? notes;
   final String? consommation;
   final String? assurance;
+  final String? boite_de_vitesse;
   final int? capacite_batterie;
 
   final List<Map<String, dynamic>> equipements;
@@ -344,6 +345,7 @@ class Vehicle {
       required this.equipements,
       this.capacite_batterie,
       required this.security,
+      this.boite_de_vitesse,
 
       // this.serviceIds, // Ajout de l'attribut pour les services
       this.typePort});
@@ -378,6 +380,7 @@ class Vehicle {
       'garantie': garantie,
       // 'emission_co2': emissionCO2,
       'date_achat': dateAchat,
+      'boite_de_vitesse': boite_de_vitesse,
       // 'notes': notes,
       'capacite_batterie': capacite_batterie,
       'equipements': jsonEncode(equipements), // Ajouter ici
@@ -407,6 +410,7 @@ class Vehicle {
       modelId: json['model_id'],
       // brandId: json['brand_id']
       typeCarburant: json['type_carburant'],
+      boite_de_vitesse: json['boite_de_vitesse'],
       typePort: json['type_port'],
       puissanceFiscale: json['puissance_fiscale'],
       transmission: json['transmission'],
