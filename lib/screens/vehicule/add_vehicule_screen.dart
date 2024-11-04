@@ -781,6 +781,7 @@ import '../../widgets/vehucle/add/text_field_widget.dart'; // L'import dépend d
 import '../../widgets/vehucle/add/image_grid.dart';
 import '../../widgets/vehucle/add/image_buttons.dart';
 import '../../services/image_service.dart'; // Import the new service
+import '../../widgets/equipements/equipments.dart';
 
 class AddVehicleScreen extends StatefulWidget {
   @override
@@ -794,15 +795,15 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   final _modelbrandRepository = ModelBrandRepository();
   final ImageService _imageService = ImageService(); // Initialize the service
 
-  final List<Map<String, dynamic>> _allEquipments = [
-    {'id': 1, 'name': 'Climatisation'},
-    {'id': 2, 'name': 'GPS'},
-    {'id': 3, 'name': 'Sièges chauffants'},
-    {'id': 4, 'name': 'Bluetooth'},
-    {'id': 5, 'name': 'auto'},
-    {'id': 6, 'name': 'auto 1'},
-    {'id': 7, 'name': 'uatoo 3'},
-  ];
+  // final List<Map<String, dynamic>> _allEquipments = [
+  //   {'id': 1, 'name': 'Climatisation'},
+  //   {'id': 2, 'name': 'GPS'},
+  //   {'id': 3, 'name': 'Sièges chauffants'},
+  //   {'id': 4, 'name': 'Bluetooth'},
+  //   {'id': 5, 'name': 'auto'},
+  //   {'id': 6, 'name': 'auto 1'},
+  //   {'id': 7, 'name': 'uatoo 3'},
+  // ];
 
   // final List<String> _allEquipments = [
   //   'Climatisation',
@@ -1397,7 +1398,7 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                 // ),
 
                 MultiSelectEquipments(
-                  allEquipments: _allEquipments,
+                  allEquipments: allEquipments,
                   onSelectionChanged: (selected) {
                     setState(() {
                       _selectedEquipments =
