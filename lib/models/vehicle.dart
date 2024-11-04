@@ -301,10 +301,11 @@ class Vehicle {
   final String? carrosserie;
   final String? couleur;
   final String? garantie; // Warranty details
-  final String? equipements;
   final String? emissionCO2; // CO2 emissions
   final String? dateAchat;
   final String? notes;
+  final List<int>? equipementIds; // Liste des identifiants d'équipements
+  final List<int>? serviceIds; // Liste des identifiants de services
 
   Vehicle(
       {this.id,
@@ -330,10 +331,12 @@ class Vehicle {
       this.carrosserie,
       this.couleur,
       this.garantie,
-      this.equipements,
+      // this.equipements,
       this.emissionCO2,
       this.dateAchat,
       this.notes,
+      this.equipementIds, // Ajout de l'attribut pour les équipements
+      this.serviceIds, // Ajout de l'attribut pour les services
       this.typePort});
 
   // Méthode toJson
@@ -366,6 +369,8 @@ class Vehicle {
       'emission_co2': emissionCO2,
       'date_achat': dateAchat,
       'notes': notes,
+      'equipements': equipementIds, // Ajouter ici
+      // 'service_ids': serviceIds, // Ajouter ici
     };
   }
 
@@ -397,10 +402,17 @@ class Vehicle {
       carrosserie: json['carrosserie'],
       couleur: json['couleur'],
       garantie: json['garantie'],
-      equipements: json['equipements'],
+      // equipements: json['equipements'],
       emissionCO2: json['emission_co2'],
       dateAchat: json['date_achat'],
       notes: json['notes'],
+      equipementIds: (json['equipement_ids'] as List<dynamic>?)
+          ?.map((id) => id as int)
+          .toList(),
+      serviceIds: (json['service_ids'] as List<dynamic>?)
+          ?.map((id) => id as int)
+          .toList(),
+
       // dateAchat: json['date_achat'] != null
       //     ? DateTime.parse(json['date_achat'])
       //     : null,
