@@ -6,6 +6,8 @@ class Annonce {
   final String transactionType;
   final double? price;
   final bool isSold;
+  int? client_id;
+  int? automoto_id;
   final String? exchangeItem;
   final bool isExchanged;
   final bool isDeposited;
@@ -22,6 +24,8 @@ class Annonce {
     required this.type,
     required this.transactionType,
     this.price,
+    this.client_id,
+    this.automoto_id,
     this.isSold = false,
     this.exchangeItem,
     this.isExchanged = false,
@@ -40,6 +44,8 @@ class Annonce {
       description: json['description'],
       type: json['type'],
       transactionType: json['transaction_type'],
+      client_id: json['client_id'],
+      automoto_id: json['automoto_id'],
       price: json['price'] != null
           ? double.tryParse(json['price'].toString())
           : null,
@@ -70,6 +76,8 @@ class Annonce {
       'title': title,
       'description': description,
       'type': type,
+      'client_id': client_id,
+      'automoto_id': automoto_id,
       'transaction_type': transactionType,
       'price': price,
       'is_sold': isSold,

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:automoto/models/vehicle.dart';
 import 'package:http/http.dart' as http;
 import '../../config.dart';
 import '../services/auth_service.dart';
@@ -170,6 +171,19 @@ class ApiVehicle {
       return _handleResponse(response);
     } catch (error) {
       throw Exception('Erreur lors de la récupération des véhicules : $error');
+    }
+  }
+
+  Future<Vehicle> getVehicleById(int vehicleId) async {
+    final uri = Uri.parse('$apiUrl/vehicules/$vehicleId');
+
+    final headers = await authService.getHeaders();
+    final response = await http.get(uri, headers: headers);
+
+    if (response.statusCode == 200) {
+      return Vehicle.fromJson(json.decode(response.body));
+    } else {
+      throw Exception('Failed to load client');
     }
   }
 
