@@ -275,6 +275,7 @@
 // }
 
 import 'package:automoto/models/client/client_model.dart';
+import 'dart:convert'; // Assurez-vous d'importer ceci
 
 class Vehicle {
   final int? id;
@@ -285,7 +286,9 @@ class Vehicle {
   final String immatriculation;
   final String? kilometrage;
   final String? moteur;
+  final String? boite_de_vitesse;
   final String? puissance;
+  final String? consommation;
   final String? historique_services;
   final String? description;
   final String? imageUrl; // Image principale
@@ -296,16 +299,21 @@ class Vehicle {
   final String? typeCarburant; // Fuel type
   final String? typePort; // Type of vehicle port
   final String? puissanceFiscale;
+  final String? capacite_batterie;
+  final String? intensite_batterie;
+  final String? conso_batterie;
   final String? transmission;
   final int? nombreDePlace; // Number of seats
   final String? carrosserie;
   final String? couleur;
   final String? garantie; // Warranty details
-  final String? equipements;
   final String? emissionCO2; // CO2 emissions
   final String? dateAchat;
   final String? notes;
+  final String? assurance;
 
+  final List<Map<String, dynamic>> equipements;
+  final List<Map<String, dynamic>> security;
   Vehicle(
       {this.id,
       this.clientId,
@@ -316,6 +324,8 @@ class Vehicle {
       this.kilometrage,
       this.moteur,
       this.puissance,
+      this.consommation,
+      this.boite_de_vitesse,
       this.historique_services,
       this.description,
       this.imageUrl,
@@ -325,15 +335,23 @@ class Vehicle {
       // this.brandId
       this.typeCarburant,
       this.puissanceFiscale,
+      this.capacite_batterie,
+      this.intensite_batterie,
+      this.conso_batterie,
       this.transmission,
       this.nombreDePlace,
       this.carrosserie,
       this.couleur,
       this.garantie,
-      this.equipements,
+      // this.equipements,
       this.emissionCO2,
       this.dateAchat,
       this.notes,
+      this.assurance,
+      required this.equipements,
+      required this.security,
+
+      // this.serviceIds, // Ajout de l'attribut pour les services
       this.typePort});
 
   // Méthode toJson
@@ -346,9 +364,12 @@ class Vehicle {
       'kilometrage': kilometrage,
       'moteur': moteur,
       'puissance': puissance,
+      'consommation': consommation,
+      'boite_de_vitesse': boite_de_vitesse,
       // 'historique_services': historique_services,
-      'description': description,
+      // 'description': description,
       'model_id': modelId,
+      'assurance': assurance,
       // 'brand_id': brandId,
       //'image_url': imageUrl, // Image principale
       'images': images
@@ -357,15 +378,19 @@ class Vehicle {
       'type_carburant': typeCarburant,
       'nombre_de_porte': typePort,
       'puissance_fiscale': puissanceFiscale,
+      'capacite_batterie': capacite_batterie,
+      'intensite_batterie': intensite_batterie,
+      'conso_batterie': conso_batterie,
       'transmission': transmission,
       'nombre_de_place': nombreDePlace,
       'carrosserie': carrosserie,
       'couleur': couleur,
       'garantie': garantie,
-      // 'equipements': equipements,
-      'emission_co2': emissionCO2,
+      // 'emission_co2': emissionCO2,
       'date_achat': dateAchat,
-      'notes': notes,
+      // 'notes': notes,
+      'equipements': jsonEncode(equipements), // Ajouter ici
+      'security': jsonEncode(security)
     };
   }
 
@@ -380,8 +405,10 @@ class Vehicle {
       kilometrage: json['kilometrage'],
       moteur: json['moteur'],
       puissance: json['puissance'],
+      consommation: json['consommation'],
+      boite_de_vitesse: json['boite_de_vitesse'],
       historique_services: json['historique_services'],
-      description: json['description'],
+      // description: json['description'],
       imageUrl: json['image_url'], // Pour une image principale
       images: (json['images'] as List<dynamic>? ?? [])
           .map((imageJson) => VehicleImage.fromJson(imageJson))
@@ -392,15 +419,44 @@ class Vehicle {
       typeCarburant: json['type_carburant'],
       typePort: json['type_port'],
       puissanceFiscale: json['puissance_fiscale'],
+      capacite_batterie: json['capacite_batterie'],
+      intensite_batterie: json['intensite_batterie'],
+      conso_batterie: json['conso_batterie'],
       transmission: json['transmission'],
       nombreDePlace: json['nombre_de_place'],
       carrosserie: json['carrosserie'],
       couleur: json['couleur'],
       garantie: json['garantie'],
-      equipements: json['equipements'],
+      // equipements: json['equipements'],
       emissionCO2: json['emission_co2'],
       dateAchat: json['date_achat'],
+      assurance: json['assurance'],
       notes: json['notes'],
+
+      equipements: (json['equipements'] is String)
+          ? List<Map<String, dynamic>>.from(
+              jsonDecode(json['equipements']) // Décode la chaîne JSON
+              )
+          : (json['equipements'] as List<dynamic>? ?? [])
+                  .map((e) => {
+                        'id': e['id'],
+                        'name': e['name'],
+                      })
+                  .toList() ??
+              [],
+
+      security: (json['security'] is String)
+          ? List<Map<String, dynamic>>.from(
+              jsonDecode(json['security']) // Décode la chaîne JSON
+              )
+          : (json['security'] as List<dynamic>? ?? [])
+                  .map((e) => {
+                        'id': e['id'],
+                        'name': e['name'],
+                      })
+                  .toList() ??
+              [],
+
       // dateAchat: json['date_achat'] != null
       //     ? DateTime.parse(json['date_achat'])
       //     : null,

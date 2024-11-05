@@ -3,6 +3,7 @@ import 'package:automoto/models/services/services_model.dart';
 import 'package:automoto/screens/motifsServices/motifService_detail_screen.dart';
 import 'package:automoto/services/Motifs/motifs_service.dart';
 import 'package:automoto/widgets/MotifServices/AllMotifServiceDetail.dart';
+import 'package:automoto/widgets/MotifServices/allMotifWidget.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import '../config.dart';
@@ -76,62 +77,64 @@ class _ServiceScreenState extends State<ServiceScreen> {
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 10),
 
+            const AllMotifWidget(),
+
             // FutureBuilder pour afficher les motifs
-            FutureBuilder<List<Motifs>>(
-              future: futureMotifs,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
-                } else if (snapshot.hasError) {
-                  return Center(
-                    child: Text("Erreur de chargement: ${snapshot.error}"),
-                  );
-                } else if (snapshot.hasData && snapshot.data!.isNotEmpty) {
-                  return SizedBox(
-                    height: 100, // Ajuster selon les besoins
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: snapshot.data!.length,
-                      itemBuilder: (context, index) {
-                        final motif = snapshot.data![index];
-                        IconData icon = _getMotifIcon(
-                            motif.name ?? ""); // Obtention de l'icône
-                        Color color = _getMotifColor(motif.name ?? "");
-                        return GestureDetector(
-                          onTap: () async {
-                            List<Services> services =
-                                await _loadServicesByMotif(motif.id!);
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => AllMotifServiceDetail(
-                                        motif: motif, services: services)));
-                            // MotifServiceDetailScreen(
-                            //     motif: motif, services: services)));
-                          },
-                          child: Row(
-                            children: [
-                              _buildOrderIcon(
-                                icon, // Icône dynamique
-                                motif.name ?? "Aucun nom", // Nom du motif
-                                color,
-                              ),
-                              SizedBox(
-                                width: 20,
-                              )
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                  );
-                } else {
-                  return const Center(
-                    child: Text("Aucun Motif disponible"),
-                  );
-                }
-              },
-            ),
+            // FutureBuilder<List<Motifs>>(
+            //   future: futureMotifs,
+            //   builder: (context, snapshot) {
+            //     if (snapshot.connectionState == ConnectionState.waiting) {
+            //       return const Center(child: CircularProgressIndicator());
+            //     } else if (snapshot.hasError) {
+            //       return Center(
+            //         child: Text("Erreur de chargement: ${snapshot.error}"),
+            //       );
+            //     } else if (snapshot.hasData && snapshot.data!.isNotEmpty) {
+            //       return SizedBox(
+            //         height: 100, // Ajuster selon les besoins
+            //         child: ListView.builder(
+            //           scrollDirection: Axis.horizontal,
+            //           itemCount: snapshot.data!.length,
+            //           itemBuilder: (context, index) {
+            //             final motif = snapshot.data![index];
+            //             IconData icon = _getMotifIcon(
+            //                 motif.name ?? ""); // Obtention de l'icône
+            //             Color color = _getMotifColor(motif.name ?? "");
+            //             return GestureDetector(
+            //               onTap: () async {
+            //                 List<Services> services =
+            //                     await _loadServicesByMotif(motif.id!);
+            //                 Navigator.push(
+            //                     context,
+            //                     MaterialPageRoute(
+            //                         builder: (context) => AllMotifServiceDetail(
+            //                             motif: motif, services: services)));
+            //                 // MotifServiceDetailScreen(
+            //                 //     motif: motif, services: services)));
+            //               },
+            //               child: Row(
+            //                 children: [
+            //                   _buildOrderIcon(
+            //                     icon, // Icône dynamique
+            //                     motif.name ?? "Aucun nom", // Nom du motif
+            //                     color,
+            //                   ),
+            //                   SizedBox(
+            //                     width: 20,
+            //                   )
+            //                 ],
+            //               ),
+            //             );
+            //           },
+            //         ),
+            //       );
+            //     } else {
+            //       return const Center(
+            //         child: Text("Aucun Motif disponible"),
+            //       );
+            //     }
+            //   },
+            // ),
             const SizedBox(height: 20),
             const Text('Voiture en entretien',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),

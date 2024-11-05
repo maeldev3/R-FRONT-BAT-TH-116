@@ -70,7 +70,9 @@ build/
 rsync --exclude '.dart_tool/chrome-device/Default/Cache/**/*' . /mounted/drive
 
 
-rsync --exclude '.dart_tool/package_config.json/**/*' . /mounted/drive
+
+
+rsync -nrv --include="*/" --include=".dart_tool/**/*" . /mounted/drive
 
 
 # Ignorer les fichiers de configuration Android
