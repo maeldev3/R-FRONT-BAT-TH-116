@@ -44,6 +44,64 @@
 //     );
 //   }
 // }
+// class User {
+//   final String id;
+//   final String username;
+//   final String email;
+//   final bool isActive;
+//   final bool isSuperAdmin;
+//   final DateTime? emailVerifiedAt;
+//   final String password;
+//   final String token;
+//   final String profileImage;
+
+//   User({
+//     required this.id,
+//     required this.username,
+//     required this.email,
+//     required this.isActive,
+//     required this.isSuperAdmin,
+//     this.emailVerifiedAt,
+//     required this.password,
+//     required this.token,
+//     required this.profileImage,
+//   });
+
+//   factory User.fromJson(Map<String, dynamic> json) {
+//     return User(
+//       id: json['id']?.toString() ?? '',
+//       username: json['username'] ?? '',
+//       email: json['email'] ?? '',
+//       isActive: json['is_active'] is bool ? json['is_active'] : true,
+//       isSuperAdmin:
+//           json['is_super_admin'] is bool ? json['is_super_admin'] : false,
+//       emailVerifiedAt: json['email_verified_at'] != null
+//           ? DateTime.tryParse(json['email_verified_at'])
+//           : null,
+//       password: json['password'] ?? '',
+//       token: json['token'] ?? '',
+//       profileImage:
+//           json['profile_image'] ?? '', // Corrigé pour utiliser 'profile_image'
+//     );
+//   }
+
+//   Map<String, dynamic> toJson() {
+//     return {
+//       'id': id,
+//       'username': username,
+//       'email': email,
+//       'is_active': isActive,
+//       'is_super_admin': isSuperAdmin,
+//       'email_verified_at': emailVerifiedAt?.toIso8601String(),
+//       'password': password,
+//       'token': token,
+//       'profile_image': profileImage,
+//     };
+//   }
+// }
+
+import 'package:automoto/models/images/images_model.dart';
+
 class User {
   final String id;
   final String username;
@@ -53,7 +111,7 @@ class User {
   final DateTime? emailVerifiedAt;
   final String password;
   final String token;
-  final String profileImage;
+  final List<CustomerImage> images;
 
   User({
     required this.id,
@@ -64,7 +122,7 @@ class User {
     this.emailVerifiedAt,
     required this.password,
     required this.token,
-    required this.profileImage,
+    required this.images,
   });
 
   factory User.fromJson(Map<String, dynamic> json) {
@@ -80,8 +138,9 @@ class User {
           : null,
       password: json['password'] ?? '',
       token: json['token'] ?? '',
-      profileImage:
-          json['profile_image'] ?? '', // Corrigé pour utiliser 'profile_image'
+      images: (json['images'] as List<dynamic>? ?? [])
+          .map((imageJson) => CustomerImage.fromJson(imageJson))
+          .toList(),
     );
   }
 
@@ -95,7 +154,7 @@ class User {
       'email_verified_at': emailVerifiedAt?.toIso8601String(),
       'password': password,
       'token': token,
-      'profile_image': profileImage,
+      'images': images.map((image) => image.toJson()).toList(),
     };
   }
 }

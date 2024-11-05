@@ -40,7 +40,9 @@ class CustomersService {
   }
 
   Future<Client> getClientById(int clientId) async {
-    final response = await http.get(Uri.parse('$apiUrl/customer/$clientId'));
+    final uri = Uri.parse('$apiUrl/customer/$clientId');
+    final headers = await authService.getHeaders();
+    final response = await http.get(uri, headers: headers);
 
     if (response.statusCode == 200) {
       return Client.fromJson(json.decode(response.body));
