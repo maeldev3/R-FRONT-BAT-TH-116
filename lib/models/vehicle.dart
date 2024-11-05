@@ -275,6 +275,7 @@
 // }
 
 import 'package:automoto/models/client/client_model.dart';
+import 'dart:convert'; // Assurez-vous d'importer ceci
 
 class Vehicle {
   final int? id;
@@ -306,11 +307,16 @@ class Vehicle {
   final String? carrosserie;
   final String? couleur;
   final String? garantie; // Warranty details
-  final String? equipements;
   final String? emissionCO2; // CO2 emissions
   final String? dateAchat;
   final String? notes;
+  final String? consommation;
+  final String? assurance;
+  final String? boite_de_vitesse;
+  final double? capacite_batterie;
 
+  final List<Map<String, dynamic>> equipements;
+  final List<Map<String, dynamic>> security;
   Vehicle(
       {this.id,
       this.clientId,
@@ -340,10 +346,18 @@ class Vehicle {
       this.carrosserie,
       this.couleur,
       this.garantie,
-      this.equipements,
+      // this.equipements,
       this.emissionCO2,
       this.dateAchat,
       this.notes,
+      this.consommation,
+      this.assurance,
+      required this.equipements,
+      this.capacite_batterie,
+      required this.security,
+      this.boite_de_vitesse,
+
+      // this.serviceIds, // Ajout de l'attribut pour les services
       this.typePort});
 
   // Méthode toJson
@@ -359,8 +373,10 @@ class Vehicle {
       'consommation': consommation,
       'boite_de_vitesse': boite_de_vitesse,
       // 'historique_services': historique_services,
-      'description': description,
+      // 'description': description,
       'model_id': modelId,
+      'consommation': consommation,
+      'assurance': assurance,
       // 'brand_id': brandId,
       //'image_url': imageUrl, // Image principale
       'images': images
@@ -377,10 +393,13 @@ class Vehicle {
       'carrosserie': carrosserie,
       'couleur': couleur,
       'garantie': garantie,
-      // 'equipements': equipements,
-      'emission_co2': emissionCO2,
+      // 'emission_co2': emissionCO2,
       'date_achat': dateAchat,
-      'notes': notes,
+      'boite_de_vitesse': boite_de_vitesse,
+      // 'notes': notes,
+      'capacite_batterie': capacite_batterie,
+      'equipements': jsonEncode(equipements), // Ajouter ici
+      'security': jsonEncode(security)
     };
   }
 
@@ -398,7 +417,8 @@ class Vehicle {
       consommation: json['consommation'],
       boite_de_vitesse: json['boite_de_vitesse'],
       historique_services: json['historique_services'],
-      description: json['description'],
+      // description: json['description'],
+      consommation: json['consommation'],
       imageUrl: json['image_url'], // Pour une image principale
       images: (json['images'] as List<dynamic>? ?? [])
           .map((imageJson) => VehicleImage.fromJson(imageJson))
@@ -407,6 +427,7 @@ class Vehicle {
       modelId: json['model_id'],
       // brandId: json['brand_id']
       typeCarburant: json['type_carburant'],
+      boite_de_vitesse: json['boite_de_vitesse'],
       typePort: json['type_port'],
       puissanceFiscale: json['puissance_fiscale'],
       capacite_batterie: json['capacite_batterie'],
@@ -417,10 +438,37 @@ class Vehicle {
       carrosserie: json['carrosserie'],
       couleur: json['couleur'],
       garantie: json['garantie'],
-      equipements: json['equipements'],
+      // equipements: json['equipements'],
       emissionCO2: json['emission_co2'],
       dateAchat: json['date_achat'],
+      assurance: json['assurance'],
       notes: json['notes'],
+      capacite_batterie: json['capacite_batterie'],
+
+      equipements: (json['equipements'] is String)
+          ? List<Map<String, dynamic>>.from(
+              jsonDecode(json['equipements']) // Décode la chaîne JSON
+              )
+          : (json['equipements'] as List<dynamic>? ?? [])
+                  .map((e) => {
+                        'id': e['id'],
+                        'name': e['name'],
+                      })
+                  .toList() ??
+              [],
+
+      security: (json['security'] is String)
+          ? List<Map<String, dynamic>>.from(
+              jsonDecode(json['security']) // Décode la chaîne JSON
+              )
+          : (json['security'] as List<dynamic>? ?? [])
+                  .map((e) => {
+                        'id': e['id'],
+                        'name': e['name'],
+                      })
+                  .toList() ??
+              [],
+
       // dateAchat: json['date_achat'] != null
       //     ? DateTime.parse(json['date_achat'])
       //     : null,
