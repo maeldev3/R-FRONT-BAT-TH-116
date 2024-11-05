@@ -619,13 +619,12 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                   onCaptureImage: _captureImage,
                 ),
 
-                SizedBox(height: 30),
+                SizedBox(height: 20),
 
-                // Submit button
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blueAccent,
-                    padding: EdgeInsets.symmetric(horizontal: 50, vertical: 15),
+                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10)),
                   ),
