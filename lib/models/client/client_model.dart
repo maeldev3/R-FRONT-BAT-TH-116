@@ -7,6 +7,8 @@ class Client {
   final String? address;
   final String? ville;
   final String? phone;
+  final List<CustomerImage> images;
+
   // final List<GarageImage> images;
 
   Client({
@@ -16,6 +18,8 @@ class Client {
     this.address,
     this.ville,
     this.phone,
+    required this.images,
+
     // required this.images,
   });
 
@@ -27,9 +31,9 @@ class Client {
       address: json['address'],
       ville: json['ville'],
       phone: json['phone'],
-      // images: (json['images'] as List<dynamic>? ?? [])
-      //     .map((imageJson) => GarageImage.fromJson(imageJson))
-      //     .toList(),
+      images: (json['images'] as List<dynamic>? ?? [])
+          .map((imageJson) => CustomerImage.fromJson(imageJson))
+          .toList(),
     );
   }
 
@@ -41,6 +45,8 @@ class Client {
       'firstName': firstName,
       'ville': ville,
       'phone': phone,
+      'images': images.map((image) => image.toJson()).toList(),
+
       // 'images': images.map((image) => image.toJson()).toList(),
     };
   }
