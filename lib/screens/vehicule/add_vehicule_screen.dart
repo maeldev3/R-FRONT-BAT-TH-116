@@ -94,25 +94,25 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   @override
   void initState() {
     super.initState();
-    _requestPermissions();
-    // _imageService.requestPermissions(); // Request permissions when initializing
+    // _requestPermissions();
+    _imageService.requestPermissions(); // Request permissions when initializing
 
     fetchBrands();
     fetchModelbrand();
   }
 
-  Future<void> _requestPermissions() async {
-    final cameraStatus = await Permission.camera.status;
-    final storageStatus = await Permission.storage.status;
+  // Future<void> _requestPermissions() async {
+  //   final cameraStatus = await Permission.camera.status;
+  //   final storageStatus = await Permission.storage.status;
 
-    if (!cameraStatus.isGranted) {
-      await Permission.camera.request();
-    }
+  //   if (!cameraStatus.isGranted) {
+  //     await Permission.camera.request();
+  //   }
 
-    if (!storageStatus.isGranted) {
-      await Permission.storage.request();
-    }
-  }
+  //   if (!storageStatus.isGranted) {
+  //     await Permission.storage.request();
+  //   }
+  // }
 
   Future<void> _pickImage() async {
     final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
@@ -606,7 +606,11 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
 
                 SizedBox(height: 20),
 
-                ImageGrid(images: _selectedImages),
+                ImageGrid(
+                  images: _selectedImages,
+                  onRemoveImage:
+                      _removeImage, // Passer la méthode de suppression
+                ),
 
                 SizedBox(height: 20),
 
@@ -634,6 +638,12 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
         ),
       ),
     );
+  }
+
+  void _removeImage(int index) {
+    setState(() {
+      _selectedImages.removeAt(index);
+    });
   }
 
   void _submitForm() async {
