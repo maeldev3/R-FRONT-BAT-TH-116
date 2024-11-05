@@ -23,12 +23,28 @@ class GarageDetailScreen extends StatelessWidget {
             Navigator.pop(context);
           },
         ),
+        actions: [
+          CircleAvatar(
+            backgroundColor: Colors.white, // Fond blanc
+            child: IconButton(
+              icon: Icon(Icons.favorite_border, color: Colors.red),
+              onPressed: () {},
+            ),
+          ),
+          SizedBox(width: 5),
+          CircleAvatar(
+            backgroundColor: Colors.white, // Fond blanc
+            child: IconButton(
+              icon: Icon(Icons.share, color: Colors.black),
+              onPressed: () {},
+            ),
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Image de fond avec overlay
             Stack(
               children: [
                 Image.network(
@@ -43,18 +59,6 @@ class GarageDetailScreen extends StatelessWidget {
                   height: 300,
                   color: Colors.black.withOpacity(0.3),
                 ),
-                Positioned(
-                  bottom: 20,
-                  left: 20,
-                  child: Text(
-                    garage.name ?? "Aucun Nom de Garage",
-                    style: GoogleFonts.nunito(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
               ],
             ),
             // Détails du garage
@@ -65,96 +69,198 @@ class GarageDetailScreen extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.place, color: Colors.blue),
-                      SizedBox(width: 8),
-                      Expanded(
+                      Container(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.purple.shade100,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
                         child: Text(
-                          garage.address ?? "Aucune Adresse",
-                          style: GoogleFonts.nunito(
-                            fontSize: 14,
-                            color: Colors.grey[700],
-                          ),
+                          garage.speciality ?? "Spécialité",
+                          style: TextStyle(color: Colors.purple),
                         ),
                       ),
-                      ElevatedButton.icon(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.blueAccent,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8)),
-                        ),
-                        icon: Icon(Icons.calendar_today, color: Colors.white),
-                        label: Text('Rendez-vous',
-                            style: TextStyle(color: Colors.white)),
-                        onPressed: () async {
-                          await Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => AddAppointmentFromScreen(
-                                  garageId: garage.id!),
-                            ),
-                          );
-                          // print(garage.id);
-                        },
-                      ),
+                      Spacer(),
+                      Icon(Icons.star, color: Colors.orange),
+                      Text("4.8 (365 reviews)"),
                     ],
                   ),
-                  SizedBox(height: 20),
-                  _buildInfoCard("SIRET", garage.siret ?? "SIRET"),
-                  _buildInfoCard("SIREN", garage.siren ?? "SIREN"),
-                  _buildInfoCard("NIF", garage.nif ?? "NIF"),
-                  _buildInfoCard("STAT", garage.stat ?? "STAT"),
-                  _buildInfoCard("ASSURANCE", garage.insurance ?? "ASSURANCE"),
-
-                  SizedBox(height: 20),
-
-                  // Section responsable
-                  Text(
-                    "À propos du Responsable",
-                    style: GoogleFonts.nunito(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  SizedBox(height: 10),
-                  _buildResponsibleSection(context),
-
-                  SizedBox(height: 20),
-
-                  // Description du garage
-                  Text(
-                    "Description du Garage",
-                    style: GoogleFonts.nunito(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
                   SizedBox(height: 10),
                   Text(
-                    garage.bio ?? "Aucune biographie disponible",
+                    garage.name ?? "Aucun Nom de Garage",
+                    style: GoogleFonts.nunito(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                  SizedBox(height: 5),
+                  Text(
+                    garage.address ?? "Aucune Adresse",
                     style: GoogleFonts.nunito(
                       fontSize: 14,
-                      color: Colors.grey[700],
-                    ),
-                  ),
-
-                  SizedBox(height: 20),
-
-                  // Détails supplémentaires
-                  Text(
-                    "À propos du Garage",
-                    style: GoogleFonts.nunito(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                      color: Colors.grey[800],
                     ),
                   ),
                   SizedBox(height: 10),
-                  _buildAdditionalDetails(),
+                  DefaultTabController(
+                    length: 5,
+                    child: Column(
+                      children: [
+                        TabBar(
+                          labelColor: Colors.blue,
+                          unselectedLabelColor: Colors.grey,
+                          indicatorColor: Colors.blue,
+                          tabs: [
+                            Tab(text: 'À propos'),
+                            Tab(text: 'Information du Garages'),
+                            Tab(text: 'Avis'),
+                            Tab(text: 'Biographie'),
+                          ],
+                        ),
+                        Container(
+                          height: 200, // Hauteur fixe pour chaque onglet
+                          child: TabBarView(
+                            children: [
+                              // Tab "À propos" avec défilement
+                              SingleChildScrollView(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Column(
+                                    children: [
+                                      _buildInfoCard(
+                                          "SIRET", garage.siret ?? "SIRET"),
+                                      _buildInfoCard(
+                                          "SIREN", garage.siren ?? "SIREN"),
+                                      _buildInfoCard(
+                                          "NIF", garage.nif ?? "NIF"),
+                                      _buildInfoCard(
+                                          "STAT", garage.stat ?? "STAT"),
+                                      _buildInfoCard("ASSURANCE",
+                                          garage.insurance ?? "ASSURANCE"),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              // Tab "Garages" avec défilement
+                              SingleChildScrollView(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: _buildAdditionalDetails(),
+                                ),
+                              ),
+                              // Tab "Avis" avec défilement
+                              ListView(
+                                children: [
+                                  ListTile(
+                                    leading: Icon(Icons.person),
+                                    title: Text('Marie Claire'),
+                                    subtitle: Text('Bon rapport qualité/prix.'),
+                                    trailing: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(Icons.star,
+                                            color: Colors.orange, size: 20),
+                                        Icon(Icons.star,
+                                            color: Colors.orange, size: 20),
+                                        Icon(Icons.star,
+                                            color: Colors.orange, size: 20),
+                                        Icon(Icons.star_half,
+                                            color: Colors.orange, size: 20),
+                                        Icon(Icons.star_border, size: 20),
+                                      ],
+                                    ),
+                                  ),
+                                  // Ajoutez d'autres avis si nécessaire
+                                ],
+                              ),
+                              // Tab "Biographie" avec défilement
+                              SingleChildScrollView(
+                                child: Column(
+                                  children: [
+                                    SizedBox(height: 10),
+                                    Text(
+                                      garage.bio ?? "Biographie",
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 14,
+                                        color: Colors.grey[800],
+                                      ),
+                                    ),
+                                    TextButton(
+                                      onPressed: () {},
+                                      child: Text(
+                                        "Read more",
+                                        style: TextStyle(color: Colors.purple),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Divider(),
+                  SizedBox(height: 10),
+                  _buildResponsibleSection(context),
+                  SizedBox(height: 20),
+                  Center(
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                AddAppointmentFromScreen(garageId: garage.id!),
+                          ),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blue,
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 80, vertical: 15),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                      ),
+                      child: Text(
+                        "Prendre Rendez-vous",
+                        style: GoogleFonts.nunito(
+                            color: Colors.white, fontSize: 14),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 20),
                 ],
               ),
             ),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildTabButton(String title, bool isSelected) {
+    return Column(
+      children: [
+        Text(
+          title,
+          style: TextStyle(
+            color: isSelected ? Colors.purple : Colors.grey,
+            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+          ),
+        ),
+        if (isSelected)
+          Container(
+            margin: EdgeInsets.only(top: 4),
+            height: 2,
+            width: 30,
+            color: Colors.purple,
+          ),
+      ],
     );
   }
 
@@ -221,14 +327,14 @@ class GarageDetailScreen extends StatelessWidget {
         Spacer(),
         IconButton(
           icon: Icon(Icons.message),
-          color: Colors.blue,
+          color: Colors.purple,
           onPressed: () {
             // Action pour envoyer un message
           },
         ),
         IconButton(
           icon: Icon(Icons.call),
-          color: Colors.green,
+          color: Colors.purple,
           onPressed: () {
             // Action pour appeler
           },

@@ -286,7 +286,9 @@ class Vehicle {
   final String immatriculation;
   final String? kilometrage;
   final String? moteur;
+  final String? boite_de_vitesse;
   final String? puissance;
+  final String? consommation;
   final String? historique_services;
   final String? description;
   final String? imageUrl; // Image principale
@@ -297,6 +299,9 @@ class Vehicle {
   final String? typeCarburant; // Fuel type
   final String? typePort; // Type of vehicle port
   final String? puissanceFiscale;
+  final String? capacite_batterie;
+  final String? intensite_batterie;
+  final String? conso_batterie;
   final String? transmission;
   final int? nombreDePlace; // Number of seats
   final String? carrosserie;
@@ -305,10 +310,7 @@ class Vehicle {
   final String? emissionCO2; // CO2 emissions
   final String? dateAchat;
   final String? notes;
-  final String? consommation;
   final String? assurance;
-  final String? boite_de_vitesse;
-  final String? capacite_batterie;
 
   final List<Map<String, dynamic>> equipements;
   final List<Map<String, dynamic>> security;
@@ -322,6 +324,8 @@ class Vehicle {
       this.kilometrage,
       this.moteur,
       this.puissance,
+      this.consommation,
+      this.boite_de_vitesse,
       this.historique_services,
       this.description,
       this.imageUrl,
@@ -331,6 +335,9 @@ class Vehicle {
       // this.brandId
       this.typeCarburant,
       this.puissanceFiscale,
+      this.capacite_batterie,
+      this.intensite_batterie,
+      this.conso_batterie,
       this.transmission,
       this.nombreDePlace,
       this.carrosserie,
@@ -340,12 +347,9 @@ class Vehicle {
       this.emissionCO2,
       this.dateAchat,
       this.notes,
-      this.consommation,
       this.assurance,
       required this.equipements,
-      this.capacite_batterie,
       required this.security,
-      this.boite_de_vitesse,
 
       // this.serviceIds, // Ajout de l'attribut pour les services
       this.typePort});
@@ -360,10 +364,11 @@ class Vehicle {
       'kilometrage': kilometrage,
       'moteur': moteur,
       'puissance': puissance,
+      'consommation': consommation,
+      'boite_de_vitesse': boite_de_vitesse,
       // 'historique_services': historique_services,
       // 'description': description,
       'model_id': modelId,
-      'consommation': consommation,
       'assurance': assurance,
       // 'brand_id': brandId,
       //'image_url': imageUrl, // Image principale
@@ -373,6 +378,9 @@ class Vehicle {
       'type_carburant': typeCarburant,
       'nombre_de_porte': typePort,
       'puissance_fiscale': puissanceFiscale,
+      'capacite_batterie': capacite_batterie,
+      'intensite_batterie': intensite_batterie,
+      'conso_batterie': conso_batterie,
       'transmission': transmission,
       'nombre_de_place': nombreDePlace,
       'carrosserie': carrosserie,
@@ -380,9 +388,7 @@ class Vehicle {
       'garantie': garantie,
       // 'emission_co2': emissionCO2,
       'date_achat': dateAchat,
-      'boite_de_vitesse': boite_de_vitesse,
       // 'notes': notes,
-      'capacite_batterie': capacite_batterie,
       'equipements': jsonEncode(equipements), // Ajouter ici
       'security': jsonEncode(security)
     };
@@ -399,9 +405,10 @@ class Vehicle {
       kilometrage: json['kilometrage'],
       moteur: json['moteur'],
       puissance: json['puissance'],
+      consommation: json['consommation'],
+      boite_de_vitesse: json['boite_de_vitesse'],
       historique_services: json['historique_services'],
       // description: json['description'],
-      consommation: json['consommation'],
       imageUrl: json['image_url'], // Pour une image principale
       images: (json['images'] as List<dynamic>? ?? [])
           .map((imageJson) => VehicleImage.fromJson(imageJson))
@@ -410,9 +417,11 @@ class Vehicle {
       modelId: json['model_id'],
       // brandId: json['brand_id']
       typeCarburant: json['type_carburant'],
-      boite_de_vitesse: json['boite_de_vitesse'],
       typePort: json['type_port'],
       puissanceFiscale: json['puissance_fiscale'],
+      capacite_batterie: json['capacite_batterie'],
+      intensite_batterie: json['intensite_batterie'],
+      conso_batterie: json['conso_batterie'],
       transmission: json['transmission'],
       nombreDePlace: json['nombre_de_place'],
       carrosserie: json['carrosserie'],
@@ -423,7 +432,6 @@ class Vehicle {
       dateAchat: json['date_achat'],
       assurance: json['assurance'],
       notes: json['notes'],
-      capacite_batterie: json['capacite_batterie'],
 
       equipements: (json['equipements'] is String)
           ? List<Map<String, dynamic>>.from(

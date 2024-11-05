@@ -1,3 +1,4 @@
+import 'package:automoto/widgets/MotifServices/allMotifWidget.dart';
 import 'package:flutter/material.dart';
 
 class GarageActionCard extends StatelessWidget {
@@ -10,49 +11,6 @@ class GarageActionCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Categories Section
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Spécialité garages',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.blueGrey[800],
-                ),
-              ),
-              // Uncomment if you want a button to see all
-              // TextButton(onPressed: () {}, child: Text('Voir Tout', style: TextStyle(color: Colors.blue))),
-            ],
-          ),
-          SizedBox(height: 10),
-
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                SizedBox(width: 20),
-                categoryIcon(Icons.directions_car, 'Réparation Auto',
-                    Colors.red.shade100, Colors.red),
-                SizedBox(width: 20),
-                categoryIcon(Icons.motorcycle, 'Réparation Moto',
-                    Colors.green.shade100, Colors.green),
-                SizedBox(width: 20),
-                categoryIcon(Icons.electric_car, 'Systèmes Électriques',
-                    Colors.orange.shade100, Colors.orange),
-                SizedBox(width: 20),
-                categoryIcon(Icons.tune, 'Performance', Colors.purple.shade100,
-                    Colors.purple),
-                SizedBox(width: 20),
-                categoryIcon(Icons.directions_car, 'Services de Pneus',
-                    Colors.yellow.shade100, Colors.yellow),
-              ],
-            ),
-          ),
-
-          SizedBox(height: 20),
-
           // Popular Services Section
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
