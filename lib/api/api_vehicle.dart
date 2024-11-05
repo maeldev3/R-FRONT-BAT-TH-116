@@ -11,7 +11,6 @@ class ApiVehicle {
   final String apiUrl = AppConfig.baseUrl;
   final AuthService authService = AuthService();
 
-// Méthode pour créer un véhicule
   Future<void> createVehicle(
       Map<String, dynamic> vehicleData, List<File> _selectedImages) async {
     try {
@@ -27,12 +26,11 @@ class ApiVehicle {
         request.fields[key] = value.toString();
       });
 
-      // Ajout des images avec le bon type de contenu
       for (var file in _selectedImages) {
         final mimeType = lookupMimeType(file.path) ?? 'image/*';
         request.files.add(
           await http.MultipartFile.fromPath(
-            'images',
+            'images[]', // Utilisez 'images[]' pour indiquer un tableau d'images si l'API attend un tableau
             file.path,
             contentType: MediaType.parse(mimeType),
           ),
@@ -55,6 +53,51 @@ class ApiVehicle {
       throw Exception('Erreur lors de la création du véhicule : $error');
     }
   }
+
+// Méthode pour créer un véhicule
+  // Future<void> createVehicle(
+  //     Map<String, dynamic> vehicleData, List<File> _selectedImages) async {
+  //   try {
+  //     var uri = Uri.parse('$apiUrl/vehicules');
+  //     var request = http.MultipartRequest('POST', uri);
+
+  //     // Ajout des en-têtes avec le token
+  //     final headers = await authService.getHeaders();
+  //     request.headers.addAll(headers);
+
+  //     // Ajout des champs de texte
+  //     vehicleData.forEach((key, value) {
+  //       request.fields[key] = value.toString();
+  //     });
+
+  //     // Ajout des images avec le bon type de contenu
+  //     for (var file in _selectedImages) {
+  //       final mimeType = lookupMimeType(file.path) ?? 'image/*';
+  //       request.files.add(
+  //         await http.MultipartFile.fromPath(
+  //           'images',
+  //           file.path,
+  //           contentType: MediaType.parse(mimeType),
+  //         ),
+  //       );
+  //     }
+
+  //     // Envoi de la requête
+  //     final response = await request.send();
+
+  //     // Gérer la réponse
+  //     if (response.statusCode == 201) {
+  //       final responseData = await http.Response.fromStream(response);
+  //       print('Véhicule créé avec succès : ${responseData.body}');
+  //     } else {
+  //       final responseData = await http.Response.fromStream(response);
+  //       throw Exception(
+  //           'Erreur lors de la création du véhicule : ${responseData.body}');
+  //     }
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la création du véhicule : $error');
+  //   }
+  // }
 
   // Future<void> createVehicle(
   //     Map<String, dynamic> vehicleData, List<File> _selectedImages) async {

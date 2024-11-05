@@ -1,4 +1,5 @@
 import 'package:automoto/models/images/images_model.dart';
+import 'package:automoto/models/user_model.dart';
 
 class Client {
   int? id;
@@ -7,6 +8,8 @@ class Client {
   final String? address;
   final String? ville;
   final String? phone;
+  final List<CustomerImage> images;
+  final User? user;
   // final List<GarageImage> images;
 
   Client({
@@ -16,6 +19,9 @@ class Client {
     this.address,
     this.ville,
     this.phone,
+    required this.images,
+    this.user,
+
     // required this.images,
   });
 
@@ -27,9 +33,10 @@ class Client {
       address: json['address'],
       ville: json['ville'],
       phone: json['phone'],
-      // images: (json['images'] as List<dynamic>? ?? [])
-      //     .map((imageJson) => GarageImage.fromJson(imageJson))
-      //     .toList(),
+      images: (json['images'] as List<dynamic>? ?? [])
+          .map((imageJson) => CustomerImage.fromJson(imageJson))
+          .toList(),
+      user: json['user'] != null ? User.fromJson(json['user']) : null,
     );
   }
 
@@ -41,6 +48,8 @@ class Client {
       'firstName': firstName,
       'ville': ville,
       'phone': phone,
+      'images': images.map((image) => image.toJson()).toList(),
+      'user': user?.toJson(),
       // 'images': images.map((image) => image.toJson()).toList(),
     };
   }
