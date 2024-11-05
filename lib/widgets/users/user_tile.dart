@@ -46,8 +46,8 @@ class UserTile extends StatelessWidget {
       contentPadding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
       leading: CircleAvatar(
         radius: 30,
-        backgroundImage:
-            NetworkImage(user.profileImage), // User's profile image
+        // backgroundImage:
+        //     NetworkImage(user.profileImage), // User's profile image
       ),
       title: Text(
         user.username,
