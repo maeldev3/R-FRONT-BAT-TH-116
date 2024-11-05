@@ -539,7 +539,7 @@ class _MultiSelectEquipmentsState extends State<MultiSelectEquipments> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Équipements'),
+        // const Text('Équipements'),
         GestureDetector(
           onTap: _showMultiSelectDialog,
           child: AbsorbPointer(
