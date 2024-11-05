@@ -308,7 +308,7 @@ class Vehicle {
   final String? consommation;
   final String? assurance;
   final String? boite_de_vitesse;
-  final double? capacite_batterie;
+  final String? capacite_batterie;
 
   final List<Map<String, dynamic>> equipements;
   final List<Map<String, dynamic>> security;
