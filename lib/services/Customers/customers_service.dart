@@ -38,4 +38,16 @@ class CustomersService {
       throw Exception("Error fetching clients: $e");
     }
   }
+
+  Future<Client> getClientById(int clientId) async {
+    final uri = Uri.parse('$apiUrl/customer/$clientId');
+    final headers = await authService.getHeaders();
+    final response = await http.get(uri, headers: headers);
+
+    if (response.statusCode == 200) {
+      return Client.fromJson(json.decode(response.body));
+    } else {
+      throw Exception('Failed to load client');
+    }
+  }
 }

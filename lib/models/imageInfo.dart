@@ -43,4 +43,10 @@ class ImageInfo {
       updatedAt: DateTime.parse(json['updated_at']),
     );
   }
+
+  // Override toString() for better readability
+  @override
+  String toString() {
+    return 'ImageInfo(id: $id, filename: $filename, url: $url, type: $type, status: $status)';
+  }
 }

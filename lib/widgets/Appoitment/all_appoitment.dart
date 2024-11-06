@@ -119,7 +119,8 @@ class _AllAppoitmentState extends State<AllAppoitment>
   Map<String, String> getCustomerInfo(String? customerId) {
     final customer = allCustomers.firstWhere(
       (c) => c.id.toString() == customerId?.toString(),
-      orElse: () => Client(name: 'Nom introuvable', phone: 'Aucun Télephone'),
+      orElse: () =>
+          Client(name: 'Nom introuvable', phone: 'Aucun Télephone', images: []),
     );
 
     return {

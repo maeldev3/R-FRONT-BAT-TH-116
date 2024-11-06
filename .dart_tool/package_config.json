@@ -188,6 +188,12 @@
       "languageVersion": "3.5"
     },
     {
+      "name": "flutter_swiper_view",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_swiper_view-1.1.8",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "flutter_test",
       "rootUri": "file:///C:/flutter/packages/flutter_test",
       "packageUri": "lib/",
@@ -560,6 +566,12 @@
       "languageVersion": "3.2"
     },
     {
+      "name": "smooth_page_indicator",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/smooth_page_indicator-1.2.0+3",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "source_span",
       "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/source_span-1.10.0",
       "packageUri": "lib/",
@@ -606,6 +618,12 @@
       "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/test_api-0.7.2",
       "packageUri": "lib/",
       "languageVersion": "3.2"
+    },
+    {
+      "name": "timeago",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/timeago-3.7.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
     },
     {
       "name": "typed_data",
@@ -752,7 +770,7 @@
       "languageVersion": "3.5"
     }
   ],
-  "generated": "2024-11-06T14:37:19.598015Z",
+  "generated": "2024-11-06T14:37:44.755973Z",
   "generator": "pub",
   "generatorVersion": "3.5.3",
   "flutterRoot": "file:///C:/flutter",

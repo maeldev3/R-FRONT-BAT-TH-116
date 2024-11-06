@@ -137,88 +137,9 @@ class Garage {
           .toList(),
     );
   }
+
+  @override
+  String toString() {
+    return 'Garage(id: $id, name: $name, siret: $siret, siren: $siren, nif: $nif, bio: $bio, stat: $stat, codePostal: $codePostal, latitude: $latitude, longitude: $longitude, ville: $ville, address: $address, phone: $phone, email: $email, openingHours: $openingHours, closeHours: $closeHours, technician: $technician, responsibleName: $responsibleName, speciality: $speciality, pays: $pays, establishment_date: $establishment_date, certifications: $certifications, insurance: $insurance, languages: $languages, is_active: $is_active, images: $images)';
+  }
 }
-
-
-
-
-
-// class Garage {
-//   final String name;
-//   final String responsibleName;
-//   final String technician;
-//   final String pays;
-//   final String ville;
-//   final String codePostal;
-//   final String address;
-//   final String languages;
-//   final String phone;
-//   final String email;
-//   final String siret;
-//   final String siren;
-//   final String nif;
-//   final String stat;
-//   final String speciality;
-//   final String bio;
-//   final String certifications;
-//   final String insurance;
-//   final String openingHours;
-//   final String closeHours;
-//   final bool isActive;
-//   final List<GarageImage> images;
-
-//   Garage({
-//     required this.name,
-//     required this.responsibleName,
-//     required this.technician,
-//     required this.pays,
-//     required this.ville,
-//     required this.codePostal,
-//     required this.address,
-//     required this.languages,
-//     required this.phone,
-//     required this.email,
-//     required this.siret,
-//     required this.siren,
-//     required this.nif,
-//     required this.stat,
-//     required this.speciality,
-//     required this.bio,
-//     required this.certifications,
-//     required this.insurance,
-//     required this.openingHours,
-//     required this.closeHours,
-//     required this.isActive,
-//     required this.images,
-//   });
-
-//   // Conversion d'un Garage en JSON pour l'envoi via HTTP
-//   Map<String, dynamic> toJson() {
-//     return {
-//       'name': name,
-//       'responsibleName': responsibleName,
-//       'technician': technician,
-//       'pays': pays,
-//       'ville': ville,
-//       'codePostal': codePostal,
-//       'address': address,
-//       'languages': languages,
-//       'phone': phone,
-//       'email': email,
-//       'siret': siret,
-//       'siren': siren,
-//       'nif': nif,
-//       'stat': stat,
-//       'speciality': speciality,
-//       'bio': bio,
-//       'certifications': certifications,
-//       'insurance': insurance,
-//       'openingHours': openingHours,
-//       'closeHours': closeHours,
-//       'isActive': isActive,
-//       'images': images
-//           .map((image) => image.toJson())
-//           .toList(), // Envoi de la liste des URLs des images
-//     };
-//   }
-// }
