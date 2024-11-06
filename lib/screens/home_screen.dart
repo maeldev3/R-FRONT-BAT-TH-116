@@ -215,7 +215,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       //   MaterialPageRoute(
                       //       builder: (context) => BrandListScreen()),
                       // );
-                       Navigator.push(
+                      Navigator.push(
                         context,
                         PageRouteBuilder(
                           pageBuilder:
@@ -270,6 +270,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           .map<Widget>((brand) => BrandIcon(
                                 imageUrl: brand.url ?? '',
                                 brandName: brand.name ?? '',
+                                brandId: brand.id ?? '',
                               ))
                           .toList(),
                 ),

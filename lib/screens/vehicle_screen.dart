@@ -1,3 +1,4 @@
+import 'package:automoto/screens/brand/list_brand.dart';
 import 'package:flutter/material.dart';
 import '../repositories/vehicle_repository.dart';
 import '../models/vehicle.dart';
@@ -58,30 +59,6 @@ class _VehicleScreenState extends State<VehicleScreen> {
     }
   }
 
-  // void fetchBrands() async {
-  //   setState(() {
-  //     isLoading = true;
-  //   });
-  //   try {
-  //     List<Brand> fetchedBrand = await _brandRepository.fetchBrands();
-  //     setState(() {
-  //       listbrands = fetchedBrand;
-  //       print(
-  //           'Liste des marques: ${listbrands.map((brand) => brand.name).toList()}');
-  //       isLoading = false;
-  //     });
-  //   } catch (error) {
-  //     setState(() {
-  //       isLoading = false;
-  //     });
-  //     print('Erreur lors du chargement des marques : $error');
-  //     ScaffoldMessenger.of(context).showSnackBar(
-  //       SnackBar(
-  //         content: Text('Erreur lors du chargement des marques : $error'),
-  //       ),
-  //     );
-  //   }
-  // }
   void fetchBrands() async {
     setState(() {
       isBrandLoading = true; // Commence le chargement des marques
@@ -120,18 +97,70 @@ class _VehicleScreenState extends State<VehicleScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Top Brand Section
+                // Row(
+                //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //   children: [
+                //     Text(
+                //       'Marques',
+                //       style: TextStyle(
+                //         fontSize: 18,
+                //         fontWeight: FontWeight.bold,
+                //       ),
+                //     ),
+                //   ],
+                // ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       'Marques',
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
+                    GestureDetector(
+                      onTap: () {
+                        // Naviguer vers la page BrandIconAll
+                        // Navigator.push(
+                        //   context,
+                        //   MaterialPageRoute(
+                        //       builder: (context) => BrandListScreen()),
+                        // );
+                        Navigator.push(
+                          context,
+                          PageRouteBuilder(
+                            pageBuilder:
+                                (context, animation, secondaryAnimation) =>
+                                    BrandListScreen(),
+                            transitionsBuilder: (context, animation,
+                                secondaryAnimation, child) {
+                              const begin =
+                                  Offset(1.0, 0.0); // Commence à droite
+                              const end = Offset
+                                  .zero; // Se termine à la position d'origine
+                              final tween = Tween(begin: begin, end: end);
+                              final offsetAnimation = animation.drive(tween);
+
+                              return SlideTransition(
+                                position: offsetAnimation,
+                                child: child, // La nouvelle page
+                              );
+                            },
+                          ),
+                        );
+                      },
+                      child: Text(
+                        'Voir Tout',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.blue,
+                        ),
+                      ),
+                    )
                   ],
                 ),
+
                 SizedBox(height: 10),
 
                 if (isBrandLoading)
@@ -199,7 +228,7 @@ class _VehicleScreenState extends State<VehicleScreen> {
       children: [
         Text(
           title,
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
         ),
         GestureDetector(
           onTap: () {
@@ -231,31 +260,13 @@ class _VehicleScreenState extends State<VehicleScreen> {
           },
           child: Text(
             'Voir Tout',
-            style: TextStyle(color: Colors.blue),
+            style: TextStyle(
+              color: Colors.blue,
+              fontSize: 14,
+            ),
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildBrandFilter() {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          // Ajoutez le bouton "All" ici
-          _buildAllButton(),
-          SizedBox(width: 16), // Espacement entre "All" et les marques
-          ...listbrands.map<Widget>((brand) {
-            return Row(
-              children: [
-                _buildBrandButton(brand.url ?? '', brand.name ?? ''),
-                SizedBox(width: 16), // Espacement entre les marques
-              ],
-            );
-          }).toList(),
-        ],
-      ),
     );
   }
 
@@ -264,42 +275,14 @@ class _VehicleScreenState extends State<VehicleScreen> {
   //     scrollDirection: Axis.horizontal,
   //     child: Row(
   //       children: [
-  //         // Add the "All" button here
+  //         // Ajoutez le bouton "All" ici
   //         _buildAllButton(),
-  //         SizedBox(width: 16), // Space between "All" and the brands
+  //         SizedBox(width: 16), // Espacement entre "All" et les marques
   //         ...listbrands.map<Widget>((brand) {
   //           return Row(
   //             children: [
-  //               // Use GestureDetector to navigate on tap
-  //               GestureDetector(
-  //                 onTap: () {
-  //                   Navigator.push(
-  //                     context,
-  //                     PageRouteBuilder(
-  //                       pageBuilder: (context, animation, secondaryAnimation) =>
-  //                           BrandModelVehiculScreen(
-  //                               brandId: int.parse(brand.id!)),
-  //                       transitionsBuilder:
-  //                           (context, animation, secondaryAnimation, child) {
-  //                         const begin = Offset(1.0, 0.0);
-  //                         const end = Offset.zero;
-  //                         const curve = Curves.ease;
-
-  //                         var tween = Tween(begin: begin, end: end)
-  //                             .chain(CurveTween(curve: curve));
-  //                         var offsetAnimation = animation.drive(tween);
-
-  //                         return SlideTransition(
-  //                           position: offsetAnimation,
-  //                           child: child,
-  //                         );
-  //                       },
-  //                     ),
-  //                   );
-  //                 },
-  //                 child: _buildBrandButton(brand.url ?? '', brand.name ?? ''),
-  //               ),
-  //               SizedBox(width: 16), // Space between brands
+  //               _buildBrandButton(brand.url ?? '', brand.name ?? ''),
+  //               SizedBox(width: 16), // Espacement entre les marques
   //             ],
   //           );
   //         }).toList(),
@@ -307,6 +290,56 @@ class _VehicleScreenState extends State<VehicleScreen> {
   //     ),
   //   );
   // }
+
+  Widget _buildBrandFilter() {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          _buildAllButton(),
+          SizedBox(width: 16),
+          ...listbrands.map<Widget>((brand) {
+            return Row(
+              children: [
+                Builder(
+                  builder: (context) => InkWell(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        PageRouteBuilder(
+                          pageBuilder:
+                              (context, animation, secondaryAnimation) =>
+                                  BrandModelVehiculScreen(
+                                      brandId: int.parse(brand.id!)),
+                          transitionsBuilder:
+                              (context, animation, secondaryAnimation, child) {
+                            const begin = 0.0;
+                            const end = 1.0;
+                            const curve = Curves.ease;
+
+                            var tween = Tween(begin: begin, end: end)
+                                .chain(CurveTween(curve: curve));
+                            var scaleAnimation = animation.drive(tween);
+
+                            return ScaleTransition(
+                              scale: scaleAnimation,
+                              child: child,
+                            );
+                          },
+                        ),
+                      );
+                    },
+                    child: _buildBrandButton(brand.url ?? '', brand.name ?? ''),
+                  ),
+                ),
+                SizedBox(width: 16),
+              ],
+            );
+          }).toList(),
+        ],
+      ),
+    );
+  }
 
   Widget _buildAllButton() {
     return ElevatedButton(
