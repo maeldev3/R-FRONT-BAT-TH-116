@@ -95,12 +95,23 @@ class _MultiSelectDialogState extends State<MultiSelectDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Sélectionner des Sécurités'),
+      // title: const Text('Sélectionner des Sécurités'),
+      title: const Text(
+        'Sélectionner des Sécurités',
+        style: TextStyle(
+          fontSize: 15, // Définissez la taille de police souhaitée ici
+        ),
+      ),
       content: SingleChildScrollView(
         child: ListBody(
           children: widget.allEquipments.map((equipment) {
             return CheckboxListTile(
-              title: Text(equipment['name']),
+              title: Text(
+                equipment['name'],
+                style: TextStyle(
+                  fontSize: 14, // Définissez la taille de police souhaitée ici
+                ),
+              ),
               value: _tempSelectedSecurity.contains(equipment),
               onChanged: (bool? value) {
                 setState(() {
