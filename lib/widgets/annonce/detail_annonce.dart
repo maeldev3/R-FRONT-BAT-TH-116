@@ -1,4 +1,5 @@
 import 'package:automoto/config.dart';
+import 'package:automoto/models/automoto.dart';
 import 'package:automoto/models/client/client_model.dart';
 import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/vehicle.dart';
@@ -12,7 +13,7 @@ import '../../models/annonce.dart';
 class AnnonceDetailPage extends StatefulWidget {
   final Annonce annonce;
   final Client? client;
-  final Vehicle? vehicle;
+  final Automoto? vehicle;
   final Garage? garage;
 
   AnnonceDetailPage({

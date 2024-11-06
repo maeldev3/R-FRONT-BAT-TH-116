@@ -10,7 +10,6 @@ class Client {
   final String? phone;
   final List<CustomerImage> images;
   final User? user;
-  // final List<GarageImage> images;
 
   Client({
     this.id,
@@ -50,7 +49,12 @@ class Client {
       'phone': phone,
       'images': images.map((image) => image.toJson()).toList(),
       'user': user?.toJson(),
-      // 'images': images.map((image) => image.toJson()).toList(),
     };
+  }
+
+  @override
+  String toString() {
+    // return 'Client(name: $name, firstName: $firstName, address: $address, ville: $ville, phone: $phone)';
+    return 'Client(name: $name, firstName: $firstName, address: $address, ville: $ville, phone: $phone, user: ${user?.username ?? "N/A"}, email: ${user?.email ?? "N/A"}, images: ${user?.images.isNotEmpty == true ? user!.images.map((e) => e.toString()).join(", ") : "No images"})';
   }
 }
