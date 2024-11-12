@@ -20,7 +20,6 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
   final List<Widget> _screens = const [
     HomeScreen(),
     GaragesListScreen(),
-    // AppointmentScreen(),
     VehicleScreen(),
     ServiceScreen(),
   ];

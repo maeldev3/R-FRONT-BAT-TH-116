@@ -12,6 +12,8 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart'; // Import pour formater la date
+import 'package:flutter/foundation.dart'
+    show kIsWeb; // Import pour vérifier la plateforme
 
 class AddGarageScreen extends StatefulWidget {
   @override
@@ -95,15 +97,21 @@ class _AddGaragePageState extends State<AddGarageScreen> {
   }
 
   Future<void> _requestPermissions() async {
-    final cameraStatus = await Permission.camera.status;
-    final storageStatus = await Permission.storage.status;
+    if (kIsWeb) {
+      // Pas besoin de demander des permissions sur le Web
+      print("Permissions not required for the Web platform.");
+    } else {
+      // Vérifier et demander des permissions pour Android/iOS
+      final cameraStatus = await Permission.camera.status;
+      final storageStatus = await Permission.storage.status;
 
-    if (!cameraStatus.isGranted) {
-      await Permission.camera.request();
-    }
+      if (!cameraStatus.isGranted) {
+        await Permission.camera.request();
+      }
 
-    if (!storageStatus.isGranted) {
-      await Permission.storage.request();
+      if (!storageStatus.isGranted) {
+        await Permission.storage.request();
+      }
     }
   }
 

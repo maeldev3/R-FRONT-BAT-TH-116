@@ -35,6 +35,7 @@ class Vehicle {
   final String? dateAchat;
   final String? notes;
   final String? assurance;
+  final String? status;
 
   final List<Map<String, dynamic>> equipements;
   final List<Map<String, dynamic>> security;
@@ -67,6 +68,7 @@ class Vehicle {
       this.carrosserie,
       this.couleur,
       this.garantie,
+      this.status,
       // this.equipements,
       this.emissionCO2,
       this.dateAchat,
@@ -110,6 +112,7 @@ class Vehicle {
       'carrosserie': carrosserie,
       'couleur': couleur,
       'garantie': garantie,
+      'status': status,
       // 'emission_co2': emissionCO2,
       'date_achat': dateAchat,
       // 'notes': notes,
@@ -132,6 +135,7 @@ class Vehicle {
       consommation: json['consommation'],
       boite_de_vitesse: json['boite_de_vitesse'],
       historique_services: json['historique_services'],
+      status: json['status'],
       // description: json['description'],
       imageUrl: json['image_url'], // Pour une image principale
       images: (json['images'] as List<dynamic>? ?? [])

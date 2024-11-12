@@ -1,26 +1,22 @@
 import 'dart:convert';
+import 'package:automoto/services/auth_service.dart';
 import 'package:http/http.dart' as http;
 import '../models/annonce.dart';
 import '../../config.dart';
 
 class AnnonceApiService {
   final String apiUrl = AppConfig.baseUrl;
-
-  // AnnonceApiService();
-
-  // Future<List<Annonce>> fetchAnnonces() async {
-  //   try {
-  //     final response = await http.get(Uri.parse('$apiUrl/annonces'));
-
-  //     return _handleResponse(response);
-  //   } catch (e) {
-  //     throw Exception('Error fetching annonces: $e');
-  //   }
-  // }
-
+  final AuthService authService = AuthService();
   Future<List<Annonce>> fetchAnnonces() async {
     try {
-      final response = await http.get(Uri.parse('$apiUrl/annonces'));
+      // final response = await http.get(Uri.parse('$apiUrl/annonces'));
+      final uri = Uri.parse('$apiUrl/annonces');
+
+      // Récupérer les en-têtes avec le token
+      final headers = await authService.getHeaders();
+
+      // Envoyer la requête GET avec les en-têtes
+      final response = await http.get(uri, headers: headers);
 
       if (response.statusCode == 200) {
         final List<dynamic> data =
@@ -46,11 +42,24 @@ class AnnonceApiService {
   }
 
   Future<Annonce> createAnnonce(Annonce annonce) async {
+    final uri = Uri.parse('$apiUrl/annonces');
+
+    // Récupérer les en-têtes d'authentification
+    final headers = await authService.getHeaders();
+
+    // Envoyer les données à l'API en utilisant la méthode POST
     final response = await http.post(
-      Uri.parse('$apiUrl/annonces'),
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode(annonce.toJson()),
+      uri,
+      headers: headers,
+      body: jsonEncode(
+          annonce), // S'assurer que les données sont encodées en JSON
     );
+
+    // final response = await http.post(
+    //   Uri.parse('$apiUrl/annonces'),
+    //   headers: {'Content-Type': 'application/json'},
+    //   body: jsonEncode(annonce.toJson()),
+    // );
 
     if (response.statusCode == 201) {
       return Annonce.fromJson(jsonDecode(response.body));

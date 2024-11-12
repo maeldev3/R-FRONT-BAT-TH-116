@@ -37,6 +37,11 @@ class _VehicleScreenState extends State<VehicleScreen> {
     fetchBrands();
   }
 
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
   void fetchVehicles() async {
     setState(() {
       isLoading = true;

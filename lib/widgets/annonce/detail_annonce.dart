@@ -3,6 +3,7 @@ import 'package:automoto/models/automoto.dart';
 import 'package:automoto/models/client/client_model.dart';
 import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/vehicle.dart';
+import 'package:automoto/widgets/skeleton/flutter_skeleton_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper_view/flutter_swiper_view.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -102,19 +103,34 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                               : 1,
                           physics: BouncingScrollPhysics(),
                           itemBuilder: (context, index) {
-                            return Image.network(
-                              widget.vehicle?.images.isNotEmpty == true
-                                  ? widget.vehicle!.images[index].url
-                                  : AppConfig
-                                      .defaultvehicule, // Image par défaut
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return Image.network(
-                                  AppConfig.defaultmotos, // Image de secours
-                                  fit: BoxFit.cover,
-                                );
-                              },
-                            );
+                            // Get the image URL or use a default value if no images exist
+                            String imageUrl =
+                                widget.vehicle?.images.isNotEmpty == true
+                                    ? widget.vehicle!.images[index].url
+                                    : '';
+
+                            // If the image URL is empty, return SkeletonLoader, otherwise load the image
+                            if (imageUrl.isEmpty) {
+                              return SkeletonLoader(); // Show skeleton if image URL is empty
+                            } else {
+                              return Image.network(
+                                imageUrl,
+                                fit: BoxFit.cover,
+                                loadingBuilder:
+                                    (context, child, loadingProgress) {
+                                  if (loadingProgress == null) {
+                                    return child; // Image loaded, return the child
+                                  }
+                                  return Center(
+                                    child:
+                                        CircularProgressIndicator(), // Show loading spinner while loading
+                                  );
+                                },
+                                errorBuilder: (context, error, stackTrace) {
+                                  return SkeletonLoader(); // Show skeleton in case of an error
+                                },
+                              );
+                            }
                           },
                         ),
                       ),
@@ -162,16 +178,21 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                         SizedBox(height: 10),
                         Row(
                           children: [
-                            Text(
-                              widget.garage != null
-                                  ? 'Labelisé par: ${widget.garage!.name}'
-                                  : "Aucun Garage",
-                              style: GoogleFonts.nunito(
+                            Expanded(
+                              child: Text(
+                                widget.garage != null
+                                    ? 'Labelisé par: ${widget.garage!.name}'
+                                    : "Aucun Garage",
+                                style: GoogleFonts.nunito(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.red),
+                                  color: Colors.red,
+                                ),
+                                overflow: TextOverflow
+                                    .ellipsis, // Ajout pour éviter le débordement du texte
+                              ),
                             ),
-                            Spacer(),
+                            SizedBox(width: 10),
                           ],
                         ),
                         SizedBox(height: 10),
@@ -179,31 +200,49 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                           children: [
                             Icon(Icons.star, color: Colors.amber),
                             SizedBox(width: 5),
-                            Text("5.0 (20 avis)"),
-                            Spacer(),
-                            Icon(Icons.location_on),
                             Text(
-                              widget.client?.address ?? "Aucun addresse",
+                              "5.0 (20 avis)",
                               style: GoogleFonts.nunito(
-                                  fontSize: 16, fontWeight: FontWeight.w500),
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Spacer(),
+                            Icon(Icons.location_on, color: Colors.blue),
+                            SizedBox(width: 5),
+                            Expanded(
+                              child: Text(
+                                widget.client?.address ?? "Aucune adresse",
+                                style: GoogleFonts.nunito(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black87,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           ],
                         ),
                         SizedBox(height: 20),
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             _infoTile(
-                                Icons.local_gas_station,
-                                "Type de Carburant",
-                                widget.vehicle?.typeCarburant ?? "Aucun Type"),
-                            _infoTile(Icons.settings, "Boite de vitesse",
-                                widget.vehicle?.boite_de_vitesse ?? "Aucun"),
+                              Icons.local_gas_station,
+                              "Type de Carburant",
+                              widget.vehicle?.typeCarburant ?? "Aucun Type",
+                            ),
                             _infoTile(
-                                Icons.event_seat,
-                                "Nb de places",
-                                widget.vehicle?.nombreDePlace.toString() ??
-                                    "Pas de places"),
+                              Icons.settings,
+                              "Boite de vitesse",
+                              widget.vehicle?.boite_de_vitesse ?? "Aucune",
+                            ),
+                            _infoTile(
+                              Icons.event_seat,
+                              "Nb de places",
+                              widget.vehicle?.nombreDePlace.toString() ??
+                                  "Pas de places",
+                            ),
                           ],
                         ),
                         Divider(height: 30, thickness: 1),

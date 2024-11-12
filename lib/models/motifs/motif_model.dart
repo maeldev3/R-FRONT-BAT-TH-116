@@ -16,4 +16,9 @@ class Motifs {
       name: json['name'],
     );
   }
+  // Override de la méthode toString()
+  @override
+  String toString() {
+    return 'Motifs(id: $id, name: $name)';
+  }
 }
