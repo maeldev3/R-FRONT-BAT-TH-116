@@ -3,10 +3,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/users/user_list_screen.dart';
 import '../screens/inspections/inspection_list_screen.dart';
-import '../screens/checking/add_checking.dart';
 import '../screens/appointement/appointement_list_screen.dart';
-import '../screens/inspections/add_inspection_screen.dart';
 import '../screens/annonce/list_annonce_screen.dart';
+import '../screens/vehicule/list_vehicule.dart';
 
 class DrawerWidget extends StatelessWidget {
   const DrawerWidget({super.key});
@@ -65,39 +64,96 @@ class DrawerWidget extends StatelessWidget {
           ),
           // Gestion des voitures
           _buildExpansionTile(
-            title: 'Voitures',
+            title: 'Vehicules',
             icon: Icons.directions_car,
             children: [
-              _buildListTile(context, title: 'Réparations', icon: Icons.build),
-              _buildListTile(context,
-                  title: 'Maintenance', icon: Icons.car_repair),
+              _buildListTile(
+                context,
+                title: 'Réparations',
+                icon: Icons.build,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    PageRouteBuilder(
+                      pageBuilder: (context, animation, secondaryAnimation) =>
+                          // VehicleReparedScreen(),
+                          const ListVehicleScreen(item: "reparation"),
+                      transitionsBuilder:
+                          (context, animation, secondaryAnimation, child) {
+                        const begin = Offset(1.0, 0.0); // Commence à droite
+                        const end =
+                            Offset.zero; // Se termine à la position d'origine
+                        final tween = Tween(begin: begin, end: end);
+                        final offsetAnimation = animation.drive(tween);
+
+                        return SlideTransition(
+                          position: offsetAnimation,
+                          child: child, // La nouvelle page
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
               _buildListTile(
                 context,
                 title: 'Checking Information',
                 icon: Icons.check_circle_outline,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    PageRouteBuilder(
+                      pageBuilder: (context, animation, secondaryAnimation) =>
+                          // VehicleCheckingScreen(),
+                          const ListVehicleScreen(item: "controle"),
+                      transitionsBuilder:
+                          (context, animation, secondaryAnimation, child) {
+                        const begin = Offset(1.0, 0.0); // Commence à droite
+                        const end =
+                            Offset.zero; // Se termine à la position d'origine
+                        final tween = Tween(begin: begin, end: end);
+                        final offsetAnimation = animation.drive(tween);
+
+                        return SlideTransition(
+                          position: offsetAnimation,
+                          child: child, // La nouvelle page
+                        );
+                      },
+                    ),
+                  );
+                },
               ),
-              _buildListTile(context,
-                  title: 'Ventes', icon: Icons.attach_money),
-            ],
-          ),
-          // Gestion des motos
-          _buildExpansionTile(
-            title: 'Motos',
-            icon: Icons.motorcycle,
-            children: [
-              _buildListTile(context, title: 'Réparations', icon: Icons.build),
-              _buildListTile(context,
-                  title: 'Maintenance', icon: Icons.motorcycle_outlined),
               _buildListTile(
                 context,
-                title: 'Checking Information',
-                icon: Icons.check_circle_outline,
+                title: 'Ventes',
+                icon: Icons.attach_money,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    PageRouteBuilder(
+                      pageBuilder: (context, animation, secondaryAnimation) =>
+                          // VehicleVenteScreen(),
+                          const ListVehicleScreen(item: "vente"),
+                      transitionsBuilder:
+                          (context, animation, secondaryAnimation, child) {
+                        const begin = Offset(1.0, 0.0); // Commence à droite
+                        const end =
+                            Offset.zero; // Se termine à la position d'origine
+                        final tween = Tween(begin: begin, end: end);
+                        final offsetAnimation = animation.drive(tween);
+
+                        return SlideTransition(
+                          position: offsetAnimation,
+                          child: child, // La nouvelle page
+                        );
+                      },
+                    ),
+                  );
+                },
               ),
-              _buildListTile(context,
-                  title: 'Ventes', icon: Icons.attach_money),
             ],
           ),
-          // Menu des rendez-vous
+
           _buildListTile(
             context,
             title: 'Rendez-vous',
@@ -121,34 +177,6 @@ class DrawerWidget extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => InspectionListScreen()),
               );
             },
-          ),
-
-          // Gestion des motos
-          _buildExpansionTile(
-            title: 'Inspections',
-            icon: Icons.motorcycle,
-            children: [
-              _buildListTile(
-                context,
-                title: 'list',
-                icon: Icons.list,
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => InspectionListScreen()),
-                  );
-                },
-              ),
-              _buildListTile(context, title: 'Ajouter', icon: Icons.add,
-                  onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => AddInspectionScreen()),
-                );
-              }),
-            ],
           ),
 
           // Annonces

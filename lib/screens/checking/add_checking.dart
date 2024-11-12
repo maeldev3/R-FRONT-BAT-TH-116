@@ -11,6 +11,8 @@ import '../../api/api_checking.dart';
 import 'dart:io';
 import '../../../widgets/checking/add/Observation.dart';
 import 'dart:convert'; // Importer le package pour la conversion JSON
+import 'package:flutter/foundation.dart'
+    show kIsWeb; // Import pour vérifier la plateforme
 
 class CategoryCheckingScreen extends StatefulWidget {
   final int inspectionId;
@@ -65,7 +67,14 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
   }
 
   Future<void> _requestPermissions() async {
-    await [Permission.camera, Permission.storage].request();
+    // await [Permission.camera, Permission.storage].request();
+    if (!kIsWeb) {
+      // Vérification que ce n'est pas le Web
+      await [Permission.camera, Permission.storage].request();
+    } else {
+      // Pas besoin de demander des permissions sur le Web
+      print("Permissions not required for the Web platform.");
+    }
   }
 
   Future<void> _fetchParentCategories() async {

@@ -29,36 +29,33 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              // Car Image Carousel
               Container(
                 height: 250,
-                child: PageView.builder(
-                  controller: _pageController,
-                  onPageChanged: (int index) {
-                    setState(() {
-                      _currentPage = index;
-                    });
-                  },
-                  itemCount: widget.vehicle.images.isNotEmpty
-                      ? widget.vehicle.images.length
-                      : 1,
-                  physics:
-                      BouncingScrollPhysics(), // Ajout de la propriété physics
-                  itemBuilder: (context, index) {
-                    return Image.network(
-                      widget.vehicle.images.isNotEmpty
-                          ? widget.vehicle.images[index].url
-                          : AppConfig.defaultvehicule, // Image par défaut
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Image.network(
-                          AppConfig.defaultmotos, // Image de secours
-                          fit: BoxFit.cover,
-                        );
-                      },
-                    );
-                  },
-                ),
+                child: widget.vehicle.images.isNotEmpty
+                    ? PageView.builder(
+                        controller: _pageController,
+                        onPageChanged: (int index) {
+                          setState(() {
+                            _currentPage = index;
+                          });
+                        },
+                        itemCount: widget.vehicle.images.length,
+                        physics:
+                            BouncingScrollPhysics(), // Ajout de la propriété physics
+                        itemBuilder: (context, index) {
+                          return Image.network(
+                            widget.vehicle.images[index].url,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Image.network(
+                                AppConfig.defaultmotos, // Image de secours
+                                fit: BoxFit.cover,
+                              );
+                            },
+                          );
+                        },
+                      )
+                    : _buildGarageSkeleton(), // Skeleton si pas d'images
               ),
               SizedBox(height: 8),
               // Carousel indicators
@@ -113,6 +110,17 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> {
 
               SizedBox(height: 8),
 
+              Row(
+                children: [
+                  _getStatusIcon(widget.vehicle.status),
+                  SizedBox(width: 8),
+                  Text(
+                    widget.vehicle.status ?? 'Global',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+
               DefaultTabController(
                 length: 4, // Correspond au nombre d'onglets
                 child: Column(
@@ -152,30 +160,65 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> {
                                 'Kilométrage : ${widget.vehicle.kilometrage ?? ''}\n'
                                 'Capacité de la batterie : ${widget.vehicle.capacite_batterie ?? ''}\n'
                                 'Assurance : ${widget.vehicle.assurance ?? ''}\n'
+                                'Année : ${widget.vehicle.annee ?? ''}\n'
+                                'Nombre de porte : ${widget.vehicle.nombre_de_porte ?? ''}\n'
                                 'Couleur : ${widget.vehicle.couleur ?? ""}',
                                 style: TextStyle(fontSize: 16),
                               ),
                             ),
                           ),
 
-                          // Onglet 2 : Galerie
+                          // // Onglet 2 : Galerie
+                          // widget.vehicle.images.isNotEmpty
+                          //     ? GridView.builder(
+                          //         gridDelegate:
+                          //             SliverGridDelegateWithFixedCrossAxisCount(
+                          //           crossAxisCount: 2,
+                          //           crossAxisSpacing: 4.0,
+                          //           mainAxisSpacing: 4.0,
+                          //         ),
+                          //         itemCount: widget.vehicle.images.length,
+                          //         itemBuilder: (context, index) {
+                          //           return Image.network(
+                          //             widget.vehicle.images[index].url,
+                          //             fit: BoxFit.cover,
+                          //           );
+                          //         },
+                          //       )
+                          //     : Center(child: Text('Aucune image disponible')),
+
                           widget.vehicle.images.isNotEmpty
                               ? GridView.builder(
+                                  shrinkWrap:
+                                      true, // Permet au GridView de s'adapter à la taille de son contenu
+                                  physics:
+                                      NeverScrollableScrollPhysics(), // Désactive le défilement pour éviter les conflits
                                   gridDelegate:
                                       SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
+                                    crossAxisCount: 2, // Deux images par ligne
                                     crossAxisSpacing: 4.0,
                                     mainAxisSpacing: 4.0,
                                   ),
-                                  itemCount: widget.vehicle.images.length,
+                                  itemCount: widget.vehicle.images.length > 4
+                                      ? 4
+                                      : widget.vehicle.images
+                                          .length, // Affiche un maximum de 4 éléments
                                   itemBuilder: (context, index) {
                                     return Image.network(
                                       widget.vehicle.images[index].url,
                                       fit: BoxFit.cover,
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                        // Squelette affiché si le chargement de l'image échoue
+                                        return _buildSkeletonImage();
+                                      },
                                     );
                                   },
                                 )
-                              : Center(child: Text('Aucune image disponible')),
+                              : Center(
+                                  child:
+                                      _buildSkeletonImage(), // Squelette si aucune image n'est disponible
+                                ), // Squelette si aucune image n'est disponible
 
                           Padding(
                             padding: const EdgeInsets.all(8.0),
@@ -310,6 +353,62 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> {
         ),
       ),
     );
+  }
+
+// Fonction de Skeleton
+  Widget _buildGarageSkeleton() {
+    return Container(
+      height: 250,
+      width: double.infinity,
+      color: Colors.grey[300], // Couleur grise pour simuler le skeleton
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.image, // Icône représentant une image par défaut
+              color: Colors.grey[600],
+              size: 60,
+            ),
+            const SizedBox(height: 10),
+            Text(
+              'Aucune image disponible', // Texte par défaut
+              style: TextStyle(color: Colors.grey[600]),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSkeletonImage() {
+    return Container(
+      height: 100, // Ajustez la taille selon vos besoins
+      width: 100,
+      color: Colors.grey[300], // Couleur de base pour le squelette
+      child: Center(
+        child:
+            Icon(Icons.image, color: Colors.grey[500]), // Icône de remplacement
+      ),
+    );
+  }
+
+  Widget _getStatusIcon(String? status) {
+    switch (status) {
+      case 'vente':
+        return Icon(Icons.shopping_cart, color: Colors.green); // Icône de vente
+      case 'repare':
+        return Icon(Icons.build, color: Colors.blue); // Icône de réparation
+      case 'controle':
+        return Icon(Icons.check_circle,
+            color: Colors.orange); // Icône de contrôle
+      // case 'null':
+      //   return Icon(Icons.favorite_border,
+      //       color: const Color.fromARGB(255, 9, 130, 92));
+      default:
+        return Icon(Icons.favorite_border,
+            color: Colors.grey); // Icône par défaut
+    }
   }
 
   @override

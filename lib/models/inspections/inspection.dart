@@ -16,7 +16,7 @@ class Inspections {
   Client? client; // Nouveau champ pour le client
   Garage? garage;
   Vehicle? automoto; // Nouveau champ pour le Vehicule
-
+  String? status;
   Inspections(
       {this.id,
       this.garageId,
@@ -29,6 +29,7 @@ class Inspections {
       this.client, // Initialiser dans le constructeur
       this.garage, // Initialiser dans le constructeur
       this.automoto,
+      this.status,
       this.vehicleId});
 
   factory Inspections.fromJson(Map<String, dynamic> json) {
@@ -36,6 +37,7 @@ class Inspections {
       id: json['id'],
       garageId: json['garage_id'],
       clientId: json['client_id'],
+      status: json['status'],
       // type: json['type'],
       // rapport: json['rapport'],
       // prix: (json['prix'] != null)
@@ -79,6 +81,7 @@ class Inspections {
         // 'prix: $prix, '
         'automotoType: $automotoType, '
         'automotoId: $automotoId'
+        'status:$status'
         '}';
   }
 }

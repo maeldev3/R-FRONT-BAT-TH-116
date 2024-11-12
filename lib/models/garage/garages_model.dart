@@ -96,13 +96,13 @@ class Garage {
   }
 
   factory Garage.fromJson(Map<String, dynamic> json) {
-    var imageList = json['images'] as List;
+    // Vérifiez si 'images' est présent et non null
+    var imageList = json['images'] as List? ?? [];
     List<GarageImage> imagesList =
         imageList.map((i) => GarageImage.fromJson(i)).toList();
 
     return Garage(
       id: json['id'],
-      // userId: json['user_id'],
       name: json['name'],
       siret: json['siret'],
       siren: json['siren'],
@@ -131,12 +131,52 @@ class Garage {
       insurance: json['insurance'],
       languages: json['languages'],
       is_active: json['is_active'] == 1,
-      // user: json['user'] != null ? User.fromJson(json['user']) : null,
-      images: (json['images'] as List<dynamic>? ?? [])
-          .map((imageJson) => GarageImage.fromJson(imageJson))
-          .toList(),
+      images: imagesList,
     );
   }
+
+  // factory Garage.fromJson(Map<String, dynamic> json) {
+  //   var imageList = json['images'] as List;
+  //   List<GarageImage> imagesList =
+  //       imageList.map((i) => GarageImage.fromJson(i)).toList();
+
+  //   return Garage(
+  //     id: json['id'],
+  //     // userId: json['user_id'],
+  //     name: json['name'],
+  //     siret: json['siret'],
+  //     siren: json['siren'],
+  //     nif: json['nif'],
+  //     bio: json['bio'],
+  //     stat: json['stat'],
+  //     codePostal: json['code_postal'],
+  //     latitude: json['latitude'] != null
+  //         ? double.parse(json['latitude'].toString())
+  //         : null,
+  //     longitude: json['longitude'] != null
+  //         ? double.parse(json['longitude'].toString())
+  //         : null,
+  //     ville: json['ville'] as String?,
+  //     address: json['address'],
+  //     phone: json['phone'],
+  //     email: json['email'],
+  //     openingHours: json['opening_hours'],
+  //     closeHours: json['close_hours'],
+  //     technician: json['technician'],
+  //     responsibleName: json['responsible_name'],
+  //     speciality: json['speciality'],
+  //     pays: json['pays'],
+  //     establishment_date: json['establishment_date'],
+  //     certifications: json['certifications'],
+  //     insurance: json['insurance'],
+  //     languages: json['languages'],
+  //     is_active: json['is_active'] == 1,
+  //     // user: json['user'] != null ? User.fromJson(json['user']) : null,
+  //     images: (json['images'] as List<dynamic>? ?? [])
+  //         .map((imageJson) => GarageImage.fromJson(imageJson))
+  //         .toList(),
+  //   );
+  // }
 
   @override
   String toString() {

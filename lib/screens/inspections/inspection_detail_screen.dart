@@ -134,7 +134,7 @@ class InspectionDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoAuto(String label, String value) {
+  Widget _buildInfoAuto(String label, value) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(

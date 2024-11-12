@@ -157,121 +157,124 @@ class _AllInspectionsState extends State<AllInspections> {
                                       },
                                     ),
                                     SizedBox(width: 10),
-                                    ElevatedButton.icon(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.blue,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                        ),
-                                        padding: EdgeInsets.symmetric(
-                                          vertical: 5,
-                                          horizontal: 8,
-                                        ),
-                                        minimumSize: Size(50, 20),
-                                      ),
-                                      icon: Icon(
-                                        Icons.check,
-                                        color: Colors.white,
-                                        size: 24,
-                                      ),
-                                      label: Text(
-                                        'Checking',
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 16,
-                                        ),
-                                      ),
-                                      onPressed: () async {
-                                        final inspectionId = inspections.id;
-                                        print(inspectionId);
-                                        await Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                CategoryCheckingScreen(
-                                              inspectionId: inspectionId ?? 1,
-                                            ),
+                                    if (inspections.status == null)
+                                      ElevatedButton.icon(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: Colors.blue,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
                                           ),
-                                        );
-                                      },
-                                    ),
+                                          padding: EdgeInsets.symmetric(
+                                            vertical: 5,
+                                            horizontal: 8,
+                                          ),
+                                          minimumSize: Size(50, 20),
+                                        ),
+                                        icon: Icon(
+                                          Icons.check,
+                                          color: Colors.white,
+                                          size: 24,
+                                        ),
+                                        label: Text(
+                                          'Checking',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                        onPressed: () async {
+                                          final inspectionId = inspections.id;
+                                          print(inspectionId);
+                                          await Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  CategoryCheckingScreen(
+                                                inspectionId: inspectionId ?? 1,
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
                                     SizedBox(width: 10),
-                                    ElevatedButton.icon(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.red,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                        ),
-                                        padding: EdgeInsets.symmetric(
-                                          vertical: 6,
-                                          horizontal: 8,
-                                        ),
-                                        minimumSize: Size(50, 20),
-                                      ),
-                                      icon: Icon(
-                                        Icons.report,
-                                        color: Colors.white,
-                                        size: 24,
-                                      ),
-                                      label: Text(
-                                        'Rapport',
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 16,
-                                        ),
-                                      ),
-                                      onPressed: () async {
-                                        await Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                RapportCheckingByInspection(
-                                              inspections: inspections,
-                                            ),
+                                    if (inspections.status == 'controle')
+                                      ElevatedButton.icon(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: Colors.red,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
                                           ),
-                                        );
-                                      },
-                                    ),
+                                          padding: EdgeInsets.symmetric(
+                                            vertical: 6,
+                                            horizontal: 8,
+                                          ),
+                                          minimumSize: Size(50, 20),
+                                        ),
+                                        icon: Icon(
+                                          Icons.report,
+                                          color: Colors.white,
+                                          size: 24,
+                                        ),
+                                        label: Text(
+                                          'Rapport',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                        onPressed: () async {
+                                          await Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  RapportCheckingByInspection(
+                                                inspections: inspections,
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
                                     SizedBox(width: 10),
-                                    ElevatedButton.icon(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.yellow,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                        ),
-                                        padding: EdgeInsets.symmetric(
-                                          vertical: 6,
-                                          horizontal: 8,
-                                        ),
-                                        minimumSize: Size(50, 20),
-                                      ),
-                                      icon: Icon(
-                                        Icons.report,
-                                        color: Colors.white,
-                                        size: 24,
-                                      ),
-                                      label: Text(
-                                        'Estimation',
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 16,
-                                        ),
-                                      ),
-                                      onPressed: () async {
-                                        await Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                EstimationChekingScreen(
-                                              inspections: inspections,
-                                            ),
+                                    if (inspections.status == 'controle')
+                                      ElevatedButton.icon(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: Colors.yellow,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
                                           ),
-                                        );
-                                      },
-                                    ),
+                                          padding: EdgeInsets.symmetric(
+                                            vertical: 6,
+                                            horizontal: 8,
+                                          ),
+                                          minimumSize: Size(50, 20),
+                                        ),
+                                        icon: Icon(
+                                          Icons.report,
+                                          color: Colors.white,
+                                          size: 24,
+                                        ),
+                                        label: Text(
+                                          'Estimation',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                        onPressed: () async {
+                                          await Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  EstimationChekingScreen(
+                                                inspections: inspections,
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
                                   ],
                                 ),
                               ),

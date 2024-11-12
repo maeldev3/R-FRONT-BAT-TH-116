@@ -42,58 +42,7 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
     super.initState();
     timeago.setLocaleMessages('fr', timeago.FrMessages());
     WidgetsBinding.instance.addObserver(this);
-    _fetchData();
-    // _fetchClient();
-    // _fetchVehicle();
-    // _fetchGarage();
-    // print('widget.annonce ${widget.annonce}');
   }
-
-  void _fetchData() {
-    _garagesService.fetchAllGarages().then((garages) {
-      setState(() {
-        allGarages = garages;
-      });
-    }).catchError((error) {
-      print('Erreur lors de la récupération des garages: $error');
-    });
-  }
-
-  // Future<void> _fetchClient() async {
-  //   try {
-  //     final client =
-  //         await _customersService.getClientById(widget.annonce.client_id!);
-  //     setState(() {
-  //       _client = client;
-  //     });
-  //   } catch (error) {
-  //     print('Erreur lors de la récupération du client: $error');
-  //   }
-  // }
-
-  // Future<void> _fetchVehicle() async {
-  //   try {
-  //     final vehicle =
-  //         await _vehicleService.getVehicleById(widget.annonce.automoto_id!);
-  //     setState(() {
-  //       _vehicle = vehicle;
-  //     });
-  //   } catch (error) {
-  //     print('Erreur lors de la récupération du véhicule: $error');
-  //   }
-  // }
-
-  // Future<void> _fetchGarage() async {
-  //   try {
-  //     final garage =
-  //         await _garagesService.getGarageById(widget.annonce.garage_id!);
-  //     setState(() {
-  //       _garage = garage;
-  //     });
-  //   } catch (error) {
-  //     print('Erreur lors de la récupération du garage: $error');
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -154,17 +103,25 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
   Widget _buildHeader() {
     return Row(
       children: [
-        CircleAvatar(
-          backgroundImage: widget.annonce.client != null &&
-                  widget.annonce.client!.user != null &&
-                  widget.annonce.client!.user!.images.isNotEmpty &&
-                  widget.annonce.client!.user!.images[0].url!.isNotEmpty
-              ? NetworkImage(widget!.annonce!.client!.user!.images[0]
-                  .url) // Utilise la première image
-              : const NetworkImage(
-                  'https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0'), // Image par défaut
-          radius: 24,
-        ),
+        widget.annonce.client != null &&
+                widget.annonce.client!.user != null &&
+                widget.annonce.client!.user!.images.isNotEmpty &&
+                widget.annonce.client!.user!.images[0].url!.isNotEmpty
+            ? CircleAvatar(
+                backgroundImage:
+                    NetworkImage(widget.annonce.client!.user!.images[0].url!),
+                radius: 24,
+              )
+            : CircleAvatar(
+                radius: 24,
+                backgroundColor:
+                    Colors.grey[300], // Couleur de fond pour le skeleton
+                child: Icon(
+                  Icons.person, // Icône utilisateur par défaut
+                  size: 30,
+                  color: Colors.grey[600],
+                ),
+              ),
         const SizedBox(width: 10),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -226,16 +183,27 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
   Widget _buildImage() {
     return ClipRRect(
       borderRadius: BorderRadius.circular(8),
-      child: Image.network(
-        widget.annonce.automoto != null &&
-                widget.annonce.automoto!.images.isNotEmpty &&
-                widget.annonce.automoto!.images[0].url != null
-            ? widget.annonce.automoto!.images[0].url!
-            : AppConfig.defaultvehicule,
-        height: 200,
-        width: double.infinity,
-        fit: BoxFit.cover,
-      ),
+      child: widget.annonce.automoto != null &&
+              widget.annonce.automoto!.images.isNotEmpty &&
+              widget.annonce.automoto!.images[0].url != null
+          ? Image.network(
+              widget.annonce.automoto!.images[0].url!,
+              height: 200,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            )
+          : Container(
+              height: 200,
+              width: double.infinity,
+              color: Colors.grey[300], // Couleur de fond pour le skeleton
+              child: Center(
+                child: Icon(
+                  Icons.image, // Icône d'image par défaut
+                  size: 50,
+                  color: Colors.grey[500],
+                ),
+              ),
+            ),
     );
   }
 
