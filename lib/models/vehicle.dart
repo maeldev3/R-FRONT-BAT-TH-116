@@ -36,7 +36,7 @@ class Vehicle {
   final String? notes;
   final String? assurance;
   final String? status;
-
+  final String? nombre_de_porte;
   final List<Map<String, dynamic>> equipements;
   final List<Map<String, dynamic>> security;
   Vehicle(
@@ -74,6 +74,7 @@ class Vehicle {
       this.dateAchat,
       this.notes,
       this.assurance,
+      this.nombre_de_porte,
       required this.equipements,
       required this.security,
 
@@ -92,6 +93,7 @@ class Vehicle {
       'puissance': puissance,
       'consommation': consommation,
       'boite_de_vitesse': boite_de_vitesse,
+      'nombre_de_porte': nombre_de_porte,
       // 'historique_services': historique_services,
       // 'description': description,
       'model_id': modelId,
@@ -102,7 +104,7 @@ class Vehicle {
           .map((image) => image.toJson())
           .toList(), // Convertir en liste d'URL
       'type_carburant': typeCarburant,
-      'nombre_de_porte': typePort,
+      'nombre_de_portee': typePort,
       'puissance_fiscale': puissanceFiscale,
       'capacite_batterie': capacite_batterie,
       'intensite_batterie': intensite_batterie,
@@ -113,6 +115,7 @@ class Vehicle {
       'couleur': couleur,
       'garantie': garantie,
       'status': status,
+      'nombre_de_porte': nombre_de_porte,
       // 'emission_co2': emissionCO2,
       'date_achat': dateAchat,
       // 'notes': notes,
@@ -189,6 +192,12 @@ class Vehicle {
       //     ? DateTime.parse(json['date_achat'])
       //     : null,
     );
+  }
+
+  // Méthode toString
+  @override
+  String toString() {
+    return 'Vehicle(id: $id, clientId: $clientId, marque: $marque, modele: $modele, annee: $annee, immatriculation: $immatriculation, kilometrage: $kilometrage, moteur: $moteur, boite_de_vitesse: $boite_de_vitesse, puissance: $puissance, consommation: $consommation, historique_services: $historique_services, description: $description, imageUrl: $imageUrl, images: $images, client: $client, modelId: $modelId, typeCarburant: $typeCarburant, typePort: $typePort, puissanceFiscale: $puissanceFiscale, capacite_batterie: $capacite_batterie, intensite_batterie: $intensite_batterie, conso_batterie: $conso_batterie, transmission: $transmission, nombreDePlace: $nombreDePlace, carrosserie: $carrosserie, couleur: $couleur, garantie: $garantie, emissionCO2: $emissionCO2, dateAchat: $dateAchat, notes: $notes, assurance: $assurance, status: $status, equipements: $equipements, security: $security)';
   }
 }
 

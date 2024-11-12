@@ -162,7 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Ofrres',
+                    'Offres',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,

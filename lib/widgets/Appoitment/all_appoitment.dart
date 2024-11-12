@@ -527,25 +527,14 @@ class _AllAppoitmentState extends State<AllAppoitment>
     super.dispose();
   }
 
-  // void getFutureAppointments() async {
-  //   try {
-  //     futureAppoitments = AppointmentService().fetchAllAppoitments();
-  //     final appointments = await futureAppoitments;
-  //     print('Liste des rendez-vous récupérés : $appointments');
-  //     // L'appel à setState pour reconstruire le widget avec les données
-  //     setState(() {});
-  //   } catch (e) {
-  //     print("Erreur lors de la récupération des rendez-vous : $e");
-  //   }
-  // }
-
   void getFutureAppointments() async {
     try {
       futureAppoitments = AppointmentService().fetchAllAppoitments();
       final appointments = await futureAppoitments;
       setState(() {
         allAppointments = appointments;
-        filteredAppointments = appointments; //
+        filteredAppointments =
+            appointments; // Initialize filtered with all appointments
       });
       print('Liste des rendez-vous récupérés : $appointments');
     } catch (e) {
@@ -553,17 +542,16 @@ class _AllAppoitmentState extends State<AllAppoitment>
     }
   }
 
-  // Méthode pour filtrer les rendez-vous en fonction de la requête de recherche
+// Méthode pour filtrer les rendez-vous en fonction de la requête de recherche
   void searchAppointments(String query) {
     setState(() {
       searchQuery = query;
       if (query.isEmpty) {
-        filteredAppointments =
-            allAppointments; // Si la requête est vide, montrer tous les rendez-vous
+        filteredAppointments = allAppointments; // Show all if query is empty
       } else {
         filteredAppointments = allAppointments.where((appointment) {
-          // Filtrer en fonction de la date ou du nom du client par exemple
-          return appointment.name!
+          // Filter by customer name or date
+          return appointment!.name!
                   .toLowerCase()
                   .contains(query.toLowerCase()) ||
               appointment.date.toString().contains(query);
@@ -587,7 +575,7 @@ class _AllAppoitmentState extends State<AllAppoitment>
     return {
       'name': garage.name ?? 'Inconnu',
       'responsibleName': garage.responsibleName ?? "Aucun responsable",
-      'speciality': garage.speciality ?? "Aucun speciality",
+      'speciality': garage.speciality ?? "Aucune spécialité",
       'email': garage.email ?? "Aucun E-mail"
     };
   }
@@ -599,13 +587,13 @@ class _AllAppoitmentState extends State<AllAppoitment>
     };
   }
 
-  // Méthode pour obtenir la couleur en fonction du statut
+// Méthode pour obtenir la couleur en fonction du statut
   Color getStatusColor(String? status) {
     switch (status) {
       case 'En attente':
         return Colors.blue; // Couleur pour 'En attente'
       case 'Accepter':
-        return Colors.green; // Couleur pour 'Confirmer'
+        return Colors.green; // Couleur pour 'Accepter'
       case 'Refuser':
         return Colors.red; // Couleur pour 'Refuser'
       default:
@@ -616,7 +604,7 @@ class _AllAppoitmentState extends State<AllAppoitment>
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 2000,
+      height: 800,
       child: FutureBuilder<List<Appointment>>(
         future: futureAppoitments,
         builder: (context, snapshot) {
@@ -896,6 +884,290 @@ class _AllAppoitmentState extends State<AllAppoitment>
       ),
     );
   }
+
+  // @override
+  // Widget build(BuildContext context) {
+  //   return Container(
+  //     height: 800,
+  //     child: FutureBuilder<List<Appointment>>(
+  //       future: futureAppoitments,
+  //       builder: (context, snapshot) {
+  //         if (snapshot.connectionState == ConnectionState.waiting) {
+  //           // return const Center(child: CircularProgressIndicator());
+  //           return Center(
+  //             child: Padding(
+  //               padding: EdgeInsets.symmetric(vertical: 20.0),
+  //               child: Column(
+  //                 children:
+  //                     List.generate(4, (index) => const AppoitmentSkeleton()),
+  //               ),
+  //             ),
+  //           );
+  //         } else if (snapshot.hasError) {
+  //           return Center(
+  //               child: Text("Erreur de chargement: ${snapshot.error}"));
+  //         } else if (snapshot.hasData && snapshot.data!.isNotEmpty) {
+  //           return ListView.builder(
+  //             itemCount: snapshot.data!.length,
+  //             itemBuilder: (context, index) {
+  //               final appointment = snapshot.data![index];
+  //               final motifName = getMotifName(appointment.service!.motif!);
+
+  //               // Récupérer séparément le nom et le tarif du service
+  //               final serviceInfo =
+  //                   // getServiceInfo(appointment.service_id?.toString());
+  //                   getServiceInfo(appointment.service);
+  //               final serviceName = serviceInfo['name'];
+  //               final serviceTarif = serviceInfo['tarif'];
+
+  //               // Recuperer séparrement les infos du garage
+  //               final garageInfo =
+  //                   // getGarageInfo(appointment.garage_id?.toString());
+  //                   getGarageInfo(appointment.garage!);
+  //               final garageName = garageInfo['name'];
+  //               final garageSpeciality = garageInfo['speciality'];
+
+  //               // Recuperer séparrement les infos du client
+  //               final customerInfo =
+  //                   // getCustomerInfo(appointment.client_id?.toString());
+  //                   getCustomerInfo(appointment.client);
+  //               final customerName = customerInfo['name'];
+  //               final customerPhone = customerInfo['phone'];
+
+  //               return GestureDetector(
+  //                 onTap: () {
+  //                   Navigator.push(
+  //                     context,
+  //                     MaterialPageRoute(
+  //                       builder: (context) => AppoitmentDetailScreen(
+  //                         appointment: appointment,
+  //                         motifName: motifName,
+  //                         serviceName: serviceName ?? "Pas de service",
+  //                         serviceTarif: serviceTarif ?? "Aucun Tarif",
+  //                         garageName: garageName ?? "Aucun nom pour le garage",
+  //                         garageSpeciality:
+  //                             garageSpeciality ?? "Aucun Spécialité",
+  //                         customerName:
+  //                             customerName ?? "Aucun nom pour le client",
+  //                         customerPhone:
+  //                             customerPhone ?? "Aucun télephone pour le client",
+  //                       ),
+  //                     ),
+  //                   );
+  //                 },
+  //                 child: Container(
+  //                   margin: const EdgeInsets.all(10),
+  //                   width: double.infinity,
+  //                   decoration: BoxDecoration(
+  //                     borderRadius: const BorderRadius.all(Radius.circular(10)),
+  //                     boxShadow: const [
+  //                       BoxShadow(
+  //                         color: Colors.grey,
+  //                         spreadRadius: 4,
+  //                         blurRadius: 6,
+  //                         offset: Offset(1, 3),
+  //                       ),
+  //                     ],
+  //                   ),
+  //                   child: ClipPath(
+  //                     clipper: BottomRightCurveClipper(),
+  //                     child: Card(
+  //                       shape: RoundedRectangleBorder(
+  //                         borderRadius: BorderRadius.circular(12),
+  //                       ),
+  //                       child: Stack(
+  //                         children: [
+  //                           Padding(
+  //                             padding: const EdgeInsets.all(16.0),
+  //                             child: Column(
+  //                               crossAxisAlignment: CrossAxisAlignment.start,
+  //                               children: [
+  //                                 Row(
+  //                                   mainAxisAlignment:
+  //                                       MainAxisAlignment.spaceBetween,
+  //                                   children: [
+  //                                     Column(
+  //                                       crossAxisAlignment:
+  //                                           CrossAxisAlignment.start,
+  //                                       children: [
+  //                                         Text(
+  //                                           customerName ??
+  //                                               "Nom du Responsable",
+  //                                           style: GoogleFonts.nunito(
+  //                                             fontSize: 18,
+  //                                             color: Colors.black,
+  //                                             fontWeight: FontWeight.w800,
+  //                                           ),
+  //                                         ),
+  //                                         Text(
+  //                                             customerPhone ??
+  //                                                 "Aucun Télephone",
+  //                                             style: GoogleFonts.nunito(
+  //                                                 fontSize: 14)),
+  //                                       ],
+  //                                     ),
+  //                                     Column(
+  //                                       crossAxisAlignment:
+  //                                           CrossAxisAlignment.start,
+  //                                       children: [
+  //                                         ElevatedButton.icon(
+  //                                           style: ElevatedButton.styleFrom(
+  //                                             backgroundColor: getStatusColor(
+  //                                                 appointment.statut),
+  //                                             shape: RoundedRectangleBorder(
+  //                                               borderRadius:
+  //                                                   BorderRadius.circular(8),
+  //                                             ),
+  //                                             padding: EdgeInsets.symmetric(
+  //                                               vertical: 5,
+  //                                               horizontal: 8,
+  //                                             ),
+  //                                             minimumSize: Size(50, 20),
+  //                                           ),
+  //                                           // icon: Icon(
+  //                                           //   Icons.check,
+  //                                           //   color: Colors.white,
+  //                                           //   size: 24,
+  //                                           // ),
+  //                                           label: Text(
+  //                                             appointment.statut ?? "Statut",
+  //                                             style: TextStyle(
+  //                                               color: Colors.white,
+  //                                               fontSize: 14,
+  //                                             ),
+  //                                           ),
+  //                                           onPressed: () async {},
+  //                                         ),
+  //                                       ],
+  //                                     ),
+  //                                   ],
+  //                                 ),
+  //                                 const SizedBox(height: 15),
+  //                                 Row(
+  //                                   mainAxisAlignment:
+  //                                       MainAxisAlignment.spaceBetween,
+  //                                   children: [
+  //                                     Column(
+  //                                       crossAxisAlignment:
+  //                                           CrossAxisAlignment.start,
+  //                                       children: [
+  //                                         Text(
+  //                                           "DATE",
+  //                                           style: GoogleFonts.nunito(
+  //                                               fontSize: 14,
+  //                                               color: Colors.grey,
+  //                                               fontWeight: FontWeight.w600),
+  //                                         ),
+  //                                         Row(
+  //                                           children: [
+  //                                             Icon(Icons.calendar_month,
+  //                                                 size: 16,
+  //                                                 color: const Color.fromARGB(
+  //                                                     255, 235, 133, 38)),
+  //                                             SizedBox(width: 5),
+  //                                             Text(
+  //                                               appointment.date.toString(),
+  //                                               style: GoogleFonts.nunito(
+  //                                                   fontSize: 16,
+  //                                                   color: const Color.fromARGB(
+  //                                                       255, 0, 102, 3),
+  //                                                   fontWeight:
+  //                                                       FontWeight.bold),
+  //                                             ),
+  //                                           ],
+  //                                         )
+  //                                       ],
+  //                                     ),
+  //                                     Column(
+  //                                       crossAxisAlignment:
+  //                                           CrossAxisAlignment.start,
+  //                                       children: [
+  //                                         Text(
+  //                                           "Heure",
+  //                                           style: GoogleFonts.nunito(
+  //                                               fontSize: 14,
+  //                                               color: Colors.grey,
+  //                                               fontWeight: FontWeight.w600),
+  //                                         ),
+  //                                         Row(
+  //                                           children: [
+  //                                             Icon(Icons.lock_clock,
+  //                                                 size: 16,
+  //                                                 color: const Color.fromARGB(
+  //                                                     255, 235, 133, 38)),
+  //                                             SizedBox(width: 5),
+  //                                             Text(
+  //                                               appointment.heure.toString(),
+  //                                               style: GoogleFonts.nunito(
+  //                                                   fontSize: 16,
+  //                                                   color: Colors.black,
+  //                                                   fontWeight:
+  //                                                       FontWeight.w900),
+  //                                             ),
+  //                                           ],
+  //                                         )
+  //                                       ],
+  //                                     ),
+  //                                   ],
+  //                                 ),
+  //                                 SizedBox(height: 15),
+  //                                 Row(
+  //                                   mainAxisAlignment:
+  //                                       MainAxisAlignment.spaceBetween,
+  //                                   children: [
+  //                                     // Badge pour le motif
+  //                                     Container(
+  //                                         padding: EdgeInsets.symmetric(
+  //                                             horizontal: 8, vertical: 4),
+  //                                         // decoration: BoxDecoration(
+  //                                         //   color: Colors.blueAccent,
+  //                                         //   borderRadius:
+  //                                         //       BorderRadius.circular(12),
+  //                                         // ),
+  //                                         child: Row(
+  //                                           mainAxisAlignment:
+  //                                               MainAxisAlignment.spaceBetween,
+  //                                           children: [
+  //                                             Text(
+  //                                               motifName,
+  //                                               style: GoogleFonts.nunito(
+  //                                                   fontSize: 14,
+  //                                                   color: Colors.black,
+  //                                                   fontWeight:
+  //                                                       FontWeight.bold),
+  //                                             ),
+  //                                             SizedBox(
+  //                                               width: 50,
+  //                                             ),
+  //                                             Text(
+  //                                               "Tarif : $serviceTarif €",
+  //                                               style: GoogleFonts.nunito(
+  //                                                   fontSize: 14,
+  //                                                   fontWeight:
+  //                                                       FontWeight.w600),
+  //                                             ),
+  //                                           ],
+  //                                         )),
+  //                                   ],
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //                         ],
+  //                       ),
+  //                     ),
+  //                   ),
+  //                 ),
+  //               );
+  //             },
+  //           );
+  //         } else {
+  //           return const Center(child: Text("Aucun rendez-vous trouvé."));
+  //         }
+  //       },
+  //     ),
+  //   );
+  // }
 }
 
 class BottomRightCurveClipper extends CustomClipper<Path> {

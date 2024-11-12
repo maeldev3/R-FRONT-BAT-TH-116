@@ -101,19 +101,6 @@ class _VehicleScreenState extends State<VehicleScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Top Brand Section
-                // Row(
-                //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                //   children: [
-                //     Text(
-                //       'Marques',
-                //       style: TextStyle(
-                //         fontSize: 18,
-                //         fontWeight: FontWeight.bold,
-                //       ),
-                //     ),
-                //   ],
-                // ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -126,12 +113,6 @@ class _VehicleScreenState extends State<VehicleScreen> {
                     ),
                     GestureDetector(
                       onTap: () {
-                        // Naviguer vers la page BrandIconAll
-                        // Navigator.push(
-                        //   context,
-                        //   MaterialPageRoute(
-                        //       builder: (context) => BrandListScreen()),
-                        // );
                         Navigator.push(
                           context,
                           PageRouteBuilder(
@@ -242,7 +223,7 @@ class _VehicleScreenState extends State<VehicleScreen> {
               context,
               PageRouteBuilder(
                 pageBuilder: (context, animation, secondaryAnimation) =>
-                    const ListVehicleScreen(),
+                    const ListVehicleScreen(item: "global"),
                 transitionsBuilder:
                     (context, animation, secondaryAnimation, child) {
                   const begin = Offset(0.0, 1.0); // Commence en bas
@@ -274,27 +255,6 @@ class _VehicleScreenState extends State<VehicleScreen> {
       ],
     );
   }
-
-  // Widget _buildBrandFilter() {
-  //   return SingleChildScrollView(
-  //     scrollDirection: Axis.horizontal,
-  //     child: Row(
-  //       children: [
-  //         // Ajoutez le bouton "All" ici
-  //         _buildAllButton(),
-  //         SizedBox(width: 16), // Espacement entre "All" et les marques
-  //         ...listbrands.map<Widget>((brand) {
-  //           return Row(
-  //             children: [
-  //               _buildBrandButton(brand.url ?? '', brand.name ?? ''),
-  //               SizedBox(width: 16), // Espacement entre les marques
-  //             ],
-  //           );
-  //         }).toList(),
-  //       ],
-  //     ),
-  //   );
-  // }
 
   Widget _buildBrandFilter() {
     return SingleChildScrollView(

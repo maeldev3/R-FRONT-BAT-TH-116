@@ -45,7 +45,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
       _buildIconButton(Icons.notifications, 'Notifications', () {
         // Action pour l'icône de notifications
       }),
-      _buildIconButton(Icons.tune, 'Filter', () {
+      _buildIconButton(Icons.more_vert, 'Filter', () {
         print('Filter button'); // Action pour l'icône de filtre
       }),
     ];

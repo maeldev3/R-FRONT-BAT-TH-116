@@ -236,59 +236,107 @@ class ApiVehicle {
     }
   }
 
-  Future<List<dynamic>> fetchallVehicleschecked() async {
+  // Future<List<dynamic>> fetchallVehicleschecked() async {
+  //   try {
+  //     // final response = await http.get(Uri.parse(apiUrl));
+
+  //     final uri = Uri.parse('$apiUrl/vehicules/checked');
+
+  //     // Récupérer les en-têtes avec le token
+  //     final headers = await authService.getHeaders();
+  //     final response = await http.get(uri, headers: headers);
+
+  //     // final response = await http.get(Uri.parse('$apiUrl/vehicules'));
+
+  //     return _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la récupération des véhicules : $error');
+  //   }
+  // }
+
+  // Future<List<dynamic>> fetchallVehiclesRepared() async {
+  //   try {
+  //     // final response = await http.get(Uri.parse(apiUrl));
+
+  //     final uri = Uri.parse('$apiUrl/vehicules/repared');
+
+  //     // Récupérer les en-têtes avec le token
+  //     final headers = await authService.getHeaders();
+  //     final response = await http.get(uri, headers: headers);
+
+  //     // final response = await http.get(Uri.parse('$apiUrl/vehicules'));
+
+  //     return _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la récupération des véhicules : $error');
+  //   }
+  // }
+
+  // Future<List<dynamic>> fetchallVehiclesVente() async {
+  //   try {
+  //     // final response = await http.get(Uri.parse(apiUrl));
+
+  //     final uri = Uri.parse('$apiUrl/vehicules/vente');
+
+  //     // Récupérer les en-têtes avec le token
+  //     final headers = await authService.getHeaders();
+  //     final response = await http.get(uri, headers: headers);
+
+  //     // final response = await http.get(Uri.parse('$apiUrl/vehicules'));
+
+  //     return _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la récupération des véhicules : $error');
+  //   }
+  // }
+
+  Future<List<dynamic>> fetchallVehiclesStatus(String item) async {
     try {
-      // final response = await http.get(Uri.parse(apiUrl));
+      // Properly encode the `item` to prevent issues with special characters
+      // final encodedItem = Uri.encodeComponent(item);
 
-      final uri = Uri.parse('$apiUrl/vehicules/checked');
+      // Construct the correct API URL with parameter interpolation
+      final uri = Uri.parse('$apiUrl/vehicules/status=$item');
 
-      // Récupérer les en-têtes avec le token
+      // Retrieve headers with the token
       final headers = await authService.getHeaders();
+
+      // Send the GET request
       final response = await http.get(uri, headers: headers);
 
-      // final response = await http.get(Uri.parse('$apiUrl/vehicules'));
-
-      return _handleResponse(response);
+      // Check if the response is successful (status code 200)
+      if (response.statusCode == 200) {
+        // Handle the response and return data
+        return _handleResponse(response);
+      } else {
+        // If response status is not OK, throw an exception with the error
+        throw Exception(
+            'Failed to load vehicles status: ${response.statusCode}');
+      }
     } catch (error) {
-      throw Exception('Erreur lors de la récupération des véhicules : $error');
+      // Catch and throw any errors during the API request
+      throw Exception('Error fetching vehicle status: $error');
     }
   }
 
-  Future<List<dynamic>> fetchallVehiclesRepared() async {
-    try {
-      // final response = await http.get(Uri.parse(apiUrl));
+  // Future<List<Vehicle>> fetchallVehiclesStatus(String item) async {
+  //   try {
+  //     final response = await http.get(
+  //       Uri.parse(
+  //           '$apiUrl/vehicules/status=$item'), // Correct the URL formatting
+  //       headers: await authService.getHeaders(),
+  //     );
 
-      final uri = Uri.parse('$apiUrl/vehicules/repared');
-
-      // Récupérer les en-têtes avec le token
-      final headers = await authService.getHeaders();
-      final response = await http.get(uri, headers: headers);
-
-      // final response = await http.get(Uri.parse('$apiUrl/vehicules'));
-
-      return _handleResponse(response);
-    } catch (error) {
-      throw Exception('Erreur lors de la récupération des véhicules : $error');
-    }
-  }
-
-  Future<List<dynamic>> fetchallVehiclesVente() async {
-    try {
-      // final response = await http.get(Uri.parse(apiUrl));
-
-      final uri = Uri.parse('$apiUrl/vehicules/vente');
-
-      // Récupérer les en-têtes avec le token
-      final headers = await authService.getHeaders();
-      final response = await http.get(uri, headers: headers);
-
-      // final response = await http.get(Uri.parse('$apiUrl/vehicules'));
-
-      return _handleResponse(response);
-    } catch (error) {
-      throw Exception('Erreur lors de la récupération des véhicules : $error');
-    }
-  }
+  //     if (response.statusCode == 200) {
+  //       // Handle your response here
+  //       return _handleResponse(response);
+  //     } else {
+  //       throw Exception('Failed to load vehicles');
+  //     }
+  //   } catch (error) {
+  //     throw Exception('Error fetching vehicles: $error');
+  //   }
+  // }
 
   Future<Vehicle> getVehicleById(int vehicleId) async {
     final uri = Uri.parse('$apiUrl/vehicules/$vehicleId');
