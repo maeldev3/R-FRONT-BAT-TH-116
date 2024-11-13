@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'package:automoto/screens/auth/login_screen.dart';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../models/user_model.dart';
 import '../../config.dart';
@@ -29,9 +31,50 @@ class AuthService {
     }
   }
 
+  // Méthode pour gérer la redirection vers la page de login si le token est invalide
+  void redirectToLogin(BuildContext context) {
+    Navigator.pushAndRemoveUntil(
+      context,
+      PageRouteBuilder(
+        pageBuilder: (context, animation, secondaryAnimation) => LoginPage(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          const begin = Offset(1.0, 0.0); // Commence à droite
+          const end = Offset.zero; // Se termine à la position d'origine
+          final tween = Tween(begin: begin, end: end);
+          final offsetAnimation = animation.drive(tween);
+          return SlideTransition(
+            position: offsetAnimation,
+            child: child,
+          );
+        },
+      ),
+      (route) => false, // Retirer toutes les routes existantes
+    );
+  }
+
   Future<String?> getToken() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString('token');
+  }
+
+  Future<bool> isTokenValid(String url) async {
+    final token = await getToken();
+    if (token == null) {
+      return false; // Le token est manquant
+    }
+
+    final headers = {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer $token",
+    };
+
+    final response = await http.get(
+      Uri.parse('$apiUrl/${url}'), // Remplacez par votre URL d'API
+      headers: headers,
+    );
+
+    return response.statusCode ==
+        200; // Si le statut est 200, le token est valide
   }
 
   // Préparer les en-têtes avec le token

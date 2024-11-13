@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'package:automoto/models/vehicle.dart';
+import 'package:automoto/screens/auth/login_screen.dart';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../config.dart';
 import '../services/auth_service.dart';
@@ -183,7 +185,8 @@ class ApiVehicle {
   // Méthode pour récupérer les véhicules
   Future<List<dynamic>> fetchVehicles() async {
     try {
-      // Préparez l'URL de l'API
+      // Préparez l'
+      //URL de l'API
       final uri = Uri.parse('$apiUrl/vehicules/last');
 
       // Récupérer les en-têtes avec le token
@@ -292,9 +295,6 @@ class ApiVehicle {
 
   Future<List<dynamic>> fetchallVehiclesStatus(String item) async {
     try {
-      // Properly encode the `item` to prevent issues with special characters
-      // final encodedItem = Uri.encodeComponent(item);
-
       // Construct the correct API URL with parameter interpolation
       final uri = Uri.parse('$apiUrl/vehicules/status=$item');
 

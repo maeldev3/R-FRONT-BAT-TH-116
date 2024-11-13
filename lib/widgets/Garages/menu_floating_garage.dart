@@ -34,14 +34,14 @@ class _MenuFloatingButtonState extends State<MenuFloatingButton> {
             child: Icon(Icons.add),
           ),
           SizedBox(height: 10),
-          FloatingActionButton(
-            heroTag: 'Liste Garages',
-            onPressed: () {
-              print("Twitter action");
-            },
-            child: Icon(Icons.list),
-          ),
-          SizedBox(height: 10),
+          // FloatingActionButton(
+          //   heroTag: 'Liste Garages',
+          //   onPressed: () {
+          //     print("Twitter action");
+          //   },
+          //   child: Icon(Icons.list),
+          // ),
+          // SizedBox(height: 10),
         ],
         SizedBox(
           width: 55.0, // Largeur personnalisée
