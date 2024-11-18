@@ -1414,6 +1414,7 @@ class _SignUpPageState extends State<SignUpPage> {
   final TextEditingController _phoneController = TextEditingController();
   final CountriesService _countriesService = CountriesService();
   final _clientRepository = ClientRepository();
+  bool isLoading = false; // Variable pour suivre l'état de chargement
 
   Pays? _selectedPays; // Pays sélectionné
   // List<Pays> _paysList = []; // List of countries
@@ -1445,13 +1446,6 @@ class _SignUpPageState extends State<SignUpPage> {
               type: StepperType.vertical,
               currentStep: _currentStep,
               onStepContinue: () {
-                // if (_formKey.currentState?.validate() ?? false) {
-                //   if (_currentStep < 2) {
-                //     setState(() {
-                //       _currentStep += 1;
-                //     });
-                //   }
-                // }
                 if (_currentStep == 0) {
                   // Validate the contact form before moving to the next step
                   if (_formKey.currentState?.validate() ?? false) {
@@ -1467,13 +1461,6 @@ class _SignUpPageState extends State<SignUpPage> {
                     });
                   }
                 }
-                // else if (_currentStep == 2) {
-                //   if (_formKeyPasswd.currentState?.validate() ?? false) {
-                //     setState(() {
-                //       _currentStep += 1;
-                //     });
-                //   }
-                // }
               },
               onStepCancel: () {
                 if (_currentStep > 0) {
@@ -1514,21 +1501,29 @@ class _SignUpPageState extends State<SignUpPage> {
                       ),
                     if (_currentStep == 2)
                       ElevatedButton.icon(
-                        icon: const Icon(Icons.send),
+                        icon: isLoading
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  color: Colors.white, // Couleur visible
+                                  strokeWidth: 2, // Plus petit pour s'adapter
+                                ),
+                              )
+                            : const Icon(Icons.send),
                         label: const Text('Envoyer'),
+                        onPressed: isLoading
+                            ? null
+                            : _submitForm, // Désactiver pendant le chargement
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.green,
-                          foregroundColor: Colors.white, // Couleur du texte
+                          backgroundColor: isLoading
+                              ? Colors.grey
+                              : Colors.green, // Bouton désactivé
+                          foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                                8), // Rayon des coins arrondis
+                            borderRadius: BorderRadius.circular(8),
                           ),
                         ),
-                        onPressed: () {
-                          if (_formKey.currentState?.validate() ?? false) {
-                            _submitForm();
-                          }
-                        },
                       ),
                   ],
                 );
@@ -1689,55 +1684,6 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 
-  // Widget _buildTextFormField(
-  //   String label,
-  //   String? validatorText,
-  //   TextEditingController controller, {
-  //   TextInputType keyboardType = TextInputType.text,
-  //   bool isEmail = false,
-  //   bool isRequired =
-  //       true, // Nouveau paramètre pour indiquer si le champ est obligatoire
-  // }) {
-  //   return TextFormField(
-  //     controller: controller,
-  //     decoration: InputDecoration(
-  //       label: Row(
-  //         children: [
-  //           Text(
-  //             label,
-  //             style: const TextStyle(color: Colors.black),
-  //           ),
-  //           if (isRequired && validatorText != null)
-  //             const Text(
-  //               ' *',
-  //               style: TextStyle(color: Colors.red), // Étoile rouge
-  //             ),
-  //         ],
-  //       ),
-  //       border: OutlineInputBorder(
-  //         borderRadius: BorderRadius.circular(8.0),
-  //       ),
-  //     ),
-  //     keyboardType: keyboardType,
-  //     validator: (value) {
-  //       if (isRequired &&
-  //           validatorText != null &&
-  //           (value == null || value.isEmpty)) {
-  //         return validatorText;
-  //       }
-  //       if (isEmail && value != null && value.isNotEmpty) {
-  //         // Regex pour vérifier les emails
-  //         final emailRegex =
-  //             RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
-  //         if (!emailRegex.hasMatch(value)) {
-  //           return 'Veuillez entrer un email valide';
-  //         }
-  //       }
-  //       return null;
-  //     },
-  //   );
-  // }
-
   Widget _buildTextFormField(
     String label,
     String? validatorText,
@@ -1860,12 +1806,6 @@ class _SignUpPageState extends State<SignUpPage> {
                 'Address', 'Veuillez entrer votre Address', _addressController,
                 isRequired: true),
             const SizedBox(height: 20),
-            // _buildTextFormField(
-            //     'Téléphone',
-            //     'Veuillez entrer votre telephone',
-            //     isPhone: true,
-            //     _phoneController,
-            //     isRequired: true),
             _buildTextFormField(
               'Téléphone',
               'Veuillez entrer votre téléphone',
@@ -1876,7 +1816,6 @@ class _SignUpPageState extends State<SignUpPage> {
               keyboardType: TextInputType
                   .number, // Spécifier que c'est un champ numérique
             ),
-
             const SizedBox(height: 20),
           ],
         ));
@@ -1921,6 +1860,10 @@ class _SignUpPageState extends State<SignUpPage> {
       return;
     }
 
+    setState(() {
+      isLoading = true;
+    });
+
     // Création de l'objet client
     Client client = Client(
       firstName: _nomController.text.trim(),
@@ -1962,6 +1905,11 @@ class _SignUpPageState extends State<SignUpPage> {
         message: "Erreur : ${e.toString()}",
         color: Colors.red,
       );
+    } finally {
+      // Arrêter le chargement
+      setState(() {
+        isLoading = false;
+      });
     }
   }
 

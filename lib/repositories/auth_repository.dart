@@ -36,8 +36,7 @@ class AuthRepository {
       // Capturez uniquement le message d'erreur et lancez une exception avec ce message
       String errorMessage = error.toString(); // Convertir l'erreur en chaîne
       if (errorMessage.startsWith("Exception:")) {
-        errorMessage =
-            errorMessage.substring(10); // Supprimer "Exception:" du message
+        errorMessage = errorMessage.substring(10);
       }
       throw Exception(
           errorMessage); // Lancez l'exception avec le message d'erreur
