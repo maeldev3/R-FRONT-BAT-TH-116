@@ -1402,7 +1402,7 @@ class _SignUpPageState extends State<SignUpPage> {
   final TextEditingController _prenomController = TextEditingController();
   final TextEditingController _pseudoController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
-  String? _selectedTypeCompte;
+  String? _selectedTypeCompte = 'Client';
   // Controllers pour les champs de mot de passe
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController =
@@ -1433,28 +1433,286 @@ class _SignUpPageState extends State<SignUpPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Inscription Automotos'),
+        backgroundColor: Colors.blueGrey[700], // Fond plus subtil
+        elevation: 4, // Ombre plus légère pour une meilleure profondeur
+        title: Text(
+          'Inscription Automoto',
+          style: TextStyle(
+            fontFamily: 'Roboto', // Choisir une police moderne
+            fontSize: 22, // Taille de police légèrement plus grande
+            fontWeight:
+                FontWeight.w600, // Police semi-grasse pour plus de lisibilité
+            color: Colors.white, // Texte en blanc pour le contraste
+          ),
+        ),
         centerTitle: true,
-        // backgroundColor: Colors.blueGrey[900],
+        actions: [
+          IconButton(
+            icon: Icon(Icons.help_outline,
+                color: Colors.white), // Ajouter une icône d'aide
+            onPressed: () {
+              // Action lorsque l'icône est pressée
+              print("Aide pressée");
+            },
+          ),
+        ],
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            bottom: Radius.circular(30), // Coins arrondis pour un effet moderne
+          ),
+        ),
+        flexibleSpace: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Colors.blueGrey[700]!,
+                Colors.blueGrey[900]!
+              ], // Dégradé subtile
+            ),
+          ),
+        ),
       ),
       body: Column(
         children: [
           const SizedBox(height: 20),
           _buildStepperHeader(),
+          // Expanded(
+          //   child: Stepper(
+          //     type: StepperType.vertical,
+          //     currentStep: _currentStep,
+          //     onStepContinue: () {
+          //       if (_currentStep == 0) {
+          //         if (_formKey.currentState?.validate() ?? false) {
+          //           setState(() {
+          //             _currentStep += 1;
+          //           });
+          //         }
+          //       } else if (_currentStep == 1) {
+          //         // Validate the localisation form before moving to the next step
+          //         if (_localisationkey.currentState?.validate() ?? false) {
+          //           setState(() {
+          //             _currentStep += 1;
+          //           });
+          //         }
+          //       }
+          //     },
+          //     onStepCancel: () {
+          //       if (_currentStep > 0) {
+          //         setState(() {
+          //           _currentStep -= 1;
+          //         });
+          //       }
+          //     },
+          //     controlsBuilder: (context, details) {
+          //       return Row(
+          //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //         children: [
+          //           ElevatedButton.icon(
+          //             icon: const Icon(Icons.arrow_back),
+          //             label: Text(_currentStep == 0 ? 'Annuler' : 'Retour'),
+          //             style: ElevatedButton.styleFrom(
+          //               backgroundColor: Colors.red[400],
+          //               foregroundColor: Colors.white, // Couleur du texte
+          //               shape: RoundedRectangleBorder(
+          //                 borderRadius: BorderRadius.circular(8),
+          //               ),
+          //             ),
+          //             onPressed: details.onStepCancel,
+          //           ),
+          //           if (_currentStep < 2)
+          //             ElevatedButton.icon(
+          //               icon: const Icon(Icons.arrow_forward),
+          //               label: const Text('Continuer'),
+          //               style: ElevatedButton.styleFrom(
+          //                 backgroundColor: Colors.blueGrey[700],
+          //                 foregroundColor: Colors.white, // Couleur du texte
+          //                 shape: RoundedRectangleBorder(
+          //                   borderRadius: BorderRadius.circular(
+          //                       8), // Rayon des coins arrondis
+          //                 ),
+          //               ),
+          //               onPressed: details.onStepContinue,
+          //             ),
+          //           if (_currentStep == 2)
+          //             ElevatedButton.icon(
+          //               icon: isLoading
+          //                   ? const SizedBox(
+          //                       width: 16,
+          //                       height: 16,
+          //                       child: CircularProgressIndicator(
+          //                         color: Colors.white, // Couleur visible
+          //                         strokeWidth: 2, // Plus petit pour s'adapter
+          //                       ),
+          //                     )
+          //                   : const Icon(Icons.send),
+          //               label: const Text('Envoyer'),
+          //               onPressed: isLoading
+          //                   ? null
+          //                   : _submitForm, // Désactiver pendant le chargement
+          //               style: ElevatedButton.styleFrom(
+          //                 backgroundColor: isLoading
+          //                     ? Colors.grey
+          //                     : Colors.green, // Bouton désactivé
+          //                 foregroundColor: Colors.white,
+          //                 shape: RoundedRectangleBorder(
+          //                   borderRadius: BorderRadius.circular(8),
+          //                 ),
+          //               ),
+          //             ),
+          //         ],
+          //       );
+          //     },
+          //     steps: [
+          //       _buildStep(
+          //         'Contact',
+          //         _currentStep == 0,
+          //         _buildContactForm(),
+          //         _currentStep > 0,
+          //       ),
+          //       _buildStep(
+          //         'Localisation',
+          //         _currentStep == 1,
+          //         _buildChoiceForm(),
+          //         _currentStep > 1,
+          //       ),
+          //       _buildStep(
+          //         'Mot de passe',
+          //         _currentStep == 2,
+          //         _buildScriptForm(),
+          //         _currentStep > 2,
+          //       ),
+          // ],
+          // ),
+          // ),
+
+          // Expanded(
+          //   child: Stepper(
+          //     type: StepperType.vertical,
+          //     currentStep: _currentStep,
+          //     onStepContinue: () {
+          //       if (_currentStep == 0) {
+          //         if (_formKey.currentState?.validate() ?? false) {
+          //           setState(() {
+          //             _currentStep += 1;
+          //           });
+          //         }
+          //       } else if (_currentStep == 1) {
+          //         if (_localisationkey.currentState?.validate() ?? false) {
+          //           setState(() {
+          //             _currentStep += 1;
+          //           });
+          //         }
+          //       }
+          //     },
+          //     onStepCancel: () {
+          //       if (_currentStep > 0) {
+          //         setState(() {
+          //           _currentStep -= 1;
+          //         });
+          //       }
+          //     },
+          //     controlsBuilder: (context, details) {
+          //       return Row(
+          //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //         children: [
+          //           ElevatedButton.icon(
+          //             icon: const Icon(Icons.arrow_back),
+          //             label: Text(_currentStep == 0 ? 'Annuler' : 'Retour'),
+          //             style: ElevatedButton.styleFrom(
+          //               backgroundColor: Colors.red[400],
+          //               foregroundColor: Colors.white,
+          //               shape: RoundedRectangleBorder(
+          //                 borderRadius: BorderRadius.circular(8),
+          //               ),
+          //             ),
+          //             onPressed: details.onStepCancel,
+          //           ),
+          //           if (_currentStep < 2)
+          //             ElevatedButton.icon(
+          //               icon: const Icon(Icons.arrow_forward),
+          //               label: const Text('Continuer'),
+          //               style: ElevatedButton.styleFrom(
+          //                 backgroundColor: Colors.blueGrey[700],
+          //                 foregroundColor: Colors.white,
+          //                 shape: RoundedRectangleBorder(
+          //                   borderRadius: BorderRadius.circular(8),
+          //                 ),
+          //               ),
+          //               onPressed: details.onStepContinue,
+          //             ),
+          //           if (_currentStep == 2)
+          //             ElevatedButton.icon(
+          //               icon: isLoading
+          //                   ? const SizedBox(
+          //                       width: 16,
+          //                       height: 16,
+          //                       child: CircularProgressIndicator(
+          //                         color: Colors.white,
+          //                         strokeWidth: 2,
+          //                       ),
+          //                     )
+          //                   : const Icon(Icons.send),
+          //               label: const Text('Envoyer'),
+          //               onPressed: isLoading ? null : _submitForm,
+          //               style: ElevatedButton.styleFrom(
+          //                 backgroundColor:
+          //                     isLoading ? Colors.grey : Colors.green,
+          //                 foregroundColor: Colors.white,
+          //                 shape: RoundedRectangleBorder(
+          //                   borderRadius: BorderRadius.circular(8),
+          //                 ),
+          //               ),
+          //             ),
+          //         ],
+          //       );
+          //     },
+          //     steps: [
+          //       _buildStep(
+          //         'Contact',
+          //         _currentStep == 0,
+          //         AnimatedSwitcher(
+          //           duration: Duration(milliseconds: 300),
+          //           child:
+          //               _currentStep == 0 ? _buildContactForm() : Container(),
+          //         ),
+          //         _currentStep > 0,
+          //       ),
+          //       _buildStep(
+          //         'Localisation',
+          //         _currentStep == 1,
+          //         AnimatedSwitcher(
+          //           duration: Duration(milliseconds: 300),
+          //           child: _currentStep == 1 ? _buildChoiceForm() : Container(),
+          //         ),
+          //         _currentStep > 1,
+          //       ),
+          //       _buildStep(
+          //         'Mot de passe',
+          //         _currentStep == 2,
+          //         AnimatedSwitcher(
+          //           duration: Duration(milliseconds: 300),
+          //           child: _currentStep == 2 ? _buildScriptForm() : Container(),
+          //         ),
+          //         _currentStep > 2,
+          //       ),
+          //     ],
+          //   ),
+          // )
+
           Expanded(
             child: Stepper(
               type: StepperType.vertical,
               currentStep: _currentStep,
               onStepContinue: () {
                 if (_currentStep == 0) {
-                  // Validate the contact form before moving to the next step
                   if (_formKey.currentState?.validate() ?? false) {
                     setState(() {
                       _currentStep += 1;
                     });
                   }
                 } else if (_currentStep == 1) {
-                  // Validate the localisation form before moving to the next step
                   if (_localisationkey.currentState?.validate() ?? false) {
                     setState(() {
                       _currentStep += 1;
@@ -1478,7 +1736,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       label: Text(_currentStep == 0 ? 'Annuler' : 'Retour'),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.red[400],
-                        foregroundColor: Colors.white, // Couleur du texte
+                        foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -1491,10 +1749,9 @@ class _SignUpPageState extends State<SignUpPage> {
                         label: const Text('Continuer'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.blueGrey[700],
-                          foregroundColor: Colors.white, // Couleur du texte
+                          foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                                8), // Rayon des coins arrondis
+                            borderRadius: BorderRadius.circular(8),
                           ),
                         ),
                         onPressed: details.onStepContinue,
@@ -1506,19 +1763,16 @@ class _SignUpPageState extends State<SignUpPage> {
                                 width: 16,
                                 height: 16,
                                 child: CircularProgressIndicator(
-                                  color: Colors.white, // Couleur visible
-                                  strokeWidth: 2, // Plus petit pour s'adapter
+                                  color: Colors.white,
+                                  strokeWidth: 2,
                                 ),
                               )
                             : const Icon(Icons.send),
                         label: const Text('Envoyer'),
-                        onPressed: isLoading
-                            ? null
-                            : _submitForm, // Désactiver pendant le chargement
+                        onPressed: isLoading ? null : _submitForm,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: isLoading
-                              ? Colors.grey
-                              : Colors.green, // Bouton désactivé
+                          backgroundColor:
+                              isLoading ? Colors.grey : Colors.green,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
@@ -1532,24 +1786,64 @@ class _SignUpPageState extends State<SignUpPage> {
                 _buildStep(
                   'Contact',
                   _currentStep == 0,
-                  _buildContactForm(),
+                  AnimatedSwitcher(
+                    duration: Duration(milliseconds: 400),
+                    transitionBuilder:
+                        (Widget child, Animation<double> animation) {
+                      return SlideTransition(
+                        position: Tween<Offset>(
+                          begin: const Offset(1, 0), // Commence à droite
+                          end: Offset.zero,
+                        ).animate(animation),
+                        child: child,
+                      );
+                    },
+                    child:
+                        _currentStep == 0 ? _buildContactForm() : Container(),
+                  ),
                   _currentStep > 0,
                 ),
                 _buildStep(
                   'Localisation',
                   _currentStep == 1,
-                  _buildChoiceForm(),
+                  AnimatedSwitcher(
+                    duration: Duration(milliseconds: 400),
+                    transitionBuilder:
+                        (Widget child, Animation<double> animation) {
+                      return SlideTransition(
+                        position: Tween<Offset>(
+                          begin: const Offset(1, 0), // Commence à droite
+                          end: Offset.zero,
+                        ).animate(animation),
+                        child: child,
+                      );
+                    },
+                    child: _currentStep == 1 ? _buildChoiceForm() : Container(),
+                  ),
                   _currentStep > 1,
                 ),
                 _buildStep(
                   'Mot de passe',
                   _currentStep == 2,
-                  _buildScriptForm(),
+                  AnimatedSwitcher(
+                    duration: Duration(milliseconds: 400),
+                    transitionBuilder:
+                        (Widget child, Animation<double> animation) {
+                      return SlideTransition(
+                        position: Tween<Offset>(
+                          begin: const Offset(1, 0), // Commence à droite
+                          end: Offset.zero,
+                        ).animate(animation),
+                        child: child,
+                      );
+                    },
+                    child: _currentStep == 2 ? _buildScriptForm() : Container(),
+                  ),
                   _currentStep > 2,
                 ),
               ],
             ),
-          ),
+          )
         ],
       ),
     );
@@ -1567,27 +1861,52 @@ class _SignUpPageState extends State<SignUpPage> {
   }
 
   Widget _buildStepHeader(IconData icon, String label, bool isActive) {
-    return Column(
-      children: [
-        CircleAvatar(
-          backgroundColor: isActive ? Colors.blueGrey[900] : Colors.grey[300],
-          radius: 30,
-          child: Icon(
-            icon,
-            color: isActive ? Colors.white : Colors.black54,
-          ),
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.only(left: 16.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment:
+              CrossAxisAlignment.center, // Centrer horizontalement
+          children: [
+            AnimatedContainer(
+              duration: Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: isActive ? Colors.blueGrey[900] : Colors.grey[300],
+                boxShadow: isActive
+                    ? [
+                        BoxShadow(
+                          color: Colors.blueGrey.withOpacity(0.6),
+                          blurRadius: 10,
+                          spreadRadius: 2,
+                          offset: Offset(0, 4),
+                        ),
+                      ]
+                    : [],
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(8),
+                child: Icon(
+                  icon,
+                  color: isActive ? Colors.white : Colors.black54,
+                  size: 30,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              label,
+              style: TextStyle(
+                color: isActive ? Colors.blueGrey[900] : Colors.grey,
+                fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+                fontSize: 14,
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: 8),
-        Text(
-          label,
-          style: TextStyle(
-            // color: isActive ? Colors.blue : Colors.grey,
-            color: isActive ? Colors.blueGrey[900] : Colors.grey,
-
-            fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-          ),
-        ),
-      ],
+      ),
     );
   }
 
@@ -1623,6 +1942,7 @@ class _SignUpPageState extends State<SignUpPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const SizedBox(height: 5),
           _buildDropdownField(
             'Type de Compte',
             ['Client', 'Garage'],
@@ -1632,20 +1952,27 @@ class _SignUpPageState extends State<SignUpPage> {
           ),
           const SizedBox(height: 20),
           _buildTextFormField(
-              'Nom', 'Veuillez entrer votre nom', _nomController,
+              'Nom',
+              'Veuillez entrer votre nom',
+              prefixIcon: Icons.person, // Icône pour le champ "Nom"
+              _nomController,
               isRequired: true),
           const SizedBox(height: 20),
           _buildTextFormField(
-              'Prénom', 'Veuillez entrer votre prénom', _prenomController,
+              'Prénom',
+              'Veuillez entrer votre prénom',
+              prefixIcon: Icons.person,
+              _prenomController,
               isRequired: false),
           const SizedBox(height: 20),
           _buildTextFormField(
               'Pseudo', 'Veuillez entrer votre pseudo', _pseudoController,
-              isRequired: true),
+              prefixIcon: Icons.alternate_email, isRequired: true),
           const SizedBox(height: 20),
           _buildTextFormField(
             'Email',
             'Veuillez entrer un email',
+            prefixIcon: Icons.email, // Icône pour le champ "Email"
             _emailController,
             keyboardType: TextInputType.emailAddress,
             isEmail: true, // Active la vérification du format email
@@ -1656,10 +1983,86 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 
+  // Widget _buildDropdownField(
+  //     String label, List<String> items, Function(String?) onChanged) {
+  //   return DropdownButtonFormField<String>(
+  //     decoration: InputDecoration(
+  //       border: OutlineInputBorder(
+  //         borderRadius: BorderRadius.circular(8.0),
+  //       ),
+  //       focusedBorder: OutlineInputBorder(
+  //         borderRadius: BorderRadius.circular(8.0),
+  //         borderSide: const BorderSide(color: Colors.blue, width: 2.0),
+  //       ),
+  //     ),
+  //     items: items.map((item) {
+  //       return DropdownMenuItem<String>(
+  //         value: item,
+  //         child: Text(item),
+  //       );
+  //     }).toList(),
+  //     onChanged: onChanged,
+  //     validator: (value) {
+  //       if (value == null || value.isEmpty) {
+  //         return 'Veuillez sélectionner un $label';
+  //       }
+  //       return null;
+  //     },
+  //   );
+  // }
+
+  // Widget _buildDropdownField(
+  //     String label, List<String> items, Function(String?) onChanged) {
+  //   return DropdownButtonFormField<String>(
+  //     decoration: InputDecoration(
+  //       labelText: label,
+  //       prefixIcon:
+  //           const Icon(Icons.account_circle), // Icône pour tout le champ
+  //       border: OutlineInputBorder(
+  //         borderRadius: BorderRadius.circular(8.0),
+  //       ),
+  //       focusedBorder: OutlineInputBorder(
+  //         borderRadius: BorderRadius.circular(8.0),
+  //         borderSide: const BorderSide(color: Colors.blue, width: 2.0),
+  //       ),
+  //     ),
+  //     items: items.map((item) {
+  //       // Définir une icône spécifique pour chaque élément
+  //       IconData? icon;
+  //       if (item == 'Client') {
+  //         icon = Icons.person;
+  //       } else if (item == 'Garage') {
+  //         icon = Icons.garage; // Utilise une icône spécifique au garage
+  //       }
+
+  //       return DropdownMenuItem<String>(
+  //         value: item,
+  //         child: Row(
+  //           children: [
+  //             if (icon != null) Icon(icon, size: 20, color: Colors.grey),
+  //             const SizedBox(width: 8), // Espacement entre l'icône et le texte
+  //             Text(item),
+  //           ],
+  //         ),
+  //       );
+  //     }).toList(),
+  //     onChanged: onChanged,
+  //     validator: (value) {
+  //       if (value == null || value.isEmpty) {
+  //         return 'Veuillez sélectionner un $label';
+  //       }
+  //       return null;
+  //     },
+  //   );
+  // }
+
   Widget _buildDropdownField(
       String label, List<String> items, Function(String?) onChanged) {
     return DropdownButtonFormField<String>(
+      value: _selectedTypeCompte, // Définit "Client" comme valeur par défaut
       decoration: InputDecoration(
+        labelText: label,
+        // prefixIcon: const Icon(Icons.account_circle), // Icône pour le champ
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8.0),
         ),
@@ -1669,12 +2072,30 @@ class _SignUpPageState extends State<SignUpPage> {
         ),
       ),
       items: items.map((item) {
+        // Définir une icône spécifique pour chaque élément
+        IconData? icon;
+        if (item == 'Client') {
+          icon = Icons.person;
+        } else if (item == 'Garage') {
+          icon = Icons.garage; // Utilise une icône spécifique au garage
+        }
+
         return DropdownMenuItem<String>(
           value: item,
-          child: Text(item),
+          child: Row(
+            children: [
+              if (icon != null) Icon(icon, size: 20, color: Colors.grey),
+              const SizedBox(width: 8), // Espacement entre l'icône et le texte
+              Text(item),
+            ],
+          ),
         );
       }).toList(),
-      onChanged: onChanged,
+      onChanged: (value) {
+        _selectedTypeCompte =
+            value ?? 'Client'; // Met à jour la valeur sélectionnée
+        onChanged(value); // Appelle la fonction de mise à jour
+      },
       validator: (value) {
         if (value == null || value.isEmpty) {
           return 'Veuillez sélectionner un $label';
@@ -1683,6 +2104,67 @@ class _SignUpPageState extends State<SignUpPage> {
       },
     );
   }
+
+  // Widget _buildTextFormField(
+  //   String label,
+  //   String? validatorText,
+  //   TextEditingController controller, {
+  //   TextInputType keyboardType = TextInputType.text,
+  //   bool isEmail = false,
+  //   bool isPhone =
+  //       false, // Nouveau paramètre pour valider les numéros de téléphone
+  //   bool isRequired =
+  //       true, // Paramètre pour indiquer si le champ est obligatoire
+  // }) {
+  //   return TextFormField(
+  //     controller: controller,
+  //     decoration: InputDecoration(
+  //       label: Row(
+  //         children: [
+  //           Text(
+  //             label,
+  //             style: const TextStyle(color: Colors.black),
+  //           ),
+  //           if (isRequired && validatorText != null)
+  //             const Text(
+  //               ' *',
+  //               style: TextStyle(
+  //                   color:
+  //                       Colors.red), // Étoile rouge pour indiquer l'obligation
+  //             ),
+  //         ],
+  //       ),
+  //       border: OutlineInputBorder(
+  //         borderRadius: BorderRadius.circular(8.0),
+  //       ),
+  //     ),
+  //     keyboardType: keyboardType,
+  //     validator: (value) {
+  //       if (isRequired &&
+  //           validatorText != null &&
+  //           (value == null || value.isEmpty)) {
+  //         return validatorText;
+  //       }
+  //       if (isEmail && value != null && value.isNotEmpty) {
+  //         // Validation de l'email avec regex
+  //         final emailRegex =
+  //             RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
+  //         if (!emailRegex.hasMatch(value)) {
+  //           return 'Veuillez entrer un email valide';
+  //         }
+  //       }
+  //       if (isPhone && value != null && value.isNotEmpty) {
+  //         // final phoneRegex = RegExp(r'^(?:\+?[1-9]\d{1,14}|\d{10})$');
+  //         final phoneRegex = RegExp(r'^(?:\+?[1-9]\d{1,14}|\d{9,10})$');
+
+  //         if (!phoneRegex.hasMatch(value)) {
+  //           return 'Veuillez entrer un numéro de téléphone valide';
+  //         }
+  //       }
+  //       return null;
+  //     },
+  //   );
+  // }
 
   Widget _buildTextFormField(
     String label,
@@ -1694,6 +2176,7 @@ class _SignUpPageState extends State<SignUpPage> {
         false, // Nouveau paramètre pour valider les numéros de téléphone
     bool isRequired =
         true, // Paramètre pour indiquer si le champ est obligatoire
+    IconData? prefixIcon, // Nouveau paramètre pour l'icône de préfixe
   }) {
     return TextFormField(
       controller: controller,
@@ -1716,6 +2199,12 @@ class _SignUpPageState extends State<SignUpPage> {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8.0),
         ),
+        prefixIcon: prefixIcon != null
+            ? Icon(
+                prefixIcon,
+                color: Colors.blueGrey,
+              )
+            : null, // Ajoute l'icône si définie
       ),
       keyboardType: keyboardType,
       validator: (value) {
@@ -1725,7 +2214,6 @@ class _SignUpPageState extends State<SignUpPage> {
           return validatorText;
         }
         if (isEmail && value != null && value.isNotEmpty) {
-          // Validation de l'email avec regex
           final emailRegex =
               RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
           if (!emailRegex.hasMatch(value)) {
@@ -1733,9 +2221,7 @@ class _SignUpPageState extends State<SignUpPage> {
           }
         }
         if (isPhone && value != null && value.isNotEmpty) {
-          // final phoneRegex = RegExp(r'^(?:\+?[1-9]\d{1,14}|\d{10})$');
           final phoneRegex = RegExp(r'^(?:\+?[1-9]\d{1,14}|\d{9,10})$');
-
           if (!phoneRegex.hasMatch(value)) {
             return 'Veuillez entrer un numéro de téléphone valide';
           }
@@ -1750,6 +2236,7 @@ class _SignUpPageState extends State<SignUpPage> {
         key: _localisationkey,
         child: Column(
           children: [
+            const SizedBox(height: 5),
             DropdownButtonFormField<Pays>(
               decoration: const InputDecoration(
                 labelText: 'Pays',
@@ -1796,19 +2283,27 @@ class _SignUpPageState extends State<SignUpPage> {
             const SizedBox(height: 20),
             _buildTextFormField(
                 'Ville', 'Veuillez entrer votre ville', _villeController,
+                prefixIcon: Icons.location_city, // Icône pour "Ville"
+
                 isRequired: true),
             const SizedBox(height: 20),
             _buildTextFormField('Code Postal',
                 'Veuillez entrer votre Code Postal', _codePostalController,
+                prefixIcon: Icons.local_post_office, // Icône pour "Code Postal"
+
                 isRequired: true),
             const SizedBox(height: 20),
             _buildTextFormField(
                 'Address', 'Veuillez entrer votre Address', _addressController,
+                prefixIcon: Icons.home, // Icône pour "Address"
+
                 isRequired: true),
             const SizedBox(height: 20),
             _buildTextFormField(
               'Téléphone',
               'Veuillez entrer votre téléphone',
+              prefixIcon: Icons.phone, // Icône pour le champ "Téléphone"
+
               _phoneController,
               isPhone:
                   true, // Activation de la validation pour le numéro de téléphone
@@ -1826,16 +2321,19 @@ class _SignUpPageState extends State<SignUpPage> {
         key: _formKeyPasswd,
         child: Column(
           children: [
+            const SizedBox(height: 5),
             _buildTextFormField(
                 'Mot de passe',
                 'Le mot de passe doit contenir au moins 6 caractères',
                 _passwordController,
+                prefixIcon: Icons.lock,
                 isRequired: true),
             const SizedBox(height: 20),
             _buildTextFormField(
                 'Confirmer le mot de passe',
                 'Veuillez confirmer votre mot de passes',
                 _confirmPasswordController,
+                prefixIcon: Icons.lock_outline,
                 isRequired: true),
             const SizedBox(height: 20),
           ],
