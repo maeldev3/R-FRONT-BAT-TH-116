@@ -1689,14 +1689,65 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 
+  // Widget _buildTextFormField(
+  //   String label,
+  //   String? validatorText,
+  //   TextEditingController controller, {
+  //   TextInputType keyboardType = TextInputType.text,
+  //   bool isEmail = false,
+  //   bool isRequired =
+  //       true, // Nouveau paramètre pour indiquer si le champ est obligatoire
+  // }) {
+  //   return TextFormField(
+  //     controller: controller,
+  //     decoration: InputDecoration(
+  //       label: Row(
+  //         children: [
+  //           Text(
+  //             label,
+  //             style: const TextStyle(color: Colors.black),
+  //           ),
+  //           if (isRequired && validatorText != null)
+  //             const Text(
+  //               ' *',
+  //               style: TextStyle(color: Colors.red), // Étoile rouge
+  //             ),
+  //         ],
+  //       ),
+  //       border: OutlineInputBorder(
+  //         borderRadius: BorderRadius.circular(8.0),
+  //       ),
+  //     ),
+  //     keyboardType: keyboardType,
+  //     validator: (value) {
+  //       if (isRequired &&
+  //           validatorText != null &&
+  //           (value == null || value.isEmpty)) {
+  //         return validatorText;
+  //       }
+  //       if (isEmail && value != null && value.isNotEmpty) {
+  //         // Regex pour vérifier les emails
+  //         final emailRegex =
+  //             RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
+  //         if (!emailRegex.hasMatch(value)) {
+  //           return 'Veuillez entrer un email valide';
+  //         }
+  //       }
+  //       return null;
+  //     },
+  //   );
+  // }
+
   Widget _buildTextFormField(
     String label,
     String? validatorText,
     TextEditingController controller, {
     TextInputType keyboardType = TextInputType.text,
     bool isEmail = false,
+    bool isPhone =
+        false, // Nouveau paramètre pour valider les numéros de téléphone
     bool isRequired =
-        true, // Nouveau paramètre pour indiquer si le champ est obligatoire
+        true, // Paramètre pour indiquer si le champ est obligatoire
   }) {
     return TextFormField(
       controller: controller,
@@ -1710,7 +1761,9 @@ class _SignUpPageState extends State<SignUpPage> {
             if (isRequired && validatorText != null)
               const Text(
                 ' *',
-                style: TextStyle(color: Colors.red), // Étoile rouge
+                style: TextStyle(
+                    color:
+                        Colors.red), // Étoile rouge pour indiquer l'obligation
               ),
           ],
         ),
@@ -1726,11 +1779,19 @@ class _SignUpPageState extends State<SignUpPage> {
           return validatorText;
         }
         if (isEmail && value != null && value.isNotEmpty) {
-          // Regex pour vérifier les emails
+          // Validation de l'email avec regex
           final emailRegex =
               RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
           if (!emailRegex.hasMatch(value)) {
             return 'Veuillez entrer un email valide';
+          }
+        }
+        if (isPhone && value != null && value.isNotEmpty) {
+          // final phoneRegex = RegExp(r'^(?:\+?[1-9]\d{1,14}|\d{10})$');
+          final phoneRegex = RegExp(r'^(?:\+?[1-9]\d{1,14}|\d{9,10})$');
+
+          if (!phoneRegex.hasMatch(value)) {
+            return 'Veuillez entrer un numéro de téléphone valide';
           }
         }
         return null;
@@ -1799,10 +1860,23 @@ class _SignUpPageState extends State<SignUpPage> {
                 'Address', 'Veuillez entrer votre Address', _addressController,
                 isRequired: true),
             const SizedBox(height: 20),
-            _buildTextFormField('Téléphone', 'Veuillez entrer votre telephone',
-                _phoneController,
-                isRequired: true),
-            const SizedBox(height: 20),
+            // _buildTextFormField(
+            //     'Téléphone',
+            //     'Veuillez entrer votre telephone',
+            //     isPhone: true,
+            //     _phoneController,
+            //     isRequired: true),
+            _buildTextFormField(
+              'Téléphone',
+              'Veuillez entrer votre téléphone',
+              _phoneController,
+              isPhone:
+                  true, // Activation de la validation pour le numéro de téléphone
+              isRequired: true,
+              keyboardType: TextInputType
+                  .number, // Spécifier que c'est un champ numérique
+            ),
+
             const SizedBox(height: 20),
           ],
         ));
@@ -1867,7 +1941,7 @@ class _SignUpPageState extends State<SignUpPage> {
 
       // Succès
       _showSnackbar(
-        message: "Formulaire envoyé avec succès !",
+        message: "Email envoyé avec succès !",
         color: Colors.green,
       );
 
