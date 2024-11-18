@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:automoto/models/client/client_model.dart';
 import 'package:automoto/screens/auth/login_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -103,23 +104,90 @@ class AuthService {
     return null; // Retourner null si aucun utilisateur n'est connecté
   }
 
-  Future<User?> register(String username, String email, String password) async {
-    final response = await http.post(
-      Uri.parse(
-          '$apiUrl/register'), // Assurez-vous que cette route existe dans votre API
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({
-        'username': username,
-        'email': email,
-        'password': password,
-      }),
-    );
+  // Future<User?> register(String username, String email, String password) async {
+  //   final response = await http.post(
+  //     Uri.parse(
+  //         '$apiUrl/register'), // Assurez-vous que cette route existe dans votre API
+  //     headers: {'Content-Type': 'application/json'},
+  //     body: jsonEncode({
+  //       'username': username,
+  //       'email': email,
+  //       'password': password,
+  //     }),
+  //   );
 
-    if (response.statusCode == 201) {
-      // Statut HTTP pour création réussie
-      return User.fromJson(jsonDecode(response.body));
-    } else {
-      throw Exception('Échec de l\'inscription');
+  //   if (response.statusCode == 201) {
+  //     // Statut HTTP pour création réussie
+  //     return User.fromJson(jsonDecode(response.body));
+  //   } else {
+  //     throw Exception('Échec de l\'inscription');
+  //   }
+  // }
+
+  Future<User?> register(String username, String email, String password) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$apiUrl/register'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'username': username,
+          'email': email,
+          'password': password,
+        }),
+      );
+      if (response.statusCode == 201) {
+        // Création réussie
+        print('Client créé avec succès');
+      } else {
+        // Si la création échoue, extraire le message d'erreur
+        final Map<String, dynamic> errorResponse = json.decode(response.body);
+        final String errorMessage = errorResponse['error'] ?? 'Erreur inconnue';
+        throw Exception(
+            errorMessage); // Lancez l'exception avec le message d'erreur
+      }
+    } catch (error) {
+      print('$error');
+
+      String errorMessage = error.toString();
+      if (errorMessage.startsWith("Exception:")) {
+        errorMessage = errorMessage.substring(10);
+      }
+
+      // Vous pouvez également personnaliser le message d'erreur ici avant de le lancer
+      throw Exception('$errorMessage');
+    }
+  }
+
+  Future<Client?> verificode(String email, String code) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$apiUrl/verify-code'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'code': code,
+          'email': email,
+        }),
+      );
+      if (response.statusCode == 201) {
+        print('Code a étè verifié bien');
+      } else {
+        // Si la création échoue, extraire le message d'erreur
+        final Map<String, dynamic> errorResponse = json.decode(response.body);
+        final String errorMessage =
+            errorResponse['message'] ?? 'Erreur inconnue';
+        throw Exception(
+            errorMessage); // Lancez l'exception avec le message d'erreur
+      }
+    } catch (error) {
+      print('$error');
+
+      String errorMessage = error.toString();
+      if (errorMessage.startsWith("Exception:")) {
+        errorMessage = errorMessage.substring(10);
+      }
+
+      // Vous pouvez également personnaliser le message d'erreur ici avant de le lancer
+      throw Exception('$errorMessage');
     }
   }
 }

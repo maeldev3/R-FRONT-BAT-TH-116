@@ -23,48 +23,6 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // body: Padding(
-      //   padding: const EdgeInsets.all(20.0),
-      //   child: Column(
-      //     mainAxisAlignment: MainAxisAlignment.center,
-      //     children: [
-      //       Image.asset('assets/images/logo.png', height: 100),
-      //       const SizedBox(height: 20),
-      //       const Text(
-      //         'Connectez-vous à votre compte',
-      //         style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-      //       ),
-      //       const SizedBox(height: 10),
-      //       const Text(
-      //         "Application de gestion de garage pour voitures et motos, décrite comme une application automobile.",
-      //         textAlign: TextAlign.center,
-      //         style: TextStyle(fontSize: 14, color: Colors.grey),
-      //       ),
-      //       const SizedBox(height: 20),
-      //       _buildTextField(
-      //         controller: emailController,
-      //         label: 'Email',
-      //         icon: Icons.email_outlined,
-      //         errorText: emailError,
-      //       ),
-      //       const SizedBox(height: 20),
-      //       _buildTextField(
-      //         controller: passwordController,
-      //         label: 'Mot de passe',
-      //         icon: Icons.lock_outline,
-      //         errorText: passwordError,
-      //         isPassword: true,
-      //       ),
-      //       _buildErrorMessage(),
-      //       const SizedBox(height: 10),
-      //       _buildForgotPasswordButton(),
-      //       const SizedBox(height: 20),
-      //       _buildLoginButton(), // Bouton de connexion
-      //       const SizedBox(height: 20),
-      //       _buildSignUpLink(),
-      //     ],
-      //   ),
-      // ),
       body: SingleChildScrollView(
         // Ajout de SingleChildScrollView ici
         padding: const EdgeInsets.all(20.0),
@@ -247,8 +205,10 @@ class _LoginPageState extends State<LoginPage> {
         });
       } else {
         SharedPreferences prefs = await SharedPreferences.getInstance();
+
         await prefs.setString('token', response['token']);
         await prefs.setString('user', jsonEncode(response['user']));
+
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(builder: (context) => const HomeScreen()),
         );
@@ -271,10 +231,16 @@ class _LoginPageState extends State<LoginPage> {
         const Text("Vous n'avez pas de compte ?"),
         TextButton(
           onPressed: () {
+            // Navigator.push(
+            //   context,
+            //   MaterialPageRoute(
+            //     builder: (context) => const SignupPage(),
+            //   ),
+            // );
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => const SignupPage(),
+                builder: (context) => SignUpPage(),
               ),
             );
           },
