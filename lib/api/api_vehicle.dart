@@ -239,6 +239,23 @@ class ApiVehicle {
     }
   }
 
+  Future<List<dynamic>> fetchallVehiclesinpection() async {
+    try {
+      // final response = await http.get(Uri.parse(apiUrl));
+
+      final uri = Uri.parse('$apiUrl/vehicules/inspections');
+
+      // Récupérer les en-têtes avec le token
+      final headers = await authService.getHeaders();
+      final response = await http.get(uri, headers: headers);
+
+      // final response = await http.get(Uri.parse('$apiUrl/vehicules'));
+
+      return _handleResponse(response);
+    } catch (error) {
+      throw Exception('Erreur lors de la récupération des véhicules : $error');
+    }
+  }
   // Future<List<dynamic>> fetchallVehicleschecked() async {
   //   try {
   //     // final response = await http.get(Uri.parse(apiUrl));
