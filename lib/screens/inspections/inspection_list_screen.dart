@@ -58,110 +58,23 @@ class _InspectionListScreenState extends State<InspectionListScreen> {
     );
   }
 
-  /// Méthode pour afficher le modal
   void _showAddInspectionModal(BuildContext context) {
-    // showModalBottomSheet(
-    //   context: context,
-    //   isScrollControlled: true, // Permet d'étendre le modal sur tout l'écran
-    //   shape: const RoundedRectangleBorder(
-    //     borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-    //   ),
-    //   builder: (BuildContext context) {
-    //     return Padding(
-    //       padding: EdgeInsets.only(
-    //         left: 16,
-    //         right: 16,
-    //         top: 16,
-    //         bottom: MediaQuery.of(context).viewInsets.bottom,
-    //       ),
-    //       child: SomeOtherScreen(), // Formulaire à afficher dans le modal
-    //     );
-    //   },
-    // );
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => AddInspectionScreen()),
-    );
-  }
-}
+      PageRouteBuilder(
+        pageBuilder: (context, animation, secondaryAnimation) =>
+            AddInspectionScreen(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          const begin = Offset(1.0, 0.0); // Commence à droite
+          const end = Offset.zero; // Se termine à la position d'origine
+          final tween = Tween(begin: begin, end: end);
+          final offsetAnimation = animation.drive(tween);
 
-/// Exemple de widget pour le formulaire
-class AddInspectionsForm extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            "Ajouter une annonce",
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 16),
-          TextField(
-            decoration: InputDecoration(
-              labelText: "Titre de l'annonce",
-              border: OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 16),
-          TextField(
-            decoration: InputDecoration(
-              labelText: "Description",
-              border: OutlineInputBorder(),
-            ),
-            maxLines: 3,
-          ),
-          const SizedBox(height: 16),
-          TextField(
-            keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              labelText: "Prix",
-              border: OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text("Annuler"),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  // Logique pour sauvegarder l'annonce
-                  Navigator.pop(context);
-                },
-                child: const Text("Ajouter"),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class SomeOtherScreen extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('Some Other Screen')),
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return Dialog(
-                  child: AddInspectionScreen(), // AddInspectionScreen in modal
-                );
-              },
-            );
-          },
-          child: Text('Add Inspection'),
-        ),
+          return SlideTransition(
+            position: offsetAnimation,
+            child: child, // La nouvelle page
+          );
+        },
       ),
     );
   }

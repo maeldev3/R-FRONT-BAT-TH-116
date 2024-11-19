@@ -33,6 +33,10 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
   Vehicle? _vehicle;
   Garage? _garage;
 
+  String type =
+      "automobile"; // Type du véhicule (peut être "automobile" ou "moto")
+  String status = "En panne"; // État du véhicule
+
   final GaragesService _garagesService = GaragesService();
   final CustomersService _customersService = CustomersService();
   final ApiVehicle _vehicleService = ApiVehicle();
@@ -242,18 +246,52 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
             maxLines: 1,
           ),
         ),
+        // Container(
+        //   padding: const EdgeInsets.all(6),
+        //   decoration: BoxDecoration(
+        //     color: Colors.blueAccent,
+        //     shape: BoxShape.circle,
+        //   ),
+        //   child: const Icon(
+        //     Icons.build,
+        //     color: Colors.white,
+        //     size: 16,
+        //   ),
+        // ),
         Container(
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: Colors.blueAccent,
+            color:
+                widget.annonce.status == "controle" ? Colors.green : Colors.red,
             shape: BoxShape.circle,
           ),
-          child: const Icon(
-            Icons.build,
+          child: Icon(
+            widget.annonce.status == "controle" ? Icons.check : Icons.person,
             color: Colors.white,
             size: 16,
           ),
         ),
+
+        // Container(
+        //   padding: const EdgeInsets.all(6),
+        //   decoration: BoxDecoration(
+        //     color: widget.annonce.status == "En panne"
+        //         ? Colors.red
+        //         : Colors.green, // Couleur selon l'état
+        //     shape: BoxShape.circle,
+        //   ),
+        //   child: Icon(
+        //     type == "automobile"
+        //         ? (status == "En panne"
+        //             ? Icons.directions_car
+        //             : Icons.car_rental) // Icône automobile
+        //         : (status == "En panne"
+        //             ? Icons.motorcycle
+        //             : Icons.two_wheeler), // Icône moto
+        //     color: Colors.white,
+        //     size: 16,
+        //   ),
+        // ),
       ],
     );
   }

@@ -278,7 +278,6 @@ class DrawerWidget extends StatelessWidget {
     return Drawer(
       child: Column(
         children: [
-          // Drawer Header
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
             decoration: const BoxDecoration(
@@ -299,7 +298,7 @@ class DrawerWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: const [
                     Text(
-                      'Daulis',
+                      'Mael dev',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 20,
@@ -308,7 +307,7 @@ class DrawerWidget extends StatelessWidget {
                     ),
                     SizedBox(height: 5),
                     Text(
-                      'Senior Developpeur',
+                      'Developpeur',
                       style: TextStyle(
                         color: Colors.white70,
                         fontSize: 14,

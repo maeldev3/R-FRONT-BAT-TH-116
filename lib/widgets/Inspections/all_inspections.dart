@@ -80,7 +80,7 @@ class _AllInspectionsState extends State<AllInspections> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                inspections.type ?? "Pas de type",
+                                inspections.type ?? "",
                                 style: GoogleFonts.nunito(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,

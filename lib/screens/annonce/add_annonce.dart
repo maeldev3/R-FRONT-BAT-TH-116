@@ -2,6 +2,7 @@ import 'package:automoto/api/api_annonce.dart';
 import 'package:automoto/models/vehicle.dart';
 import 'package:automoto/repositories/annonce_repository.dart';
 import 'package:automoto/repositories/vehicle_repository.dart';
+import 'package:automoto/screens/annonce/list_annonce_screen.dart';
 import 'package:automoto/widgets/annonce/type_model.dart';
 import 'package:flutter/material.dart';
 import 'package:automoto/models/annonce.dart';
@@ -126,24 +127,6 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
   }
 
   void _submitForm() async {
-    // if (_transactionType != null) {
-    //   Fluttertoast.showToast(
-    //     msg: "Veuillez sélectionner un transaction",
-    //     toastLength: Toast.LENGTH_SHORT,
-    //     gravity: ToastGravity.BOTTOM,
-    //   );
-    //   return;
-    // }
-    // if (_TypeModel != null) {
-    //   Fluttertoast.showToast(
-    //     msg: "Veuillez sélectionner un type vehicul",
-    //     toastLength: Toast.LENGTH_SHORT,
-    //     gravity: ToastGravity.BOTTOM,
-    //   );
-    //   return;
-    // }
-
-    // Valider si un véhicule est sélectionné
     if (_automotoIdController.text.isEmpty) {
       Fluttertoast.showToast(
         msg: "Veuillez sélectionner un véhicule",
@@ -228,6 +211,9 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
 
         // Réinitialiser le formulaire après la soumission
         _formKey.currentState!.reset();
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (context) => AnnonceListScreen()),
+        );
       } catch (error) {
         // Gérer les erreurs pendant la soumission
         ScaffoldMessenger.of(context).showSnackBar(
