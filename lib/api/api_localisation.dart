@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:automoto/models/region.dart';
 import 'package:http/http.dart' as http;
 import '../../config.dart';
 import '../services/auth_service.dart';
@@ -8,12 +9,12 @@ class ApiLocalisation {
   final AuthService authService = AuthService();
 
   // Récupérer toutes les régions
-  Future<List<String>> fetchRegions() async {
+  Future<List<dynamic>> fetchRegions() async {
     final response =
         await http.get(Uri.parse('https://geo.api.gouv.fr/regions'));
 
     if (response.statusCode == 200) {
-      final List<dynamic> regions = json.decode(response.body);
+      // final List<dynamic> regions = json.decode(response.body);
       // return regions.map((region) => region['nom'].toString()).toList();
       return json.decode(response.body);
     } else {
@@ -46,15 +47,16 @@ class ApiLocalisation {
   }
 
   // Récupérer les départements d'une région donnée
-  Future<List<String>> fetchDepartments(String regionCode) async {
+  Future<List<dynamic>> fetchDepartments(String regionCode) async {
     final response = await http.get(
         Uri.parse('https://geo.api.gouv.fr/regions/$regionCode/departements'));
 
     if (response.statusCode == 200) {
-      final List<dynamic> departments = json.decode(response.body);
-      return departments
-          .map((department) => department['nom'].toString())
-          .toList();
+      // final List<dynamic> departments = json.decode(response.body);
+      // return departments
+      //     .map((department) => department['nom'].toString())
+      //     .toList();
+      return json.decode(response.body);
     } else {
       throw Exception('Échec de la récupération des départements');
     }
@@ -78,13 +80,14 @@ class ApiLocalisation {
   }
 
   // Récupérer les communes d'un département
-  Future<List<String>> fetchCommunes(String departmentCode) async {
+  Future<List<dynamic>> fetchCommunes(String departmentCode) async {
     final response = await http.get(Uri.parse(
         'https://geo.api.gouv.fr/departements/$departmentCode/communes'));
 
     if (response.statusCode == 200) {
-      final List<dynamic> communes = json.decode(response.body);
-      return communes.map((commune) => commune['nom'].toString()).toList();
+      // final List<dynamic> communes = json.decode(response.body);
+      // return communes.map((commune) => commune['nom'].toString()).toList();
+      return json.decode(response.body);
     } else {
       throw Exception('Échec de la récupération des communes');
     }
