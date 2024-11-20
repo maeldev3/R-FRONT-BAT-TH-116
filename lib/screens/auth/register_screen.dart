@@ -128,6 +128,7 @@ class _SignUpPageState extends State<SignUpPage> {
       if (mounted) {
         setState(() {
           listcommune = fetchedCommunes;
+          print('listcommune $listcommune');
           isCommunesLoading = false;
         });
       }
@@ -1021,14 +1022,17 @@ class _SignUpPageState extends State<SignUpPage> {
                   hint: const Text(
                       'Sélectionnez un département'), // Texte par défaut
                 ),
-              if (isDepartementLoading)
-                const Center(
-                  child: CircularProgressIndicator(),
-                ),
-              if (!isCommunesLoading && _selectedCommune != null)
+              // if (isDepartementLoading)
+              //   const Center(
+              //     child: CircularProgressIndicator(),
+              //   ),
+              const SizedBox(height: 20),
+              if (isCommunesLoading)
+                const Center(child: CircularProgressIndicator())
+              else if (_selectedDepartement != null)
                 DropdownButtonFormField<Commune>(
                   decoration: const InputDecoration(
-                    labelText: 'commune',
+                    labelText: 'Commune',
                     border: OutlineInputBorder(),
                   ),
                   value: _selectedCommune,
@@ -1046,26 +1050,18 @@ class _SignUpPageState extends State<SignUpPage> {
                   onChanged: (Commune? value) {
                     setState(() {
                       _selectedCommune = value;
-                      // _selectedCommune = null;
-                      // listcommune = [];
-                      // if (value != null) {
-                      //   fetchCommune(value.code);
-                      // }
                     });
                   },
                   validator: (value) {
                     if (value == null) {
-                      return 'Veuillez sélectionner un département';
+                      return 'Veuillez sélectionner un commune';
                     }
                     return null;
                   },
-                  hint: const Text(
-                      'Sélectionnez un département'), // Texte par défaut
+                  hint:
+                      const Text('Sélectionnez un commune'), // Texte par défaut
                 ),
-              if (isDepartementLoading)
-                const Center(
-                  child: CircularProgressIndicator(),
-                ),
+
               const SizedBox(height: 20),
             ] else if (_selectedPays?.name == 'Madagascar') ...[
               _buildTextFormField(
@@ -1102,11 +1098,6 @@ class _SignUpPageState extends State<SignUpPage> {
               ),
               const SizedBox(height: 20),
             ],
-            // _buildTextFormField('Ville ${_selectedPays}',
-            //     'Veuillez entrer votre ville', _villeController,
-            //     prefixIcon: Icons.location_city, // Icône pour "Ville"
-
-            //     isRequired: true),
           ],
         ));
   }

@@ -22,30 +22,6 @@ class ApiLocalisation {
     }
   }
 
-  Future<void> fetchRegionCodes() async {
-    try {
-      final response =
-          await http.get(Uri.parse('https://geo.api.gouv.fr/regions'));
-
-      if (response.statusCode == 200) {
-        final List<dynamic> regions = json.decode(response.body);
-
-        // Parcourir la liste des régions et afficher leur nom et code
-        for (var region in regions) {
-          final regionCode = region['code']; // Le code de la région
-          final regionName = region['nom']; // Le nom de la région
-
-          print('Région: $regionName, Code: $regionCode');
-        }
-      } else {
-        print(
-            'Erreur lors de la récupération des régions: ${response.statusCode}');
-      }
-    } catch (e) {
-      print('Erreur: $e');
-    }
-  }
-
   // Récupérer les départements d'une région donnée
   Future<List<dynamic>> fetchDepartments(String regionCode) async {
     final response = await http.get(
@@ -57,23 +33,6 @@ class ApiLocalisation {
       //     .map((department) => department['nom'].toString())
       //     .toList();
       return json.decode(response.body);
-    } else {
-      throw Exception('Échec de la récupération des départements');
-    }
-  }
-
-  Future<List<String>> fetchDepartmentCodes(String regionCode) async {
-    final response = await http.get(
-        Uri.parse('https://geo.api.gouv.fr/regions/$regionCode/departements'));
-
-    if (response.statusCode == 200) {
-      // Parsez la réponse JSON pour extraire les départements
-      final List<dynamic> departments = json.decode(response.body);
-
-      // Retourner les codes des départements
-      return departments
-          .map((department) => department['code'].toString())
-          .toList();
     } else {
       throw Exception('Échec de la récupération des départements');
     }
@@ -93,8 +52,13 @@ class ApiLocalisation {
     }
   }
 
+//https://api-adresse.data.gouv.fr/search/?q=B%C3%A9court&postcode=62240
   // Récupérer les détails d'une adresse avec un code postal
-  Future<void> fetchAddressDetails(String address, String postalCode) async {
+
+  // Future<List<Map<String, dynamic>>> fetchAddressDetails(
+  //     String address, String postalCode) async {
+  Future<List<dynamic>> fetchAddressDetails(
+      String address, String postalCode) async {
     final url =
         'https://api-adresse.data.gouv.fr/search/?q=$address&postcode=$postalCode';
 
@@ -108,26 +72,59 @@ class ApiLocalisation {
         final features = data['features'] as List;
 
         if (features.isNotEmpty) {
-          final feature = features[0];
-          final label = feature['properties']['label']; // Adresse complète
-          final city = feature['properties']['city']; // Ville
-          final postcode = feature['properties']['postcode']; // Code postal
-          final country = feature['properties']['country']; // Pays
+          List<Map<String, dynamic>> addressDetails = [];
 
-          // Affichez les informations récupérées
-          print('Adresse complète: $label');
-          print('Ville: $city');
-          print('Code postal: $postcode');
-          print('Pays: $country');
+          for (var feature in features) {
+            final properties = feature['properties'];
+
+            final label = properties['label']; // Adresse complète
+            final city = properties['city']; // Ville
+            final postcode = properties['postcode']; // Code postal
+            final country = properties['country']; // Pays
+            final type = properties['type']; // Type de la localisation
+            final municipality = properties['municipality']; // Municipalité
+            final context =
+                properties['context']; // Contexte (région, département)
+            final coordinates = feature['geometry']
+                ['coordinates']; // Coordonnées (longitude, latitude)
+
+            addressDetails.add({
+              'label': label,
+              'city': city,
+              'postcode': postcode,
+              'country': country,
+              'type': type,
+              'municipality': municipality,
+              'context': context,
+              'latitude': coordinates[1],
+              'longitude': coordinates[0],
+            });
+
+            // Affichage des informations récupérées
+            print('Adresse complète: $label');
+            print('Ville: $city');
+            print('Code postal: $postcode');
+            print('Pays: $country');
+            print('Type: $type');
+            print('Municipalité: $municipality');
+            print('Contexte: $context');
+            print(
+                'Coordonnées: Latitude - ${coordinates[1]}, Longitude - ${coordinates[0]}');
+          }
+
+          return addressDetails;
         } else {
           print('Aucune adresse trouvée');
+          return [];
         }
       } else {
         print(
             'Erreur lors de la récupération des données: ${response.statusCode}');
+        return [];
       }
     } catch (e) {
       print('Erreur: $e');
+      return [];
     }
   }
 

@@ -20,4 +20,10 @@ class LocalisationRepository {
     List<dynamic> data = await api.fetchCommunes(item);
     return data.map((item) => Commune.fromJson(item)).toList();
   }
+
+  Future<List<Commune>> fetchAddressDetails(
+      String address, String codepostal) async {
+    List<dynamic> data = await api.fetchAddressDetails(address, codepostal);
+    return data.map((item) => Commune.fromJson(item)).toList();
+  }
 }
