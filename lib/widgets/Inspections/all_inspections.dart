@@ -55,19 +55,35 @@ class _AllInspectionsState extends State<AllInspections> {
                   child: Container(
                     margin: const EdgeInsets.all(10),
                     width: double.infinity,
+                    // decoration: BoxDecoration(
+                    //   borderRadius: const BorderRadius.all(
+                    //     Radius.circular(10),
+                    //   ),
+                    //   boxShadow: const [
+                    //     BoxShadow(
+                    //       color: Color.fromARGB(255, 211, 211, 211),
+                    //       spreadRadius: 4,
+                    //       blurRadius: 6,
+                    //       offset: Offset(1, 3),
+                    //     ),
+                    //   ],
+                    // ),
                     decoration: BoxDecoration(
+                      color: Colors.white,
                       borderRadius: const BorderRadius.all(
                         Radius.circular(10),
                       ),
                       boxShadow: const [
                         BoxShadow(
-                          color: Color.fromARGB(255, 211, 211, 211),
-                          spreadRadius: 4,
-                          blurRadius: 6,
-                          offset: Offset(1, 3),
+                          color: Color.fromARGB(255, 220, 220, 220),
+                          spreadRadius: 2,
+                          blurRadius: 4,
+                          offset: Offset(0, 2),
                         ),
                       ],
+                      border: Border.all(color: Colors.grey.shade300),
                     ),
+
                     child: ClipPath(
                       clipper: BottomRightCurveClipper(),
                       child: Card(
@@ -80,7 +96,7 @@ class _AllInspectionsState extends State<AllInspections> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                inspections.type ?? "Pas de type",
+                                inspections.type ?? "",
                                 style: GoogleFonts.nunito(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,

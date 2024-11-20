@@ -1,4 +1,9 @@
+import 'package:automoto/screens/brand/list_brand.dart';
+import 'package:automoto/screens/diagnostique/diagnostic_screen.dart';
 import 'package:automoto/screens/garages/garage_list_screen.dart';
+
+import 'package:automoto/widgets/Appoitment/all_appoitment.dart';
+import 'package:automoto/widgets/MotifServices/allMotifWidget.dart';
 import 'package:flutter/material.dart';
 import '../screens/home_screen.dart';
 import '../screens/checking_screen.dart';

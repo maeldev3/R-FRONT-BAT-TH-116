@@ -1,3 +1,4 @@
+import 'package:automoto/screens/inspections/inspection_list_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -41,18 +42,6 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
     _categories = categoryRepository.fetchCategories();
     _checkingRepository = CheckingRepository(ApiCheckings());
     _fetchParentCategories();
-    // _categories.then((categories) {
-    //   setState(() {
-    //     _checkings = List.generate(categories.length, (index) {
-    //       // Récupérer l'id, le parent_id et d'autres propriétés si nécessaire
-    //       final category = categories[index];
-    //       return Checking(
-    //           // categoryId: index + 1, // Id de la catégorie
-    //           categoryId: category.id,
-    //           parentId: categories[index].parentId);
-    //     });
-    //   });
-    // });
 
     _categories.then((categories) {
       setState(() {
@@ -190,6 +179,9 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
         );
       },
     );
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (context) => InspectionListScreen()),
+    );
   }
 
   void _addToSelectedItems(Checking checking) {
@@ -320,8 +312,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
             ),
             SizedBox(height: 20),
             ObservationList(
-              // categoryId: checking.categoryId ?? 0, // Updated here
-              categoryId: category?.id ?? 0, // Updated here
+              categoryId: category?.id ?? 0,
               onObservationSelected: (observation) {
                 setState(() {
                   checking.observation = observation.description;

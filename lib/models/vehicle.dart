@@ -104,7 +104,7 @@ class Vehicle {
           .map((image) => image.toJson())
           .toList(), // Convertir en liste d'URL
       'type_carburant': typeCarburant,
-      'nombre_de_portee': typePort,
+      'nombre_de_porte': typePort,
       'puissance_fiscale': puissanceFiscale,
       'capacite_batterie': capacite_batterie,
       'intensite_batterie': intensite_batterie,

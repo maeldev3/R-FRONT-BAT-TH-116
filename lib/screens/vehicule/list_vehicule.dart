@@ -59,7 +59,7 @@ class _ListVehicleScreenState extends State<ListVehicleScreen> {
       });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Erreur lors du chargement des véhicules : $error'),
+          content: Text('Erreur lors du chargement des véhicules  : $error'),
         ),
       );
     }

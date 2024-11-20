@@ -93,7 +93,7 @@ class ApiInspections {
 
       // Envoyer la requête GET avec les en-têtes
       final response = await http.get(uri, headers: headers);
-
+      print('response $response');
       // Vérifier le statut de la réponse HTTP
       if (response.statusCode == 201) {
         print('Réponse reçue : ${response.body}');

@@ -48,43 +48,74 @@ class _VehicleScreenState extends State<VehicleScreen> {
     });
     try {
       List<Vehicle> fetchedVehicles = await vehicleRepository.fetchVehicles();
-      setState(() {
-        vehicles = fetchedVehicles;
-        isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          vehicles = fetchedVehicles;
+          isLoading = false;
+        });
+      }
     } catch (error) {
-      setState(() {
-        isLoading = false;
-      });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Erreur lors du chargement des véhicules : $error'),
-        ),
-      );
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Erreur lors du chargement des véhicules : $error'),
+          ),
+        );
+      }
     }
   }
 
+  // void fetchBrands() async {
+  //   setState(() {
+  //     isBrandLoading = true; // Commence le chargement des marques
+  //   });
+  //   try {
+  //     List<Brand> fetchedBrand = await _brandRepository.fetchBrands();
+  //     setState(() {
+  //       listbrands = fetchedBrand;
+  //       print(
+  //           'Liste des marques: ${listbrands.map((brand) => brand.name).toList()}');
+  //       isBrandLoading = false; // Fin du chargement des marques
+  //     });
+  //   } catch (error) {
+  //     setState(() {
+  //       isBrandLoading = false; // En cas d'erreur, arrêtez le chargement
+  //     });
+  //     print('Erreur lors du chargement des marques : $error');
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       SnackBar(
+  //         content: Text('Erreur lors du chargement des marques : $error'),
+  //       ),
+  //     );
+  //   }
+  // }
   void fetchBrands() async {
     setState(() {
-      isBrandLoading = true; // Commence le chargement des marques
+      isBrandLoading = true; // Start loading brands
     });
+
     try {
       List<Brand> fetchedBrand = await _brandRepository.fetchBrands();
-      setState(() {
-        listbrands = fetchedBrand;
-        print(
-            'Liste des marques: ${listbrands.map((brand) => brand.name).toList()}');
-        isBrandLoading = false; // Fin du chargement des marques
-      });
+      if (mounted) {
+        // Check if the widget is still mounted
+        setState(() {
+          listbrands = fetchedBrand;
+          isBrandLoading = false; // End loading brands
+        });
+      }
     } catch (error) {
-      setState(() {
-        isBrandLoading = false; // En cas d'erreur, arrêtez le chargement
-      });
-      print('Erreur lors du chargement des marques : $error');
+      if (mounted) {
+        // Check if the widget is still mounted before updating state
+        setState(() {
+          isBrandLoading = false; // End loading in case of error
+        });
+      }
+      print('Error loading brands: $error');
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Erreur lors du chargement des marques : $error'),
-        ),
+        SnackBar(content: Text('Error loading brands: $error')),
       );
     }
   }

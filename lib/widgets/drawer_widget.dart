@@ -1,17 +1,55 @@
+import 'dart:convert';
+import 'package:automoto/screens/Appointement/appointement_list_screen.dart';
+import 'package:automoto/screens/annonce/list_annonce_screen.dart';
+import 'package:automoto/screens/chat/contact.dart';
+import 'package:automoto/screens/chat/conversation.dart';
+import 'package:automoto/screens/inspections/inspection_list_screen.dart';
+import 'package:automoto/screens/users/user_list_screen.dart';
+import 'package:automoto/screens/vehicule/list_vehicule.dart';
+import 'package:automoto/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../screens/auth/login_screen.dart';
-import '../screens/users/user_list_screen.dart';
-import '../screens/inspections/inspection_list_screen.dart';
-import '../screens/appointement/appointement_list_screen.dart';
-import '../screens/annonce/list_annonce_screen.dart';
-import '../screens/vehicule/list_vehicule.dart';
 
-class DrawerWidget extends StatelessWidget {
+class DrawerWidget extends StatefulWidget {
   const DrawerWidget({super.key});
 
+  @override
+  _DrawerWidgetState createState() => _DrawerWidgetState();
+}
+
+class _DrawerWidgetState extends State<DrawerWidget> {
+  String userName = "Utilisateur";
+  String userEmail = "Rôle";
+
+  @override
+  void initState() {
+    super.initState();
+    _loadUserInfo();
+  }
+
+  Future<void> _loadUserInfo() async {
+    try {
+      final authService = AuthService();
+      final userData = await authService.getUser();
+
+      if (userData != null) {
+        final user = jsonDecode(userData) as Map<String, dynamic>;
+
+        setState(() {
+          userName = user['username'] ?? "Utilisateur";
+          userEmail = user['email'] ?? "user@gmail.com";
+        });
+      } else {
+        debugPrint("Aucune donnée utilisateur trouvée");
+      }
+    } catch (error) {
+      debugPrint(
+          "Erreur lors du chargement des informations utilisateur: $error");
+    }
+  }
+
   Future<void> _logout(BuildContext context) async {
-    // Effacement du token et de l'utilisateur
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('token');
     await prefs.remove('user');
@@ -23,10 +61,10 @@ class DrawerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      child: ListView(
-        padding: EdgeInsets.zero,
+      child: Column(
         children: [
-          DrawerHeader(
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 colors: [Colors.deepPurple, Colors.lightBlueAccent],
@@ -34,180 +72,331 @@ class DrawerWidget extends StatelessWidget {
                 end: Alignment.bottomRight,
               ),
             ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+            child: Row(
               children: [
-                // Ajouter le logo ici
-                Image.asset(
-                  'assets/images/logo.png',
-                  height: 70,
+                CircleAvatar(
+                  radius: 40,
+                  backgroundImage: AssetImage('assets/images/logo.png'),
                 ),
-                const SizedBox(
-                    height: 10), // Espacement entre le logo et le texte
-                const Text(
-                  'Auto & Motos',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                const SizedBox(width: 15),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      userName, // Variable dynamique
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(
+                        height:
+                            5), // Peut rester const car il ne dépend pas de variables dynamiques
+                    Text(
+                      userEmail, // Variable dynamique
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ],
+                )
               ],
             ),
           ),
-          // Accueil
-          _buildListTile(
-            context,
-            title: 'Accueil',
-            icon: Icons.home,
-            onTap: () => Navigator.pop(context),
-          ),
-          // Gestion des voitures
-          _buildExpansionTile(
-            title: 'Vehicules',
-            icon: Icons.directions_car,
-            children: [
-              _buildListTile(
-                context,
-                title: 'Réparations',
-                icon: Icons.build,
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    PageRouteBuilder(
-                      pageBuilder: (context, animation, secondaryAnimation) =>
-                          // VehicleReparedScreen(),
-                          const ListVehicleScreen(item: "reparation"),
-                      transitionsBuilder:
-                          (context, animation, secondaryAnimation, child) {
-                        const begin = Offset(1.0, 0.0); // Commence à droite
-                        const end =
-                            Offset.zero; // Se termine à la position d'origine
-                        final tween = Tween(begin: begin, end: end);
-                        final offsetAnimation = animation.drive(tween);
+          // Menu Items
+          Expanded(
+            child: ListView(
+              children: [
+                _buildListTile(
+                  title: 'Annonce',
+                  icon: Icons.announcement,
+                  trailing: '40 nouveaux',
+                  context: context,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                        pageBuilder: (context, animation, secondaryAnimation) =>
+                            AnnonceListScreen(),
+                        transitionsBuilder:
+                            (context, animation, secondaryAnimation, child) {
+                          var fadeAnimation =
+                              Tween(begin: 0.0, end: 1.0).animate(animation);
+                          var slideAnimation =
+                              Tween(begin: Offset(1.0, 0.0), end: Offset.zero)
+                                  .chain(CurveTween(curve: Curves.easeInOut))
+                                  .animate(animation);
 
-                        return SlideTransition(
-                          position: offsetAnimation,
-                          child: child, // La nouvelle page
-                        );
-                      },
+                          return FadeTransition(
+                            opacity: fadeAnimation,
+                            child: SlideTransition(
+                                position: slideAnimation, child: child),
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
+                _buildListTile(
+                  title: 'Utilisateurs',
+                  icon: Icons.person,
+                  trailing: '99+ nouveaux',
+                  context: context,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                        pageBuilder: (context, animation, secondaryAnimation) =>
+                            ContactScreen(),
+                        transitionsBuilder:
+                            (context, animation, secondaryAnimation, child) {
+                          var fadeAnimation =
+                              Tween(begin: 0.0, end: 1.0).animate(animation);
+                          var slideAnimation =
+                              Tween(begin: Offset(1.0, 0.0), end: Offset.zero)
+                                  .chain(CurveTween(curve: Curves.easeInOut))
+                                  .animate(animation);
+
+                          return FadeTransition(
+                            opacity: fadeAnimation,
+                            child: SlideTransition(
+                                position: slideAnimation, child: child),
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
+                _buildListTile(
+                  title: 'Messages',
+                  icon: Icons.inbox,
+                  trailing: '9',
+                  context: context,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                        pageBuilder: (context, animation, secondaryAnimation) =>
+                            ConversationScreen(),
+                        transitionsBuilder:
+                            (context, animation, secondaryAnimation, child) {
+                          var fadeAnimation =
+                              Tween(begin: 0.0, end: 1.0).animate(animation);
+
+                          return FadeTransition(
+                              opacity: fadeAnimation, child: child);
+                        },
+                      ),
+                    );
+                  },
+                ),
+                const Divider(),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: Text(
+                    'Catégories Automobiles',
+                    style: TextStyle(
+                      color: Colors.grey,
+                      fontWeight: FontWeight.bold,
                     ),
-                  );
-                },
+                  ),
+                ),
+                // const Padding(
+                //   padding: EdgeInsets.symmetric(horizontal: 20),
+                //   child: Text(
+                //     'Catégories Automobiles',
+                //     style: TextStyle(
+                //       color: Colors
+                //           .black87, // Couleur plus sombre pour un style mécanique
+                //       fontWeight: FontWeight.bold,
+                //       fontSize:
+                //           16, // Légèrement plus grand pour attirer l'attention
+                //       letterSpacing: 1.2, // Espacement pour un effet moderne
+                //     ),
+                //   ),
+                // ),
+
+                _buildListTile(
+                  title: 'Inspections',
+                  icon: Icons.check,
+                  context: context,
+                  onTap: () {
+                    // Navigator.push(
+                    //   context,
+                    //   MaterialPageRoute(
+                    //       builder: (context) => const InspectionListScreen()),
+                    // );
+                    Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                        pageBuilder: (context, animation, secondaryAnimation) =>
+                            InspectionListScreen(),
+                        transitionsBuilder:
+                            (context, animation, secondaryAnimation, child) {
+                          var fadeAnimation =
+                              Tween(begin: 0.0, end: 1.0).animate(animation);
+                          var slideAnimation =
+                              Tween(begin: Offset(1.0, 0.0), end: Offset.zero)
+                                  .chain(CurveTween(curve: Curves.easeInOut))
+                                  .animate(animation);
+
+                          return FadeTransition(
+                            opacity: fadeAnimation,
+                            child: SlideTransition(
+                                position: slideAnimation, child: child),
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
+                _buildListTile(
+                  title: 'Rendez-vous',
+                  icon: Icons.calendar_today,
+                  trailing: '7',
+                  context: context,
+                  onTap: () {
+                    // Navigator.push(
+                    //   context,
+                    //   MaterialPageRoute(
+                    //       builder: (context) => ApppointementFormScreen()),
+                    // );
+                    Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                        pageBuilder: (context, animation, secondaryAnimation) =>
+                            ApppointementFormScreen(),
+                        transitionsBuilder:
+                            (context, animation, secondaryAnimation, child) {
+                          var fadeAnimation =
+                              Tween(begin: 0.0, end: 1.0).animate(animation);
+                          var slideAnimation =
+                              Tween(begin: Offset(1.0, 0.0), end: Offset.zero)
+                                  .chain(CurveTween(curve: Curves.easeInOut))
+                                  .animate(animation);
+
+                          return FadeTransition(
+                            opacity: fadeAnimation,
+                            child: SlideTransition(
+                                position: slideAnimation, child: child),
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
+                _buildListTile(
+                  title: 'Checking Information',
+                  icon: Icons.check_circle_outline,
+                  context: context,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                        pageBuilder: (context, animation, secondaryAnimation) =>
+                            // VehicleCheckingScreen(),
+                            const ListVehicleScreen(item: "controle"),
+                        transitionsBuilder:
+                            (context, animation, secondaryAnimation, child) {
+                          const begin = Offset(1.0, 0.0); // Commence à droite
+                          const end =
+                              Offset.zero; // Se termine à la position d'origine
+                          final tween = Tween(begin: begin, end: end);
+                          final offsetAnimation = animation.drive(tween);
+
+                          return SlideTransition(
+                            position: offsetAnimation,
+                            child: child, // La nouvelle page
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
+                _buildListTile(
+                  title: 'Ventes',
+                  icon: Icons.attach_money,
+                  context: context,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                        pageBuilder: (context, animation, secondaryAnimation) =>
+                            const ListVehicleScreen(item: "vente"),
+                        transitionsBuilder:
+                            (context, animation, secondaryAnimation, child) {
+                          const begin = Offset(1.0, 0.0); // Commence à droite
+                          const end =
+                              Offset.zero; // Se termine à la position d'origine
+                          final tween = Tween(begin: begin, end: end);
+                          final offsetAnimation = animation.drive(tween);
+
+                          return SlideTransition(
+                            position: offsetAnimation,
+                            child: child, // La nouvelle page
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
+                _buildListTile(
+                  title: 'Réparations',
+                  icon: Icons.drafts,
+                  context: context,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                        pageBuilder: (context, animation, secondaryAnimation) =>
+                            // VehicleReparedScreen(),
+                            const ListVehicleScreen(item: "reparation"),
+                        transitionsBuilder:
+                            (context, animation, secondaryAnimation, child) {
+                          const begin = Offset(1.0, 0.0); // Commence à droite
+                          const end =
+                              Offset.zero; // Se termine à la position d'origine
+                          final tween = Tween(begin: begin, end: end);
+                          final offsetAnimation = animation.drive(tween);
+
+                          return SlideTransition(
+                            position: offsetAnimation,
+                            child: child, // La nouvelle page
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
+                // _buildListTile(
+                //   title: 'Spam',
+                //   icon: Icons.warning,
+                //   trailing: '99+',
+                //   context: context,
+                //   onTap: () {
+                //     Navigator.push(
+                //       context,
+                //       MaterialPageRoute(
+                //           builder: (context) => const UserListScreen()),
+                //     );
+                //   },
+                // ),
+              ],
+            ),
+          ),
+          // Logout Button
+          ListTile(
+            leading: const Icon(Icons.exit_to_app, color: Colors.redAccent),
+            title: const Text(
+              'Déconnexion',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                color: Colors.redAccent,
               ),
-              _buildListTile(
-                context,
-                title: 'Checking Information',
-                icon: Icons.check_circle_outline,
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    PageRouteBuilder(
-                      pageBuilder: (context, animation, secondaryAnimation) =>
-                          // VehicleCheckingScreen(),
-                          const ListVehicleScreen(item: "controle"),
-                      transitionsBuilder:
-                          (context, animation, secondaryAnimation, child) {
-                        const begin = Offset(1.0, 0.0); // Commence à droite
-                        const end =
-                            Offset.zero; // Se termine à la position d'origine
-                        final tween = Tween(begin: begin, end: end);
-                        final offsetAnimation = animation.drive(tween);
-
-                        return SlideTransition(
-                          position: offsetAnimation,
-                          child: child, // La nouvelle page
-                        );
-                      },
-                    ),
-                  );
-                },
-              ),
-              _buildListTile(
-                context,
-                title: 'Ventes',
-                icon: Icons.attach_money,
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    PageRouteBuilder(
-                      pageBuilder: (context, animation, secondaryAnimation) =>
-                          // VehicleVenteScreen(),
-                          const ListVehicleScreen(item: "vente"),
-                      transitionsBuilder:
-                          (context, animation, secondaryAnimation, child) {
-                        const begin = Offset(1.0, 0.0); // Commence à droite
-                        const end =
-                            Offset.zero; // Se termine à la position d'origine
-                        final tween = Tween(begin: begin, end: end);
-                        final offsetAnimation = animation.drive(tween);
-
-                        return SlideTransition(
-                          position: offsetAnimation,
-                          child: child, // La nouvelle page
-                        );
-                      },
-                    ),
-                  );
-                },
-              ),
-            ],
-          ),
-
-          _buildListTile(
-            context,
-            title: 'Rendez-vous',
-            icon: Icons.calendar_today,
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => ApppointementFormScreen()),
-              );
-            },
-          ),
-          // Menu des inspections
-          _buildListTile(
-            context,
-            title: 'Inspections',
-            icon: Icons.check,
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => InspectionListScreen()),
-              );
-            },
-          ),
-
-          // Annonces
-          _buildListTile(
-            context,
-            title: 'Annonces',
-            icon: Icons.announcement,
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => AnnonceListScreen()),
-              );
-            },
-          ),
-          // Gestion des utilisateurs
-          _buildListTile(
-            context,
-            title: 'Utilisateurs',
-            icon: Icons.person,
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const UserListScreen()),
-              );
-            },
-          ),
-          // Déconnexion
-          _buildListTile(
-            context,
-            title: 'Déconnexion',
-            icon: Icons.exit_to_app,
+            ),
             onTap: () => _logout(context),
           ),
         ],
@@ -215,9 +404,14 @@ class DrawerWidget extends StatelessWidget {
     );
   }
 
-  // Widget pour un ListTile personnalisé
-  ListTile _buildListTile(BuildContext context,
-      {required String title, required IconData icon, Function()? onTap}) {
+// The updated _buildListTile method
+  Widget _buildListTile({
+    required String title,
+    required IconData icon,
+    String? trailing,
+    required BuildContext context,
+    required VoidCallback onTap, // Add the onTap parameter
+  }) {
     return ListTile(
       leading: Icon(icon, color: Colors.deepPurple),
       title: Text(
@@ -225,29 +419,26 @@ class DrawerWidget extends StatelessWidget {
         style: const TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.w500,
-          color: Colors.black87,
         ),
       ),
-      onTap: onTap,
-    );
-  }
-
-  // Widget pour un ExpansionTile personnalisé
-  ExpansionTile _buildExpansionTile(
-      {required String title,
-      required IconData icon,
-      required List<Widget> children}) {
-    return ExpansionTile(
-      leading: Icon(icon, color: Colors.deepPurple),
-      title: Text(
-        title,
-        style: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-          color: Colors.black87,
-        ),
-      ),
-      children: children,
+      trailing: trailing != null
+          ? Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              decoration: BoxDecoration(
+                color: Colors.green,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                trailing,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            )
+          : null,
+      onTap: onTap, // Pass the onTap callback
     );
   }
 }

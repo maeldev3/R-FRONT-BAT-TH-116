@@ -21,68 +21,68 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Brand> listbrands = [];
   bool isLoading = true;
 
-  final List<Map<String, dynamic>> garageActions = [
-    {
-      'action': 'Entretien',
-      'services': [
-        'Vidange',
-        'Révision',
-        'Contrôle des freins',
-        'Contrôle des pneus'
-      ]
-    },
-    {
-      'action': 'Réparation',
-      'services': [
-        'Réparation moteur',
-        'Changement de pare-brise',
-        'Réparation des freins'
-      ]
-    },
-    {
-      'action': 'Contrôle technique',
-      'services': [
-        'Contrôle des émissions',
-        'Vérification des éclairages',
-        'Test des freins'
-      ]
-    },
-    {
-      'action': 'Diagnostic',
-      'services': [
-        'Diagnostic électronique',
-        'Analyse des systèmes de sécurité',
-        'Diagnostic moteur'
-      ]
-    },
-  ];
-
   @override
   void initState() {
     super.initState();
     fetchBrands();
   }
 
+  // void fetchBrands() async {
+  //   setState(() {
+  //     isLoading = true;
+  //   });
+  //   try {
+  //     List<Brand> fetchedBrand = await _brandRepository.fetchBrands();
+  //     setState(() {
+  //       listbrands = fetchedBrand;
+  //       isLoading = false;
+  //     });
+  //   } catch (error) {
+  //     setState(() {
+  //       isLoading = false;
+  //     });
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       SnackBar(
+  //         content: Text('Erreur lors du chargement des marques : $error'),
+  //       ),
+  //     );
+  //   }
+  // }
+
   void fetchBrands() async {
     setState(() {
       isLoading = true;
     });
+
     try {
       List<Brand> fetchedBrand = await _brandRepository.fetchBrands();
-      setState(() {
-        listbrands = fetchedBrand;
-        isLoading = false;
-      });
+
+      // Check if the widget is still mounted before calling setState
+      if (mounted) {
+        setState(() {
+          listbrands = fetchedBrand;
+          isLoading = false;
+        });
+      }
     } catch (error) {
-      setState(() {
-        isLoading = false;
-      });
+      // Check if the widget is still mounted before calling setState
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Erreur lors du chargement des marques : $error'),
         ),
       );
     }
+  }
+
+  @override
+  void dispose() {
+    // Cleanup resources if needed (e.g., canceling timers, stream subscriptions)
+    super.dispose();
   }
 
   @override
@@ -199,22 +199,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  // Text(
-                  //   'Voir Tout',
-                  //   style: TextStyle(
-                  //     fontSize: 16,
-                  //     color: Colors.blue,
-                  //     // BrandIconAll
-                  //   ),
-                  // ),
                   GestureDetector(
                     onTap: () {
-                      // Naviguer vers la page BrandIconAll
-                      // Navigator.push(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //       builder: (context) => BrandListScreen()),
-                      // );
                       Navigator.push(
                         context,
                         PageRouteBuilder(
@@ -249,17 +235,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               SizedBox(height: 10),
 
-              // SingleChildScrollView(
-              //   scrollDirection: Axis.horizontal,
-              //   child: Row(
-              //     children: listbrands
-              //         .map<Widget>((brand) => BrandIcon(
-              //               imageUrl: brand.url ?? '',
-              //               brandName: brand.name ?? '',
-              //             ))
-              //         .toList(),
-              //   ),
-              // ),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(

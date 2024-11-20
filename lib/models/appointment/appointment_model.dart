@@ -140,7 +140,7 @@ class Appointment {
       'date': date,
       'heure': heure,
       'tarif': tarif,
-      'statut': statut,
+      // 'statut': statut,
       'description': description,
     };
   }

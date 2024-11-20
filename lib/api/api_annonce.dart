@@ -19,8 +19,7 @@ class AnnonceApiService {
       final response = await http.get(uri, headers: headers);
 
       if (response.statusCode == 200) {
-        final List<dynamic> data =
-            json.decode(response.body); // Parse the response body
+        final List<dynamic> data = json.decode(response.body);
         return data
             .map((json) => Annonce.fromJson(json))
             .toList(); // Convert List<dynamic> to List<Annonce>

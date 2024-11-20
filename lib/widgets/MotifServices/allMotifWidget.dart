@@ -27,17 +27,43 @@ class _AllMotifWidgetState extends State<AllMotifWidget> {
   }
 
   //Load listes des motifs
+  // Future<void> _loadMotifs() async {
+  //   try {
+  //     List<Motifs> motifs = await _motifsService.fetchAllMotifs();
+  //     setState(() {
+  //       _motifsList = motifs;
+  //     });
+  //   } catch (e) {
+  //     Fluttertoast.showToast(
+  //         msg: 'Erreur lors de la récupération des Motifs: $e',
+  //         toastLength: Toast.LENGTH_LONG,
+  //         gravity: ToastGravity.BOTTOM);
+  //   }
+  // }
+
+  @override
+  void dispose() {
+    // Cleanup resources if needed (e.g., canceling timers, stream subscriptions)
+    super.dispose();
+  }
+
+//Load list of motifs
   Future<void> _loadMotifs() async {
     try {
       List<Motifs> motifs = await _motifsService.fetchAllMotifs();
-      setState(() {
-        _motifsList = motifs;
-      });
+      // Check if the widget is still mounted before calling setState
+      if (mounted) {
+        setState(() {
+          _motifsList = motifs;
+        });
+      }
     } catch (e) {
+      // Handle error (optional)
       Fluttertoast.showToast(
-          msg: 'Erreur lors de la récupération des Motifs: $e',
-          toastLength: Toast.LENGTH_LONG,
-          gravity: ToastGravity.BOTTOM);
+        msg: 'Erreur lors de la récupération des Motifs: $e',
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+      );
     }
   }
 
@@ -66,12 +92,16 @@ class _AllMotifWidgetState extends State<AllMotifWidget> {
       future: futureMotifs,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          // return const Center(child: CircularProgressIndicator());
           return Center(
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.0),
-              child: Row(
-                children: List.generate(4, (index) => const BrandSkeleton()),
+              padding: EdgeInsets.symmetric(horizontal: 0.0),
+              child: SingleChildScrollView(
+                scrollDirection:
+                    Axis.horizontal, // Permet le défilement vertical
+                child: Row(
+                  // Remplacez Row par Column pour l'empilement vertical
+                  children: List.generate(5, (index) => const BrandSkeleton()),
+                ),
               ),
             ),
           );
@@ -102,8 +132,6 @@ class _AllMotifWidgetState extends State<AllMotifWidget> {
                         MaterialPageRoute(
                             builder: (context) => AllMotifServiceDetail(
                                 motif: motif, services: services)));
-                    // MotifServiceDetailScreen(
-                    //     motif: motif, services: services)));
                   },
                   child: Row(
                     children: [
