@@ -33,6 +33,10 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
   Vehicle? _vehicle;
   Garage? _garage;
 
+  String type =
+      "automobile"; // Type du véhicule (peut être "automobile" ou "moto")
+  String status = "En panne"; // État du véhicule
+
   final GaragesService _garagesService = GaragesService();
   final CustomersService _customersService = CustomersService();
   final ApiVehicle _vehicleService = ApiVehicle();
@@ -56,7 +60,7 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
               annonce: widget.annonce,
               client: widget.annonce.client,
               vehicle: widget.annonce.automoto,
-              garage: widget!.annonce!.garage,
+              garage: widget.annonce.garage,
             ),
             transitionsBuilder:
                 (context, animation, secondaryAnimation, child) {
@@ -64,24 +68,32 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
               const end = Offset.zero;
               const curve = Curves.easeInOut;
 
-              final tween =
+              var tween =
                   Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-              final offsetAnimation = animation.drive(tween);
+              var offsetAnimation = animation.drive(tween);
 
-              return SlideTransition(
-                position: offsetAnimation,
-                child: child,
-              );
+              return SlideTransition(position: offsetAnimation, child: child);
             },
           ),
         );
       },
-      child: Card(
-        margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+      child: Material(
         elevation: 4,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
+        borderRadius: BorderRadius.circular(12),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 300),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            color: Colors.white,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 8,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -92,6 +104,7 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
               _buildTitleAndIcon(),
               const SizedBox(height: 8),
               _buildDescription(),
+              const SizedBox(height: 8),
               _buildPublicationDate(),
             ],
           ),
@@ -103,39 +116,43 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
   Widget _buildHeader() {
     return Row(
       children: [
-        widget.annonce.client != null &&
-                widget.annonce.client!.user != null &&
-                widget.annonce.client!.user!.images.isNotEmpty &&
-                widget.annonce.client!.user!.images[0].url!.isNotEmpty
-            ? CircleAvatar(
-                backgroundImage:
-                    NetworkImage(widget.annonce.client!.user!.images[0].url!),
-                radius: 24,
-              )
-            : CircleAvatar(
-                radius: 24,
-                backgroundColor:
-                    Colors.grey[300], // Couleur de fond pour le skeleton
-                child: Icon(
-                  Icons.person, // Icône utilisateur par défaut
-                  size: 30,
-                  color: Colors.grey[600],
-                ),
-              ),
-        const SizedBox(width: 10),
+        CircleAvatar(
+          radius: 24,
+          backgroundColor:
+              widget.annonce.client?.user?.images.isNotEmpty == true &&
+                      widget.annonce.client!.user!.images[0].url!.isNotEmpty
+                  ? Colors.transparent
+                  : Colors.grey[300],
+          backgroundImage:
+              widget.annonce.client?.user?.images.isNotEmpty == true &&
+                      widget.annonce.client!.user!.images[0].url!.isNotEmpty
+                  ? NetworkImage(widget.annonce.client!.user!.images[0].url!)
+                  : null,
+          child: widget.annonce.client?.user?.images.isNotEmpty != true
+              ? Icon(Icons.person, color: Colors.grey[600])
+              : null,
+        ),
+        const SizedBox(width: 12),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              widget.annonce.client?.name ?? 'Aucun nom',
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              widget.annonce.client?.name ?? 'Nom inconnu',
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 16,
+                color: Colors.black87,
+              ),
             ),
             Text(
               widget.annonce.datePublication != null
                   ? timeago.format(widget.annonce.datePublication!,
                       locale: 'fr')
                   : 'Date inconnue',
-              style: const TextStyle(color: Colors.grey, fontSize: 12),
+              style: const TextStyle(
+                color: Colors.grey,
+                fontSize: 12,
+              ),
             ),
           ],
         ),
@@ -186,22 +203,28 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
       child: widget.annonce.automoto != null &&
               widget.annonce.automoto!.images.isNotEmpty &&
               widget.annonce.automoto!.images[0].url != null
-          ? Image.network(
-              widget.annonce.automoto!.images[0].url!,
+          ? FadeInImage.assetNetwork(
+              placeholder: 'assets/loading_placeholder.png',
+              image: widget.annonce.automoto!.images[0].url!,
               height: 200,
               width: double.infinity,
               fit: BoxFit.cover,
+              imageErrorBuilder: (context, error, stackTrace) => Container(
+                height: 200,
+                width: double.infinity,
+                color: Colors.grey[300],
+                child: const Center(
+                  child: Icon(Icons.image_not_supported,
+                      size: 50, color: Colors.grey),
+                ),
+              ),
             )
           : Container(
               height: 200,
               width: double.infinity,
-              color: Colors.grey[300], // Couleur de fond pour le skeleton
+              color: Colors.grey[300],
               child: Center(
-                child: Icon(
-                  Icons.image, // Icône d'image par défaut
-                  size: 50,
-                  color: Colors.grey[500],
-                ),
+                child: Icon(Icons.image, size: 50, color: Colors.grey[500]),
               ),
             ),
     );
@@ -211,33 +234,91 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          widget.annonce.title ?? 'No Title',
-          style: const TextStyle(
+        Flexible(
+          child: Text(
+            widget.annonce.title ?? 'Titre non spécifié',
+            style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: Colors.blueAccent),
+              color: Colors.black87,
+            ),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          ),
         ),
-        const CircleAvatar(
-          radius: 12,
-          backgroundColor: Colors.yellow,
-          child: Icon(Icons.build, color: Colors.white, size: 16),
+        // Container(
+        //   padding: const EdgeInsets.all(6),
+        //   decoration: BoxDecoration(
+        //     color: Colors.blueAccent,
+        //     shape: BoxShape.circle,
+        //   ),
+        //   child: const Icon(
+        //     Icons.build,
+        //     color: Colors.white,
+        //     size: 16,
+        //   ),
+        // ),
+        Container(
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color:
+                widget.annonce.status == "controle" ? Colors.green : Colors.red,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            widget.annonce.status == "controle" ? Icons.check : Icons.person,
+            color: Colors.white,
+            size: 16,
+          ),
         ),
+
+        // Container(
+        //   padding: const EdgeInsets.all(6),
+        //   decoration: BoxDecoration(
+        //     color: widget.annonce.status == "En panne"
+        //         ? Colors.red
+        //         : Colors.green, // Couleur selon l'état
+        //     shape: BoxShape.circle,
+        //   ),
+        //   child: Icon(
+        //     type == "automobile"
+        //         ? (status == "En panne"
+        //             ? Icons.directions_car
+        //             : Icons.car_rental) // Icône automobile
+        //         : (status == "En panne"
+        //             ? Icons.motorcycle
+        //             : Icons.two_wheeler), // Icône moto
+        //     color: Colors.white,
+        //     size: 16,
+        //   ),
+        // ),
       ],
     );
   }
 
   Widget _buildDescription() {
     return Text(
-      widget.annonce.description ?? 'No Description',
-      style: const TextStyle(fontSize: 16),
+      widget.annonce.description ?? 'Aucune description fournie',
+      style: const TextStyle(
+        fontSize: 14,
+        color: Colors.black54,
+        height: 1.5,
+      ),
+      overflow: TextOverflow.ellipsis,
+      maxLines: 3,
     );
   }
 
   Widget _buildPublicationDate() {
-    return Text(
-      "Date d'expiration le : ${widget.annonce.dateExpiration != null ? DateFormat.yMMMd().format(widget.annonce.dateExpiration!) : 'Date inconnue'}",
-      style: const TextStyle(fontSize: 12, color: Colors.grey),
+    return Row(
+      children: [
+        const Icon(Icons.calendar_today, size: 14, color: Colors.grey),
+        const SizedBox(width: 4),
+        Text(
+          "Expire le : ${widget.annonce.dateExpiration != null ? DateFormat.yMMMd().format(widget.annonce.dateExpiration!) : 'Non spécifiée'}",
+          style: const TextStyle(fontSize: 12, color: Colors.grey),
+        ),
+      ],
     );
   }
 }

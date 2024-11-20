@@ -19,6 +19,8 @@ class _LoginPageState extends State<LoginPage> {
   bool isPasswordVisible = false;
   String? emailError, passwordError, generalError;
   bool isLoading = false; // Ajout d'une variable isLoading
+  final FocusNode emailFocusNode = FocusNode();
+  final FocusNode passwordFocusNode = FocusNode();
 
   @override
   Widget build(BuildContext context) {
@@ -69,24 +71,63 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
+  // Widget _buildTextField({
+  //   required TextEditingController controller,
+  //   required String label,
+  //   required IconData icon,
+  //   String? errorText,
+  //   bool isPassword = false,
+  // }) {
+  //   return TextField(
+  //     controller: controller,
+  //     obscureText: isPassword && !isPasswordVisible,
+  //     decoration: InputDecoration(
+  //       labelText: label,
+  //       prefixIcon: Icon(icon),
+  //       errorText: errorText,
+  //       suffixIcon: isPassword
+  //           ? IconButton(
+  //               icon: Icon(
+  //                 isPasswordVisible ? Icons.visibility : Icons.visibility_off,
+  //               ),
+  //               onPressed: () {
+  //                 setState(() {
+  //                   isPasswordVisible = !isPasswordVisible;
+  //                 });
+  //               },
+  //             )
+  //           : null,
+  //       border: OutlineInputBorder(
+  //         borderRadius: BorderRadius.circular(10.0),
+  //       ),
+  //     ),
+  //   );
+  // }
+
   Widget _buildTextField({
     required TextEditingController controller,
     required String label,
     required IconData icon,
+    FocusNode? focusNode,
     String? errorText,
     bool isPassword = false,
   }) {
     return TextField(
+      focusNode: focusNode,
       controller: controller,
       obscureText: isPassword && !isPasswordVisible,
       decoration: InputDecoration(
         labelText: label,
-        prefixIcon: Icon(icon),
+        labelStyle: TextStyle(
+          color: focusNode?.hasFocus ?? false ? Colors.blueAccent : Colors.grey,
+        ),
+        prefixIcon: Icon(icon, color: Colors.grey),
         errorText: errorText,
         suffixIcon: isPassword
             ? IconButton(
                 icon: Icon(
                   isPasswordVisible ? Icons.visibility : Icons.visibility_off,
+                  color: Colors.grey,
                 ),
                 onPressed: () {
                   setState(() {
@@ -96,7 +137,7 @@ class _LoginPageState extends State<LoginPage> {
               )
             : null,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10.0),
+          borderRadius: BorderRadius.circular(12.0),
         ),
       ),
     );
@@ -127,26 +168,31 @@ class _LoginPageState extends State<LoginPage> {
   Widget _buildLoginButton() {
     return SizedBox(
       width: double.infinity,
-      child: ElevatedButton(
-        onPressed:
-            isLoading ? null : _login, // Désactivation pendant le chargement
-        child: isLoading
-            ? const SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator(
-                  color: Colors.white,
-                  strokeWidth: 2.0,
-                ),
-              )
-            : const Text('Se connecter'),
-        style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 15),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10.0),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 300),
+        child: ElevatedButton(
+          onPressed:
+              isLoading ? null : _login, // Désactivation pendant le chargement
+          child: isLoading
+              ? const SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                    strokeWidth: 2.0,
+                  ),
+                )
+              : const Text('Se connecter', style: TextStyle(fontSize: 16)),
+          style: ElevatedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(vertical: 15),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12.0),
+            ),
+            backgroundColor: Colors.blueAccent,
+            foregroundColor: Colors.white,
+            elevation: 5,
+            shadowColor: Colors.blue.shade100,
           ),
-          backgroundColor: Colors.blueAccent,
-          foregroundColor: Colors.white,
         ),
       ),
     );
@@ -199,9 +245,15 @@ class _LoginPageState extends State<LoginPage> {
     // Si la validation est passée, effectuer la requête de connexion
     try {
       final response = await AuthRepository().login(email, password);
+      print('response $response');
       if (response['status'] == 'error') {
         setState(() {
-          generalError = 'Email ou mot de passe invalide'; // Message générique
+          if (response['message'] == 'Forbidden') {
+            generalError =
+                'Veuillez vérifier votre adresse e-mail avant de vous connecter.';
+          } else {
+            generalError = 'Email ou mot de passe invalide';
+          }
         });
       } else {
         SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -231,12 +283,6 @@ class _LoginPageState extends State<LoginPage> {
         const Text("Vous n'avez pas de compte ?"),
         TextButton(
           onPressed: () {
-            // Navigator.push(
-            //   context,
-            //   MaterialPageRoute(
-            //     builder: (context) => const SignupPage(),
-            //   ),
-            // );
             Navigator.push(
               context,
               MaterialPageRoute(

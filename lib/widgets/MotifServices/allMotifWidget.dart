@@ -92,12 +92,16 @@ class _AllMotifWidgetState extends State<AllMotifWidget> {
       future: futureMotifs,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          // return const Center(child: CircularProgressIndicator());
           return Center(
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.0),
-              child: Row(
-                children: List.generate(4, (index) => const BrandSkeleton()),
+              padding: EdgeInsets.symmetric(horizontal: 0.0),
+              child: SingleChildScrollView(
+                scrollDirection:
+                    Axis.horizontal, // Permet le défilement vertical
+                child: Row(
+                  // Remplacez Row par Column pour l'empilement vertical
+                  children: List.generate(5, (index) => const BrandSkeleton()),
+                ),
               ),
             ),
           );

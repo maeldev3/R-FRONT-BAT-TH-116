@@ -25,11 +25,12 @@ class _AppointementFormScreenState extends State<ApppointementFormScreen> {
           children: [
             SingleChildScrollView(
               child: Column(
-                children: [SearchSection(), AllAppoitment()],
+                children: [AllAppoitment()],
               ),
             )
           ],
         ));
+    // SearchSection(),
   }
 }
 

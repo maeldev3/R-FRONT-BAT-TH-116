@@ -79,7 +79,7 @@ class Client {
   // Pays? pays;
   // final Map<String, dynamic> pays;
   // final List<CustomerImage> images;
-  final String pays; // String au lieu de Map ou Pays
+  final String? pays; // String au lieu de Map ou Pays
   final User? user;
 
   Client({

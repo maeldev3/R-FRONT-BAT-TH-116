@@ -10,29 +10,86 @@ import 'package:shared_preferences/shared_preferences.dart';
 class AuthService {
   final String apiUrl = AppConfig.baseUrl;
 
-  Future<dynamic> login(String email, String password) async {
-    final response = await http.post(
-      Uri.parse('$apiUrl/login'),
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({'email': email, 'password': password}),
-    );
+  Future<String?> getUser() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('user');
+  }
 
-    if (response.statusCode == 200) {
-      return jsonDecode(response.body); // Connexion réussie
-    } else if (response.statusCode == 422) {
-      // Erreur de validation (email ou mot de passe incorrect)
-      final errorResponse =
-          jsonDecode(response.body); // Décode le corps de la réponse JSON
+  // Future<dynamic> login(String email, String password) async {
+  //   final response = await http.post(
+  //     Uri.parse('$apiUrl/login'),
+  //     headers: {'Content-Type': 'application/json'},
+  //     body: jsonEncode({'email': email, 'password': password}),
+  //   );
+
+  //   if (response.statusCode == 200) {
+  //     return jsonDecode(response.body); // Connexion réussie
+  //   } else if (response.statusCode == 422) {
+  //     // Erreur de validation (email ou mot de passe incorrect)
+  //     final errorResponse =
+  //         jsonDecode(response.body); // Décode le corps de la réponse JSON
+  //     return {
+  //       'status': 'error',
+  //       'errors': errorResponse, // Récupère les erreurs
+  //     };
+  //   } else {
+  //     throw Exception('Erreur lors de la connexion'); // Autre type d'erreur
+  //   }
+  // }
+
+  Future<dynamic> login(String email, String password) async {
+    try {
+      // Effectuer la requête POST
+      final response = await http.post(
+        Uri.parse('$apiUrl/login'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'email': email, 'password': password}),
+      );
+
+      // Vérifier le statut de la réponse
+      if (response.statusCode == 200) {
+        // Connexion réussie, retourner les données utilisateur et le token
+        return jsonDecode(response.body);
+      } else if (response.statusCode == 422) {
+        // Erreur de validation (email ou mot de passe incorrect)
+        final errorResponse = jsonDecode(response.body);
+        return {
+          'status': 'error',
+          'message': 'Validation failed',
+          'errors':
+              errorResponse, // Les erreurs spécifiques retournées par l'API
+        };
+      } else if (response.statusCode == 403) {
+        // Accès interdit (email non vérifié ou autre)
+        final errorResponse = jsonDecode(response.body);
+        return {
+          'status': 'error',
+          'message': 'Forbidden',
+          'errors': errorResponse,
+        };
+      } else {
+        // Gérer d'autres erreurs
+        return {
+          'status': 'error',
+          'message': 'Unexpected error occurred',
+          'statusCode': response.statusCode,
+          'response': jsonDecode(response.body),
+        };
+      }
+    } catch (error) {
+      // Gérer les erreurs liées à la connexion ou au décodage JSON
+      String errorMessage = error.toString();
+      if (errorMessage.startsWith("Exception:")) {
+        errorMessage = errorMessage.substring(10); // Nettoyer le message
+      }
       return {
         'status': 'error',
-        'errors': errorResponse, // Récupère les erreurs
+        'message': errorMessage,
       };
-    } else {
-      throw Exception('Erreur lors de la connexion'); // Autre type d'erreur
     }
   }
 
-  // Méthode pour gérer la redirection vers la page de login si le token est invalide
+//ers la page de login si le token est invalide
   void redirectToLogin(BuildContext context) {
     Navigator.pushAndRemoveUntil(
       context,
@@ -103,26 +160,6 @@ class AuthService {
     }
     return null; // Retourner null si aucun utilisateur n'est connecté
   }
-
-  // Future<User?> register(String username, String email, String password) async {
-  //   final response = await http.post(
-  //     Uri.parse(
-  //         '$apiUrl/register'), // Assurez-vous que cette route existe dans votre API
-  //     headers: {'Content-Type': 'application/json'},
-  //     body: jsonEncode({
-  //       'username': username,
-  //       'email': email,
-  //       'password': password,
-  //     }),
-  //   );
-
-  //   if (response.statusCode == 201) {
-  //     // Statut HTTP pour création réussie
-  //     return User.fromJson(jsonDecode(response.body));
-  //   } else {
-  //     throw Exception('Échec de l\'inscription');
-  //   }
-  // }
 
   Future<User?> register(String username, String email, String password) async {
     try {

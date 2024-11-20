@@ -9,6 +9,7 @@ class Annonce {
   final String? description;
   final String? type;
   final String? transactionType;
+  final String? status;
   final double? price;
   final bool? isSold;
   int? client_id;
@@ -49,15 +50,17 @@ class Annonce {
       this.client, // Initialisation du client
       this.automoto,
       this.garage,
+      this.status,
       this.vehicle});
 
   factory Annonce.fromJson(Map<String, dynamic> json) {
     return Annonce(
       id: json['id'] as int?,
-      title: json['title'] as String?,
-      description: json['description'] as String?,
-      type: json['type'] as String?,
-      transactionType: json['transaction_type'] as String?,
+      title: json['title'] as String? ?? 'Titre non défini',
+      description: json['description'] as String? ?? 'Aucune description',
+      type: json['type'] as String? ?? 'Type inconnu',
+      transactionType: json['transaction_type'] as String? ?? 'Non spécifié',
+      status: json['status'] as String? ?? 'Non spécifié',
       client_id: json['client_id'] as int?,
       automoto_id: json['automoto_id'] as int?,
       garage_id: json['garage_id'] as int?,
@@ -66,7 +69,7 @@ class Annonce {
           : null,
       isSold:
           (json['is_sold'] is bool) ? json['is_sold'] : (json['is_sold'] == 1),
-      exchangeItem: json['exchange_item'] as String?,
+      exchangeItem: json['exchange_item'] as String? ?? '',
       isExchanged: (json['is_exchanged'] is bool)
           ? json['is_exchanged']
           : (json['is_exchanged'] == 1),
@@ -88,43 +91,49 @@ class Annonce {
       garage: json['garage'] != null ? Garage.fromJson(json['garage']) : null,
       automoto:
           json['automoto'] != null ? Automoto.fromJson(json['automoto']) : null,
-      // id: json['id'],
-      // title: json['title'],
-      // description: json['description'],
-      // type: json['type'],
-      // transactionType: json['transaction_type'],
-      // client_id: json['client_id'],
-      // automoto_id: json['automoto_id'],
-      // garage_id: json['garage_id'],
-      // price: json['price'] != null
-      //     ? double.tryParse(json['price'].toString())
-      //     : null,
-      // isSold:
-      //     (json['is_sold'] is bool) ? json['is_sold'] : (json['is_sold'] == 1),
-      // exchangeItem: json['exchange_item'],
-      // isExchanged: (json['is_exchanged'] is bool)
-      //     ? json['is_exchanged']
-      //     : (json['is_exchanged'] == 1),
-      // isDeposited: (json['is_deposited'] is bool)
-      //     ? json['is_deposited']
-      //     : (json['is_deposited'] == 1),
-      // datePublication: json['date_publication'] != null
-      //     ? DateTime.tryParse(json['date_publication'])
-      //     : null,
-      // dateExpiration: json['date_expiration'] != null
-      //     ? DateTime.tryParse(json['date_expiration'])
-      //     : null,
-      // isActive: (json['is_active'] is bool)
-      //     ? json['is_active']
-      //     : (json['is_active'] == 1),
-      // client: json['client'] != null ? Client.fromJson(json['client']) : null,
-      // vehicle:
-      //     json['vehicle'] != null ? Vehicle.fromJson(json['vehicle']) : null,
-      // garage: json['garage'] != null ? Garage.fromJson(json['garage']) : null,
-      // automoto:
-      //     json['automoto'] != null ? Automoto.fromJson(json['automoto']) : null,
     );
   }
+
+  // factory Annonce.fromJson(Map<String, dynamic> json) {
+  //   return Annonce(
+  //     id: json['id'] as int?,
+  //     title: json['title'] as String?,
+  //     description: json['description'] as String?,
+  //     type: json['type'] as String?,
+  //     transactionType: json['transaction_type'] as String?,
+  //     client_id: json['client_id'] as int?,
+  //     automoto_id: json['automoto_id'] as int?,
+  //     garage_id: json['garage_id'] as int?,
+  //     price: json['price'] != null
+  //         ? double.tryParse(json['price'].toString())
+  //         : null,
+  //     isSold:
+  //         (json['is_sold'] is bool) ? json['is_sold'] : (json['is_sold'] == 1),
+  //     exchangeItem: json['exchange_item'] as String?,
+  //     isExchanged: (json['is_exchanged'] is bool)
+  //         ? json['is_exchanged']
+  //         : (json['is_exchanged'] == 1),
+  //     isDeposited: (json['is_deposited'] is bool)
+  //         ? json['is_deposited']
+  //         : (json['is_deposited'] == 1),
+  //     datePublication: json['date_publication'] != null
+  //         ? DateTime.tryParse(json['date_publication'])
+  //         : null,
+  //     dateExpiration: json['date_expiration'] != null
+  //         ? DateTime.tryParse(json['date_expiration'])
+  //         : null,
+  //     isActive: (json['is_active'] is bool)
+  //         ? json['is_active']
+  //         : (json['is_active'] == 1),
+  //     client: json['client'] != null ? Client.fromJson(json['client']) : null,
+  //     vehicle:
+  //         json['vehicle'] != null ? Vehicle.fromJson(json['vehicle']) : null,
+  //     garage: json['garage'] != null ? Garage.fromJson(json['garage']) : null,
+  //     automoto:
+  //         json['automoto'] != null ? Automoto.fromJson(json['automoto']) : null,
+
+  //   );
+  // }
 
   Map<String, dynamic> toJson() {
     return {
