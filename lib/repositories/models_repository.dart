@@ -5,48 +5,6 @@ import '../models/Vehicle.dart';
 class ModelsWithVehiculeRepository {
   final ApiModels apiModels = ApiModels();
 
-  // Future<List<ModelBrand>> fetchModelswithVehicule(id) async {
-  //   List<dynamic> brandList = await apiModels.fetchModelswithVehicule(id);
-  //   return brandList.map((item) => ModelBrand.fromJson(item)).toList();
-  // }
-
-  // Future<List<ModelBrand>> fetchModelswithVehicule(id) async {
-  //   Map<String, dynamic> responseJson =
-  //       await apiModels.fetchModelswithVehicule(id);
-
-  //   // Extracting the model list
-  //   List<dynamic> brandList = responseJson['model'];
-
-  //   // Map to ModelBrand objects
-  //   return brandList.map((item) => ModelBrand.fromJson(item)).toList();
-  // }
-
-  // Future<Map<String, dynamic>> fetchModelswithVehicule(int id) async {
-  //   try {
-  //     // Fetch data from the API
-  //     Map<String, dynamic> responseJson =
-  //         await apiModels.fetchModelswithVehicule(id);
-
-  //     // Extracting the model list
-  //     List<dynamic> brandList = responseJson['model'];
-
-  //     // Extracting the vehicle data
-  //     Map<String, dynamic> vehicleData = responseJson['vehicule'];
-
-  //     // Map to ModelBrand objects
-  //     List<ModelBrand> models =
-  //         brandList.map((item) => ModelBrand.fromJson(item)).toList();
-
-  //     // Prepare a map to hold model and vehicle data
-  //     return {
-  //       'models': models,
-  //       'vehicles': vehicleData,
-  //     };
-  //   } catch (error) {
-  //     throw Exception('Error fetching models and vehicles: $error');
-  //   }
-  // }
-
   Future<Map<String, dynamic>> fetchModelswithVehicule(int id) async {
     try {
       // Fetch data from the API

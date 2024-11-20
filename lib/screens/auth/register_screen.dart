@@ -42,7 +42,7 @@ class _SignUpPageState extends State<SignUpPage> {
   // List<Pays> _paysList = []; // List of countries
   List<Pays> _paysList = [
     Pays(name: 'France', flag: 'https://flagcdn.com/fr.svg'),
-    Pays(name: 'USA', flag: 'https://flagcdn.com/us.svg'),
+    // Pays(name: 'USA', flag: 'https://flagcdn.com/us.svg'),
     Pays(name: 'Madagascar', flag: 'https://flagcdn.com/mg.svg'),
   ];
   @override
@@ -554,91 +554,6 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 
-  Widget _buildChoiceForm() {
-    return Form(
-        key: _localisationkey,
-        child: Column(
-          children: [
-            const SizedBox(height: 5),
-            DropdownButtonFormField<Pays>(
-              decoration: const InputDecoration(
-                labelText: 'Pays',
-                border: OutlineInputBorder(),
-              ),
-              value: _selectedPays,
-              items: _paysList.map((Pays pays) {
-                return DropdownMenuItem<Pays>(
-                  value: pays,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      if (pays.flag != null && pays.flag!.isNotEmpty)
-                        SizedBox(
-                          width: 20,
-                          height: 15,
-                          child: SvgPicture.network(
-                            pays.flag!,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      const SizedBox(width: 10),
-                      Text(
-                        pays.name ?? '',
-                        style: const TextStyle(fontSize: 14), // Police ajustée
-                      ),
-                    ],
-                  ),
-                );
-              }).toList(),
-              onChanged: (Pays? value) {
-                setState(() {
-                  _selectedPays = value; // Met à jour le pays sélectionné
-                });
-              },
-              validator: (value) {
-                if (value == null) {
-                  return 'Veuillez sélectionner un pays';
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 20),
-            _buildTextFormField(
-                'Ville', 'Veuillez entrer votre ville', _villeController,
-                prefixIcon: Icons.location_city, // Icône pour "Ville"
-
-                isRequired: true),
-            const SizedBox(height: 20),
-            _buildTextFormField('Code Postal',
-                'Veuillez entrer votre Code Postal', _codePostalController,
-                prefixIcon: Icons.local_post_office, // Icône pour "Code Postal"
-
-                isRequired: true),
-            const SizedBox(height: 20),
-            _buildTextFormField(
-                'Address', 'Veuillez entrer votre Address', _addressController,
-                prefixIcon: Icons.home, // Icône pour "Address"
-
-                isRequired: true),
-            const SizedBox(height: 20),
-            _buildTextFormField(
-              'Téléphone',
-              'Veuillez entrer votre téléphone',
-              prefixIcon: Icons.phone, // Icône pour le champ "Téléphone"
-
-              _phoneController,
-              isPhone:
-                  true, // Activation de la validation pour le numéro de téléphone
-              isRequired: true,
-              keyboardType: TextInputType
-                  .number, // Spécifier que c'est un champ numérique
-            ),
-            const SizedBox(height: 20),
-          ],
-        ));
-  }
-
   Widget _buildScriptForm() {
     return Form(
         key: _formKeyPasswd,
@@ -743,5 +658,175 @@ class _SignUpPageState extends State<SignUpPage> {
         duration: const Duration(seconds: 3),
       ),
     );
+  }
+
+  //   Widget _buildChoiceForm() {
+  //   return Form(
+  //       key: _localisationkey,
+  //       child: Column(
+  //         children: [
+  //           const SizedBox(height: 5),
+  //           DropdownButtonFormField<Pays>(
+  //             decoration: const InputDecoration(
+  //               labelText: 'Pays',
+  //               border: OutlineInputBorder(),
+  //             ),
+  //             value: _selectedPays,
+  //             items: _paysList.map((Pays pays) {
+  //               return DropdownMenuItem<Pays>(
+  //                 value: pays,
+  //                 child: Row(
+  //                   mainAxisAlignment: MainAxisAlignment.start,
+  //                   crossAxisAlignment: CrossAxisAlignment.center,
+  //                   children: [
+  //                     if (pays.flag != null && pays.flag!.isNotEmpty)
+  //                       SizedBox(
+  //                         width: 20,
+  //                         height: 15,
+  //                         child: SvgPicture.network(
+  //                           pays.flag!,
+  //                           fit: BoxFit.cover,
+  //                         ),
+  //                       ),
+  //                     const SizedBox(width: 10),
+  //                     Text(
+  //                       pays.name ?? '',
+  //                       style: const TextStyle(fontSize: 14), // Police ajustée
+  //                     ),
+  //                   ],
+  //                 ),
+  //               );
+  //             }).toList(),
+  //             onChanged: (Pays? value) {
+  //               setState(() {
+  //                 _selectedPays = value; // Met à jour le pays sélectionné
+  //               });
+  //             },
+  //             validator: (value) {
+  //               if (value == null) {
+  //                 return 'Veuillez sélectionner un pays';
+  //               }
+  //               return null;
+  //             },
+  //           ),
+  //           const SizedBox(height: 20),
+  //           _buildTextFormField(
+  //               'Ville', 'Veuillez entrer votre ville', _villeController,
+  //               prefixIcon: Icons.location_city, // Icône pour "Ville"
+
+  //               isRequired: true),
+  //           const SizedBox(height: 20),
+  //           _buildTextFormField('Code Postal',
+  //               'Veuillez entrer votre Code Postal', _codePostalController,
+  //               prefixIcon: Icons.local_post_office, // Icône pour "Code Postal"
+
+  //               isRequired: true),
+  //           const SizedBox(height: 20),
+  //           _buildTextFormField(
+  //               'Address', 'Veuillez entrer votre Address', _addressController,
+  //               prefixIcon: Icons.home, // Icône pour "Address"
+
+  //               isRequired: true),
+  //           const SizedBox(height: 20),
+  //           _buildTextFormField(
+  //             'Téléphone',
+  //             'Veuillez entrer votre téléphone',
+  //             prefixIcon: Icons.phone, // Icône pour le champ "Téléphone"
+
+  //             _phoneController,
+  //             isPhone:
+  //                 true, // Activation de la validation pour le numéro de téléphone
+  //             isRequired: true,
+  //             keyboardType: TextInputType
+  //                 .number, // Spécifier que c'est un champ numérique
+  //           ),
+  //           const SizedBox(height: 20),
+  //         ],
+  //       ));
+  // }
+
+  Widget _buildChoiceForm() {
+    return Form(
+        key: _localisationkey,
+        child: Column(
+          children: [
+            const SizedBox(height: 5),
+            DropdownButtonFormField<Pays>(
+              decoration: const InputDecoration(
+                labelText: 'Pays',
+                border: OutlineInputBorder(),
+              ),
+              value: _selectedPays,
+              items: _paysList.map((Pays pays) {
+                return DropdownMenuItem<Pays>(
+                  value: pays,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      if (pays.flag != null && pays.flag!.isNotEmpty)
+                        SizedBox(
+                          width: 20,
+                          height: 15,
+                          child: SvgPicture.network(
+                            pays.flag!,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      const SizedBox(width: 10),
+                      Text(
+                        pays.name ?? '',
+                        style: const TextStyle(fontSize: 14), // Police ajustée
+                      ),
+                    ],
+                  ),
+                );
+              }).toList(),
+              onChanged: (Pays? value) {
+                setState(() {
+                  _selectedPays = value; // Met à jour le pays sélectionné
+                });
+              },
+              validator: (value) {
+                if (value == null) {
+                  return 'Veuillez sélectionner un pays';
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: 20),
+            _buildTextFormField(
+                'Ville', 'Veuillez entrer votre ville', _villeController,
+                prefixIcon: Icons.location_city, // Icône pour "Ville"
+
+                isRequired: true),
+            const SizedBox(height: 20),
+            _buildTextFormField('Code Postal',
+                'Veuillez entrer votre Code Postal', _codePostalController,
+                prefixIcon: Icons.local_post_office, // Icône pour "Code Postal"
+
+                isRequired: true),
+            const SizedBox(height: 20),
+            _buildTextFormField(
+                'Address', 'Veuillez entrer votre Address', _addressController,
+                prefixIcon: Icons.home, // Icône pour "Address"
+
+                isRequired: true),
+            const SizedBox(height: 20),
+            _buildTextFormField(
+              'Téléphone',
+              'Veuillez entrer votre téléphone',
+              prefixIcon: Icons.phone, // Icône pour le champ "Téléphone"
+
+              _phoneController,
+              isPhone:
+                  true, // Activation de la validation pour le numéro de téléphone
+              isRequired: true,
+              keyboardType: TextInputType
+                  .number, // Spécifier que c'est un champ numérique
+            ),
+            const SizedBox(height: 20),
+          ],
+        ));
   }
 }
