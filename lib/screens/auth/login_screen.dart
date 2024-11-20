@@ -165,34 +165,6 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  // Widget _buildLoginButton() {
-  //   return SizedBox(
-  //     width: double.infinity,
-  //     child: ElevatedButton(
-  //       onPressed:
-  //           isLoading ? null : _login, // Désactivation pendant le chargement
-  //       child: isLoading
-  //           ? const SizedBox(
-  //               width: 24,
-  //               height: 24,
-  //               child: CircularProgressIndicator(
-  //                 color: Colors.white,
-  //                 strokeWidth: 2.0,
-  //               ),
-  //             )
-  //           : const Text('Se connecter'),
-  //       style: ElevatedButton.styleFrom(
-  //         padding: const EdgeInsets.symmetric(vertical: 15),
-  //         shape: RoundedRectangleBorder(
-  //           borderRadius: BorderRadius.circular(10.0),
-  //         ),
-  //         backgroundColor: Colors.blueAccent,
-  //         foregroundColor: Colors.white,
-  //       ),
-  //     ),
-  //   );
-  // }
-
   Widget _buildLoginButton() {
     return SizedBox(
       width: double.infinity,
@@ -273,9 +245,15 @@ class _LoginPageState extends State<LoginPage> {
     // Si la validation est passée, effectuer la requête de connexion
     try {
       final response = await AuthRepository().login(email, password);
+      print('response $response');
       if (response['status'] == 'error') {
         setState(() {
-          generalError = 'Email ou mot de passe invalide'; // Message générique
+          if (response['message'] == 'Forbidden') {
+            generalError =
+                'Veuillez vérifier votre adresse e-mail avant de vous connecter.';
+          } else {
+            generalError = 'Email ou mot de passe invalide';
+          }
         });
       } else {
         SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -305,12 +283,6 @@ class _LoginPageState extends State<LoginPage> {
         const Text("Vous n'avez pas de compte ?"),
         TextButton(
           onPressed: () {
-            // Navigator.push(
-            //   context,
-            //   MaterialPageRoute(
-            //     builder: (context) => const SignupPage(),
-            //   ),
-            // );
             Navigator.push(
               context,
               MaterialPageRoute(
