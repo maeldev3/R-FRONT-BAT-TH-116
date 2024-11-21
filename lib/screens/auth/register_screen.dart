@@ -944,9 +944,15 @@ class _SignUpPageState extends State<SignUpPage> {
         pseudo: _pseudoController.text.trim(),
         email: _emailController.text.trim(),
         type_compte: _selectedTypeCompte,
-        address: _addressController.text.trim(),
-        codePostal: _codePostalController.text.trim(),
-        ville: _villeController.text.trim(),
+        address: _addressController.text.trim().isNotEmpty
+            ? _addressController.text.trim()
+            : _selectedAddress?.label,
+        codePostal: _codePostalController.text.trim().isNotEmpty
+            ? _codePostalController.text.trim()
+            : _selectedAddress?.citycode,
+        ville: _villeController.text.trim().isNotEmpty
+            ? _villeController.text.trim()
+            : _selectedAddress?.city,
         phone: _phoneController.text.trim(),
         pays: _selectedPays?.name ?? '',
         password: _passwordController.text,

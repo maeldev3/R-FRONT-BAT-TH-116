@@ -152,7 +152,8 @@ class Client {
       'username': pseudo,
       'type_compte': type_compte,
       'department': department,
-      'features': features, // Ajout des 'properties'
+      'features': features,
+      'municipality': municipality
       // 'images': images.map((image) => image.toJson()).toList(),
       // 'user': user?.toJson(),
     };
