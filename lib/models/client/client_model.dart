@@ -79,8 +79,12 @@ class Client {
   // Pays? pays;
   // final Map<String, dynamic> pays;
   // final List<CustomerImage> images;
-  final String? pays; // String au lieu de Map ou Pays
+  final String? pays;
   final User? user;
+  final String? region;
+  final String? department;
+  final String? municipality;
+  final List<Map<String, dynamic>>? features; // Propriétés supplémentaires
 
   Client({
     this.id,
@@ -97,6 +101,10 @@ class Client {
     // required this.images,
     this.user,
     this.type_compte,
+    this.region,
+    this.department,
+    this.municipality,
+    this.features, // Initialisation de 'properties'
   });
 
   // Factory method pour créer un Client à partir d'un JSON
@@ -110,13 +118,19 @@ class Client {
       ville: json['ville'],
       phone: json['phone'],
       pays: json['pays'],
+      department: json['department'],
+      region: json['region'],
       email: json['email'],
       password: json['password'],
       pseudo: json['username'],
       type_compte: json['type_compte'],
+      municipality: json['municipality'],
       // images: (json['images'] as List<dynamic>? ?? [])
       //     .map((imageJson) => CustomerImage.fromJson(imageJson))
       //     .toList(),
+      features: (json['features'] as List<dynamic>?)
+          ?.map((item) => Map<String, dynamic>.from(item))
+          .toList(),
       user: json['user'] != null ? User.fromJson(json['user']) : null,
     );
   }
@@ -132,10 +146,13 @@ class Client {
       'ville': ville,
       'phone': phone,
       'pays': pays,
+      'region': region,
       'email': email,
       'password': password,
       'username': pseudo,
       'type_compte': type_compte,
+      'department': department,
+      'features': features, // Ajout des 'properties'
       // 'images': images.map((image) => image.toJson()).toList(),
       // 'user': user?.toJson(),
     };
@@ -144,6 +161,6 @@ class Client {
 //  ${images.isNotEmpty ? images.map((e) => e.toString()).join(", ") : "No images"})
   @override
   String toString() {
-    return 'Client(name: $name, firstName: $firstName, address: $address, codePostal: $codePostal, ville: $ville, phone: $phone, pays: $pays, email: $email, user: ${user?.username ?? "N/A"}, images:';
+    return 'Client(features: $features,municipality $municipality,department: $department,name: $name, firstName: $firstName, address: $address, codePostal: $codePostal, ville: $ville, phone: $phone, pays: $pays, region: $region, email: $email, user: ${user?.username ?? "N/A"}, images:';
   }
 }

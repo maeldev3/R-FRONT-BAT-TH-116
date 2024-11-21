@@ -1,4 +1,5 @@
-import 'package:automoto/api/commune.dart';
+import 'package:automoto/models/commune.dart';
+import 'package:automoto/models/address.dart';
 import 'package:automoto/models/client/client_model.dart';
 import 'package:automoto/models/departement.dart';
 import 'package:automoto/models/pays/pays_model.dart';
@@ -7,6 +8,9 @@ import 'package:automoto/repositories/client_repository.dart';
 import 'package:automoto/repositories/localisation_repository.dart';
 import 'package:automoto/screens/auth/verify_code_screen.dart';
 import 'package:automoto/services/Pays/pays_service.dart';
+import 'package:automoto/widgets/register/contrie.dart';
+import 'package:automoto/widgets/register/custome_field.dart';
+import 'package:automoto/widgets/register/generic_drop_down.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -41,14 +45,17 @@ class _SignUpPageState extends State<SignUpPage> {
   final CountriesService _countriesService = CountriesService();
   final _clientRepository = ClientRepository();
   bool isLoading = false; // Variable pour suivre l'état de chargement
-
+  Map<String, dynamic>? features;
+  // List<Map<String, dynamic>>? = features;
   bool isRegionsLoading = true;
   bool isDepartementLoading = true;
   bool isCommunesLoading = true;
+  bool isAddressLoading = true;
   Pays? _selectedPays;
   Region? _selectedRegions;
   Departement? _selectedDepartement;
   Commune? _selectedCommune;
+  Address? _selectedAddress;
   final _localisationRepository = LocalisationRepository();
   List<Pays> _paysList = [
     Pays(name: 'France', flag: 'https://flagcdn.com/fr.svg'),
@@ -58,6 +65,7 @@ class _SignUpPageState extends State<SignUpPage> {
   List<Region> listregions = [];
   List<Departement> listdepartement = [];
   List<Commune> listcommune = [];
+  List<Address> listaddress = [];
 
   @override
   void initState() {
@@ -86,7 +94,7 @@ class _SignUpPageState extends State<SignUpPage> {
         });
       }
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error loading brands: $error')),
+        SnackBar(content: Text('Error loading _loadRegions: $error')),
       );
     }
   }
@@ -112,12 +120,13 @@ class _SignUpPageState extends State<SignUpPage> {
         });
       }
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error loading brands: $error')),
+        SnackBar(content: Text('Error loading fetchDepartments: $error')),
       );
     }
   }
 
   void fetchCommune(String item) async {
+    // print('item $item');
     setState(() {
       isCommunesLoading = true;
     });
@@ -125,10 +134,11 @@ class _SignUpPageState extends State<SignUpPage> {
     try {
       List<Commune> fetchedCommunes =
           await _localisationRepository.fetchCommunes(item);
+
       if (mounted) {
         setState(() {
           listcommune = fetchedCommunes;
-          print('listcommune $listcommune');
+          // print('listcommune $listcommune');
           isCommunesLoading = false;
         });
       }
@@ -139,7 +149,52 @@ class _SignUpPageState extends State<SignUpPage> {
         });
       }
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error loading brands: $error')),
+        SnackBar(content: Text('Error loading communue: $error')),
+      );
+    }
+  }
+
+  // List<Address> fetchedAddress = await _localisationRepository
+  //     .fetchAddressDetails(address, codesPostaux);
+  // print('liste information data  $fetchedAddress');
+  // if (mounted) {
+  //   setState(() {
+  //     listaddress = fetchedAddress;
+  //     // print('listaddress $listaddress');
+  //     isAddressLoading = false;
+  //   });
+  // }
+
+  void fetchAddressDetails(String address, List<String> codesPostaux) async {
+    setState(() {
+      isAddressLoading = true;
+    });
+
+    try {
+      // Appel de la méthode asynchrone
+      Map<String, dynamic> response = await _localisationRepository
+          .fetchAddressDetails(address, codesPostaux);
+
+      // Récupération des données
+      List<Address> addresses = response['addressDetails'];
+      Map<String, dynamic> additionalData = response['data'];
+
+      if (mounted) {
+        setState(() {
+          listaddress = addresses;
+          isAddressLoading = false;
+          features = additionalData;
+          print('features $features');
+        });
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(() {
+          isAddressLoading = false;
+        });
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error loading fetchAddressDetails: $error')),
       );
     }
   }
@@ -149,15 +204,14 @@ class _SignUpPageState extends State<SignUpPage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.blueGrey[700], // Fond plus subtil
-        elevation: 4, // Ombre plus légère pour une meilleure profondeur
+        elevation: 4,
         title: Text(
           'Inscription Automoto',
           style: TextStyle(
-            fontFamily: 'Roboto', // Choisir une police moderne
-            fontSize: 22, // Taille de police légèrement plus grande
-            fontWeight:
-                FontWeight.w600, // Police semi-grasse pour plus de lisibilité
-            color: Colors.white, // Texte en blanc pour le contraste
+            fontFamily: 'Roboto',
+            fontSize: 22,
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
           ),
         ),
         centerTitle: true,
@@ -615,6 +669,252 @@ class _SignUpPageState extends State<SignUpPage> {
         ));
   }
 
+  Widget _buildChoiceForm() {
+    return Form(
+        key: _localisationkey,
+        child: Column(
+          children: [
+            const SizedBox(height: 5),
+            DropdownButtonFormField<Pays>(
+              decoration: const InputDecoration(
+                labelText: 'Pays',
+                border: OutlineInputBorder(),
+              ),
+              value: _selectedPays,
+              items: _paysList.map((Pays pays) {
+                return DropdownMenuItem<Pays>(
+                  value: pays,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      if (pays.flag != null && pays.flag!.isNotEmpty)
+                        SizedBox(
+                          width: 20,
+                          height: 15,
+                          child: SvgPicture.network(
+                            pays.flag!,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      const SizedBox(width: 10),
+                      Text(
+                        pays.name ?? '',
+                        style: const TextStyle(fontSize: 14), // Police ajustée
+                      ),
+                    ],
+                  ),
+                );
+              }).toList(),
+              onChanged: (Pays? value) {
+                setState(() {
+                  _selectedPays = value; // Met à jour le pays sélectionné
+                });
+              },
+              validator: (value) {
+                if (value == null) {
+                  return 'Veuillez sélectionner un pays';
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: 20),
+            if (_selectedPays?.name == 'France') ...[
+              if (isRegionsLoading)
+                const Center(child: CircularProgressIndicator()),
+              if (!isRegionsLoading)
+                DropdownButtonFormField<Region>(
+                  decoration: const InputDecoration(
+                    labelText: 'Régions',
+                    border: OutlineInputBorder(),
+                  ),
+                  value: _selectedRegions,
+                  items: listregions.isEmpty
+                      ? null
+                      : listregions.map((Region item) {
+                          return DropdownMenuItem<Region>(
+                            value: item,
+                            child: Row(
+                              children: [
+                                Text(
+                                  item!.nom!,
+                                  style: const TextStyle(fontSize: 14),
+                                ),
+                              ],
+                            ),
+                          );
+                        }).toList(),
+                  onChanged: (Region? value) {
+                    setState(() {
+                      _selectedRegions = value;
+                      _selectedDepartement = null;
+                      listdepartement = [];
+                      if (value != null) {
+                        fetchDepartments(value!.code!);
+                      }
+                    });
+                  },
+                  validator: (value) {
+                    if (value == null) {
+                      return 'Veuillez sélectionner une région';
+                    }
+                    return null;
+                  },
+                  hint:
+                      const Text('Sélectionnez une région'), // Texte par défaut
+                ),
+              const SizedBox(height: 20),
+              if (!isDepartementLoading && _selectedRegions != null)
+                DropdownButtonFormField<Departement>(
+                  decoration: const InputDecoration(
+                    labelText: 'Départements',
+                    border: OutlineInputBorder(),
+                  ),
+                  value: _selectedDepartement,
+                  items: listdepartement.isEmpty
+                      ? null
+                      : listdepartement.map((Departement item) {
+                          return DropdownMenuItem<Departement>(
+                            value: item,
+                            child: Text(
+                              item.nom,
+                              style: const TextStyle(fontSize: 14),
+                            ),
+                          );
+                        }).toList(),
+                  onChanged: (Departement? value) {
+                    setState(() {
+                      _selectedDepartement = value;
+                      _selectedCommune = null;
+                      listcommune = [];
+                      if (value != null) {
+                        fetchCommune(value.code);
+                      }
+                    });
+                  },
+                  validator: (value) {
+                    if (value == null) {
+                      return 'Veuillez sélectionner un département';
+                    }
+                    return null;
+                  },
+                  hint: const Text('Sélectionnez un département'),
+                ),
+              const SizedBox(height: 20),
+              if (isCommunesLoading)
+                const Center(child: CircularProgressIndicator())
+              else if (_selectedDepartement != null)
+                DropdownButtonFormField<Commune>(
+                  decoration: const InputDecoration(
+                    labelText: 'Commune',
+                    border: OutlineInputBorder(),
+                  ),
+                  value: _selectedCommune,
+                  items: listcommune.isEmpty
+                      ? null
+                      : listcommune.map((Commune item) {
+                          return DropdownMenuItem<Commune>(
+                            value: item,
+                            child: Text(
+                              item!.nom!,
+                              style: const TextStyle(fontSize: 14),
+                            ),
+                          );
+                        }).toList(),
+                  onChanged: (Commune? value) {
+                    setState(() {
+                      _selectedCommune = value;
+                      _selectedAddress = null;
+                      listaddress = [];
+                      if (value != null) {
+                        fetchAddressDetails(value!.nom!, value!.codesPostaux!);
+                      }
+                    });
+                  },
+                  validator: (value) {
+                    if (value == null) {
+                      return 'Veuillez sélectionner un commune';
+                    }
+                    return null;
+                  },
+                  hint:
+                      const Text('Sélectionnez un commune'), // Texte par défaut
+                ),
+              const SizedBox(height: 20),
+              // if (isAddressLoading)
+              //   const Center(child: CircularProgressIndicator())
+              if (_selectedCommune != null)
+                DropdownButtonFormField<Address>(
+                  decoration: const InputDecoration(
+                    labelText: 'Address ',
+                    border: OutlineInputBorder(),
+                  ),
+                  value: _selectedAddress,
+                  items: listaddress.isEmpty
+                      ? null
+                      : listaddress.map((Address item) {
+                          return DropdownMenuItem<Address>(
+                            value: item,
+                            child: Text(
+                              item!.label!,
+                              style: const TextStyle(fontSize: 14),
+                            ),
+                          );
+                        }).toList(),
+                  onChanged: (Address? value) {
+                    setState(() {
+                      _selectedAddress = value;
+                    });
+                  },
+                  validator: (value) {
+                    if (value == null) {
+                      return 'Veuillez sélectionner un Address';
+                    }
+                    return null;
+                  },
+                  hint:
+                      const Text('Sélectionnez un Address'), // Texte par défaut
+                ),
+              const SizedBox(height: 20),
+            ] else if (_selectedPays?.name == 'Madagascar') ...[
+              _buildTextFormField(
+                'Ville à Madagascar',
+                'Veuillez entrer votre ville',
+                _villeController,
+                prefixIcon: Icons.location_city,
+              ),
+              const SizedBox(height: 20),
+              _buildTextFormField('Code Postal',
+                  'Veuillez entrer votre Code Postal', _codePostalController,
+                  prefixIcon:
+                      Icons.local_post_office, // Icône pour "Code Postal"
+
+                  isRequired: true),
+              const SizedBox(height: 20),
+              _buildTextFormField('Address', 'Veuillez entrer votre Address',
+                  _addressController,
+                  prefixIcon: Icons.home, // Icône pour "Address"
+
+                  isRequired: true),
+              const SizedBox(height: 20),
+              _buildTextFormField(
+                'Téléphone',
+                'Veuillez entrer votre téléphone',
+                prefixIcon: Icons.phone, // Icône pour le champ "Téléphone"
+
+                _phoneController,
+                isPhone:
+                    true, // Activation de la validation pour le numéro de téléphone
+                isRequired: true,
+                keyboardType: TextInputType
+                    .number, // Spécifier que c'est un champ numérique
+              ),
+              const SizedBox(height: 20),
+            ],
+          ],
+        ));
+  }
+
   Future<void> _submitForm() async {
     if (_passwordController.text.isEmpty ||
         _confirmPasswordController.text.isEmpty) {
@@ -639,20 +939,24 @@ class _SignUpPageState extends State<SignUpPage> {
 
     // Création de l'objet client
     Client client = Client(
-      firstName: _nomController.text.trim(),
-      name: _prenomController.text.trim(),
-      pseudo: _pseudoController.text.trim(),
-      email: _emailController.text.trim(),
-      type_compte: _selectedTypeCompte,
-      address: _addressController.text.trim(),
-      codePostal: _codePostalController.text.trim(),
-      ville: _villeController.text.trim(),
-      phone: _phoneController.text.trim(),
-      pays: _selectedPays?.name ?? '',
-      password: _passwordController.text,
-    );
+        firstName: _nomController.text.trim(),
+        name: _prenomController.text.trim(),
+        pseudo: _pseudoController.text.trim(),
+        email: _emailController.text.trim(),
+        type_compte: _selectedTypeCompte,
+        address: _addressController.text.trim(),
+        codePostal: _codePostalController.text.trim(),
+        ville: _villeController.text.trim(),
+        phone: _phoneController.text.trim(),
+        pays: _selectedPays?.name ?? '',
+        password: _passwordController.text,
+        region: _selectedRegions?.nom,
+        department: _selectedDepartement?.nom,
+        municipality: _selectedCommune?.nom,
+        features: features != null ? [features!] : null);
 
     try {
+      print('client $client');
       await _clientRepository.createClientGarage(client);
 
       // Succès
@@ -781,324 +1085,4 @@ class _SignUpPageState extends State<SignUpPage> {
   //         ],
   //       ));
   // }
-
-  Widget _buildChoiceForm() {
-    return Form(
-        key: _localisationkey,
-        child: Column(
-          children: [
-            const SizedBox(height: 5),
-            DropdownButtonFormField<Pays>(
-              decoration: const InputDecoration(
-                labelText: 'Pays',
-                border: OutlineInputBorder(),
-              ),
-              value: _selectedPays,
-              items: _paysList.map((Pays pays) {
-                return DropdownMenuItem<Pays>(
-                  value: pays,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      if (pays.flag != null && pays.flag!.isNotEmpty)
-                        SizedBox(
-                          width: 20,
-                          height: 15,
-                          child: SvgPicture.network(
-                            pays.flag!,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      const SizedBox(width: 10),
-                      Text(
-                        pays.name ?? '',
-                        style: const TextStyle(fontSize: 14), // Police ajustée
-                      ),
-                    ],
-                  ),
-                );
-              }).toList(),
-              onChanged: (Pays? value) {
-                setState(() {
-                  _selectedPays = value; // Met à jour le pays sélectionné
-                });
-              },
-              validator: (value) {
-                if (value == null) {
-                  return 'Veuillez sélectionner un pays';
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 20),
-            if (_selectedPays?.name == 'France') ...[
-              if (isRegionsLoading)
-                const Center(child: CircularProgressIndicator()),
-              if (!isRegionsLoading)
-                // DropdownButtonFormField<Region>(
-                //   decoration: const InputDecoration(
-                //     labelText: 'Régions',
-                //     border: OutlineInputBorder(),
-                //   ),
-                //   value: _selectedRegions,
-                //   items: listregions.map((Region item) {
-                //     return DropdownMenuItem<Region>(
-                //       value: item,
-                //       child: Row(
-                //         children: [
-                //           Text(
-                //             item.nom,
-                //             style: const TextStyle(fontSize: 14),
-                //           ),
-                //         ],
-                //       ),
-                //     );
-                //   }).toList(),
-                //   onChanged: (Region? value) {
-                //     setState(() {
-                //       _selectedRegions =
-                //           value; // Mettre à jour la région sélectionnée
-                //     });
-                //   },
-                //   validator: (value) {
-                //     if (value == null) {
-                //       return 'Veuillez sélectionner une région';
-                //     }
-                //     return null;
-                //   },
-                // ),
-
-                //   DropdownButtonFormField<Region>(
-                //     decoration: const InputDecoration(
-                //       labelText: 'Régions',
-                //       border: OutlineInputBorder(),
-                //     ),
-                //     value: _selectedRegions,
-                //     items: listregions.map((Region item) {
-                //       return DropdownMenuItem<Region>(
-                //         value: item,
-                //         child: Row(
-                //           children: [
-                //             Text(
-                //               item.nom,
-                //               style: const TextStyle(fontSize: 14),
-                //             ),
-                //           ],
-                //         ),
-                //       );
-                //     }).toList(),
-                //     onChanged: (Region? value) {
-                //       setState(() {
-                //         _selectedRegions =
-                //             value; // Mettre à jour la région sélectionnée
-                //         listdepartement = []; // Réinitialiser les départements
-                //         if (value != null) {
-                //           fetchDepartments(value
-                //               .code); // Charger les départements de la région sélectionnée
-                //         }
-                //       });
-                //     },
-                //     validator: (value) {
-                //       if (value == null) {
-                //         return 'Veuillez sélectionner une région';
-                //       }
-                //       return null;
-                //     },
-                //   ),
-                // const SizedBox(height: 20),
-                // if (!isDepartementLoading && _selectedRegions != null)
-                //   DropdownButtonFormField<Departement>(
-                //     decoration: const InputDecoration(
-                //       labelText: 'Départements',
-                //       border: OutlineInputBorder(),
-                //     ),
-                //     value: _selectedDepartement,
-                //     items: listdepartement.map((Departement item) {
-                //       return DropdownMenuItem<Departement>(
-                //         value: item,
-                //         child: Text(
-                //           item.nom,
-                //           style: const TextStyle(fontSize: 14),
-                //         ),
-                //       );
-                //     }).toList(),
-                //     onChanged: (Departement? value) {
-                //       setState(() {
-                //         _selectedDepartement =
-                //             value; // Met à jour le département sélectionné
-                //       });
-                //     },
-                //     validator: (value) {
-                //       if (value == null) {
-                //         return 'Veuillez sélectionner un département';
-                //       }
-                //       return null;
-                //     },
-                //   ),
-                // if (isDepartementLoading)
-                //   const Center(
-                //     child: CircularProgressIndicator(),
-                //   ),
-
-                DropdownButtonFormField<Region>(
-                  decoration: const InputDecoration(
-                    labelText: 'Régions',
-                    border: OutlineInputBorder(),
-                  ),
-                  value: _selectedRegions,
-                  items: listregions.isEmpty
-                      ? null
-                      : listregions.map((Region item) {
-                          return DropdownMenuItem<Region>(
-                            value: item,
-                            child: Row(
-                              children: [
-                                Text(
-                                  item.nom,
-                                  style: const TextStyle(fontSize: 14),
-                                ),
-                              ],
-                            ),
-                          );
-                        }).toList(),
-                  onChanged: (Region? value) {
-                    setState(() {
-                      _selectedRegions =
-                          value; // Mettre à jour la région sélectionnée
-                      _selectedDepartement =
-                          null; // Réinitialiser le département sélectionné
-                      listdepartement = []; // Réinitialiser les départements
-                      if (value != null) {
-                        fetchDepartments(
-                            value.code); // Charger les départements
-                      }
-                    });
-                  },
-                  validator: (value) {
-                    if (value == null) {
-                      return 'Veuillez sélectionner une région';
-                    }
-                    return null;
-                  },
-                  hint:
-                      const Text('Sélectionnez une région'), // Texte par défaut
-                ),
-              const SizedBox(height: 20),
-              if (!isDepartementLoading && _selectedRegions != null)
-                DropdownButtonFormField<Departement>(
-                  decoration: const InputDecoration(
-                    labelText: 'Départements',
-                    border: OutlineInputBorder(),
-                  ),
-                  value: _selectedDepartement,
-                  items: listdepartement.isEmpty
-                      ? null
-                      : listdepartement.map((Departement item) {
-                          return DropdownMenuItem<Departement>(
-                            value: item,
-                            child: Text(
-                              item.nom,
-                              style: const TextStyle(fontSize: 14),
-                            ),
-                          );
-                        }).toList(),
-                  onChanged: (Departement? value) {
-                    setState(() {
-                      _selectedDepartement = value;
-                      _selectedCommune = null;
-                      listcommune = [];
-                      if (value != null) {
-                        fetchCommune(value.code);
-                      }
-                    });
-                  },
-                  validator: (value) {
-                    if (value == null) {
-                      return 'Veuillez sélectionner un département';
-                    }
-                    return null;
-                  },
-                  hint: const Text(
-                      'Sélectionnez un département'), // Texte par défaut
-                ),
-              // if (isDepartementLoading)
-              //   const Center(
-              //     child: CircularProgressIndicator(),
-              //   ),
-              const SizedBox(height: 20),
-              if (isCommunesLoading)
-                const Center(child: CircularProgressIndicator())
-              else if (_selectedDepartement != null)
-                DropdownButtonFormField<Commune>(
-                  decoration: const InputDecoration(
-                    labelText: 'Commune',
-                    border: OutlineInputBorder(),
-                  ),
-                  value: _selectedCommune,
-                  items: listcommune.isEmpty
-                      ? null
-                      : listcommune.map((Commune item) {
-                          return DropdownMenuItem<Commune>(
-                            value: item,
-                            child: Text(
-                              item.nom,
-                              style: const TextStyle(fontSize: 14),
-                            ),
-                          );
-                        }).toList(),
-                  onChanged: (Commune? value) {
-                    setState(() {
-                      _selectedCommune = value;
-                    });
-                  },
-                  validator: (value) {
-                    if (value == null) {
-                      return 'Veuillez sélectionner un commune';
-                    }
-                    return null;
-                  },
-                  hint:
-                      const Text('Sélectionnez un commune'), // Texte par défaut
-                ),
-
-              const SizedBox(height: 20),
-            ] else if (_selectedPays?.name == 'Madagascar') ...[
-              _buildTextFormField(
-                'Ville à Madagascar',
-                'Veuillez entrer votre ville',
-                _villeController,
-                prefixIcon: Icons.location_city,
-              ),
-              const SizedBox(height: 20),
-              _buildTextFormField('Code Postal',
-                  'Veuillez entrer votre Code Postal', _codePostalController,
-                  prefixIcon:
-                      Icons.local_post_office, // Icône pour "Code Postal"
-
-                  isRequired: true),
-              const SizedBox(height: 20),
-              _buildTextFormField('Address', 'Veuillez entrer votre Address',
-                  _addressController,
-                  prefixIcon: Icons.home, // Icône pour "Address"
-
-                  isRequired: true),
-              const SizedBox(height: 20),
-              _buildTextFormField(
-                'Téléphone',
-                'Veuillez entrer votre téléphone',
-                prefixIcon: Icons.phone, // Icône pour le champ "Téléphone"
-
-                _phoneController,
-                isPhone:
-                    true, // Activation de la validation pour le numéro de téléphone
-                isRequired: true,
-                keyboardType: TextInputType
-                    .number, // Spécifier que c'est un champ numérique
-              ),
-              const SizedBox(height: 20),
-            ],
-          ],
-        ));
-  }
 }

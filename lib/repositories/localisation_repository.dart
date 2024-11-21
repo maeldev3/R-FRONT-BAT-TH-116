@@ -1,5 +1,6 @@
 import 'package:automoto/api/api_localisation.dart';
-import 'package:automoto/api/commune.dart';
+import 'package:automoto/models/commune.dart';
+import 'package:automoto/models/address.dart';
 import 'package:automoto/models/departement.dart';
 import 'package:automoto/models/region.dart';
 
@@ -21,9 +22,36 @@ class LocalisationRepository {
     return data.map((item) => Commune.fromJson(item)).toList();
   }
 
-  Future<List<Commune>> fetchAddressDetails(
-      String address, String codepostal) async {
-    List<dynamic> data = await api.fetchAddressDetails(address, codepostal);
-    return data.map((item) => Commune.fromJson(item)).toList();
+  // Future<List<Address>> fetchAddressDetails(
+  //     String address, List<String> codepostal) async {
+  //   List<dynamic> data = await api.fetchAddressDetails(address, codepostal);
+  //   return data.map((item) => Address.fromJson(item)).toList();
+  // }
+
+  Future<Map<String, dynamic>> fetchAddressDetails(
+      String address, List<String> postalCodes) async {
+    try {
+      // Fetch data from API
+      Map<String, dynamic> fetchedData =
+          await api.fetchAddressDetails(address, postalCodes);
+
+      // Check if address details exist
+      List<Map<String, dynamic>> addressDetails =
+          List<Map<String, dynamic>>.from(fetchedData['addressDetails'] ?? []);
+
+      // Map the data to Address objects
+      List<Address> addresses =
+          addressDetails.map((item) => Address.fromJson(item)).toList();
+
+      // Return both the addressDetails and the original data
+      return {'addressDetails': addresses, 'data': fetchedData['data']};
+    } catch (e) {
+      // Handle errors
+      print('Error fetching address details: $e');
+      return {
+        'addressDetails': [],
+        'data': {}
+      }; // Return empty list and empty data in case of error
+    }
   }
 }
