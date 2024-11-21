@@ -651,6 +651,20 @@ class _SignUpPageState extends State<SignUpPage> {
         child: Column(
           children: [
             const SizedBox(height: 5),
+            //  _buildTextFormField(
+            //     'Téléphone',
+            //     'Veuillez entrer votre téléphone',
+            //     prefixIcon: Icons.phone, // Icône pour le champ "Téléphone"
+
+            //     _phoneController,
+            //     isPhone:
+            //         true, // Activation de la validation pour le numéro de téléphone
+            //     isRequired: true,
+            //     keyboardType: TextInputType
+            //         .number, // Spécifier que c'est un champ numérique
+            //   ),
+            //   const SizedBox(height: 20),
+
             _buildTextFormField(
                 'Mot de passe',
                 'Le mot de passe doit contenir au moins 6 caractères',
@@ -897,19 +911,7 @@ class _SignUpPageState extends State<SignUpPage> {
 
                   isRequired: true),
               const SizedBox(height: 20),
-              _buildTextFormField(
-                'Téléphone',
-                'Veuillez entrer votre téléphone',
-                prefixIcon: Icons.phone, // Icône pour le champ "Téléphone"
-
-                _phoneController,
-                isPhone:
-                    true, // Activation de la validation pour le numéro de téléphone
-                isRequired: true,
-                keyboardType: TextInputType
-                    .number, // Spécifier que c'est un champ numérique
-              ),
-              const SizedBox(height: 20),
+             
             ],
           ],
         ));
@@ -949,7 +951,7 @@ class _SignUpPageState extends State<SignUpPage> {
             : _selectedAddress?.label,
         codePostal: _codePostalController.text.trim().isNotEmpty
             ? _codePostalController.text.trim()
-            : _selectedAddress?.citycode,
+            : _selectedAddress?.postcode,
         ville: _villeController.text.trim().isNotEmpty
             ? _villeController.text.trim()
             : _selectedAddress?.city,
