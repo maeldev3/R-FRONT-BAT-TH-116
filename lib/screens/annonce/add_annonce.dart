@@ -5,6 +5,7 @@ import 'package:automoto/repositories/annonce_repository.dart';
 import 'package:automoto/repositories/garages_repository.dart';
 import 'package:automoto/repositories/vehicle_repository.dart';
 import 'package:automoto/screens/annonce/list_annonce_screen.dart';
+import 'package:automoto/services/auth_service.dart';
 import 'package:automoto/widgets/annonce/mygarage.dart';
 import 'package:automoto/widgets/annonce/type_model.dart';
 import 'package:flutter/material.dart';
@@ -46,12 +47,15 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
 
   List<Vehicle> vehicles = [];
   List<Garage> mygarages = [];
+
+  Map<String, dynamic>? currentUser;
   bool isLoading = true;
   @override
   void initState() {
     super.initState();
     fetchVehicles();
     fetchMyGarages();
+    _loadUserInfo();
   }
 
   void fetchVehicles() async {
@@ -86,7 +90,6 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
       List<Garage> fetchedMyGarages = await garageRepository.myGarages();
       setState(() {
         mygarages = fetchedMyGarages;
-        print('mygarages $mygarages');
         isLoading = false;
       });
     } catch (error) {
@@ -99,6 +102,21 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
               Text('Erreur lors du chargement des garages uncheched : $error'),
         ),
       );
+    }
+  }
+
+  Future<void> _loadUserInfo() async {
+    try {
+      final authService =
+          AuthService(); // Assurez-vous que cette classe est bien définie
+      final user = await authService.getUser();
+      setState(() {
+        currentUser = user; // Met à jour l'état avec l'utilisateur chargé
+        print('currentUser ${currentUser!['type_compte']}');
+      });
+    } catch (error) {
+      debugPrint(
+          "Erreur lors du chargement des informations utilisateur : $error");
     }
   }
 
@@ -224,7 +242,11 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
       try {
         // Récupérer les données du formulaire
         final automotoId = int.parse(_automotoIdController.text);
-        final garageId = int.parse(_garageIdController.text);
+        // final garageId = int.parse(_garageIdController.text);
+        final garageId = _garageIdController.text.isNotEmpty
+            ? int.tryParse(_garageIdController.text)
+            : null;
+
         print('garageId $garageId');
         final title = _titleController.text;
         final description = _descriptionController.text;
@@ -365,12 +387,13 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
               ),
 
               // Vehicle Type
-              ListTile(
-                title: Text('Choisir Garage'),
-                subtitle: Text(_vehicleType ?? 'Choisir un véhicule'),
-                trailing: Icon(Icons.directions_car),
-                onTap: _showGarageTypeModal,
-              ),
+              if (currentUser!['type_compte'] == "Garage")
+                ListTile(
+                  title: Text('Choisir Garage'),
+                  subtitle: Text(_vehicleType ?? 'Choisir un Garage'),
+                  trailing: Icon(Icons.garage),
+                  onTap: _showGarageTypeModal,
+                ),
 
               SizedBox(height: 20),
 
