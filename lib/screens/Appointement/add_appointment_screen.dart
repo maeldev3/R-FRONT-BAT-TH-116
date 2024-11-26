@@ -223,20 +223,32 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
         inputFormatters: inputFormatters,
         maxLines: maxLines ?? 1, // Définit le nombre de lignes, par défaut 1
 
-        decoration: decoration ??
-            InputDecoration(
-              // Use passed decoration or default
-              labelText: label,
-              filled: true,
-              fillColor:
-                  Colors.grey[200], // Slightly lighter gray for a subtle effect
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide.none,
-              ),
-              contentPadding:
-                  EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
-            ),
+        // decoration: decoration ??
+        //     InputDecoration(
+        //       // Use passed decoration or default
+        //       labelText: label,
+        //       filled: true,
+        //       fillColor:
+        //           Colors.grey[200], // Slightly lighter gray for a subtle effect
+        //       border: OutlineInputBorder(
+        //         borderRadius: BorderRadius.circular(8),
+        //         borderSide: BorderSide.none,
+        //       ),
+        //       contentPadding:
+        //           EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
+        //     ),
+
+        decoration: InputDecoration(
+          // hintText: hintText,
+          labelText: label,
+          filled: true,
+          fillColor: const Color(0xFFF3F4F8),
+          // prefixIcon: Icon(prefixIcon, color: Colors.grey),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide.none,
+          ),
+        ),
 
         validator: validator ??
             (value) {

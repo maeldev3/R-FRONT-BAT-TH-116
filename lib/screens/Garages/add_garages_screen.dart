@@ -188,9 +188,20 @@ class _AddGaragePageState extends State<AddGarageScreen> {
               // _buildTextField(controller: _paysController, label: 'Pays'),
               // DropdownButton pour sélectionner un pays
               DropdownButtonFormField<Pays>(
+                // decoration: InputDecoration(
+                //   labelText: 'Pays',
+                //   border: OutlineInputBorder(),
+                // ),
                 decoration: InputDecoration(
+                  // hintText: hintText,
                   labelText: 'Pays',
-                  border: OutlineInputBorder(),
+                  filled: true,
+                  fillColor: const Color(0xFFF3F4F8),
+                  // prefixIcon: Icon(prefixIcon, color: Colors.grey),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
                 ),
                 value: _selectedPays,
                 items: _paysList.map((Pays pays) {
@@ -218,9 +229,20 @@ class _AddGaragePageState extends State<AddGarageScreen> {
               // _buildTextField(
               //     controller: _languageController, label: 'Langue Utilisée'),
               DropdownButtonFormField(
+                // decoration: InputDecoration(
+                //   labelText: 'Langue',
+                //   border: OutlineInputBorder(),
+                // ),
                 decoration: InputDecoration(
+                  // hintText: hintText,
                   labelText: 'Langue',
-                  border: OutlineInputBorder(),
+                  filled: true,
+                  fillColor: const Color(0xFFF3F4F8),
+                  // prefixIcon: Icon(prefixIcon, color: Colors.grey),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
                 ),
                 value: _selectedLanguages,
                 items: _languages.map((String language) {
@@ -256,9 +278,20 @@ class _AddGaragePageState extends State<AddGarageScreen> {
               // _buildTextField(
               //     controller: _specialityController, label: 'Spécialité'),
               DropdownButtonFormField(
+                // decoration: InputDecoration(
+                //   labelText: 'Spécialité',
+                //   border: OutlineInputBorder(),
+                // ),
                 decoration: InputDecoration(
+                  // hintText: hintText,
                   labelText: 'Spécialité',
-                  border: OutlineInputBorder(),
+                  filled: true,
+                  fillColor: const Color(0xFFF3F4F8),
+                  // prefixIcon: Icon(prefixIcon, color: Colors.grey),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
                 ),
                 value: _selectedSpeciality,
                 items: _speciality.map((String speciality) {
@@ -402,9 +435,20 @@ class _AddGaragePageState extends State<AddGarageScreen> {
         controller: controller,
         keyboardType: inputType,
         maxLines: maxLines,
+        // decoration: InputDecoration(
+        //   labelText: label,
+        //   border: OutlineInputBorder(),
+        // ),
         decoration: InputDecoration(
+          // hintText: hintText,
           labelText: label,
-          border: OutlineInputBorder(),
+          filled: true,
+          fillColor: const Color(0xFFF3F4F8),
+          // prefixIcon: Icon(prefixIcon, color: Colors.grey),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide.none,
+          ),
         ),
         validator: (value) {
           if (value == null || value.isEmpty) {

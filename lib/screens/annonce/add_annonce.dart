@@ -1,8 +1,11 @@
 import 'package:automoto/api/api_annonce.dart';
+import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/vehicle.dart';
 import 'package:automoto/repositories/annonce_repository.dart';
+import 'package:automoto/repositories/garages_repository.dart';
 import 'package:automoto/repositories/vehicle_repository.dart';
 import 'package:automoto/screens/annonce/list_annonce_screen.dart';
+import 'package:automoto/widgets/annonce/mygarage.dart';
 import 'package:automoto/widgets/annonce/type_model.dart';
 import 'package:flutter/material.dart';
 import 'package:automoto/models/annonce.dart';
@@ -25,6 +28,7 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
   final TextEditingController _exchangeItemController = TextEditingController();
   final TextEditingController _automotoIdController = TextEditingController();
   final VehicleRepository vehicleRepository = VehicleRepository();
+  final GaragesRepository garageRepository = GaragesRepository();
   // final AnnonceRepository annonceRepository = AnnonceRepository();
   final AnnonceRepository annonceRepository =
       AnnonceRepository(apiService: AnnonceApiService());
@@ -40,11 +44,13 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
   String? _vehicleType; // Vehicle type (e.g., Voiture, Moto)
 
   List<Vehicle> vehicles = [];
+  List<Garage> mygarages = [];
   bool isLoading = true;
   @override
   void initState() {
     super.initState();
     fetchVehicles();
+    fetchMyGarages();
   }
 
   void fetchVehicles() async {
@@ -56,7 +62,6 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
           await vehicleRepository.fetchVehiclesunchecked();
       setState(() {
         vehicles = fetchedVehicles;
-        print('vehicles $vehicles');
         isLoading = false;
       });
     } catch (error) {
@@ -67,6 +72,30 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
         SnackBar(
           content: Text(
               'Erreur lors du chargement des véhicules uncheched : $error'),
+        ),
+      );
+    }
+  }
+
+  void fetchMyGarages() async {
+    setState(() {
+      isLoading = true;
+    });
+    try {
+      List<Garage> fetchedMyGarages = await garageRepository.myGarages();
+      setState(() {
+        mygarages = fetchedMyGarages;
+        print('mygarages $mygarages');
+        isLoading = false;
+      });
+    } catch (error) {
+      setState(() {
+        // isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content:
+              Text('Erreur lors du chargement des garages uncheched : $error'),
         ),
       );
     }
@@ -120,6 +149,27 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
                   vehicle.id.toString(); // Store the automoto_id
             });
             Navigator.pop(context); // Close modal
+          },
+        );
+      },
+    );
+  }
+
+  void _showGarageTypeModal() {
+    showModalBottomSheet(
+      context: context,
+      builder: (BuildContext context) {
+        return GarageTypeModal(
+          garages: mygarages,
+          isLoading: isLoading,
+          onSelectGarage: (garage) {
+            setState(() {
+              // Concatenate marque, modele, and annee and update the input
+              _vehicleType =
+                  '${garage!.name ?? 'Garage inconnue'} ${garage!.siret ?? 'Siret sans nom'} (${garage.ville ?? 'Ville inconnue'})';
+              _automotoIdController.text = garage.id.toString();
+            });
+            Navigator.pop(context);
           },
         );
       },
@@ -309,6 +359,14 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
                 subtitle: Text(_vehicleType ?? 'Choisir un véhicule'),
                 trailing: Icon(Icons.directions_car),
                 onTap: _showVehicleTypeModal,
+              ),
+
+              // Vehicle Type
+              ListTile(
+                title: Text('Choisir Garage'),
+                subtitle: Text(_vehicleType ?? 'Choisir un véhicule'),
+                trailing: Icon(Icons.directions_car),
+                onTap: _showGarageTypeModal,
               ),
 
               SizedBox(height: 20),

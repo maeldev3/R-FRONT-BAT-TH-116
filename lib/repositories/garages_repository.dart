@@ -12,4 +12,13 @@ class GaragesRepository {
   Future<void> createGarage(Garage garage, List<File> images) async {
     await garageService.createNewGarage(garage.toJson(), images);
   }
+
+  // Future<List<Vehicle>> myGarages() async {
+  //   await garageService.myGarages();
+  // }
+
+  Future<List<Garage>> myGarages() async {
+    List<dynamic> vehicleList = await garageService.myGarages();
+    return vehicleList.map((item) => Garage.fromJson(item)).toList();
+  }
 }

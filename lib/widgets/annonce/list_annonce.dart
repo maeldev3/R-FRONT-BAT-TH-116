@@ -145,9 +145,8 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
               ),
             ),
             Text(
-              widget.annonce.datePublication != null
-                  ? timeago.format(widget.annonce.datePublication!,
-                      locale: 'fr')
+              widget.annonce.createdAt != null
+                  ? timeago.format(widget.annonce.createdAt!, locale: 'fr')
                   : 'Date inconnue',
               style: const TextStyle(
                 color: Colors.grey,

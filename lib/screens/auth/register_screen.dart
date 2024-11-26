@@ -7,14 +7,10 @@ import 'package:automoto/models/region.dart';
 import 'package:automoto/repositories/client_repository.dart';
 import 'package:automoto/repositories/localisation_repository.dart';
 import 'package:automoto/screens/auth/verify_code_screen.dart';
-import 'package:automoto/services/Pays/pays_service.dart';
-import 'package:automoto/widgets/register/contrie.dart';
-import 'package:automoto/widgets/register/custome_field.dart';
-import 'package:automoto/widgets/register/generic_drop_down.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart'; // Import the flutter_svg package
+import '../../widgets/region/region.dart';
 
 class SignUpPage extends StatefulWidget {
   @override
@@ -23,7 +19,6 @@ class SignUpPage extends StatefulWidget {
 
 class _SignUpPageState extends State<SignUpPage> {
   int _currentStep = 0;
-  // final _formKey = GlobalKey<FormState>();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final GlobalKey<FormState> _localisationkey = GlobalKey<FormState>();
 
@@ -33,20 +28,16 @@ class _SignUpPageState extends State<SignUpPage> {
   final TextEditingController _pseudoController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   String? _selectedTypeCompte = 'Client';
-  // Controllers pour les champs de mot de passe
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController =
       TextEditingController();
-  // Controllers pour les champs de texte
-  final TextEditingController _villeController = TextEditingController();
+
   final TextEditingController _codePostalController = TextEditingController();
   final TextEditingController _addressController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
-  final CountriesService _countriesService = CountriesService();
   final _clientRepository = ClientRepository();
   bool isLoading = false; // Variable pour suivre l'état de chargement
   Map<String, dynamic>? features;
-  // List<Map<String, dynamic>>? = features;
   bool isRegionsLoading = true;
   bool isDepartementLoading = true;
   bool isCommunesLoading = true;
@@ -66,6 +57,16 @@ class _SignUpPageState extends State<SignUpPage> {
   List<Departement> listdepartement = [];
   List<Commune> listcommune = [];
   List<Address> listaddress = [];
+
+  String? selectedRegion = "ANALAMANGA"; // Exemple de valeur initiale
+
+  String? selectedDistrict;
+  String? selectedCommune;
+  String? selectedFokontany;
+
+  Map<String, dynamic> selectedRegionData = {};
+  Map<String, dynamic> selectedDistrictData = {};
+  List<Map<String, dynamic>> selectedCommuneData = [];
 
   @override
   void initState() {
@@ -153,17 +154,6 @@ class _SignUpPageState extends State<SignUpPage> {
       );
     }
   }
-
-  // List<Address> fetchedAddress = await _localisationRepository
-  //     .fetchAddressDetails(address, codesPostaux);
-  // print('liste information data  $fetchedAddress');
-  // if (mounted) {
-  //   setState(() {
-  //     listaddress = fetchedAddress;
-  //     // print('listaddress $listaddress');
-  //     isAddressLoading = false;
-  //   });
-  // }
 
   void fetchAddressDetails(String address, List<String> codesPostaux) async {
     setState(() {
@@ -504,7 +494,7 @@ class _SignUpPageState extends State<SignUpPage> {
               'Veuillez entrer votre nom',
               prefixIcon: Icons.person, // Icône pour le champ "Nom"
               _nomController,
-              isRequired: false),
+              isRequired: true),
           const SizedBox(height: 20),
           _buildTextFormField(
               'Prénom',
@@ -515,7 +505,7 @@ class _SignUpPageState extends State<SignUpPage> {
           const SizedBox(height: 20),
           _buildTextFormField(
               'Pseudo', 'Veuillez entrer votre pseudo', _pseudoController,
-              prefixIcon: Icons.alternate_email, isRequired: false),
+              prefixIcon: Icons.alternate_email, isRequired: true),
           const SizedBox(height: 20),
           _buildTextFormField(
             'Email',
@@ -523,7 +513,7 @@ class _SignUpPageState extends State<SignUpPage> {
             prefixIcon: Icons.email, // Icône pour le champ "Email"
             _emailController,
             keyboardType: TextInputType.emailAddress,
-            isEmail: false, // Active la vérification du format email
+            isEmail: true, // Active la vérification du format email
           ),
           const SizedBox(height: 20),
         ],
@@ -651,20 +641,19 @@ class _SignUpPageState extends State<SignUpPage> {
         child: Column(
           children: [
             const SizedBox(height: 5),
-            //  _buildTextFormField(
-            //     'Téléphone',
-            //     'Veuillez entrer votre téléphone',
-            //     prefixIcon: Icons.phone, // Icône pour le champ "Téléphone"
+            _buildTextFormField(
+              'Téléphone',
+              'Veuillez entrer votre téléphone',
+              prefixIcon: Icons.phone, // Icône pour le champ "Téléphone"
 
-            //     _phoneController,
-            //     isPhone:
-            //         true, // Activation de la validation pour le numéro de téléphone
-            //     isRequired: true,
-            //     keyboardType: TextInputType
-            //         .number, // Spécifier que c'est un champ numérique
-            //   ),
-            //   const SizedBox(height: 20),
-
+              _phoneController,
+              isPhone:
+                  true, // Activation de la validation pour le numéro de téléphone
+              isRequired: true,
+              keyboardType: TextInputType
+                  .number, // Spécifier que c'est un champ numérique
+            ),
+            const SizedBox(height: 20),
             _buildTextFormField(
                 'Mot de passe',
                 'Le mot de passe doit contenir au moins 6 caractères',
@@ -891,19 +880,103 @@ class _SignUpPageState extends State<SignUpPage> {
                 ),
               const SizedBox(height: 20),
             ] else if (_selectedPays?.name == 'Madagascar') ...[
-              _buildTextFormField(
-                'Ville à Madagascar',
-                'Veuillez entrer votre ville',
-                _villeController,
-                prefixIcon: Icons.location_city,
+              DropdownButtonFormField<String>(
+                // hint: Text("Choisir Region"),
+                decoration: const InputDecoration(
+                  labelText: 'Régions ',
+                  border: OutlineInputBorder(),
+                ),
+                value: selectedRegion,
+                onChanged: (String? newRegion) {
+                  setState(() {
+                    selectedRegion = newRegion;
+                    selectedDistrict = null;
+                    selectedCommune = null;
+                    selectedRegionData = mapmada[0][newRegion] ?? {};
+                  });
+                },
+                items: mapmada
+                    .expand((item) {
+                      List<String> regions = item.keys.toList();
+                      return regions.map((region) {
+                        return DropdownMenuItem<String>(
+                          value: region,
+                          child: Text(region),
+                        );
+                      }).toList();
+                    })
+                    .toSet()
+                    .toList(),
               ),
               const SizedBox(height: 20),
-              _buildTextFormField('Code Postal',
-                  'Veuillez entrer votre Code Postal', _codePostalController,
-                  prefixIcon:
-                      Icons.local_post_office, // Icône pour "Code Postal"
+              // Dropdown pour la sélection du district
+              DropdownButtonFormField<String>(
+                decoration: const InputDecoration(
+                  labelText: 'Département',
+                  border: OutlineInputBorder(),
+                ),
+                value: selectedDistrict,
+                onChanged: (String? newDistrict) {
+                  setState(() {
+                    selectedDistrict = newDistrict;
+                    selectedCommune = null; // Réinitialise la commune
+                    selectedDistrictData =
+                        selectedRegionData[newDistrict!] ?? {};
+                  });
+                },
+                items: selectedRegionData.isNotEmpty
+                    ? selectedRegionData.keys.map((district) {
+                        return DropdownMenuItem<String>(
+                          value: district,
+                          child: Text(district),
+                        );
+                      }).toList()
+                    : [],
+              ),
+              const SizedBox(height: 20),
+              // Dropdown pour la sélection de la commune
+              DropdownButtonFormField<String>(
+                decoration: const InputDecoration(
+                  labelText: 'Commune',
+                  border: OutlineInputBorder(),
+                ),
+                value: selectedCommune,
+                onChanged: (String? newCommune) {
+                  setState(() {
+                    selectedFokontany = null;
+                    selectedCommune = newCommune;
+                    selectedCommuneData =
+                        selectedDistrictData[newCommune!] ?? [];
+                  });
+                },
+                items: selectedDistrictData.keys.map((commune) {
+                  // Seul le nom parent (clé) est affiché
+                  return DropdownMenuItem<String>(
+                    value: commune,
+                    child: Text(commune),
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 20),
 
-                  isRequired: true),
+              DropdownButtonFormField<String>(
+                decoration: const InputDecoration(
+                  labelText: 'Quartier ',
+                  border: OutlineInputBorder(),
+                ),
+                value: selectedFokontany,
+                onChanged: (String? newFokontany) {
+                  setState(() {
+                    selectedFokontany = newFokontany;
+                  });
+                },
+                items: selectedCommuneData.map((data) {
+                  return DropdownMenuItem<String>(
+                    value: data['fokontany'],
+                    child: Text(data['fokontany']),
+                  );
+                }).toList(),
+              ),
               const SizedBox(height: 20),
               _buildTextFormField('Address', 'Veuillez entrer votre Address',
                   _addressController,
@@ -911,7 +984,6 @@ class _SignUpPageState extends State<SignUpPage> {
 
                   isRequired: true),
               const SizedBox(height: 20),
-             
             ],
           ],
         ));
@@ -952,15 +1024,15 @@ class _SignUpPageState extends State<SignUpPage> {
         codePostal: _codePostalController.text.trim().isNotEmpty
             ? _codePostalController.text.trim()
             : _selectedAddress?.postcode,
-        ville: _villeController.text.trim().isNotEmpty
-            ? _villeController.text.trim()
-            : _selectedAddress?.city,
+        ville: selectedCommune ?? _selectedAddress?.city,
         phone: _phoneController.text.trim(),
         pays: _selectedPays?.name ?? '',
         password: _passwordController.text,
-        region: _selectedRegions?.nom,
-        department: _selectedDepartement?.nom,
-        municipality: _selectedCommune?.nom,
+        // region: _selectedRegions?.nom ?? selectedRegion,
+        region:
+            _selectedRegions != null ? _selectedRegions?.nom : selectedRegion,
+        department: _selectedDepartement?.nom ?? selectedDistrict,
+        municipality: _selectedCommune?.nom ?? selectedCommune,
         features: features != null ? [features!] : null);
 
     try {
@@ -1008,89 +1080,4 @@ class _SignUpPageState extends State<SignUpPage> {
       ),
     );
   }
-
-  //   Widget _buildChoiceForm() {
-  //   return Form(
-  //       key: _localisationkey,
-  //       child: Column(
-  //         children: [
-  //           const SizedBox(height: 5),
-  //           DropdownButtonFormField<Pays>(
-  //             decoration: const InputDecoration(
-  //               labelText: 'Pays',
-  //               border: OutlineInputBorder(),
-  //             ),
-  //             value: _selectedPays,
-  //             items: _paysList.map((Pays pays) {
-  //               return DropdownMenuItem<Pays>(
-  //                 value: pays,
-  //                 child: Row(
-  //                   mainAxisAlignment: MainAxisAlignment.start,
-  //                   crossAxisAlignment: CrossAxisAlignment.center,
-  //                   children: [
-  //                     if (pays.flag != null && pays.flag!.isNotEmpty)
-  //                       SizedBox(
-  //                         width: 20,
-  //                         height: 15,
-  //                         child: SvgPicture.network(
-  //                           pays.flag!,
-  //                           fit: BoxFit.cover,
-  //                         ),
-  //                       ),
-  //                     const SizedBox(width: 10),
-  //                     Text(
-  //                       pays.name ?? '',
-  //                       style: const TextStyle(fontSize: 14), // Police ajustée
-  //                     ),
-  //                   ],
-  //                 ),
-  //               );
-  //             }).toList(),
-  //             onChanged: (Pays? value) {
-  //               setState(() {
-  //                 _selectedPays = value; // Met à jour le pays sélectionné
-  //               });
-  //             },
-  //             validator: (value) {
-  //               if (value == null) {
-  //                 return 'Veuillez sélectionner un pays';
-  //               }
-  //               return null;
-  //             },
-  //           ),
-  //           const SizedBox(height: 20),
-  //           _buildTextFormField(
-  //               'Ville', 'Veuillez entrer votre ville', _villeController,
-  //               prefixIcon: Icons.location_city, // Icône pour "Ville"
-
-  //               isRequired: true),
-  //           const SizedBox(height: 20),
-  //           _buildTextFormField('Code Postal',
-  //               'Veuillez entrer votre Code Postal', _codePostalController,
-  //               prefixIcon: Icons.local_post_office, // Icône pour "Code Postal"
-
-  //               isRequired: true),
-  //           const SizedBox(height: 20),
-  //           _buildTextFormField(
-  //               'Address', 'Veuillez entrer votre Address', _addressController,
-  //               prefixIcon: Icons.home, // Icône pour "Address"
-
-  //               isRequired: true),
-  //           const SizedBox(height: 20),
-  //           _buildTextFormField(
-  //             'Téléphone',
-  //             'Veuillez entrer votre téléphone',
-  //             prefixIcon: Icons.phone, // Icône pour le champ "Téléphone"
-
-  //             _phoneController,
-  //             isPhone:
-  //                 true, // Activation de la validation pour le numéro de téléphone
-  //             isRequired: true,
-  //             keyboardType: TextInputType
-  //                 .number, // Spécifier que c'est un champ numérique
-  //           ),
-  //           const SizedBox(height: 20),
-  //         ],
-  //       ));
-  // }
 }
