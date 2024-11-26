@@ -50,7 +50,7 @@ class UserTile extends StatelessWidget {
         //     NetworkImage(user.profileImage), // User's profile image
       ),
       title: Text(
-        user.username,
+        user!.username!,
         style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
       ),
       subtitle: Text(

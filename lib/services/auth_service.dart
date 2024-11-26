@@ -10,9 +10,23 @@ import 'package:shared_preferences/shared_preferences.dart';
 class AuthService {
   final String apiUrl = AppConfig.baseUrl;
 
-  Future<String?> getUser() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString('user');
+  Future<Map<String, dynamic>?> getUser() async {
+    // final prefs = await SharedPreferences.getInstance();
+    // return prefs.getString('user');
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final userJson = prefs.getString('user');
+
+      if (userJson == null) {
+        return null;
+      }
+
+      // Décoder les données JSON
+      return jsonDecode(userJson) as Map<String, dynamic>;
+    } catch (e) {
+      print("Erreur lors de la récupération de l'utilisateur : $e");
+      return null; // Retourner null en cas d'erreur
+    }
   }
 
   // Future<dynamic> login(String email, String password) async {

@@ -27,6 +27,7 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
   final TextEditingController _priceController = TextEditingController();
   final TextEditingController _exchangeItemController = TextEditingController();
   final TextEditingController _automotoIdController = TextEditingController();
+  final TextEditingController _garageIdController = TextEditingController();
   final VehicleRepository vehicleRepository = VehicleRepository();
   final GaragesRepository garageRepository = GaragesRepository();
   // final AnnonceRepository annonceRepository = AnnonceRepository();
@@ -167,7 +168,7 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
               // Concatenate marque, modele, and annee and update the input
               _vehicleType =
                   '${garage!.name ?? 'Garage inconnue'} ${garage!.siret ?? 'Siret sans nom'} (${garage.ville ?? 'Ville inconnue'})';
-              _automotoIdController.text = garage.id.toString();
+              _garageIdController.text = garage.id.toString();
             });
             Navigator.pop(context);
           },
@@ -223,6 +224,8 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
       try {
         // Récupérer les données du formulaire
         final automotoId = int.parse(_automotoIdController.text);
+        final garageId = int.parse(_garageIdController.text);
+        print('garageId $garageId');
         final title = _titleController.text;
         final description = _descriptionController.text;
         final price = double.parse(
@@ -235,21 +238,21 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
 
         // Créer une instance de l'objet Annonce
         final annonce = Annonce(
-          id: 0, // Création d'une nouvelle annonce
-          title: title,
-          description: description,
-          price: price,
-          transactionType: transactionType,
-          type: type,
-          exchangeItem: exchangeItem,
-          isSold: _isSold,
-          isExchanged: _isExchanged,
-          isDeposited: _isDeposited,
-          automoto_id: automotoId,
-          datePublication: DateTime.parse(datePublication),
-          dateExpiration: DateTime.parse(dateExpiration),
-          isActive: true, // Annonce activée par défaut
-        );
+            id: 0, // Création d'une nouvelle annonce
+            title: title,
+            description: description,
+            price: price,
+            transactionType: transactionType,
+            type: type,
+            exchangeItem: exchangeItem,
+            isSold: _isSold,
+            isExchanged: _isExchanged,
+            isDeposited: _isDeposited,
+            automoto_id: automotoId,
+            datePublication: DateTime.parse(datePublication),
+            dateExpiration: DateTime.parse(dateExpiration),
+            isActive: true, // Annonce activée par défaut
+            garage_id: garageId);
 
         // Envoyer l'annonce au dépôt pour création
         await annonceRepository.createAnnonce(annonce);

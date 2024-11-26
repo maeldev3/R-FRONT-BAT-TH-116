@@ -35,7 +35,8 @@ class _DrawerWidgetState extends State<DrawerWidget> {
       final userData = await authService.getUser();
 
       if (userData != null) {
-        final user = jsonDecode(userData) as Map<String, dynamic>;
+        // final user = jsonDecode(userData) as Map<String, dynamic>;
+        final user = userData;
 
         setState(() {
           userName = user['username'] ?? "Utilisateur";

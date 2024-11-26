@@ -274,6 +274,7 @@ class Annonce {
       'description': description,
       'type': type,
       'automoto_id': automoto_id,
+      'garage_id': garage_id,
       'transaction_type': transactionType,
       'price': price,
       'is_sold': isSold,

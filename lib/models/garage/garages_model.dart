@@ -1,3 +1,4 @@
+import 'package:automoto/models/client/client_model.dart';
 import 'package:automoto/models/images/images_model.dart';
 import 'package:automoto/models/user_model.dart';
 
@@ -30,7 +31,8 @@ class Garage {
   final bool is_active; // Modifié pour le rendre non nullable
   // final User? user; // User peut être nullable
   final List<GarageImage> images; // Cette propriété doit être requise
-
+  Client? client;
+  User? user;
   Garage({
     this.id,
     // this.userId,
@@ -58,8 +60,9 @@ class Garage {
     this.insurance,
     this.languages,
     required this.is_active,
-    // this.user,
+    this.user,
     required this.images,
+    this.client,
   });
 
   Map<String, dynamic> toJson() {
@@ -132,6 +135,8 @@ class Garage {
       languages: json['languages'],
       is_active: json['is_active'] == 1,
       images: imagesList,
+      client: json['client'] != null ? Client.fromJson(json['client']) : null,
+      user: json['user'] != null ? User.fromJson(json['user']) : null,
     );
   }
 

@@ -137,7 +137,8 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              widget.annonce.client?.name ?? 'Nom inconnu',
+              widget.annonce.client?.name ??
+                  widget.annonce!.garage!.user!.name!,
               style: const TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
