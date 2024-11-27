@@ -83,7 +83,7 @@ class _VehicleTypeModalState extends State<GarageTypeModal> {
                               widget.selectedVehicle?.id == item.id;
                           return ListTile(
                             title: Text(
-                              '${item.name ?? 'Name inconnue'} ${item.ville ?? 'Ville sans nom'} (${item.address ?? 'Address inconnue'})',
+                              '${item.name ?? ''} ${item.siret ?? ''} (${item.siren ?? ''})',
                               style: TextStyle(fontWeight: FontWeight.bold),
                             ),
                             trailing: isSelected

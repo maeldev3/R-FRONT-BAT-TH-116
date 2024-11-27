@@ -62,28 +62,20 @@ class ProfilePage extends StatelessWidget {
             ),
             const SizedBox(height: 20),
 
-            // // Section Téléphone
-            // _buildInfoRow(
-            //   Icons.phone,
-            //   "Numéro de Téléphone",
-            //   const ["Mobile : (209) 555-0104"],
-            // ),
-            // const SizedBox(height: 20),
-
-            // // Section Équipe
-            // _buildInfoRow(
-            //   Icons.group,
-            //   "Équipe",
-            //   const ["Équipe des opérations de projet"],
-            // ),
-            // const SizedBox(height: 20),
-
-            // // Section Responsable
-            // _buildInfoRow(
-            //   Icons.map,
-            //   "Ma",
-            //   const ["Information mp"],
-            // ),
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => MapPage()),
+                );
+              },
+              child: _buildInfoRow(
+                Icons.map,
+                "Map",
+                const ["Information map"],
+              ),
+            ),
+            const SizedBox(height: 30),
 
             // Section Email
             GestureDetector(
@@ -100,8 +92,8 @@ class ProfilePage extends StatelessWidget {
                 Icons.email,
                 "Email",
                 const [
-                  "Professionnel : michael.mitc@example.com",
-                  "Personnel : michael@example.com"
+                  "Professionnel : automoto@gmail.com",
+                  "Personnel : garage@gmail.com"
                 ],
               ),
             ),
@@ -120,43 +112,10 @@ class ProfilePage extends StatelessWidget {
               child: _buildInfoRow(
                 Icons.phone,
                 "Numéro de Téléphone",
-                const ["Mobile : (209) 555-0104"],
+                const ["Mobile : 03479864123"],
               ),
             ),
             const SizedBox(height: 20),
-
-            GestureDetector(
-              onTap: () {
-                // Ajoutez ici l'action de navigation
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(
-                //       builder: (context) =>
-                //           YourNextPage()), // Remplacez 'YourNextPage()' par la page vers laquelle vous souhaitez naviguer
-                // );
-              },
-              child: _buildInfoRow(
-                Icons.group,
-                "Équipe",
-                const ["Équipe des opérations de projet"],
-              ),
-            ),
-            const SizedBox(height: 20),
-
-            GestureDetector(
-              onTap: () {
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(builder: (context) => MapWithUserList()),
-                // );
-              },
-              child: _buildInfoRow(
-                Icons.map,
-                "Ma",
-                const ["Information mp"],
-              ),
-            ),
-            const SizedBox(height: 30),
           ],
         ),
       ),

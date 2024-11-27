@@ -44,7 +44,7 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
   String? _transactionType = 'Vente';
   String? _TypeModel = 'Vehicule';
   String? _vehicleType; // Vehicle type (e.g., Voiture, Moto)
-
+  String? _GarageType;
   List<Vehicle> vehicles = [];
   List<Garage> mygarages = [];
 
@@ -184,8 +184,8 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
           onSelectGarage: (garage) {
             setState(() {
               // Concatenate marque, modele, and annee and update the input
-              _vehicleType =
-                  '${garage!.name ?? 'Garage inconnue'} ${garage!.siret ?? 'Siret sans nom'} (${garage.ville ?? 'Ville inconnue'})';
+              _GarageType =
+                  '${garage!.name ?? ''} ${garage!.siret ?? ''} (${garage.siren ?? ''})';
               _garageIdController.text = garage.id.toString();
             });
             Navigator.pop(context);
@@ -241,22 +241,26 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
     if (_formKey.currentState!.validate()) {
       try {
         // Récupérer les données du formulaire
-        final automotoId = int.parse(_automotoIdController.text);
+        final automotoId = _automotoIdController.text.isNotEmpty
+            ? int.parse(_automotoIdController.text)
+            : null;
         // final garageId = int.parse(_garageIdController.text);
         final garageId = _garageIdController.text.isNotEmpty
             ? int.tryParse(_garageIdController.text)
             : null;
 
-        print('garageId $garageId');
         final title = _titleController.text;
         final description = _descriptionController.text;
-        final price = double.parse(
-            _priceController.text); // Assurez-vous qu'il s'agit d'un double
+        final price = _priceController.text.isNotEmpty
+            ? double.parse(_priceController.text)
+            : null;
         final exchangeItem = _exchangeItemController.text;
         final transactionType = _transactionType!;
         final type = _TypeModel!;
-        final datePublication = _datePublication!.toIso8601String();
-        final dateExpiration = _dateExpiration!.toIso8601String();
+        final datePublication =
+            _datePublication != null ? _datePublication!.toIso8601String() : '';
+        final dateExpiration =
+            _dateExpiration != null ? _dateExpiration!.toIso8601String() : '';
 
         // Créer une instance de l'objet Annonce
         final annonce = Annonce(
@@ -271,8 +275,12 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
             isExchanged: _isExchanged,
             isDeposited: _isDeposited,
             automoto_id: automotoId,
-            datePublication: DateTime.parse(datePublication),
-            dateExpiration: DateTime.parse(dateExpiration),
+            datePublication: datePublication.isNotEmpty
+                ? DateTime.parse(datePublication)
+                : null,
+            dateExpiration: dateExpiration.isNotEmpty
+                ? DateTime.parse(dateExpiration)
+                : null,
             isActive: true, // Annonce activée par défaut
             garage_id: garageId);
 
@@ -390,7 +398,7 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
               if (currentUser!['type_compte'] == "Garage")
                 ListTile(
                   title: Text('Choisir Garage'),
-                  subtitle: Text(_vehicleType ?? 'Choisir un Garage'),
+                  subtitle: Text(_GarageType ?? 'Choisir un Garage'),
                   trailing: Icon(Icons.garage),
                   onTap: _showGarageTypeModal,
                 ),
@@ -417,7 +425,7 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
               // Exchange Item (Text Field)
               CustomTextFormField(
                 controller: _exchangeItemController,
-                labelText: 'Item proposé en échange',
+                labelText: 'Valeur proposé en échange',
               ),
 
               SizedBox(height: 20),

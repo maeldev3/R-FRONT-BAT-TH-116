@@ -99,6 +99,8 @@ flutter:
     - assets/images/car.jpg
     - assets/images/login_signup/google.png
     - assets/images/logo.png
+    - assets/images/map.png
+    - assets/images/map1.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

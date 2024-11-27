@@ -278,13 +278,13 @@ class Annonce {
       'transaction_type': transactionType,
       'price': price,
       'is_sold': isSold,
-      'exchange_item': exchangeItem,
+      'exchange_item': exchangeItem ?? "",
       'is_exchanged': isExchanged,
       'is_deposited': isDeposited,
       'date_publication': datePublication?.toIso8601String(),
       'date_expiration': dateExpiration?.toIso8601String(),
-      'created_at': createdAt?.toIso8601String(), // Ajouté ici
-      'updated_at': updatedAt?.toIso8601String(), // Ajouté ici
+      // 'created_at': createdAt?.toIso8601String(), // Ajouté ici
+      // 'updated_at': updatedAt?.toIso8601String(), // Ajouté ici
       'is_active': isActive ? 1 : 0,
     };
   }

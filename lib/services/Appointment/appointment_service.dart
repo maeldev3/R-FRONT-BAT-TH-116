@@ -1,4 +1,5 @@
 import 'package:automoto/models/appointment/appointment_model.dart';
+import 'package:automoto/services/auth_service.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
@@ -6,14 +7,26 @@ import '../../config.dart';
 
 class AppointmentService {
   final String apiUrl = AppConfig.baseUrl;
-
+  final AuthService authService = AuthService();
   Future<void> createAppoitment(Map<String, dynamic> data) async {
     try {
       // final headers = await authService.getHeaders(); // Appel à AuthService
+      // final response = await http.post(
+      //   Uri.parse('$apiUrl/appointments'),
+      //   headers: {'Content-Type': 'application/json'},
+      //   body: json.encode(data),
+      // );
+      final uri = Uri.parse('$apiUrl/appointments');
+
+      // Récupérer les en-têtes d'authentification
+      final headers = await authService.getHeaders();
+
+      // Envoyer les données à l'API en utilisant la méthode POST
       final response = await http.post(
-        Uri.parse('$apiUrl/appointments'),
-        headers: {'Content-Type': 'application/json'},
-        body: json.encode(data),
+        uri,
+        headers: headers,
+        body:
+            jsonEncode(data), // S'assurer que les données sont encodées en JSON
       );
 
       _handleResponse(response);
@@ -25,7 +38,13 @@ class AppointmentService {
   // Service pour lister les Rendez_-vous
   Future<List<Appointment>> fetchAllAppoitments() async {
     try {
-      final response = await http.get(Uri.parse('$apiUrl/appointments'));
+      final uri = Uri.parse('$apiUrl/appointments');
+
+      // Récupérer les en-têtes avec le token
+      final headers = await authService.getHeaders();
+      final response = await http.get(uri, headers: headers);
+
+      // final response = await http.get(Uri.parse('$apiUrl/appointments'));
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         List<dynamic> jsonResponse = json.decode(response.body);
