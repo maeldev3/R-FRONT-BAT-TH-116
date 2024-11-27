@@ -20,6 +20,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart'; // Import pour formater la date
 import 'package:flutter/foundation.dart' show kIsWeb;
 import '../../widgets/region/region.dart';
+import 'dart:convert';
 
 class AddGarageScreen extends StatefulWidget {
   @override
@@ -327,15 +328,15 @@ class _AddGaragePageState extends State<AddGarageScreen> {
           key: _formKey,
           child: ListView(
             children: [
-              // _buildTextField(
-              //     controller: _garageNameController, label: 'Nom du Garage'),
-              // _buildTextField(
-              //     controller: _responsibleNameController,
-              //     label: 'Nom du Responsable'),
+              _buildTextField(
+                  controller: _garageNameController, label: 'Nom du Garage'),
+              _buildTextField(
+                  controller: _responsibleNameController,
+                  label: 'Nom du Responsable'),
 
-              // _buildTextField(
-              //     controller: _technicianController,
-              //     label: 'Nom du Technicien'),
+              _buildTextField(
+                  controller: _technicianController,
+                  label: 'Nom du Technicien'),
 
               // DropdownButtonFormField<Pays>(
               //   decoration: InputDecoration(
@@ -373,122 +374,122 @@ class _AddGaragePageState extends State<AddGarageScreen> {
               // _buildTextField(controller: _addressController, label: 'Adresse'),
               // _buildTextField(
               //     controller: _languageController, label: 'Langue Utilisée'),
-              // DropdownButtonFormField(
-              //   decoration: InputDecoration(
-              //     // hintText: hintText,
-              //     labelText: 'Langue',
-              //     filled: true,
-              //     fillColor: const Color(0xFFF3F4F8),
-              //     // prefixIcon: Icon(prefixIcon, color: Colors.grey),
-              //     border: OutlineInputBorder(
-              //       borderRadius: BorderRadius.circular(12),
-              //       borderSide: BorderSide.none,
-              //     ),
-              //   ),
-              //   value: _selectedLanguages,
-              //   items: _languages.map((String language) {
-              //     return DropdownMenuItem<String>(
-              //       value: language,
-              //       child: Text(language),
-              //     );
-              //   }).toList(),
-              //   onChanged: (String? newValue) {
-              //     setState(() {
-              //       _selectedLanguages = newValue;
-              //     });
-              //   },
-              //   validator: (value) {
-              //     if (value == null) {
-              //       return 'Veuillez Sélectionner une language';
-              //     }
-              //     return null;
-              //   },
-              // ),
-              // _buildTextField(
-              //     controller: _phoneController,
-              //     label: 'Téléphone',
-              //     inputType: TextInputType.phone),
-              // _buildTextField(controller: _siretController, label: 'SIRET'),
-              // _buildTextField(controller: _sirenController, label: 'SIREN'),
-              // _buildTextField(controller: _nifController, label: 'NIF'),
-              // _buildTextField(controller: _statController, label: 'STAT'),
-              // _buildTextField(
-              //     controller: _emailController,
-              //     label: 'E-mail',
-              //     inputType: TextInputType.emailAddress),
-              // DropdownButtonFormField(
-              //   decoration: InputDecoration(
-              //     labelText: 'Spécialité',
-              //     filled: true,
-              //     fillColor: const Color(0xFFF3F4F8),
-              //     // prefixIcon: Icon(prefixIcon, color: Colors.grey),
-              //     border: OutlineInputBorder(
-              //       borderRadius: BorderRadius.circular(12),
-              //       borderSide: BorderSide.none,
-              //     ),
-              //   ),
-              //   value: _selectedSpeciality,
-              //   items: _speciality.map((String speciality) {
-              //     return DropdownMenuItem<String>(
-              //       value: speciality,
-              //       child: Text(speciality),
-              //     );
-              //   }).toList(),
-              //   onChanged: (String? newValue) {
-              //     setState(() {
-              //       _selectedSpeciality = newValue;
-              //     });
-              //   },
-              //   validator: (value) {
-              //     if (value == null) {
-              //       return 'Veuillez Sélectionner Votre Spécialité';
-              //     }
-              //     return null;
-              //   },
-              // ),
+              DropdownButtonFormField(
+                decoration: InputDecoration(
+                  // hintText: hintText,
+                  labelText: 'Langue',
+                  filled: true,
+                  fillColor: const Color(0xFFF3F4F8),
+                  // prefixIcon: Icon(prefixIcon, color: Colors.grey),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+                value: _selectedLanguages,
+                items: _languages.map((String language) {
+                  return DropdownMenuItem<String>(
+                    value: language,
+                    child: Text(language),
+                  );
+                }).toList(),
+                onChanged: (String? newValue) {
+                  setState(() {
+                    _selectedLanguages = newValue;
+                  });
+                },
+                validator: (value) {
+                  if (value == null) {
+                    return 'Veuillez Sélectionner une language';
+                  }
+                  return null;
+                },
+              ),
+              _buildTextField(
+                  controller: _phoneController,
+                  label: 'Téléphone',
+                  inputType: TextInputType.phone),
+              _buildTextField(controller: _siretController, label: 'SIRET'),
+              _buildTextField(controller: _sirenController, label: 'SIREN'),
+              _buildTextField(controller: _nifController, label: 'NIF'),
+              _buildTextField(controller: _statController, label: 'STAT'),
+              _buildTextField(
+                  controller: _emailController,
+                  label: 'E-mail',
+                  inputType: TextInputType.emailAddress),
+              DropdownButtonFormField(
+                decoration: InputDecoration(
+                  labelText: 'Spécialité',
+                  filled: true,
+                  fillColor: const Color(0xFFF3F4F8),
+                  // prefixIcon: Icon(prefixIcon, color: Colors.grey),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+                value: _selectedSpeciality,
+                items: _speciality.map((String speciality) {
+                  return DropdownMenuItem<String>(
+                    value: speciality,
+                    child: Text(speciality),
+                  );
+                }).toList(),
+                onChanged: (String? newValue) {
+                  setState(() {
+                    _selectedSpeciality = newValue;
+                  });
+                },
+                validator: (value) {
+                  if (value == null) {
+                    return 'Veuillez Sélectionner Votre Spécialité';
+                  }
+                  return null;
+                },
+              ),
 
-              // GestureDetector(
-              //   onTap: () => _selectDate(context, _establishmentDateController),
-              //   child: AbsorbPointer(
-              //     child: _buildTextField(
-              //       controller: _establishmentDateController,
-              //       label: 'Date de Création',
-              //       inputType: TextInputType.datetime,
-              //     ),
-              //   ),
-              // ),
+              GestureDetector(
+                onTap: () => _selectDate(context, _establishmentDateController),
+                child: AbsorbPointer(
+                  child: _buildTextField(
+                    controller: _establishmentDateController,
+                    label: 'Date de Création',
+                    inputType: TextInputType.datetime,
+                  ),
+                ),
+              ),
 
-              // GestureDetector(
-              //   onTap: () => _selectTime(context, _openingHoursController),
-              //   child: AbsorbPointer(
-              //     child: _buildTextField(
-              //       controller: _openingHoursController,
-              //       label: 'Heure d\'Ouverture',
-              //       inputType: TextInputType.datetime,
-              //     ),
-              //   ),
-              // ),
+              GestureDetector(
+                onTap: () => _selectTime(context, _openingHoursController),
+                child: AbsorbPointer(
+                  child: _buildTextField(
+                    controller: _openingHoursController,
+                    label: 'Heure d\'Ouverture',
+                    inputType: TextInputType.datetime,
+                  ),
+                ),
+              ),
 
-              // // Champ pour l'heure de fermeture
-              // GestureDetector(
-              //   onTap: () => _selectTime(context, _closeHoursController),
-              //   child: AbsorbPointer(
-              //     child: _buildTextField(
-              //       controller: _closeHoursController,
-              //       label: 'Heure de Fermeture',
-              //       inputType: TextInputType.datetime,
-              //     ),
-              //   ),
-              // ),
-              // _buildTextField(
-              //     controller: _bioController, label: 'Biographie', maxLines: 3),
-              // _buildTextField(
-              //     controller: _certificationController,
-              //     label: 'Certifications'),
-              // _buildTextField(
-              //     controller: _insuranceController, label: 'Assurance'),
+              // Champ pour l'heure de fermeture
+              GestureDetector(
+                onTap: () => _selectTime(context, _closeHoursController),
+                child: AbsorbPointer(
+                  child: _buildTextField(
+                    controller: _closeHoursController,
+                    label: 'Heure de Fermeture',
+                    inputType: TextInputType.datetime,
+                  ),
+                ),
+              ),
+              _buildTextField(
+                  controller: _bioController, label: 'Biographie', maxLines: 3),
+              _buildTextField(
+                  controller: _certificationController,
+                  label: 'Certifications'),
+              _buildTextField(
+                  controller: _insuranceController, label: 'Assurance'),
 
-              // const SizedBox(height: 5),
+              const SizedBox(height: 5),
 
               DropdownButtonFormField<Pays>(
                 decoration: const InputDecoration(
@@ -930,28 +931,33 @@ class _AddGaragePageState extends State<AddGarageScreen> {
           images: _selectedImages
               .map((file) => GarageImage(url: file.path))
               .toList(),
-          pays: _selectedPays?.name,
+          pays: _selectedPays?.name ?? '',
           codePostal: _codePostalController.text,
-          ville: _villeController.text,
-          address: _addressController.text,
-          region:
-              _selectedRegions != null ? _selectedRegions?.nom : selectedRegion,
+          ville:selectedCommune ?? _selectedAddress?.city,
+          address:  _addressController.text.trim().isNotEmpty
+            ? _addressController.text.trim()
+            : _selectedAddress?.label,
+          region:_selectedRegions,
+   
+
+            
+
           department: _selectedDepartement?.nom ?? selectedDistrict,
           municipality: _selectedCommune?.nom ?? selectedCommune,
           features: features != null ? [features!] : null);
       print('garage $garage');
       try {
-        // await _garageRepository.createGarage(garage, _selectedImages);
-        // Fluttertoast.showToast(
-        //     msg: "Garage ajouté avec succès",
-        //     toastLength: Toast.LENGTH_SHORT,
-        //     gravity: ToastGravity.BOTTOM);
-        // Navigator.push(
-        //   context,
-        //   MaterialPageRoute(
-        //     builder: (context) => HomeScreen(),
-        //   ),
-        // );
+        await _garageRepository.createGarage(garage, _selectedImages);
+        Fluttertoast.showToast(
+            msg: "Garage ajouté avec succès",
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.BOTTOM);
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => HomeScreen(),
+          ),
+        );
 
         // _formKey.currentState?.reset();
         // setState(() {

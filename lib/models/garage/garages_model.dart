@@ -148,6 +148,7 @@
 
 import 'package:automoto/models/client/client_model.dart';
 import 'package:automoto/models/images/images_model.dart';
+import 'package:automoto/models/region.dart';
 import 'package:automoto/models/user_model.dart';
 
 class Garage {
@@ -175,7 +176,7 @@ class Garage {
   final String? certifications;
   final String? insurance;
   final String? languages;
-  final String? region;
+   final Region? region;
   final String? department;
   final String? municipality;
   final List<Map<String, dynamic>>? features;
@@ -236,7 +237,7 @@ class Garage {
 
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
+      // 'id': id,
       'name': name,
       'siret': siret,
       'siren': siren,
@@ -260,21 +261,13 @@ class Garage {
       'certifications': certifications,
       'insurance': insurance,
       'languages': languages,
-      'region': region,
+      'region': region != null ? region!.toJson() : null,
       'department': department,
       'municipality': municipality,
       'features': features,
-      'properties': properties,
-      'geometry': geometry,
-      'region_id': regionId,
-      'municipal_id': municipalId,
-      'department_id': departmentId,
-      'city_id': cityId,
       'count_annonce': countAnnonce,
       'is_active': is_active ? 1 : 0,
       'images': images.map((image) => image.toJson()).toList(),
-      'client': client?.toJson(),
-      'user': user?.toJson(),
     };
   }
 
@@ -308,7 +301,8 @@ class Garage {
       certifications: json['certifications'],
       insurance: json['insurance'],
       languages: json['languages'],
-      region: json['region'],
+      // region: json['region'] != null ? List<String>.from(json['region']) : null,
+      region: json['region'] != null ? Region.fromJson(json['region']) : null, // Parse region correctly
       department: json['department'],
       municipality: json['municipality'],
       features: (json['features'] as List<dynamic>?)
