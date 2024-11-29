@@ -9,7 +9,6 @@ class Departement {
     required this.codeRegion,
   });
 
-  // Factory pour créer une instance de Departement à partir d'un Map (JSON)
   factory Departement.fromJson(Map<String, dynamic> json) {
     return Departement(
       nom: json['nom'] as String,
@@ -18,7 +17,6 @@ class Departement {
     );
   }
 
-  // Méthode pour convertir une instance de Departement en Map (JSON)
   Map<String, dynamic> toJson() {
     return {
       'nom': nom,
@@ -27,7 +25,12 @@ class Departement {
     };
   }
 
+  String toCustomJson() {
+    return '{"nom": "$nom", "code": "$code", "codeRegion": "$codeRegion"}';
+  }
+
   @override
-  String toString() =>
-      'Departement(nom: $nom, code: $code, codeRegion: $codeRegion)';
+  String toString() {
+    return "{'nom': '$nom', 'code': '$code', 'codeRegion': '$codeRegion'}";
+  }
 }

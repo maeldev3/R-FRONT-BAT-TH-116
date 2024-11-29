@@ -21,8 +21,8 @@ class Commune {
 
   factory Commune.fromJson(Map<String, dynamic> json) {
     return Commune(
-      nom: json['nom'] as String?, // Safely cast as String? (nullable)
-      code: json['code'] as String?, // Safely cast as String? (nullable)
+      nom: json['nom'] as String?,
+      code: json['code'] as String?,
       codeDepartement: json['codeDepartement'] as String?, // Nullable
       siren: json['siren'] as String?, // Nullable
       codeEpci: json['codeEpci'] as String?, // Nullable
@@ -45,6 +45,10 @@ class Commune {
       'codesPostaux': codesPostaux,
       'population': population,
     };
+  }
+
+  String toCustomJson() {
+    return '{"nom": "$nom", "code": "$code","codeDepartement":"$codeDepartement","siren":"$siren","codeEpci":"$codeEpci","codeRegion":"$codeRegion","codesPostaux":"$codesPostaux","population":"$population"}';
   }
 
   // Surcharge de la méthode toString pour afficher toutes les informations

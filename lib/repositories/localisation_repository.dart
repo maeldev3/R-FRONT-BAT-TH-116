@@ -22,10 +22,10 @@ class LocalisationRepository {
     return data.map((item) => Commune.fromJson(item)).toList();
   }
 
-  // Future<List<Address>> fetchAddressDetails(
-  //     String address, List<String> codepostal) async {
-  //   List<dynamic> data = await api.fetchAddressDetails(address, codepostal);
-  //   return data.map((item) => Address.fromJson(item)).toList();
+  // Future<List<Commune>> fetchComuneQuartier(
+  //     String quartier, String commune) async {
+  //   List<dynamic> data = await api.fetchComuneQuartier(quartier, commune);
+  //   return data.map((item) => Commune.fromJson(item)).toList();
   // }
 
   Future<Map<String, dynamic>> fetchAddressDetails(

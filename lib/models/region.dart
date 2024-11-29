@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class Region {
   final String? nom;
   final String? code;
@@ -20,6 +22,10 @@ class Region {
     };
   }
 
+  String toCustomJson() {
+    return '{"nom": "$nom", "code": "$code"}';
+  }
+
   @override
-  String toString() => 'Region(nom: $nom, code: $code)';
+  String toString() => "{'nom: '$nom', code: '$code'}";
 }

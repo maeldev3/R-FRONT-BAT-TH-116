@@ -147,6 +147,9 @@
 // }
 
 import 'package:automoto/models/client/client_model.dart';
+import 'package:automoto/models/commune.dart';
+import 'package:automoto/models/departement.dart';
+import 'package:automoto/models/feature.dart';
 import 'package:automoto/models/images/images_model.dart';
 import 'package:automoto/models/region.dart';
 import 'package:automoto/models/user_model.dart';
@@ -176,10 +179,12 @@ class Garage {
   final String? certifications;
   final String? insurance;
   final String? languages;
-   final Region? region;
-  final String? department;
-  final String? municipality;
-  final List<Map<String, dynamic>>? features;
+  final Region? region;
+  final Departement? department;
+  final Commune? municipality;
+  // final Feature? features;
+  List<String>? features;
+  List<String>? featuresmapMada;
   final Map<String, dynamic>? properties;
   final Map<String, dynamic>? geometry;
   final int? regionId;
@@ -192,7 +197,10 @@ class Garage {
   final List<GarageImage> images;
   Client? client;
   User? user;
-
+  final String? regionMada;
+  final String? departementMada;
+  final String? communeMada;
+  final String? quartierMada;
   Garage({
     this.id,
     this.name,
@@ -222,6 +230,7 @@ class Garage {
     this.department,
     this.municipality,
     this.features,
+    this.featuresmapMada,
     this.properties,
     this.geometry,
     this.regionId,
@@ -233,6 +242,10 @@ class Garage {
     this.user,
     required this.images,
     this.client,
+    this.regionMada,
+    this.departementMada,
+    this.communeMada,
+    this.quartierMada,
   });
 
   Map<String, dynamic> toJson() {
@@ -261,13 +274,19 @@ class Garage {
       'certifications': certifications,
       'insurance': insurance,
       'languages': languages,
-      'region': region != null ? region!.toJson() : null,
-      'department': department,
-      'municipality': municipality,
+      'region': region?.toCustomJson(),
+      'department': department?.toCustomJson(),
+      'municipality': municipality?.toCustomJson(),
+      // 'features': features?.toCustomJson(),
       'features': features,
+      'featuresmapMada': featuresmapMada,
       'count_annonce': countAnnonce,
       'is_active': is_active ? 1 : 0,
       'images': images.map((image) => image.toJson()).toList(),
+      'regionMada': regionMada,
+      'departementMada': departementMada,
+      'communeMada': communeMada,
+      'quartierMada': quartierMada
     };
   }
 
@@ -301,13 +320,31 @@ class Garage {
       certifications: json['certifications'],
       insurance: json['insurance'],
       languages: json['languages'],
-      // region: json['region'] != null ? List<String>.from(json['region']) : null,
-      region: json['region'] != null ? Region.fromJson(json['region']) : null, // Parse region correctly
-      department: json['department'],
-      municipality: json['municipality'],
-      features: (json['features'] as List<dynamic>?)
-          ?.map((item) => Map<String, dynamic>.from(item))
-          .toList(),
+      regionMada: json['regionMada'],
+      departementMada: json['departementMada'],
+      communeMada: json['communeMada'],
+      quartierMada: json['quartierMada'],
+      region: json['region'] != null
+          ? Region.fromJson(json['region'])
+          : null, // Parse region correctly
+      // department: json['department'],
+      department: json['department'] != null
+          ? Departement.fromJson(json['department'])
+          : null,
+
+      // municipality: json['municipality'],
+      municipality: json['municipality'] != null
+          ? Commune.fromJson(json['municipality'])
+          : null,
+
+      // features:
+      //     json['features'] != null ? Feature.fromJson(json['features']) : null,
+      features:
+          json['features'] != null ? List<String>.from(json['features']) : null,
+      featuresmapMada: json['featuresmapMada'] != null
+          ? List<String>.from(json['featuresmapMada'])
+          : null,
+
       properties: json['properties'],
       geometry: json['geometry'],
       regionId: json['region_id'],

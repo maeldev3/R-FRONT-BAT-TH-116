@@ -14,6 +14,10 @@ class ApiLocalisation {
 //https://geo.api.gouv.fr/departements/21/communes
 //https://api-adresse.data.gouv.fr/search/?q=B%C3%A9court&postcode=62240
 
+//https://nominatim.openstreetmap.org/search?q=Antananarivo%2C%20Madagascar&format=json&addressdetails=1
+//https://nominatim.openstreetmap.org/search?q=Ambato%2C%20Ambohidratrimo%2C%20ANALAMANGA%2C%20Madagascar&format=json&addressdetails=1
+//https://nominatim.openstreetmap.org/search?q=Ambato%2C%20Ambohidratrimo%2C%20ANALAMANGA%2C%20Madagascar&format=json&addressdetails=1
+
   // Récupérer toutes les régions
   Future<List<dynamic>> fetchRegions() async {
     final response =
@@ -122,26 +126,46 @@ class ApiLocalisation {
     }
   }
 
-  // Fonction pour récupérer toutes les informations de localisation
-  Future<void> fetchLocationData(String regionCode, String departmentCode,
-      String address, List<String> postalCode) async {
-    try {
-      // Récupérer les régions
-      final regions = await fetchRegions();
-      // print('Régions: $regions');
+  // Future<List<dynamic>> fetchComuneQuartier(String qrt, String commune) async {
+  //   // Correctement formater l'URL avec les paramètres correctement encodés
+  //   final url = Uri.parse(
+  //       'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${Uri.encodeComponent(qrt)},${Uri.encodeComponent(commune)},Madagascar&limit=1');
 
-      // Récupérer les départements pour une région donnée
-      // final departments = await fetchDepartments(regionCode);
-      // print('Départements dans la région $regionCode: $departments');
+  //   // Faire la requête HTTP
+  //   final response = await http.get(url);
 
-      // Récupérer les communes pour un département donné
-      final communes = await fetchCommunes(departmentCode);
-      // print('Communes dans le département $departmentCode: $communes');
+  //   // Afficher des informations utiles sur la réponse
+  //   print('Status code: ${response.statusCode}');
+  //   print('Response body: ${response.body}');
 
-      // Récupérer les détails d'adresse
-      await fetchAddressDetails(address, postalCode);
-    } catch (e) {
-      print('Erreur lors de la récupération des données de localisation: $e');
-    }
+  //   // Vérifier si la requête a réussi
+  //   if (response.statusCode == 200) {
+  //     // Retourner la réponse décodée au format JSON
+  //     return json.decode(response.body);
+  //   } else {
+  //     // Si la requête échoue, lancer une exception
+  //     throw Exception('Échec de la récupération des départements');
+  //   }
+  // }
+
+  Future<http.Response> fetchComuneQuartier(String qrt, String commune) async {
+    // Correctement formater l'URL avec les paramètres correctement encodés
+    final url = Uri.parse(
+        'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${Uri.encodeComponent(qrt)},${Uri.encodeComponent(commune)},Madagascar&limit=1');
+
+    // Faire la requête HTTP
+    // final response = await http.get(url);
+    return await http.get(url);
+    // // Afficher des informations utiles sur la réponse
+    // print('Status code: ${response.statusCode}');
+    // print('Response body: ${response.body}');
+
+    // // Vérifier si la requête a réussi
+    // if (response.statusCode == 200) {
+    //   // Retourner la réponse décodée au format JSON
+    //   return json.decode(response.body);
+    // } else {
+    //   // Si la requête échoue, lancer une exception
+    //   throw Exception('Échec de la récupération des départements');
   }
 }

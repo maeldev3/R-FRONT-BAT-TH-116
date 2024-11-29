@@ -1,8 +1,11 @@
 import 'dart:io';
+import 'package:automoto/api/api_localisation.dart';
 import 'package:automoto/main.dart';
 import 'package:automoto/models/address.dart';
 import 'package:automoto/models/commune.dart';
 import 'package:automoto/models/departement.dart';
+import 'package:automoto/models/feature.dart';
+import 'package:automoto/models/fueaturemada.dart';
 import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/images/images_model.dart';
 import 'package:automoto/models/pays/pays_model.dart';
@@ -36,6 +39,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
   List<File> _selectedImages = [];
   bool isLoading = false;
   Map<String, dynamic>? features;
+
   bool isRegionsLoading = true;
   bool isDepartementLoading = true;
   bool isCommunesLoading = true;
@@ -43,9 +47,16 @@ class _AddGaragePageState extends State<AddGarageScreen> {
   Pays? _selectedPays;
   Region? _selectedRegions;
   Departement? _selectedDepartement;
+  List<String>? dataFeatures;
+  List<String>? dataFeaturesmapMada = [];
+
+  List<Feature> featuresList = [];
+  Map<String, dynamic>? globalResponseData;
+
   Commune? _selectedCommune;
   Address? _selectedAddress;
   List<Region> listregions = [];
+
   List<Departement> listdepartement = [];
   List<Commune> listcommune = [];
   List<Address> listaddress = [];
@@ -89,6 +100,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
   final TextEditingController _specialityController = TextEditingController();
   final TextEditingController _establishmentDateController =
       TextEditingController();
+  final ApiLocalisation apiLocalisation = ApiLocalisation();
 
   List<Pays> _paysList = [
     Pays(name: 'France', flag: 'https://flagcdn.com/fr.svg'),
@@ -113,24 +125,24 @@ class _AddGaragePageState extends State<AddGarageScreen> {
     super.initState();
     _requestPermissions();
     _loadRegions();
-    // _loadPays();
+    loadCommuneFkt("Fandriana", "Amoron'i Mania");
   }
 
-  // Future<void> _loadPays() async {
-  //   try {
-  //     // Récupérer la liste des pays depuis le service
-  //     List<Pays> countries = await _countriesService.fetchAllCountries();
-  //     setState(() {
-  //       _paysList = countries;
-  //     });
-  //   } catch (e) {
-  //     Fluttertoast.showToast(
-  //       msg: 'Erreur lors de la récupération des pays: $e',
-  //       toastLength: Toast.LENGTH_LONG,
-  //       gravity: ToastGravity.BOTTOM,
-  //     );
-  //   }
-  // }
+  Future<void> loadCommuneFkt(String fkt, String commune) async {
+    final quartierfonkontany =
+        await apiLocalisation.fetchComuneQuartier(fkt, commune);
+    print('quartierfonkontany ${quartierfonkontany.body}');
+
+    List<String>? tmpdata = quartierfonkontany.body.split(',');
+
+    dataFeaturesmapMada = tmpdata;
+    print('dataFeaturesmapMada $dataFeaturesmapMada');
+
+    // final jsonData = json.decode(quartierfonkontany.body);
+    // print('jsonData $jsonData');
+    // FuaturemapMada test = FuaturemapMada.fromJson(jsonData);
+    // print('test $test');
+  }
 
   void _loadRegions() async {
     setState(() {
@@ -226,13 +238,30 @@ class _AddGaragePageState extends State<AddGarageScreen> {
       // Récupération des données
       List<Address> addresses = response['addressDetails'];
       Map<String, dynamic> additionalData = response['data'];
+      var globalResponseData = {};
 
       if (mounted) {
         setState(() {
           listaddress = addresses;
           isAddressLoading = false;
           features = additionalData;
-          print('features $features');
+
+          if (features != null && features!['features'] is List) {
+            List<dynamic> featureList = features!['features'];
+
+            List<String> jsonStringList = featureList.map((item) {
+              if (item != null && item is Map<String, dynamic>) {
+                Feature feature = Feature.fromJson(item);
+                return feature.toCustomJson();
+              } else {
+                return '{}'; // ou autre valeur par défaut
+              }
+            }).toList();
+
+            dataFeatures = jsonStringList;
+            print('JSON Stringified dataFeatures: $dataFeatures');
+            // print('JSON encode features: ${jsonEncode(jsonStringList)}');
+          }
         });
       }
     } catch (error) {
@@ -525,7 +554,20 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                 }).toList(),
                 onChanged: (Pays? value) {
                   setState(() {
-                    _selectedPays = value; // Met à jour le pays sélectionné
+                    _selectedPays = value;
+                    if (_selectedPays?.name == "France") {
+                      selectedRegion = null;
+                      selectedDistrict = null;
+                      selectedCommune = null;
+                      selectedFokontany = null;
+                      _addressController.text = '';
+                    } else {
+                      _selectedRegions = null;
+                      _selectedDepartement = null;
+                      _selectedCommune = null;
+                      _selectedAddress = null;
+                      features = null;
+                    }
                   });
                 },
                 validator: (value) {
@@ -783,6 +825,9 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   onChanged: (String? newFokontany) {
                     setState(() {
                       selectedFokontany = newFokontany;
+                      if (selectedCommune != null && newFokontany != null) {
+                        loadCommuneFkt(newFokontany!, selectedCommune!);
+                      }
                     });
                   },
                   items: selectedCommuneData.map((data) {
@@ -933,31 +978,34 @@ class _AddGaragePageState extends State<AddGarageScreen> {
               .toList(),
           pays: _selectedPays?.name ?? '',
           codePostal: _codePostalController.text,
-          ville:selectedCommune ?? _selectedAddress?.city,
-          address:  _addressController.text.trim().isNotEmpty
-            ? _addressController.text.trim()
-            : _selectedAddress?.label,
-          region:_selectedRegions,
-   
+          ville: selectedCommune ?? _selectedAddress?.city,
+          address: _addressController.text.trim().isNotEmpty
+              ? _addressController.text.trim()
+              : _selectedAddress?.label,
+          region: _selectedRegions,
+          department: _selectedDepartement,
+          municipality: _selectedCommune,
+          features: dataFeatures,
+          // features: dataFeaturesmapMada,
+          regionMada: selectedRegion,
+          departementMada: selectedDistrict,
+          communeMada: selectedCommune,
+          quartierMada: selectedFokontany,
+          featuresmapMada: dataFeaturesmapMada);
 
-            
-
-          department: _selectedDepartement?.nom ?? selectedDistrict,
-          municipality: _selectedCommune?.nom ?? selectedCommune,
-          features: features != null ? [features!] : null);
-      print('garage $garage');
       try {
+        print('garages $garage');
         await _garageRepository.createGarage(garage, _selectedImages);
-        Fluttertoast.showToast(
-            msg: "Garage ajouté avec succès",
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.BOTTOM);
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => HomeScreen(),
-          ),
-        );
+        // Fluttertoast.showToast(
+        //     msg: "Garage ajouté avec succès",
+        //     toastLength: Toast.LENGTH_SHORT,
+        //     gravity: ToastGravity.BOTTOM);
+        // Navigator.push(
+        //   context,
+        //   MaterialPageRoute(
+        //     builder: (context) => HomeScreen(),
+        //   ),
+        // );
 
         // _formKey.currentState?.reset();
         // setState(() {
