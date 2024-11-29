@@ -384,9 +384,7 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                                       child: MaterialButton(
                                         color: Colors.white,
                                         shape: CircleBorder(),
-                                        onPressed: () {
-                                          print((garage.name ?? "METY"));
-                                        },
+                                        onPressed: () {},
                                         child: Icon(
                                           Icons.favorite_outline_rounded,
                                           color: Colors.green,

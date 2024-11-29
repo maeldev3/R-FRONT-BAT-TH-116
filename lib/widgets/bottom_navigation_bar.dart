@@ -60,7 +60,8 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
         ],
         currentIndex: _selectedIndex, // Index actuel de l'élément actif
         onTap: _onItemTapped, // Méthode à appeler quand un élément est tapé
-        selectedItemColor: Colors.blue, // Couleur bleue pour l'élément actif
+        selectedItemColor:
+            Colors.blueGrey[700], // Couleur bleue pour l'élément actif
         unselectedItemColor:
             Colors.grey, // Couleur grise pour les éléments inactifs
         backgroundColor: Colors.white, // Fond blanc pour la barre de navigation

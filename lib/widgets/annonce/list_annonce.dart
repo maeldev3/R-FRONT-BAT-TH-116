@@ -137,7 +137,8 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              widget.annonce.client?.name ?? 'Nom inconnu',
+              widget.annonce.client?.name ??
+                  widget.annonce!.garage!.user!.name!,
               style: const TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
@@ -145,9 +146,8 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
               ),
             ),
             Text(
-              widget.annonce.datePublication != null
-                  ? timeago.format(widget.annonce.datePublication!,
-                      locale: 'fr')
+              widget.annonce.createdAt != null
+                  ? timeago.format(widget.annonce.createdAt!, locale: 'fr')
                   : 'Date inconnue',
               style: const TextStyle(
                 color: Colors.grey,

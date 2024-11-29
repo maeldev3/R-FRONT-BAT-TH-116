@@ -64,6 +64,7 @@ class _GaragesListScreenState extends State<GaragesListScreen> {
                                 PageRouteBuilder(
                                   pageBuilder: (context, animation,
                                           secondaryAnimation) =>
+                                      // VehicleReparedScreen(),
                                       GarageDetailScreen(garage: garage),
                                   transitionsBuilder: (context, animation,
                                       secondaryAnimation, child) {
@@ -83,8 +84,7 @@ class _GaragesListScreenState extends State<GaragesListScreen> {
                                 ),
                               );
                             },
-                            child:
-                                AllGarageWidget(), // Passer l'objet garage ici
+                            child: AllGarageWidget(),
                           );
                         },
                       );

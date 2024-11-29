@@ -4,6 +4,7 @@ import 'package:automoto/screens/annonce/list_annonce_screen.dart';
 import 'package:automoto/screens/chat/contact.dart';
 import 'package:automoto/screens/chat/conversation.dart';
 import 'package:automoto/screens/inspections/inspection_list_screen.dart';
+import 'package:automoto/screens/users/profile.dart';
 import 'package:automoto/screens/users/user_list_screen.dart';
 import 'package:automoto/screens/vehicule/list_vehicule.dart';
 import 'package:automoto/services/auth_service.dart';
@@ -34,7 +35,8 @@ class _DrawerWidgetState extends State<DrawerWidget> {
       final userData = await authService.getUser();
 
       if (userData != null) {
-        final user = jsonDecode(userData) as Map<String, dynamic>;
+        // final user = jsonDecode(userData) as Map<String, dynamic>;
+        final user = userData;
 
         setState(() {
           userName = user['username'] ?? "Utilisateur";
@@ -65,13 +67,33 @@ class _DrawerWidgetState extends State<DrawerWidget> {
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Colors.deepPurple, Colors.lightBlueAccent],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+            // decoration: const BoxDecoration(
+            //   gradient: LinearGradient(
+            //     colors: [Colors.deepPurple, Colors.lightBlueAccent],
+            //     begin: Alignment.topLeft,
+            //     end: Alignment.bottomRight,
+            //   ),
+            // ),
+            // decoration: const BoxDecoration(
+            //   gradient: LinearGradient(
+            //     colors: [
+            //       Color(
+            //           0xFF455A64), // équivalent de Colors.blueGrey[700] en code hexadécimal
+            //       Color(
+            //           0xFF607D8B), // exemple pour une deuxième couleur (blueGrey[500])
+            //     ],
+            //     begin: Alignment.topLeft,
+            //     end: Alignment.bottomRight,
+            //   ),
+            // ),
+
+            decoration: BoxDecoration(
+              color: Colors.blueGrey[700], // Couleur unique
             ),
+            // decoration: BoxDecoration(
+            //   color: Color(0XFF212121), // Couleur au format hexadécimal
+            // ),
+
             child: Row(
               children: [
                 CircleAvatar(
@@ -223,11 +245,6 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                   icon: Icons.check,
                   context: context,
                   onTap: () {
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //       builder: (context) => const InspectionListScreen()),
-                    // );
                     Navigator.push(
                       context,
                       PageRouteBuilder(
@@ -258,11 +275,6 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                   trailing: '7',
                   context: context,
                   onTap: () {
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //       builder: (context) => ApppointementFormScreen()),
-                    // );
                     Navigator.push(
                       context,
                       PageRouteBuilder(
@@ -296,7 +308,6 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                       context,
                       PageRouteBuilder(
                         pageBuilder: (context, animation, secondaryAnimation) =>
-                            // VehicleCheckingScreen(),
                             const ListVehicleScreen(item: "controle"),
                         transitionsBuilder:
                             (context, animation, secondaryAnimation, child) {
@@ -370,21 +381,35 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                     );
                   },
                 ),
-                // _buildListTile(
-                //   title: 'Spam',
-                //   icon: Icons.warning,
-                //   trailing: '99+',
-                //   context: context,
-                //   onTap: () {
-                //     Navigator.push(
-                //       context,
-                //       MaterialPageRoute(
-                //           builder: (context) => const UserListScreen()),
-                //     );
-                //   },
-                // ),
               ],
             ),
+          ),
+          _buildListTile(
+            title: 'Profile',
+            icon: Icons.person,
+            context: context,
+            onTap: () {
+              Navigator.push(
+                context,
+                PageRouteBuilder(
+                  pageBuilder: (context, animation, secondaryAnimation) =>
+                      ProfilePage(),
+                  transitionsBuilder:
+                      (context, animation, secondaryAnimation, child) {
+                    const begin = Offset(1.0, 0.0); // Commence à droite
+                    const end =
+                        Offset.zero; // Se termine à la position d'origine
+                    final tween = Tween(begin: begin, end: end);
+                    final offsetAnimation = animation.drive(tween);
+
+                    return SlideTransition(
+                      position: offsetAnimation,
+                      child: child, // La nouvelle page
+                    );
+                  },
+                ),
+              );
+            },
           ),
           // Logout Button
           ListTile(

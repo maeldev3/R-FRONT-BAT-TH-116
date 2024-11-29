@@ -383,4 +383,28 @@ class GarageDetailScreen extends StatelessWidget {
       ),
     );
   }
+
+  // Fonction pour créer le skeleton par défaut
+  Widget _buildGarageSkeleton() {
+    return Container(
+      height: 200,
+      width: double.infinity,
+      color: Colors.grey[300], // Couleur grise pour simuler le skeleton
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.store, // Icône de garage par défaut
+            color: Colors.grey[600],
+            size: 60,
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Aucune image disponible', // Texte par défaut
+            style: TextStyle(color: Colors.grey[600]),
+          ),
+        ],
+      ),
+    );
+  }
 }

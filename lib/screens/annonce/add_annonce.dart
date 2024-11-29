@@ -1,8 +1,12 @@
 import 'package:automoto/api/api_annonce.dart';
+import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/vehicle.dart';
 import 'package:automoto/repositories/annonce_repository.dart';
+import 'package:automoto/repositories/garages_repository.dart';
 import 'package:automoto/repositories/vehicle_repository.dart';
 import 'package:automoto/screens/annonce/list_annonce_screen.dart';
+import 'package:automoto/services/auth_service.dart';
+import 'package:automoto/widgets/annonce/mygarage.dart';
 import 'package:automoto/widgets/annonce/type_model.dart';
 import 'package:flutter/material.dart';
 import 'package:automoto/models/annonce.dart';
@@ -24,7 +28,9 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
   final TextEditingController _priceController = TextEditingController();
   final TextEditingController _exchangeItemController = TextEditingController();
   final TextEditingController _automotoIdController = TextEditingController();
+  final TextEditingController _garageIdController = TextEditingController();
   final VehicleRepository vehicleRepository = VehicleRepository();
+  final GaragesRepository garageRepository = GaragesRepository();
   // final AnnonceRepository annonceRepository = AnnonceRepository();
   final AnnonceRepository annonceRepository =
       AnnonceRepository(apiService: AnnonceApiService());
@@ -38,13 +44,18 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
   String? _transactionType = 'Vente';
   String? _TypeModel = 'Vehicule';
   String? _vehicleType; // Vehicle type (e.g., Voiture, Moto)
-
+  String? _GarageType;
   List<Vehicle> vehicles = [];
+  List<Garage> mygarages = [];
+
+  Map<String, dynamic>? currentUser;
   bool isLoading = true;
   @override
   void initState() {
     super.initState();
     fetchVehicles();
+    fetchMyGarages();
+    _loadUserInfo();
   }
 
   void fetchVehicles() async {
@@ -56,7 +67,6 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
           await vehicleRepository.fetchVehiclesunchecked();
       setState(() {
         vehicles = fetchedVehicles;
-        print('vehicles $vehicles');
         isLoading = false;
       });
     } catch (error) {
@@ -69,6 +79,44 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
               'Erreur lors du chargement des véhicules uncheched : $error'),
         ),
       );
+    }
+  }
+
+  void fetchMyGarages() async {
+    setState(() {
+      isLoading = true;
+    });
+    try {
+      List<Garage> fetchedMyGarages = await garageRepository.myGarages();
+      setState(() {
+        mygarages = fetchedMyGarages;
+        isLoading = false;
+      });
+    } catch (error) {
+      setState(() {
+        // isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content:
+              Text('Erreur lors du chargement des garages uncheched : $error'),
+        ),
+      );
+    }
+  }
+
+  Future<void> _loadUserInfo() async {
+    try {
+      final authService =
+          AuthService(); // Assurez-vous que cette classe est bien définie
+      final user = await authService.getUser();
+      setState(() {
+        currentUser = user; // Met à jour l'état avec l'utilisateur chargé
+        print('currentUser ${currentUser!['type_compte']}');
+      });
+    } catch (error) {
+      debugPrint(
+          "Erreur lors du chargement des informations utilisateur : $error");
     }
   }
 
@@ -126,6 +174,27 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
     );
   }
 
+  void _showGarageTypeModal() {
+    showModalBottomSheet(
+      context: context,
+      builder: (BuildContext context) {
+        return GarageTypeModal(
+          garages: mygarages,
+          isLoading: isLoading,
+          onSelectGarage: (garage) {
+            setState(() {
+              // Concatenate marque, modele, and annee and update the input
+              _GarageType =
+                  '${garage!.name ?? ''} ${garage!.siret ?? ''} (${garage.siren ?? ''})';
+              _garageIdController.text = garage.id.toString();
+            });
+            Navigator.pop(context);
+          },
+        );
+      },
+    );
+  }
+
   void _submitForm() async {
     if (_automotoIdController.text.isEmpty) {
       Fluttertoast.showToast(
@@ -172,34 +241,48 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
     if (_formKey.currentState!.validate()) {
       try {
         // Récupérer les données du formulaire
-        final automotoId = int.parse(_automotoIdController.text);
+        final automotoId = _automotoIdController.text.isNotEmpty
+            ? int.parse(_automotoIdController.text)
+            : null;
+        // final garageId = int.parse(_garageIdController.text);
+        final garageId = _garageIdController.text.isNotEmpty
+            ? int.tryParse(_garageIdController.text)
+            : null;
+
         final title = _titleController.text;
         final description = _descriptionController.text;
-        final price = double.parse(
-            _priceController.text); // Assurez-vous qu'il s'agit d'un double
+        final price = _priceController.text.isNotEmpty
+            ? double.parse(_priceController.text)
+            : null;
         final exchangeItem = _exchangeItemController.text;
         final transactionType = _transactionType!;
         final type = _TypeModel!;
-        final datePublication = _datePublication!.toIso8601String();
-        final dateExpiration = _dateExpiration!.toIso8601String();
+        final datePublication =
+            _datePublication != null ? _datePublication!.toIso8601String() : '';
+        final dateExpiration =
+            _dateExpiration != null ? _dateExpiration!.toIso8601String() : '';
 
         // Créer une instance de l'objet Annonce
         final annonce = Annonce(
-          id: 0, // Création d'une nouvelle annonce
-          title: title,
-          description: description,
-          price: price,
-          transactionType: transactionType,
-          type: type,
-          exchangeItem: exchangeItem,
-          isSold: _isSold,
-          isExchanged: _isExchanged,
-          isDeposited: _isDeposited,
-          automoto_id: automotoId,
-          datePublication: DateTime.parse(datePublication),
-          dateExpiration: DateTime.parse(dateExpiration),
-          isActive: true, // Annonce activée par défaut
-        );
+            id: 0, // Création d'une nouvelle annonce
+            title: title,
+            description: description,
+            price: price,
+            transactionType: transactionType,
+            type: type,
+            exchangeItem: exchangeItem,
+            isSold: _isSold,
+            isExchanged: _isExchanged,
+            isDeposited: _isDeposited,
+            automoto_id: automotoId,
+            datePublication: datePublication.isNotEmpty
+                ? DateTime.parse(datePublication)
+                : null,
+            dateExpiration: dateExpiration.isNotEmpty
+                ? DateTime.parse(dateExpiration)
+                : null,
+            isActive: true, // Annonce activée par défaut
+            garage_id: garageId);
 
         // Envoyer l'annonce au dépôt pour création
         await annonceRepository.createAnnonce(annonce);
@@ -311,6 +394,15 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
                 onTap: _showVehicleTypeModal,
               ),
 
+              // Vehicle Type
+              if (currentUser!['type_compte'] == "Garage")
+                ListTile(
+                  title: Text('Choisir Garage'),
+                  subtitle: Text(_GarageType ?? 'Choisir un Garage'),
+                  trailing: Icon(Icons.garage),
+                  onTap: _showGarageTypeModal,
+                ),
+
               SizedBox(height: 20),
 
               // Sold Status (Checkbox)
@@ -333,7 +425,7 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
               // Exchange Item (Text Field)
               CustomTextFormField(
                 controller: _exchangeItemController,
-                labelText: 'Item proposé en échange',
+                labelText: 'Valeur proposé en échange',
               ),
 
               SizedBox(height: 20),
