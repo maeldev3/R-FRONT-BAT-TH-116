@@ -324,27 +324,30 @@ class Garage {
       departementMada: json['departementMada'],
       communeMada: json['communeMada'],
       quartierMada: json['quartierMada'],
-      region: json['region'] != null
-          ? Region.fromJson(json['region'])
-          : null, // Parse region correctly
-      // department: json['department'],
-      department: json['department'] != null
-          ? Departement.fromJson(json['department'])
-          : null,
 
-      // municipality: json['municipality'],
-      municipality: json['municipality'] != null
+      // region: json['region'] != null ? Region.fromJson(json['region']) : null,
+      // department: json['department'] != null
+      //     ? Departement.fromJson(json['department'])
+      //     : null,
+      // municipality: json['municipality'] != null
+      //     ? Commune.fromJson(json['municipality'])
+      //     : null,
+
+      region: json['region'] is Map<String, dynamic>
+          ? Region.fromJson(json['region'])
+          : null,
+      department: json['department'] is Map<String, dynamic>
+          ? Departement.fromJson(json['region'])
+          : null,
+      municipality: json['municipality'] is Map<String, dynamic>
           ? Commune.fromJson(json['municipality'])
           : null,
 
-      // features:
-      //     json['features'] != null ? Feature.fromJson(json['features']) : null,
       features:
           json['features'] != null ? List<String>.from(json['features']) : null,
       featuresmapMada: json['featuresmapMada'] != null
           ? List<String>.from(json['featuresmapMada'])
           : null,
-
       properties: json['properties'],
       geometry: json['geometry'],
       regionId: json['region_id'],

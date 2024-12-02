@@ -164,9 +164,14 @@ class _AllAppoitmentState extends State<AllAppoitment>
                 return Center(
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 20.0),
-                    child: Column(
-                      children: List.generate(
-                          4, (index) => const AppoitmentSkeleton()),
+                    child: SingleChildScrollView(
+                      // Ajout du SingleChildScrollView pour le défilement vertical
+                      child: Column(
+                        children: List.generate(
+                            4,
+                            (index) =>
+                                const AppoitmentSkeleton()), // Liste d'éléments à défiler
+                      ),
                     ),
                   ),
                 );

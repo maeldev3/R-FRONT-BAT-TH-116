@@ -21,4 +21,9 @@ class GaragesRepository {
     List<dynamic> vehicleList = await garageService.myGarages();
     return vehicleList.map((item) => Garage.fromJson(item)).toList();
   }
+
+  Future<List<Garage>> fetchAllGarages() async {
+    List<dynamic> garageList = await garageService.fetchAllGarages();
+    return garageList.map((vehicle) => Garage.fromJson(vehicle)).toList();
+  }
 }
