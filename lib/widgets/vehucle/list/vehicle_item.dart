@@ -103,14 +103,12 @@ class VehicleItem extends StatelessWidget {
                     ),
                   ),
                   child: Row(
-                    mainAxisSize:
-                        MainAxisSize.min, // S'adapte à la taille du contenu
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Container(
                         width: 40, // Largeur
                         height: 16, // Hauteur
-                        alignment: Alignment
-                            .center, // Centre le texte dans le container
+                        alignment: Alignment.center,
                         child: const Text(
                           'Détail',
                           style: TextStyle(

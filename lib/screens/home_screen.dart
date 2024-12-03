@@ -27,28 +27,6 @@ class _HomeScreenState extends State<HomeScreen> {
     fetchBrands();
   }
 
-  // void fetchBrands() async {
-  //   setState(() {
-  //     isLoading = true;
-  //   });
-  //   try {
-  //     List<Brand> fetchedBrand = await _brandRepository.fetchBrands();
-  //     setState(() {
-  //       listbrands = fetchedBrand;
-  //       isLoading = false;
-  //     });
-  //   } catch (error) {
-  //     setState(() {
-  //       isLoading = false;
-  //     });
-  //     ScaffoldMessenger.of(context).showSnackBar(
-  //       SnackBar(
-  //         content: Text('Erreur lors du chargement des marques : $error'),
-  //       ),
-  //     );
-  //   }
-  // }
-
   void fetchBrands() async {
     setState(() {
       isLoading = true;
