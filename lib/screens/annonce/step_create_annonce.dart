@@ -1,5 +1,4 @@
-// import 'package:automoto/screens/annonce/step/vehicule/annonce_step.dart';
-// import 'package:automoto/screens/annonce/step/vehicule/vehicle_step.dart';
+// import 'package:automoto/screens/annonce/step/annonce/annonce_step.dart';
 // import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
 // import 'package:automoto/widgets/vehucle/add/select_brand_model.dart';
 // import 'package:flutter/material.dart';
@@ -69,10 +68,11 @@
 //                 Text('Information vehicule'),
 //               ],
 //             ),
-//             content: VehicleStep(
-//               immatriculationController: _immatriculationController,
-//               vinController: _vinController,
-//             ),
+//             content: AnnonceStep(
+//                 titleController: _titleController,
+//                 priceController: _priceController,
+//                 indicateurPriceController: _priceController,
+//                 descriptionController: _priceController),
 //             isActive: _currentStep >= 0,
 //           ),
 //           // Step 2: Choix du type de véhicule
@@ -298,9 +298,10 @@
 //               ],
 //             ),
 //             content: AnnonceStep(
-//               titleController: _titleController,
-//               priceController: _priceController,
-//             ),
+//                 titleController: _titleController,
+//                 priceController: _priceController,
+//                 indicateurPriceController: _priceController,
+//                 descriptionController: _priceController),
 //             isActive: _currentStep >= 3,
 //           ),
 
@@ -313,9 +314,10 @@
 //               ],
 //             ),
 //             content: AnnonceStep(
-//               titleController: _titleController,
-//               priceController: _priceController,
-//             ),
+//                 titleController: _titleController,
+//                 priceController: _priceController,
+//                 indicateurPriceController: _priceController,
+//                 descriptionController: _priceController),
 //             isActive: _currentStep >= 4,
 //           ),
 
@@ -337,282 +339,6 @@
 //   bool _validateForm() {
 //     // Ajoutez vos validations ici
 //     return true;
-//   }
-// }
-
-// import 'package:automoto/screens/annonce/step/vehicule/other_infos_vehicule.dart';
-// import 'package:automoto/screens/annonce/step/vehicule/type_vehicule_step.dart';
-// import 'package:automoto/widgets/vehucle/add/energie.dart';
-// import 'package:automoto/widgets/vehucle/add/energy_selection.dart';
-// import 'package:flutter/material.dart';
-// import 'package:automoto/screens/annonce/step/vehicule/annonce_step.dart';
-// import 'package:automoto/screens/annonce/step/vehicule/ImatriculationVehicule.dart';
-// import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
-// import 'package:automoto/widgets/vehucle/add/select_brand_model.dart';
-
-// class CreateAnnonceScreen extends StatefulWidget {
-//   @override
-//   _CreateAnnonceScreenState createState() => _CreateAnnonceScreenState();
-// }
-
-// class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
-//   int _currentStep = 0;
-
-//   final Map<String, TextEditingController> _controllers = {
-//     'immatriculation': TextEditingController(),
-//     'vin': TextEditingController(),
-//     'moteur': TextEditingController(),
-//     'kilometrage': TextEditingController(),
-//     'title': TextEditingController(),
-//     'price': TextEditingController(),
-//     'typePort': TextEditingController(),
-//     'puissanceFiscal': TextEditingController(),
-//     'nbrPlace': TextEditingController(),
-//     'boiteVitesse': TextEditingController(),
-//     'nbrePort': TextEditingController(),
-//     'year': TextEditingController(),
-//     'puissance_dni': TextEditingController(),
-//     'puissance_fiscal': TextEditingController(),
-//     'boite_vitesse': TextEditingController(),
-//     'type_de_carburant': TextEditingController(),
-//   };
-
-//   String? _selectedType;
-//   String? selectedMarque, selectedBrandId, selectedModele;
-//   List<Step>? _steps;
-//   String? selectedEnergy;
-
-//   @override
-//   void dispose() {
-//     for (var controller in _controllers.values) {
-//       controller.dispose();
-//     }
-//     super.dispose();
-//   }
-
-//   @override
-//   void initState() {
-//     super.initState();
-//     _steps = _generateSteps(); // Générer une seule fois.
-//   }
-
-//   List<Step> _generateSteps() {
-//     return [
-//       _buildStep(
-//         title: _buildStepTitle(Icons.confirmation_number, 'Imatriculation'),
-//         content: ImatriculationVehicule(
-//           immatriculationController: _controllers['immatriculation']!,
-//           vinController: _controllers['vin']!,
-//         ),
-//         isActive: _currentStep >= 0,
-//       ),
-//       _buildStep(
-//         title: _buildStepTitle(Icons.two_wheeler, 'Type Véhicule'),
-//         content: TypeVehiculeStep(
-//           selectedType: _selectedType,
-//           onTypeSelected: (type) {
-//             setState(() {
-//               _selectedType = type;
-//             });
-//           },
-//         ),
-//         isActive: _currentStep >= 1,
-//       ),
-//       _buildStep(
-//         title: _buildStepTitle(Icons.directions_car, 'Vehicule'),
-//         content: _buildVehicleDetails(),
-//         isActive: _currentStep >= 2,
-//       ),
-//       _buildStep(
-//         title: _buildStepTitle(Icons.directions_car, 'Vehicule 1'),
-//         content: OtherInfosVehicule(
-//           kilometrageController: _controllers['kilometrage']!,
-//           numberPlaceController: _controllers['vin']!,
-//           numberPrtController: _controllers['nbrePort']!,
-//           puissanceController: _controllers['puissance_dni']!,
-//           puissanceFiscalController: _controllers['puissance_fiscal']!,
-//         ),
-//         isActive: _currentStep >= 3,
-//       ),
-//       _buildStep(
-//         title: _buildStepTitle(Icons.directions_car, 'Vehicule 1'),
-//         content: OtherInfosVehicule(
-//           kilometrageController: _controllers['kilometrage']!,
-//           numberPlaceController: _controllers['vin']!,
-//           numberPrtController: _controllers['nbrePort']!,
-//           puissanceController: _controllers['puissance_dni']!,
-//           puissanceFiscalController: _controllers['puissance_fiscal']!,
-//         ),
-//         isActive: _currentStep >= 4,
-//       ),
-//       _buildStep(
-//         title: _buildStepTitle(Icons.settings, 'Équipement'),
-//         content: AnnonceStep(
-//           titleController: _controllers['title']!,
-//           priceController: _controllers['price']!,
-//         ),
-//         isActive: _currentStep >= 5,
-//       ),
-//       _buildStep(
-//         title: const Text('Localisation'),
-//         content: const Center(
-//             child: Text('Ajoutez une carte ici ou un sélecteur d\'adresse')),
-//         isActive: _currentStep >= 6,
-//       ),
-//     ];
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(title: const Text('Créer une Annonce')),
-//       body: Stepper(
-//         type: StepperType.vertical,
-//         currentStep: _currentStep,
-//         onStepContinue: _handleStepContinue,
-//         onStepCancel: _handleStepCancel,
-//         steps: _steps!,
-//       ),
-//     );
-//   }
-
-//   void _handleStepContinue() {
-//     if (_currentStep < _generateSteps().length - 1) {
-//       setState(() => _currentStep++);
-//     } else if (_validateForm()) {
-//       debugPrint("Formulaire soumis !");
-//     }
-//   }
-
-//   void _handleStepCancel() {
-//     if (_currentStep > 0) {
-//       setState(() => _currentStep--);
-//     }
-//   }
-
-//   Step _buildStep(
-//       {required Widget title,
-//       required Widget content,
-//       required bool isActive}) {
-//     return Step(
-//       title: title,
-//       content: content,
-//       isActive: isActive,
-//     );
-//   }
-
-//   Widget _buildStepTitle(IconData icon, String text) {
-// return Row(
-//   children: [
-//     Icon(icon, color: Colors.blue),
-//     const SizedBox(width: 8),
-//     Text(text),
-//   ],
-// );
-//   }
-
-//   Widget _buildVehicleTypeSelection() {
-//     return Column(
-//       crossAxisAlignment: CrossAxisAlignment.start,
-//       children: [
-//         const Text(
-//           'Type de véhicule',
-//           style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-//         ),
-//         const SizedBox(height: 8),
-//         Row(
-//           children: ['Moto', 'Voiture'].map((type) {
-//             return Expanded(
-//               child: RadioListTile<String>(
-//                 title: Text(type),
-//                 value: type,
-//                 groupValue: _selectedType,
-//                 onChanged: (value) => setState(() => _selectedType = value),
-//               ),
-//             );
-//           }).toList(),
-//         ),
-//         if (_selectedType == null)
-//           const Padding(
-//             padding: EdgeInsets.only(top: 8.0),
-//             child: Text(
-//               'Veuillez choisir un type',
-//               style: TextStyle(color: Colors.red, fontSize: 12),
-//             ),
-//           ),
-//       ],
-//     );
-//   }
-
-//   Widget _buildVehicleDetails() {
-//     return Column(
-//       children: [
-//         SelectBrandModel(
-//           onBrandSelected: (marque) => setState(() => selectedMarque = marque),
-//           onModelSelected: (modele) => setState(() => selectedModele = modele),
-//           onBrandIdSelected: (id) => setState(() => selectedBrandId = id),
-//         ),
-//         const SizedBox(height: 10),
-//         CustomeFieldVehiculeAnnonce(
-//           controller: _controllers['year']!,
-//           label: 'Date de 1 ere mise en circulation',
-//           inputType: TextInputType.number,
-//         ),
-//         const SizedBox(height: 10),
-//         DropdownButtonFormField<String>(
-//           value: _controllers['boite_vitesse']!.text.isNotEmpty
-//               ? _controllers['boite_vitesse']!.text
-//               : null,
-//           decoration: InputDecoration(
-//             labelText: 'Boite de vitesse',
-//             filled: true,
-//             border: OutlineInputBorder(
-//               borderRadius: BorderRadius.circular(8),
-//               borderSide: BorderSide.none,
-//             ),
-//             contentPadding:
-//                 EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
-//           ),
-//           items: [
-//             DropdownMenuItem(
-//               value: 'Automatique',
-//               child: Text('Automatique'),
-//             ),
-//             DropdownMenuItem(
-//               value: 'Manuelle',
-//               child: Text('Manuelle'),
-//             ),
-//           ],
-//           onChanged: (value) {
-//             setState(() {
-//               _controllers['boite_vitesse']!.text = value!;
-//             });
-//           },
-//           validator: (value) {
-//             if (value == null || value.isEmpty) {
-//               return 'Veuillez choisir un type de boite de vitesse';
-//             }
-//             return null;
-//           },
-//         ),
-//         const SizedBox(height: 10),
-//         EnergySelection(
-//           selectedEnergy: selectedEnergy,
-//           energies: data_energies,
-//           onChanged: (value) {
-//             setState(() {
-//               selectedEnergy = value;
-//               _controllers['type_de_carburant']!.text = selectedEnergy ?? '';
-//             });
-//           },
-//         ),
-//         const SizedBox(height: 10),
-//       ],
-//     );
-//   }
-
-//   bool _validateForm() {
-//     return true; // Ajoutez des validations spécifiques si nécessaire
 //   }
 // }
 
@@ -638,6 +364,7 @@ class CreateAnnonceScreen extends StatefulWidget {
 class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
   int _currentStep = 0;
   bool isLoading = false; // Variable pour suivre l'état de chargement
+  List<Map<String, String>> annonces = []; // Liste pour stocker les annonces
 
   final Map<String, TextEditingController> _controllers = {
     'immatriculation': TextEditingController(),
@@ -662,12 +389,13 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
     'niveu_equipement': TextEditingController(),
     'description': TextEditingController(),
     'indicateur_price': TextEditingController(),
+    'type_de_vender': TextEditingController(),
+    'trasaction_type': TextEditingController(),
   };
 
   String? _selectedType;
   String? selectedMarque, selectedBrandId, selectedModele;
   List<Step>? _steps;
-  String? selectedEnergy;
 
   @override
   void dispose() {
@@ -686,7 +414,7 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
   List<Step> _generateSteps() {
     return [
       _buildStep(
-        title: _buildStepTitle(Icons.confirmation_number, 'Imatriculation'),
+        title: _buildStepTitle(Icons.assignment, 'Immatriculation', 0),
         content: ImatriculationVehicule(
           immatriculationController: _controllers['immatriculation']!,
           vinController: _controllers['vin']!,
@@ -694,7 +422,7 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
         isActive: _currentStep >= 0,
       ),
       _buildStep(
-        title: _buildStepTitle(Icons.two_wheeler, 'Type Véhicule'),
+        title: _buildStepTitle(Icons.two_wheeler, 'Type Véhicule', 1),
         content: TypeVehiculeStep(
           selectedType: _selectedType,
           onTypeSelected: (type) {
@@ -706,12 +434,12 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
         isActive: _currentStep >= 1,
       ),
       _buildStep(
-        title: _buildStepTitle(Icons.directions_car, 'Vehicule'),
+        title: _buildStepTitle(Icons.directions_car, 'Vehicule', 2),
         content: _buildVehicleDetails(),
         isActive: _currentStep >= 2,
       ),
       _buildStep(
-        title: _buildStepTitle(Icons.directions_car, 'Vehicule 1'),
+        title: _buildStepTitle(Icons.directions_car, 'Vehicule 1', 3),
         content: OtherInfosVehicule(
           kilometrageController: _controllers['kilometrage']!,
           numberPlaceController: _controllers['nbrPlace']!,
@@ -722,7 +450,7 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
         isActive: _currentStep >= 3,
       ),
       _buildStep(
-        title: _buildStepTitle(Icons.directions_car, 'Vehicule 2'),
+        title: _buildStepTitle(Icons.directions_car, 'Vehicule 2', 4),
         content: ConsomationVehicule(
           consommationcontroller: _controllers['cosommation']!,
           couleurExterieurController: _controllers['couleur_interieur']!,
@@ -733,7 +461,7 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
         isActive: _currentStep >= 4,
       ),
       _buildStep(
-        title: _buildStepTitle(Icons.settings, 'Équipement'),
+        title: _buildStepTitle(Icons.settings, 'Équipement', 5),
         content: AllEquipement(
           onSelectionChanged: (selectedEquipments) {
             print(selectedEquipments);
@@ -741,22 +469,20 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
         ),
         isActive: _currentStep >= 5,
       ),
-
       _buildStep(
-        title: _buildStepTitle(Icons.announcement, 'Annonce'),
+        title: _buildStepTitle(Icons.description, 'Annonce', 6),
         content: AnnonceStep(
             titleController: _controllers['title']!,
             priceController: _controllers['price']!,
             indicateurPriceController: _controllers['indicateur_price']!,
-            descriptionController: _controllers['description']!),
+            descriptionController: _controllers['description']!,
+            transcationTypeController: _controllers['trasaction_type']!,
+            typeVenderController: _controllers['type_de_vender']!),
         isActive: _currentStep >= 6,
       ),
-
       // _buildStep(
-      //   title: const Text('Localisation'),
-      //   content: Center(
-      //     child: MapAddressPicker(), // Ajoutez votre composant ici
-      //   ),
+      //   title: _buildStepTitle(Icons.map, 'Localisation', 7),
+      //   content: MapAddressPicker(), // Ajoutez votre composant ici
       //   isActive: _currentStep >= 6,
       // ),
     ];
@@ -771,50 +497,25 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
         currentStep: _currentStep,
         onStepContinue: _handleStepContinue,
         onStepCancel: _handleStepCancel,
-        steps: _steps!,
-        controlsBuilder: (BuildContext context, ControlsDetails details) {
-          final isLastStep = _currentStep == (_steps!.length - 1);
+        steps: _generateSteps(),
+        controlsBuilder: (context, details) {
+          final isLastStep = _currentStep == (_generateSteps().length - 1);
 
           return Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               if (!isLastStep)
                 ElevatedButton(
                   onPressed: details.onStepContinue,
-                  child: Text("Continuer"),
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: Colors.blue,
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
+                  child: const Text("Continuer"),
                 ),
               if (isLastStep)
                 ElevatedButton(
                   onPressed: _submitForm,
-                  child: Text("Envoyer"),
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: Colors.green,
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
+                  child: const Text("Envoyer"),
                 ),
-              ElevatedButton(
+              TextButton(
                 onPressed: details.onStepCancel,
-                child: Text("Retour"),
-                style: ElevatedButton.styleFrom(
-                  foregroundColor: Colors.white,
-                  backgroundColor: Colors.red,
-                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
+                child: const Text("Retour"),
               ),
             ],
           );
@@ -825,15 +526,19 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
 
   void _handleStepContinue() {
     if (_currentStep < _generateSteps().length - 1) {
-      setState(() => _currentStep++);
-    } else if (_validateForm()) {
-      debugPrint("Formulaire soumis !");
+      setState(() {
+        _currentStep++;
+      });
+    } else {
+      _submitForm();
     }
   }
 
   void _handleStepCancel() {
     if (_currentStep > 0) {
-      setState(() => _currentStep--);
+      setState(() {
+        _currentStep--;
+      });
     }
   }
 
@@ -849,24 +554,55 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
     );
   }
 
-  Widget _buildStepTitle(IconData icon, String text) {
-    // Vérification de l'existence de _steps et de l'index de l'étape
-    Color stepColor = (_steps != null &&
-            _steps!.isNotEmpty &&
-            _currentStep >= 0)
-        ? (_steps!.indexWhere((step) => step.title.toString().contains(text)) ==
-                _currentStep
-            ? Colors.green
-            : Colors.blue)
-        : Colors.blue;
+  // Widget _buildStepTitle(IconData icon, String text, int index) {
+  //   final isActive = _currentStep == index;
+  //   return Container(
+  //     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+  //     decoration: BoxDecoration(
+  //       color: isActive ? Colors.green.withOpacity(0.1) : Colors.grey.shade100,
+  //       borderRadius: BorderRadius.circular(8),
+  //       border: Border.all(
+  //         color: isActive ? Colors.green : Colors.grey.shade300,
+  //         width: 1,
+  //       ),
+  //     ),
+  //     child: Row(
+  //       children: [
+  //         Icon(icon, color: isActive ? Colors.green : Colors.grey),
+  //         const SizedBox(width: 8),
+  //         Text(
+  //           text,
+  //           style: TextStyle(
+  //             color: isActive ? Colors.green : Colors.grey,
+  //             fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
+
+  Widget _buildStepTitle(IconData icon, String text, int index) {
+    final isActive = _currentStep == index;
 
     return Row(
       children: [
-        Icon(icon, color: stepColor),
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 300),
+          padding: const EdgeInsets.all(4),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: isActive ? Colors.green : Colors.grey.shade300,
+          ),
+          child: Icon(icon, color: Colors.white),
+        ),
         const SizedBox(width: 8),
         Text(
           text,
-          style: TextStyle(color: stepColor),
+          style: TextStyle(
+            color: isActive ? Colors.green : Colors.grey,
+            fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+          ),
         ),
       ],
     );
@@ -901,8 +637,6 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
       'VIN': _controllers['vin']!.text,
       'Moteur': _controllers['moteur']!.text,
       'Kilométrage': _controllers['kilometrage']!.text,
-      'Title': _controllers['title']!.text,
-      'Prix': _controllers['price']!.text,
       'Nombre de Place': _controllers['nbrPlace']!.text,
       'Boite de Vitesse': _controllers['boiteVitesse']!.text,
       'Nombre de Porte': _controllers['nbrePort']!.text,
@@ -915,15 +649,34 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
       'Couleur Extérieure': _controllers['couleur_exterieur']!.text,
       'Type de Véhicule': _controllers['type_vehicule']!.text,
       'Niveau Équipement': _controllers['niveu_equipement']!.text,
-      'Énergie Sélectionnée': selectedEnergy,
       'Marque': selectedMarque,
       'Modèle': selectedModele,
       'ID Marque': selectedBrandId,
+      '_selectedType': _selectedType,
+      //annonces
+      'indicateur_price': _controllers['indicateur_price']?.text,
+      'description': _controllers['description']?.text,
+      'trasaction_type': _controllers['trasaction_type']?.text,
+      'type_de_vender': _controllers['type_de_vender']?.text,
+      'Title': _controllers['title']!.text,
+      'Prix': _controllers['price']!.text,
     };
+
+    final nouvelleAnnonce = {
+      'indicateur_price': _controllers['indicateur_price']?.text ?? '',
+      'description': _controllers['description']?.text ?? '',
+      'trasaction_type': _controllers['trasaction_type']?.text ?? '',
+      'type_de_vender': _controllers['type_de_vender']?.text ?? '',
+      'Title': _controllers['title']!.text,
+      'Prix': _controllers['price']!.text,
+    };
+
+    // Ajoutez la nouvelle annonce dans le tableau
+    annonces.add(nouvelleAnnonce);
 
     // Affichage des informations dans la console (vous pouvez l'afficher dans un widget ou l'envoyer à un backend)
     print("Form Data: $formData");
-
+    print("annonces: $annonces");
     // Optionnel: Si vous voulez afficher ces informations dans un dialogue ou un autre widget, vous pouvez les utiliser ici
     showDialog(
       context: context,

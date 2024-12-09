@@ -75,6 +75,7 @@
 //       ])}
 // }
 
+import 'package:automoto/screens/annonce/step/vehicule/dropdownfield.dart';
 import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
 import 'package:automoto/widgets/vehucle/add/energie.dart';
 import 'package:automoto/widgets/vehucle/add/energy_selection.dart';
@@ -109,20 +110,43 @@ class _ImatriculationVehiculeState extends State<Infogeneralvehicul> {
           inputType: TextInputType.number,
         ),
         const SizedBox(height: 10),
-        DropdownButtonFormField<String>(
+        // DropdownButtonFormField<String>(
+        //   value: widget.boiteVitessController.text.isNotEmpty
+        //       ? widget.boiteVitessController.text
+        //       : null,
+        //   decoration: InputDecoration(
+        //     labelText: 'Boîte de vitesse',
+        //     filled: true,
+        //     border: OutlineInputBorder(
+        //       borderRadius: BorderRadius.circular(8),
+        //       borderSide: BorderSide.none,
+        //     ),
+        //     contentPadding:
+        //         const EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
+        //   ),
+        //   items: const [
+        //     DropdownMenuItem(
+        //       value: 'Automatique',
+        //       child: Text('Automatique'),
+        //     ),
+        //     DropdownMenuItem(
+        //       value: 'Manuelle',
+        //       child: Text('Manuelle'),
+        //     ),
+        //   ],
+        //   onChanged: (value) {
+        //     setState(() {
+        //       widget.boiteVitessController.text = value ?? '';
+        //     });
+        //   },
+        // ),
+
+        CustomDropdown(
           value: widget.boiteVitessController.text.isNotEmpty
               ? widget.boiteVitessController.text
               : null,
-          decoration: InputDecoration(
-            labelText: 'Boîte de vitesse',
-            filled: true,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide.none,
-            ),
-            contentPadding:
-                const EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
-          ),
+          hintText: 'Sélectionnez une option',
+          labelText: 'Boîte de vitesse',
           items: const [
             DropdownMenuItem(
               value: 'Automatique',
@@ -139,6 +163,7 @@ class _ImatriculationVehiculeState extends State<Infogeneralvehicul> {
             });
           },
         ),
+
         const SizedBox(height: 10),
         EnergySelection(
           selectedEnergy: selectedEnergy,
