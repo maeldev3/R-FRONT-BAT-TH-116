@@ -20,21 +20,40 @@ class _AllGarageListsState extends State<AllGarageWidget> {
   List<Garage> allGarages = [];
   List<Garage> filteredGarages = [];
   TextEditingController _searchController = TextEditingController();
+
   @override
   void initState() {
     super.initState();
     futureGarages = GaragesService().fetchAllGarages();
+    futureGarages.then((garages) {
+      setState(() {
+        allGarages = garages;
+        filteredGarages =
+            allGarages; // Initialiser filteredGarages avec tous les garages
+      });
+    });
+
+    // Ajouter l'écouteur sur le champ de recherche
     _searchController.addListener(_filterGarages);
   }
 
   void _filterGarages() {
     setState(() {
       filteredGarages = allGarages
-          .where((garage) => garage.name!
-              .toLowerCase()
-              .contains(_searchController.text.toLowerCase()))
+          .where((garage) =>
+              garage.name != null &&
+              garage.name!
+                  .toLowerCase()
+                  .contains(_searchController.text.toLowerCase()))
           .toList();
     });
+  }
+
+  @override
+  void dispose() {
+    _searchController.removeListener(_filterGarages);
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -81,9 +100,9 @@ class _AllGarageListsState extends State<AllGarageWidget> {
                   );
                 } else if (snapshot.hasData && snapshot.data!.isNotEmpty) {
                   return ListView.builder(
-                    itemCount: snapshot.data!.length,
+                    itemCount: filteredGarages!.length,
                     itemBuilder: (context, index) {
-                      final garage = snapshot.data![index];
+                      final garage = filteredGarages[index];
 
                       return GestureDetector(
                         onTap: () {},

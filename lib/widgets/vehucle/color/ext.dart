@@ -1,0 +1,17 @@
+final List<String> color_ext = [
+  'Argent',
+  'Beige',
+  'Blanc',
+  'Bleu',
+  'Bordeaux',
+  'Gris',
+  'Ivoire',
+  'Jaune',
+  'Marron',
+  'Noir',
+  'Orange',
+  'Rose',
+  'Rouge',
+  'Vert',
+  'Violet',
+];

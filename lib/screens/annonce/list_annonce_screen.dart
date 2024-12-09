@@ -1,5 +1,6 @@
 import 'package:automoto/models/annonce.dart';
 import 'package:automoto/screens/annonce/add_annonce.dart';
+import 'package:automoto/screens/annonce/step_create_annonce.dart';
 import 'package:flutter/material.dart';
 import '../../repositories/annonce_repository.dart';
 import '../../api/api_annonce.dart';
@@ -124,7 +125,7 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
       context,
       PageRouteBuilder(
         pageBuilder: (context, animation, secondaryAnimation) {
-          return AddAnnonceForme(); // Page qui contient le formulaire
+          return CreateAnnonceScreen(); // Page qui contient le formulaire
         },
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           // Animation de slide à partir de la droite

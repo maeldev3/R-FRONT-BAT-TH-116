@@ -29,7 +29,7 @@ class EnergySelection extends StatelessWidget {
           children: [
             Text(
               selectedEnergy ?? 'Énergie',
-              style: TextStyle(fontSize: 16),
+              style: TextStyle(fontSize: 12),
             ),
             Icon(Icons.arrow_drop_down),
           ],
@@ -51,7 +51,7 @@ class EnergySelection extends StatelessWidget {
               children: [
                 Text(
                   'Sélectionnez une énergie',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                 ),
                 SizedBox(height: 16),
                 Expanded(

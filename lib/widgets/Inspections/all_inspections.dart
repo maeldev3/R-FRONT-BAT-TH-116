@@ -55,19 +55,6 @@ class _AllInspectionsState extends State<AllInspections> {
                   child: Container(
                     margin: const EdgeInsets.all(10),
                     width: double.infinity,
-                    // decoration: BoxDecoration(
-                    //   borderRadius: const BorderRadius.all(
-                    //     Radius.circular(10),
-                    //   ),
-                    //   boxShadow: const [
-                    //     BoxShadow(
-                    //       color: Color.fromARGB(255, 211, 211, 211),
-                    //       spreadRadius: 4,
-                    //       blurRadius: 6,
-                    //       offset: Offset(1, 3),
-                    //     ),
-                    //   ],
-                    // ),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: const BorderRadius.all(
@@ -83,7 +70,6 @@ class _AllInspectionsState extends State<AllInspections> {
                       ],
                       border: Border.all(color: Colors.grey.shade300),
                     ),
-
                     child: ClipPath(
                       clipper: BottomRightCurveClipper(),
                       child: Card(
@@ -105,7 +91,7 @@ class _AllInspectionsState extends State<AllInspections> {
                               ),
                               SizedBox(height: 4),
                               Text(
-                                "Nom du Client: ${inspections.client?.name ?? "Aucun Client"}",
+                                "Nom du Client: ${inspections.client?.name ?? ""}",
                                 style: GoogleFonts.nunito(
                                   fontSize: 15,
                                   fontWeight: FontWeight.bold,
@@ -114,7 +100,7 @@ class _AllInspectionsState extends State<AllInspections> {
                               ),
                               SizedBox(height: 4),
                               Text(
-                                "Nom du Garage: ${inspections.garage?.name ?? "Aucun Garage"}",
+                                "Nom du Garage: ${inspections.garage?.name ?? ""}",
                                 style: GoogleFonts.nunito(
                                   fontSize: 15,
                                   fontWeight: FontWeight.bold,

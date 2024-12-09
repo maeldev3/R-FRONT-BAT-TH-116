@@ -285,23 +285,78 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
       );
     }
 
+    // return Card(
+    //   margin: EdgeInsets.symmetric(vertical: 8.0),
+    //   child: Padding(
+    //     padding: const EdgeInsets.all(16.0),
+    //     child: Column(
+    //       crossAxisAlignment: CrossAxisAlignment.start,
+    //       children: [
+    //         Text('${category?.name ?? 'unconnu'}',
+    //             style: TextStyle(fontSize: 15)),
+    //         SizedBox(height: 20),
+    //         ColorSelectionGrid(
+    //           colorOptions: Checking.colorOptions,
+    //           colorLabels: [
+    //             'Bon État',
+    //             'Contrôle Nécessaire',
+    //             'Urgent à Réparer'
+    //           ], // Ajoutez ici les étiquettes correspondantes
+    //           selectedColor: checking.color,
+    //           onColorSelected: (newColor) {
+    //             setState(() {
+    //               checking.color = newColor;
+    //               _addToSelectedItems(checking);
+    //             });
+    //           },
+    //         ),
+    //         SizedBox(height: 20),
+    //         ObservationList(
+    //           categoryId: category?.id ?? 0,
+    //           onObservationSelected: (observation) {
+    //             setState(() {
+    //               checking.observation = observation.description;
+    //               _addToSelectedItems(checking);
+    //             });
+    //           },
+    //         ),
+    //         SizedBox(height: 10),
+    //         MediaButtons(checking: checking, picker: _picker),
+    //         SizedBox(height: 20),
+    //       ],
+    //     ),
+    //   ),
+    // );
+
     return Card(
-      margin: EdgeInsets.symmetric(vertical: 8.0),
+      margin: EdgeInsets.symmetric(vertical: 16.0),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(15),
+      ),
+      elevation: 5,
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment:
+              CrossAxisAlignment.center, // Centre tout le contenu
           children: [
-            Text('${category?.name ?? 'unconnu'}',
-                style: TextStyle(fontSize: 15)),
+            Text(
+              '${category?.name ?? 'Inconnu'}',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.blueGrey, // Couleur du texte du garage
+              ),
+            ),
             SizedBox(height: 20),
+            // Grid de couleurs avec des étiquettes thématiques
             ColorSelectionGrid(
               colorOptions: Checking.colorOptions,
               colorLabels: [
                 'Bon État',
                 'Contrôle Nécessaire',
-                'Urgent à Réparer'
-              ], // Ajoutez ici les étiquettes correspondantes
+                'Urgent à Réparer',
+              ],
               selectedColor: checking.color,
               onColorSelected: (newColor) {
                 setState(() {
@@ -311,6 +366,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
               },
             ),
             SizedBox(height: 20),
+            // Liste d'observations centrée
             ObservationList(
               categoryId: category?.id ?? 0,
               onObservationSelected: (observation) {
@@ -321,6 +377,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
               },
             ),
             SizedBox(height: 10),
+            // Boutons pour média centrés
             MediaButtons(checking: checking, picker: _picker),
             SizedBox(height: 20),
           ],
@@ -337,7 +394,25 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
         if (_currentCategoryIndex > 0)
           ElevatedButton(
             onPressed: _previousCategory,
-            child: Text('Précédent'),
+            style: ButtonStyle(
+              backgroundColor: MaterialStateProperty.all(Colors.blueGrey),
+              foregroundColor:
+                  MaterialStateProperty.all(Colors.white), // Couleur du texte
+
+              shape: MaterialStateProperty.all(
+                RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16), // Bordures arrondies
+                ),
+              ),
+              padding: MaterialStateProperty.all(
+                EdgeInsets.symmetric(
+                    vertical: 12, horizontal: 24), // Espacement interne
+              ),
+            ),
+            child: Text(
+              'Précédent',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
           ),
 
         // Si la catégorie actuelle est la dernière, afficher le bouton "Envoyer"
@@ -346,6 +421,22 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
             onPressed: _isLoading
                 ? null
                 : _finishSelection, // Désactiver si en chargement
+            style: ButtonStyle(
+              backgroundColor: MaterialStateProperty.all(
+                _isLoading ? Colors.grey : Colors.green, // Vert pour Envoyer
+              ),
+              foregroundColor:
+                  MaterialStateProperty.all(Colors.white), // Couleur du texte
+
+              shape: MaterialStateProperty.all(
+                RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16), // Bordures arrondies
+                ),
+              ),
+              padding: MaterialStateProperty.all(
+                EdgeInsets.symmetric(vertical: 12, horizontal: 24),
+              ),
+            ),
             child: _isLoading
                 ? Row(
                     mainAxisSize: MainAxisSize.min,
@@ -353,21 +444,90 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
                       SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor:
+                              AlwaysStoppedAnimation<Color>(Colors.white),
+                        ),
                       ),
                       SizedBox(width: 10),
-                      Text('Envoi en cours...'),
+                      Text(
+                        'Envoi en cours...',
+                        style: TextStyle(fontSize: 16, color: Colors.white),
+                      ),
                     ],
                   )
-                : Text('Envoyer'),
+                : Text(
+                    'Envoyer',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                  ),
           )
         else
           // Si ce n'est pas la dernière catégorie, afficher le bouton "Suivant"
           ElevatedButton(
             onPressed: _nextCategory,
-            child: Text('Suivant'),
+            style: ButtonStyle(
+              backgroundColor: MaterialStateProperty.all(Colors.blue),
+              foregroundColor:
+                  MaterialStateProperty.all(Colors.white), // Couleur du texte
+
+              shape: MaterialStateProperty.all(
+                RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16), // Bordures arrondies
+                ),
+              ),
+              padding: MaterialStateProperty.all(
+                EdgeInsets.symmetric(vertical: 12, horizontal: 24),
+              ),
+            ),
+            child: Text(
+              'Suivant',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
           ),
       ],
     );
   }
+
+  // Widget _buildNavigationButtons() {
+  //   return Row(
+  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //     children: [
+  //       // Bouton précédent uniquement si l'index n'est pas 0
+  //       if (_currentCategoryIndex > 0)
+  //         ElevatedButton(
+  //           onPressed: _previousCategory,
+  //           child: Text('Précédent'),
+  //         ),
+
+  //       // Si la catégorie actuelle est la dernière, afficher le bouton "Envoyer"
+  //       if (_currentCategoryIndex >= _checkings.length - 1)
+  //         ElevatedButton(
+  //           onPressed: _isLoading
+  //               ? null
+  //               : _finishSelection, // Désactiver si en chargement
+  //           child: _isLoading
+  //               ? Row(
+  //                   mainAxisSize: MainAxisSize.min,
+  //                   children: [
+  //                     SizedBox(
+  //                       width: 20,
+  //                       height: 20,
+  //                       child: CircularProgressIndicator(strokeWidth: 2),
+  //                     ),
+  //                     SizedBox(width: 10),
+  //                     Text('Envoi en cours...'),
+  //                   ],
+  //                 )
+  //               : Text('Envoyer'),
+  //         )
+  //       else
+  //         // Si ce n'est pas la dernière catégorie, afficher le bouton "Suivant"
+  //         ElevatedButton(
+  //           onPressed: _nextCategory,
+  //           child: Text('Suivant'),
+  //         ),
+  //     ],
+  //   );
+  // }
 }

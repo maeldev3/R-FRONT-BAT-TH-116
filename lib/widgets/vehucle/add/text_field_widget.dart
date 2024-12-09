@@ -29,6 +29,9 @@ class CustomTextField extends StatelessWidget {
         keyboardType: inputType,
         inputFormatters: inputFormatters,
         maxLines: maxLines ?? 1,
+        style: const TextStyle(
+          fontSize: 12.0,
+        ),
         decoration: InputDecoration(
           labelText: label,
           filled: true,
