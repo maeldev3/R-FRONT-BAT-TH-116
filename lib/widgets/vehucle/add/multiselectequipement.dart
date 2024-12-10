@@ -706,9 +706,9 @@ class _MultiSelectEquipmentsState extends State<MultiSelectEquipments> {
           child: AbsorbPointer(
             child: TextFormField(
               decoration: InputDecoration(
-                hintText: 'Sélectionner des équipements',
+                hintText: 'Equipements',
                 filled: true,
-                fillColor: Colors.grey[100],
+                fillColor: Color(0xFFE7E0E8),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide: BorderSide.none,

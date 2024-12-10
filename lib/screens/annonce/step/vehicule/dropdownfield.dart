@@ -23,13 +23,15 @@ class CustomDropdown extends StatelessWidget {
       decoration: InputDecoration(
         labelText: labelText,
         filled: true,
-        fillColor: Colors.grey.shade100,
+        fillColor: Color(0xFFE7E0E8),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
         ),
-        contentPadding:
-            const EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: 15.0, // Contrôle la hauteur
+          horizontal: 20.0, // Ajoute un espace horizontal
+        ),
       ),
       dropdownColor: Colors.white,
       style: const TextStyle(

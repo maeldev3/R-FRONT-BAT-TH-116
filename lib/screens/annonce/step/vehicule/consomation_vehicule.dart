@@ -1,21 +1,24 @@
 import 'package:automoto/widgets/vehucle/add/couleur_exterieur.dart';
 import 'package:automoto/widgets/vehucle/add/couleur_interieur.dart';
+import 'package:automoto/widgets/vehucle/add/data/sellerie_data_widget.dart';
 import 'package:automoto/widgets/vehucle/add/niveau_equipement.dart';
 import 'package:automoto/widgets/vehucle/add/typevehicule.dart';
 import 'package:automoto/widgets/vehucle/color/ext.dart';
 import 'package:automoto/widgets/vehucle/color/int.dart';
-import 'package:automoto/widgets/vehucle/niveauquipement/niveau.dart';
-import 'package:automoto/widgets/vehucle/typevehicule/type.dart';
+import 'package:automoto/widgets/vehucle/add/data/niveauquipement/niveau.dart';
+import 'package:automoto/widgets/vehucle/add/data/type.dart';
+import 'package:automoto/widgets/vehucle/sellerie_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
 import 'package:automoto/widgets/vehucle/add/consommation.dart';
-import 'package:automoto/widgets/vehucle/consommation/consommation.dart';
+import 'package:automoto/widgets/vehucle/add/data/consommation/consommation.dart';
 
 String? selectedConsommation;
 String? selectedColorExt;
 String? selectedColorInt;
 String? selectedTypevehicule;
 String? selectedniveauEquipement;
+String? selectedSelerie;
 
 class ConsomationVehicule extends StatefulWidget {
   final TextEditingController consommationcontroller;
@@ -23,6 +26,7 @@ class ConsomationVehicule extends StatefulWidget {
   final TextEditingController couleurInterieurController;
   final TextEditingController typeVehiculeController;
   final TextEditingController niveauEquipementController;
+  final TextEditingController sellerieController;
 
   const ConsomationVehicule({
     required this.consommationcontroller,
@@ -30,6 +34,7 @@ class ConsomationVehicule extends StatefulWidget {
     required this.couleurInterieurController,
     required this.typeVehiculeController,
     required this.niveauEquipementController,
+    required this.sellerieController,
     Key? key,
   }) : super(key: key);
 
@@ -84,6 +89,17 @@ class _ConsomationVehiculeState extends State<ConsomationVehicule> {
             setState(() {
               selectedTypevehicule = value;
               widget.typeVehiculeController.text = selectedTypevehicule ?? '';
+            });
+          },
+        ),
+        SizedBox(height: 10),
+        SellerieWidget(
+          selectedEnergy: selectedSelerie,
+          energies: data_sellerie,
+          onChanged: (value) {
+            setState(() {
+              selectedSelerie = value;
+              widget.sellerieController.text = selectedSelerie ?? '';
             });
           },
         ),

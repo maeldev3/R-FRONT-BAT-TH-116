@@ -105,10 +105,10 @@ class _selectBrandModel extends State<SelectBrandModel> {
           if (isLoading) CircularProgressIndicator(),
           if (!isLoading) ...[
             Container(
+              height: 68, // Définir la hauteur ici
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                color: Colors.grey[200],
-              ),
+                  borderRadius: BorderRadius.circular(8),
+                  color: Color(0xFFE7E0E8)),
               child: SearchChoices.single(
                 items: brands
                     .map((brand) => DropdownMenuItem<String>(
@@ -150,15 +150,14 @@ class _selectBrandModel extends State<SelectBrandModel> {
                 underline: SizedBox(), // Enlève la ligne en dessous du champ
               ),
             ),
-            SizedBox(height: 10), // Espacement vertical
+
+            SizedBox(height: 15), // Espacement vertical
+
             Container(
+              height: 68, // Définir la hauteur ici
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8.0), // Coins arrondis
-                border: Border.all(
-                  color: Colors.black, // Couleur de la bordure
-                  width: 1.0, // Épaisseur de la bordure
-                ),
-              ),
+                  borderRadius: BorderRadius.circular(8),
+                  color: Color(0xFFE7E0E8)),
               child: isModelLoading
                   ? Center(
                       child:

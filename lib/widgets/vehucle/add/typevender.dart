@@ -1,3 +1,4 @@
+import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
 import 'package:flutter/material.dart';
 
 class Typevender extends StatelessWidget {
@@ -14,27 +15,14 @@ class Typevender extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return CustomeFieldVehiculeAnnonce(
+      label: 'Type de vendeur',
+      required: true,
+      isDropdown: true,
+      value: selectedEnergy, // La valeur sélectionnée
       onTap: () {
-        _showEnergyDialog(context);
+        _showEnergyDialog(context); // Afficher la boîte de dialogue
       },
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: Colors.grey[100],
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              selectedEnergy ?? 'Type de vender',
-              style: TextStyle(fontSize: 12),
-            ),
-            Icon(Icons.arrow_drop_down),
-          ],
-        ),
-      ),
     );
   }
 
@@ -53,7 +41,7 @@ class Typevender extends StatelessWidget {
                 MainAxisSize.min, // Ajuste la taille en fonction du contenu
             children: [
               Text(
-                'Type de vender',
+                'Type de vendeur',
                 style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 16),

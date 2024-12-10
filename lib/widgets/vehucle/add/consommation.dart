@@ -1,3 +1,4 @@
+import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
 import 'package:flutter/material.dart';
 
 class Consommation extends StatelessWidget {
@@ -14,29 +15,42 @@ class Consommation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return CustomeFieldVehiculeAnnonce(
+      label: 'Consommation',
+      isDropdown: true, // Indique qu'il s'agit d'un menu déroulant
+      value: selectedEnergy, // La valeur sélectionnée
       onTap: () {
-        _showEnergyDialog(context);
+        _showEnergyDialog(context); // Afficher la boîte de dialogue
       },
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: Colors.grey[100],
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              selectedEnergy ?? 'Consommation',
-              style: TextStyle(fontSize: 12),
-            ),
-            Icon(Icons.arrow_drop_down),
-          ],
-        ),
-      ),
     );
   }
+
+  // @override
+  // Widget build(BuildContext context) {
+  //   return GestureDetector(
+  //     onTap: () {
+  //       _showEnergyDialog(context);
+  //     },
+  //     child: Container(
+  //       height: 53,
+  //       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+  //       decoration: BoxDecoration(
+  //         color: Color(0xFFE7E0E8),
+  //         borderRadius: BorderRadius.circular(8),
+  //       ),
+  //       child: Row(
+  //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //         children: [
+  //           Text(
+  //             selectedEnergy ?? 'Consommation',
+  //             style: TextStyle(fontSize: 12),
+  //           ),
+  //           Icon(Icons.arrow_drop_down),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
 
   // void _showEnergyDialog(BuildContext context) {
   //   showDialog(
@@ -90,6 +104,54 @@ class Consommation extends StatelessWidget {
   //   );
   // }
   void _showEnergyDialog(BuildContext context) {
+    // showModalBottomSheet(
+    //   context: context,
+    //   isScrollControlled: true,
+    //   shape: RoundedRectangleBorder(
+    //     borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+    //   ),
+    //   builder: (context) {
+    //     return Padding(
+    //       padding: EdgeInsets.all(16),
+    //       child: Column(
+    //         mainAxisSize:
+    //             MainAxisSize.min, // Ajuste la taille en fonction du contenu
+    //         children: [
+    //           Text(
+    //             'Consommation',
+    //             style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+    //           ),
+    //           SizedBox(height: 16),
+    //           ConstrainedBox(
+    //             constraints: BoxConstraints(
+    //               maxHeight: MediaQuery.of(context).size.height * 0.5,
+    //             ),
+    //             child: ListView.builder(
+    //               itemCount: energies.length,
+    //               itemBuilder: (context, index) {
+    //                 return ListTile(
+    //                   title: Text(energies[index] + '  ' + 'L/100km'),
+    //                   onTap: () {
+    //                     onChanged(energies[index]);
+    //                     Navigator.pop(context); // Ferme la bottom sheet
+    //                   },
+    //                 );
+    //               },
+    //             ),
+    //           ),
+    //           SizedBox(height: 16),
+    //           ElevatedButton(
+    //             onPressed: () {
+    //               Navigator.pop(context); // Ferme la bottom sheet
+    //             },
+    //             child: Text('Annuler'),
+    //           ),
+    //         ],
+    //       ),
+    //     );
+    //   },
+    // );
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -100,37 +162,66 @@ class Consommation extends StatelessWidget {
         return Padding(
           padding: EdgeInsets.all(16),
           child: Column(
-            mainAxisSize:
-                MainAxisSize.min, // Ajuste la taille en fonction du contenu
+            mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Consommation',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                'Carburant',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 16),
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight: MediaQuery.of(context).size.height * 0.5,
-                ),
-                child: ListView.builder(
-                  itemCount: energies.length,
-                  itemBuilder: (context, index) {
-                    return ListTile(
-                      title: Text(energies[index] + '  ' + 'L/100km'),
-                      onTap: () {
-                        onChanged(energies[index]);
+              Wrap(
+                spacing: 8.0,
+                runSpacing: 8.0,
+                children: energies.map((energy) {
+                  return ChoiceChip(
+                    label: Text(
+                      energy + ' ' + 'L/100 km',
+                      style: TextStyle(fontSize: 14),
+                    ),
+                    selected: selectedEnergy == energy,
+                    selectedColor: Colors.orange[100],
+                    backgroundColor: Colors.grey[200],
+                    labelStyle: TextStyle(
+                      color: selectedEnergy == energy
+                          ? Colors.orange
+                          : Colors.black,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      side: BorderSide(
+                        color: selectedEnergy == energy
+                            ? Colors.orange
+                            : Colors.grey[400]!,
+                      ),
+                    ),
+                    onSelected: (bool isSelected) {
+                      if (isSelected) {
+                        onChanged(energy);
                         Navigator.pop(context); // Ferme la bottom sheet
-                      },
-                    );
-                  },
-                ),
+                      }
+                    },
+                  );
+                }).toList(),
               ),
               SizedBox(height: 16),
               ElevatedButton(
                 onPressed: () {
                   Navigator.pop(context); // Ferme la bottom sheet
                 },
-                child: Text('Annuler'),
+                child: Text(
+                  'Annuler',
+                  style: TextStyle(
+                    color: Colors
+                        .red, // Définir la couleur du texte (par exemple, rouge)
+                    fontSize: 16, // Taille de la police
+                    fontWeight: FontWeight.bold, // Mettre le texte en gras
+                    letterSpacing: 1.2, // Espacement entre les lettres
+                    height:
+                        1.5, // Hauteur de ligne pour plus d'espacement vertical
+                    fontFamily:
+                        'Roboto', // Définir une police (facultatif, selon la police de votre projet)
+                  ),
+                ),
               ),
             ],
           ),

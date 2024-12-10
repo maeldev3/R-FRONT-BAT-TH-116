@@ -342,6 +342,8 @@
 //   }
 // }
 
+import 'package:automoto/api/api_annonce.dart';
+import 'package:automoto/screens/annonce/step/annonce/description_annonce.dart';
 import 'package:automoto/screens/annonce/step/vehicule/all_equipement.dart';
 import 'package:automoto/screens/annonce/step/vehicule/consomation_vehicule.dart';
 import 'package:automoto/screens/annonce/step/vehicule/infogeneralvehicul.dart';
@@ -349,7 +351,7 @@ import 'package:automoto/screens/annonce/step/vehicule/map_annonce_vehicule.dart
 import 'package:flutter/material.dart';
 import 'package:automoto/screens/annonce/step/vehicule/other_infos_vehicule.dart';
 import 'package:automoto/screens/annonce/step/vehicule/type_vehicule_step.dart';
-import 'package:automoto/widgets/vehucle/add/energie.dart';
+import 'package:automoto/widgets/vehucle/add/data/energie.dart';
 import 'package:automoto/widgets/vehucle/add/energy_selection.dart';
 import 'package:automoto/screens/annonce/step/annonce/annonce_step.dart';
 import 'package:automoto/screens/annonce/step/vehicule/ImatriculationVehicule.dart';
@@ -365,6 +367,8 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
   int _currentStep = 0;
   bool isLoading = false; // Variable pour suivre l'état de chargement
   List<Map<String, String>> annonces = []; // Liste pour stocker les annonces
+  final AnnonceApiService _apiAnnonce = AnnonceApiService();
+  final GlobalKey<FormState> _formKeyStep1 = GlobalKey<FormState>();
 
   final Map<String, TextEditingController> _controllers = {
     'immatriculation': TextEditingController(),
@@ -391,6 +395,15 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
     'indicateur_price': TextEditingController(),
     'type_de_vender': TextEditingController(),
     'trasaction_type': TextEditingController(),
+    'garage_id': TextEditingController(),
+    'crit_airs': TextEditingController(),
+    'selerie': TextEditingController(),
+    'date_en_circulation': TextEditingController(),
+    'date_control_technique': TextEditingController(),
+    'permis': TextEditingController(),
+    'caracteristique': TextEditingController(),
+    'etat_vehicule': TextEditingController(),
+    'emission_c02': TextEditingController(),
   };
 
   String? _selectedType;
@@ -414,13 +427,16 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
   List<Step> _generateSteps() {
     return [
       _buildStep(
-        title: _buildStepTitle(Icons.assignment, 'Immatriculation', 0),
-        content: ImatriculationVehicule(
-          immatriculationController: _controllers['immatriculation']!,
-          vinController: _controllers['vin']!,
+        title: _buildStepTitle(Icons.description, 'Détails de l’Annonce', 0),
+        content: AnnonceStep(
+          titleController: _controllers['title']!,
+          indicateurPriceController: _controllers['indicateur_price']!,
+          typeVenderController: _controllers['type_de_vender']!,
+          formKey: _formKeyStep1,
         ),
         isActive: _currentStep >= 0,
       ),
+
       _buildStep(
         title: _buildStepTitle(Icons.two_wheeler, 'Type Véhicule', 1),
         content: TypeVehiculeStep(
@@ -434,52 +450,65 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
         isActive: _currentStep >= 1,
       ),
       _buildStep(
-        title: _buildStepTitle(Icons.directions_car, 'Vehicule', 2),
+        title: _buildStepTitle(
+            Icons.directions_car, 'Infos du Véhicule - Partie 1', 2),
         content: _buildVehicleDetails(),
         isActive: _currentStep >= 2,
       ),
       _buildStep(
-        title: _buildStepTitle(Icons.directions_car, 'Vehicule 1', 3),
+        title: _buildStepTitle(
+            Icons.directions_car, 'Infos du Véhicule - Partie 2', 3),
         content: OtherInfosVehicule(
           kilometrageController: _controllers['kilometrage']!,
           numberPlaceController: _controllers['nbrPlace']!,
           numberPrtController: _controllers['nbrePort']!,
           puissanceController: _controllers['puissance_dni']!,
           puissanceFiscalController: _controllers['puissance_fiscal']!,
+          permisController: _controllers['permis']!,
         ),
         isActive: _currentStep >= 3,
       ),
       _buildStep(
-        title: _buildStepTitle(Icons.directions_car, 'Vehicule 2', 4),
+        title: _buildStepTitle(
+            Icons.directions_car, 'Infos du Véhicule - Partie 3', 4),
         content: ConsomationVehicule(
           consommationcontroller: _controllers['cosommation']!,
           couleurExterieurController: _controllers['couleur_interieur']!,
           couleurInterieurController: _controllers['couleur_exterieur']!,
           typeVehiculeController: _controllers['type_vehicule']!,
           niveauEquipementController: _controllers['niveu_equipement']!,
+          sellerieController: _controllers['selerie']!,
         ),
         isActive: _currentStep >= 4,
       ),
       _buildStep(
-        title: _buildStepTitle(Icons.settings, 'Équipement', 5),
+        title: _buildStepTitle(
+            Icons.directions_car, 'Infos du Véhicule - Partie 4', 5),
         content: AllEquipement(
           onSelectionChanged: (selectedEquipments) {
             print(selectedEquipments);
           },
+          critaireControllers: _controllers['crit_airs']!,
+          caracteristiqueController: _controllers['caracteristique']!,
+          etatVehiculeController: _controllers['etat_vehicule']!,
+          emissionC02Controller: _controllers['emission_c02']!,
         ),
         isActive: _currentStep >= 5,
       ),
+
       _buildStep(
-        title: _buildStepTitle(Icons.description, 'Annonce', 6),
-        content: AnnonceStep(
-            titleController: _controllers['title']!,
-            priceController: _controllers['price']!,
-            indicateurPriceController: _controllers['indicateur_price']!,
-            descriptionController: _controllers['description']!,
-            transcationTypeController: _controllers['trasaction_type']!,
-            typeVenderController: _controllers['type_de_vender']!),
+        title: _buildStepTitle(Icons.description, 'Descrition de l’Annonce', 6),
+        content: DescriptionAnnonce(
+          // titleController: _controllers['title']!,
+          priceController: _controllers['price']!,
+          // indicateurPriceController: _controllers['indicateur_price']!,
+          descriptionController: _controllers['description']!,
+          transcationTypeController: _controllers['trasaction_type']!,
+          // typeVenderController: _controllers['type_de_vender']!
+        ),
         isActive: _currentStep >= 6,
       ),
+
       // _buildStep(
       //   title: _buildStepTitle(Icons.map, 'Localisation', 7),
       //   content: MapAddressPicker(), // Ajoutez votre composant ici
@@ -506,15 +535,26 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
               if (!isLastStep)
                 ElevatedButton(
                   onPressed: details.onStepContinue,
+                  style: ElevatedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: Colors.blue, // couleur du texte
+                  ),
                   child: const Text("Continuer"),
                 ),
               if (isLastStep)
                 ElevatedButton(
                   onPressed: _submitForm,
+                  style: ElevatedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: Colors.green, // couleur du texte
+                  ),
                   child: const Text("Envoyer"),
                 ),
               TextButton(
                 onPressed: details.onStepCancel,
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.grey, // couleur du texte
+                ),
                 child: const Text("Retour"),
               ),
             ],
@@ -525,14 +565,54 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
   }
 
   void _handleStepContinue() {
+    final currentFormKey = _currentStep == 0 ? _formKeyStep1 : null;
+
+    if (currentFormKey != null && !currentFormKey.currentState!.validate()) {
+      return; // Empêche d'avancer si non valide
+    }
+
     if (_currentStep < _generateSteps().length - 1) {
       setState(() {
         _currentStep++;
       });
     } else {
-      _submitForm();
+      _submitForm(); // Soumettre à la dernière étape
     }
   }
+
+  // void _handleStepContinue() {
+  //   // Récupérer le formulaire actuel à l'étape courante
+  //   final currentFormKey = _generateSteps()[_currentStep].content is Form
+  //       ? (_generateSteps()[_currentStep].content as Form).key
+  //           as GlobalKey<FormState>?
+  //       : null;
+
+  //   // Valider le formulaire avant de continuer
+  //   if (currentFormKey != null) {
+  //     final isValid = currentFormKey.currentState?.validate() ?? true;
+  //     if (!isValid) {
+  //       return; // Arrêter si le formulaire n'est pas valide
+  //     }
+  //   }
+
+  //   if (_currentStep < _generateSteps().length - 1) {
+  //     setState(() {
+  //       _currentStep++;
+  //     });
+  //   } else {
+  //     _submitForm(); // Soumettre le formulaire si c'est la dernière étape
+  //   }
+  // }
+
+  // void _handleStepContinue() {
+  //   if (_currentStep < _generateSteps().length - 1) {
+  //     setState(() {
+  //       _currentStep++;
+  //     });
+  //   } else {
+  //     _submitForm();
+  //   }
+  // }
 
   void _handleStepCancel() {
     if (_currentStep > 0) {
@@ -554,59 +634,59 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
     );
   }
 
-  // Widget _buildStepTitle(IconData icon, String text, int index) {
-  //   final isActive = _currentStep == index;
-  //   return Container(
-  //     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-  //     decoration: BoxDecoration(
-  //       color: isActive ? Colors.green.withOpacity(0.1) : Colors.grey.shade100,
-  //       borderRadius: BorderRadius.circular(8),
-  //       border: Border.all(
-  //         color: isActive ? Colors.green : Colors.grey.shade300,
-  //         width: 1,
-  //       ),
-  //     ),
-  //     child: Row(
-  //       children: [
-  //         Icon(icon, color: isActive ? Colors.green : Colors.grey),
-  //         const SizedBox(width: 8),
-  //         Text(
-  //           text,
-  //           style: TextStyle(
-  //             color: isActive ? Colors.green : Colors.grey,
-  //             fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
-
   Widget _buildStepTitle(IconData icon, String text, int index) {
     final isActive = _currentStep == index;
-
-    return Row(
-      children: [
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 300),
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: isActive ? Colors.green : Colors.grey.shade300,
-          ),
-          child: Icon(icon, color: Colors.white),
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: isActive ? Colors.green.withOpacity(0.1) : Colors.grey.shade100,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: isActive ? Colors.green : Colors.grey.shade300,
+          width: 1,
         ),
-        const SizedBox(width: 8),
-        Text(
-          text,
-          style: TextStyle(
-            color: isActive ? Colors.green : Colors.grey,
-            fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+      ),
+      child: Row(
+        children: [
+          Icon(icon, color: isActive ? Colors.green : Colors.grey),
+          const SizedBox(width: 8),
+          Text(
+            text,
+            style: TextStyle(
+              color: isActive ? Colors.green : Colors.grey,
+              fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
+
+  // Widget _buildStepTitle(IconData icon, String text, int index) {
+  //   final isActive = _currentStep == index;
+
+  //   return Row(
+  //     children: [
+  //       AnimatedContainer(
+  //         duration: const Duration(milliseconds: 300),
+  //         padding: const EdgeInsets.all(4),
+  //         decoration: BoxDecoration(
+  //           shape: BoxShape.circle,
+  //           color: isActive ? Colors.green : Colors.grey.shade300,
+  //         ),
+  //         child: Icon(icon, color: Colors.white),
+  //       ),
+  //       const SizedBox(width: 8),
+  //       Text(
+  //         text,
+  //         style: TextStyle(
+  //           color: isActive ? Colors.green : Colors.grey,
+  //           fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
 
   bool _validateForm() {
     return true;
@@ -615,69 +695,84 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
   Widget _buildVehicleDetails() {
     return Column(
       children: [
+        CustomeFieldVehiculeAnnonce(
+          controller: _controllers['immatriculation']!,
+          label: 'Numéro d’immatriculation',
+          validator: (String? value) {
+            if (value == null || value.trim().isEmpty) {
+              return 'Veuillez entrer l\'immatriculation';
+            }
+            // Expression régulière pour valider le format de la plaque (par exemple : AB-123-CD)
+            if (!RegExp(r'^[A-Z]{2}-\d{3}-[A-Z]{2}$')
+                .hasMatch(value.toUpperCase())) {
+              return 'Format de l\'immatriculation invalide. Exemple : AB-123-CD';
+            }
+            return null;
+          },
+        ),
+        SizedBox(height: 5),
         SelectBrandModel(
           onBrandSelected: (marque) => setState(() => selectedMarque = marque),
           onModelSelected: (modele) => setState(() => selectedModele = modele),
           onBrandIdSelected: (id) => setState(() => selectedBrandId = id),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 15),
         Infogeneralvehicul(
           yearController: _controllers['year']!,
           boiteVitessController: _controllers['boiteVitesse']!,
           typedecarburantController: _controllers['type_de_carburant']!,
+          dateEncirculationController: _controllers['date_en_circulation']!,
+          controllerTechniqueController:
+              _controllers['date_control_technique']!,
         )
       ],
     );
   }
 
-  void _submitForm() {
-    // Récupérer les informations saisies dans les champs de texte
-    final formData = {
-      'Immatriculation': _controllers['immatriculation']!.text,
-      'VIN': _controllers['vin']!.text,
-      'Moteur': _controllers['moteur']!.text,
-      'Kilométrage': _controllers['kilometrage']!.text,
-      'Nombre de Place': _controllers['nbrPlace']!.text,
-      'Boite de Vitesse': _controllers['boiteVitesse']!.text,
-      'Nombre de Porte': _controllers['nbrePort']!.text,
-      'Année': _controllers['year']!.text,
-      'Puissance DNI': _controllers['puissance_dni']!.text,
-      'Puissance Fiscal': _controllers['puissance_fiscal']!.text,
-      'Type de Carburant': _controllers['type_de_carburant']!.text,
-      'Consommation': _controllers['cosommation']!.text,
-      'Couleur Intérieure': _controllers['couleur_interieur']!.text,
-      'Couleur Extérieure': _controllers['couleur_exterieur']!.text,
-      'Type de Véhicule': _controllers['type_vehicule']!.text,
-      'Niveau Équipement': _controllers['niveu_equipement']!.text,
-      'Marque': selectedMarque,
-      'Modèle': selectedModele,
-      'ID Marque': selectedBrandId,
-      '_selectedType': _selectedType,
-      //annonces
-      'indicateur_price': _controllers['indicateur_price']?.text,
-      'description': _controllers['description']?.text,
-      'trasaction_type': _controllers['trasaction_type']?.text,
-      'type_de_vender': _controllers['type_de_vender']?.text,
-      'Title': _controllers['title']!.text,
-      'Prix': _controllers['price']!.text,
-    };
-
+  Future<void> _submitForm() async {
     final nouvelleAnnonce = {
       'indicateur_price': _controllers['indicateur_price']?.text ?? '',
       'description': _controllers['description']?.text ?? '',
       'trasaction_type': _controllers['trasaction_type']?.text ?? '',
       'type_de_vender': _controllers['type_de_vender']?.text ?? '',
-      'Title': _controllers['title']!.text,
-      'Prix': _controllers['price']!.text,
+      'title': _controllers['title']!.text,
+      'price': _controllers['price']!.text,
+      'garage_id': _controllers['price']!.text,
     };
 
     // Ajoutez la nouvelle annonce dans le tableau
     annonces.add(nouvelleAnnonce);
 
-    // Affichage des informations dans la console (vous pouvez l'afficher dans un widget ou l'envoyer à un backend)
-    print("Form Data: $formData");
-    print("annonces: $annonces");
-    // Optionnel: Si vous voulez afficher ces informations dans un dialogue ou un autre widget, vous pouvez les utiliser ici
+    final formData = {
+      'immatriculation': _controllers['immatriculation']!.text,
+      'vin': _controllers['vin']!.text,
+      'kilometrage': _controllers['kilometrage']!.text,
+      'nombre_de_place': _controllers['nbrPlace']!.text,
+      'boite_de_vitesse': _controllers['boiteVitesse']!.text,
+      'nombre_de_porte': _controllers['nbrePort']!.text,
+      'annee': _controllers['year']!.text,
+      'puissance': _controllers['puissance_dni']!.text,
+      'puissance_fiscale': _controllers['puissance_fiscal']!.text,
+      'type_carburant': _controllers['type_de_carburant']!.text,
+      'consommation': _controllers['cosommation']!.text,
+      'couleur_interieur': _controllers['couleur_interieur']!.text,
+      'couleur_exterieur': _controllers['couleur_exterieur']!.text,
+      'type_vehicule': _controllers['type_vehicule']!.text,
+      'niveau_equipement': _controllers['niveu_equipement']!.text,
+      'marque': selectedMarque,
+      'modele': selectedModele,
+      'model_id': selectedBrandId,
+      'crit_airs': _controllers['crit_airs']!.text,
+      'annonces': annonces
+    };
+
+    try {
+      final response = await _apiAnnonce.sendAnnonce(formData);
+      print("Annonce envoyée avec succès : ${response.body}");
+    } catch (e) {
+      print("Erreur lors de l'envoi de l'annonce : $e");
+    }
+
     showDialog(
       context: context,
       builder: (context) {

@@ -1,3 +1,4 @@
+import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
 import 'package:flutter/material.dart';
 
 class NiveauEquipement extends StatelessWidget {
@@ -12,29 +13,42 @@ class NiveauEquipement extends StatelessWidget {
     required this.onChanged,
   }) : super(key: key);
 
+  // @override
+  // Widget build(BuildContext context) {
+  //   return GestureDetector(
+  //     onTap: () {
+  //       _showEnergyDialog(context);
+  //     },
+  //     child: Container(
+  //       height: 53,
+  //       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+  //       decoration: BoxDecoration(
+  //         color: Color(0xFFE7E0E8),
+  //         borderRadius: BorderRadius.circular(8),
+  //       ),
+  //       child: Row(
+  //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //         children: [
+  //           Text(
+  //             selectedEnergy ?? 'Niveau Equipement',
+  //             style: TextStyle(fontSize: 12),
+  //           ),
+  //           Icon(Icons.arrow_drop_down),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
+
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return CustomeFieldVehiculeAnnonce(
+      label: 'Niveau Equipement',
+      isDropdown: true, // Indique qu'il s'agit d'un menu déroulant
+      value: selectedEnergy, // La valeur sélectionnée
       onTap: () {
-        _showEnergyDialog(context);
+        _showEnergyDialog(context); // Afficher la boîte de dialogue
       },
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: Colors.grey[100],
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              selectedEnergy ?? 'Niveau Equipement',
-              style: TextStyle(fontSize: 12),
-            ),
-            Icon(Icons.arrow_drop_down),
-          ],
-        ),
-      ),
     );
   }
 
