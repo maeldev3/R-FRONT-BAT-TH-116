@@ -144,18 +144,23 @@ import 'package:automoto/widgets/vehucle/add/typevender.dart';
 import 'package:automoto/widgets/vehucle/add/data/typevendeur/typevendeur.dart';
 import 'package:flutter/material.dart';
 
-String? selectedConsommation;
+String? selectedtypeVendeur;
+String? _typeVenderError; // State variable for error message
 
 class AnnonceStep extends StatefulWidget {
   final TextEditingController titleController;
   final TextEditingController indicateurPriceController;
   final TextEditingController typeVenderController;
+  final TextEditingController transcationTypeController;
+  final TextEditingController contredemandeTypeController;
   final GlobalKey<FormState> formKey; // Clé globale pour le formulaire
 
   const AnnonceStep({
     required this.titleController,
     required this.indicateurPriceController,
     required this.typeVenderController,
+    required this.transcationTypeController,
+    required this.contredemandeTypeController,
     required this.formKey,
     Key? key,
   }) : super(key: key);
@@ -170,6 +175,19 @@ class _AnnonceStepState extends State<AnnonceStep> {
       return 'Veuillez entrer $fieldName';
     }
     return null;
+  }
+
+  // Validate TypeVender Field
+  void _validateTypeVender() {
+    if (selectedtypeVendeur == null || selectedtypeVendeur!.isEmpty) {
+      setState(() {
+        _typeVenderError = 'Veuillez sélectionner un type de vendeur';
+      });
+    } else {
+      setState(() {
+        _typeVenderError = null; // Clear error if valid
+      });
+    }
   }
 
   @override
@@ -231,16 +249,87 @@ class _AnnonceStepState extends State<AnnonceStep> {
 
           const SizedBox(height: 15),
 
-          // Type de vendeur avec un composant personnalisé
+          // TypeVender Field with Error Handling
           Typevender(
-            selectedEnergy: selectedConsommation,
-            energies: data_vender,
+            selectedEnergy: selectedtypeVendeur,
+            data: data_vender,
             onChanged: (value) {
               setState(() {
-                selectedConsommation = value;
-                widget.typeVenderController.text = selectedConsommation ?? '';
+                selectedtypeVendeur = value;
+                widget.typeVenderController.text = selectedtypeVendeur ?? '';
+                _validateTypeVender(); // Validate on change
               });
             },
+            errorText: _typeVenderError, // Pass error to the widget
+          ),
+          const SizedBox(height: 15),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Type de l'annonce",
+                style: TextStyle(
+                  fontSize: 12,
+                ),
+              ),
+              Row(
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        widget.transcationTypeController.text = 'depot';
+                      });
+                    },
+                    child: Row(
+                      children: [
+                        Radio<String>(
+                          value: 'depot',
+                          groupValue: widget.transcationTypeController.text,
+                          onChanged: (value) {
+                            setState(() {
+                              widget.transcationTypeController.text =
+                                  value ?? '';
+                            });
+                          },
+                        ),
+                        const Text('Offre'),
+                      ],
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        widget.transcationTypeController.text = 'achat';
+                      });
+                    },
+                    child: Row(
+                      children: [
+                        Radio<String>(
+                          value: 'achat',
+                          groupValue: widget.transcationTypeController.text,
+                          onChanged: (value) {
+                            setState(() {
+                              widget.transcationTypeController.text =
+                                  value ?? '';
+                            });
+                          },
+                        ),
+                        const Text('Demande'),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              if (widget.transcationTypeController.text == 'achat') ...[
+                CustomeFieldVehiculeAnnonce(
+                  controller: widget.contredemandeTypeController,
+                  label: "Contre cette demande",
+                  required: true,
+                  validator: (value) =>
+                      _validateField(value, 'Contre cette demande'),
+                ),
+              ],
+            ],
           ),
 
           const SizedBox(height: 20),

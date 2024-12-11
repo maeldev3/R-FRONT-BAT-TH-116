@@ -3,26 +3,55 @@ import 'package:flutter/material.dart';
 
 class Typevender extends StatelessWidget {
   final String? selectedEnergy;
-  final List<String> energies;
+  final List<String> data;
   final Function(String?) onChanged;
+  final String? errorText;
 
   Typevender({
     Key? key,
     required this.selectedEnergy,
-    required this.energies,
+    required this.data,
     required this.onChanged,
+    this.errorText,
   }) : super(key: key);
+
+  // @override
+  // Widget build(BuildContext context) {
+  //   return CustomeFieldVehiculeAnnonce(
+  //     label: 'Type de vendeur',
+  //     required: true,
+  //     isDropdown: true,
+  //     value: selectedEnergy, // La valeur sélectionnée
+  //     onTap: () {
+  //       _showEnergyDialog(context); // Afficher la boîte de dialogue
+  //     },
+
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
-    return CustomeFieldVehiculeAnnonce(
-      label: 'Type de vendeur',
-      required: true,
-      isDropdown: true,
-      value: selectedEnergy, // La valeur sélectionnée
-      onTap: () {
-        _showEnergyDialog(context); // Afficher la boîte de dialogue
-      },
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        CustomeFieldVehiculeAnnonce(
+          label: 'Type de vendeur',
+          required: true,
+          isDropdown: true,
+          value: selectedEnergy, // La valeur sélectionnée
+          onTap: () {
+            _showEnergyDialog(context); // Afficher la boîte de dialogue
+          },
+        ),
+        if (errorText != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8.0),
+            child: Text(
+              errorText!,
+              style: TextStyle(color: Colors.red, fontSize: 12),
+            ),
+          ),
+      ],
     );
   }
 
@@ -50,12 +79,12 @@ class Typevender extends StatelessWidget {
                   maxHeight: MediaQuery.of(context).size.height * 0.5,
                 ),
                 child: ListView.builder(
-                  itemCount: energies.length,
+                  itemCount: data.length,
                   itemBuilder: (context, index) {
                     return ListTile(
-                      title: Text(energies[index]),
+                      title: Text(data[index]),
                       onTap: () {
-                        onChanged(energies[index]);
+                        onChanged(data[index]);
                         Navigator.pop(context); // Ferme la bottom sheet
                       },
                     );

@@ -1,362 +1,16 @@
-// import 'package:automoto/screens/annonce/step/annonce/annonce_step.dart';
-// import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
-// import 'package:automoto/widgets/vehucle/add/select_brand_model.dart';
-// import 'package:flutter/material.dart';
-// import 'package:flutter/services.dart';
-
-// class CreateAnnonceScreen extends StatefulWidget {
-//   @override
-//   _CreateAnnonceScreenState createState() => _CreateAnnonceScreenState();
-// }
-
-// class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
-//   int _currentStep = 0;
-
-//   final TextEditingController _immatriculationController =
-//       TextEditingController();
-//   final TextEditingController _vinController = TextEditingController();
-//   final TextEditingController _moteurController = TextEditingController();
-//   final TextEditingController _kilometrageController = TextEditingController();
-//   final TextEditingController _titleController = TextEditingController();
-//   final TextEditingController _priceController = TextEditingController();
-//   final TextEditingController _typePortController = TextEditingController();
-//   final TextEditingController _puissanceFiscalController =
-//       TextEditingController();
-//   final TextEditingController _nbrPlaceController = TextEditingController();
-//   final TextEditingController _boiteVitesseController = TextEditingController();
-
-//   String? selectedMarque;
-//   String? selectedBrandId;
-//   String? selectedModele;
-
-//   String? _selectedType;
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(
-//         title: Text('Créer une Annonce'),
-//       ),
-//       body: Stepper(
-//         type: StepperType.vertical,
-//         currentStep: _currentStep,
-//         onStepContinue: () {
-//           if (_currentStep < 4) {
-//             setState(() {
-//               _currentStep++;
-//             });
-//           } else {
-//             // Envoi du formulaire
-//             if (_validateForm()) {
-//               print("Formulaire soumis !");
-//             }
-//           }
-//         },
-//         onStepCancel: () {
-//           if (_currentStep > 0) {
-//             setState(() {
-//               _currentStep--;
-//             });
-//           }
-//         },
-//         steps: [
-//           Step(
-//             title: Row(
-//               children: [
-//                 Icon(Icons.directions_car, color: Colors.blue),
-//                 SizedBox(width: 8),
-//                 Text('Information vehicule'),
-//               ],
-//             ),
-//             content: AnnonceStep(
-//                 titleController: _titleController,
-//                 priceController: _priceController,
-//                 indicateurPriceController: _priceController,
-//                 descriptionController: _priceController),
-//             isActive: _currentStep >= 0,
-//           ),
-//           // Step 2: Choix du type de véhicule
-//           Step(
-//             title: Row(
-//               children: [
-//                 Icon(Icons.category, color: Colors.blue),
-//                 SizedBox(width: 8),
-//                 Text('Type Véhicule'),
-//               ],
-//             ),
-//             content: Column(
-//               crossAxisAlignment: CrossAxisAlignment.start,
-//               children: [
-//                 Text('Type de véhicule',
-//                     style:
-//                         TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-//                 SizedBox(height: 8),
-//                 Row(
-//                   children: ['Moto', 'Voiture'].map((type) {
-//                     return Expanded(
-//                       child: RadioListTile<String>(
-//                         title: Text(type),
-//                         value: type,
-//                         groupValue: _selectedType,
-//                         onChanged: (value) {
-//                           setState(() {
-//                             _selectedType = value!;
-//                           });
-//                         },
-//                       ),
-//                     );
-//                   }).toList(),
-//                 ),
-//                 if (_selectedType == null)
-//                   Padding(
-//                     padding: const EdgeInsets.only(top: 8.0),
-//                     child: Text(
-//                       'Veuillez choisir un type',
-//                       style: TextStyle(color: Colors.red, fontSize: 12),
-//                     ),
-//                   ),
-//               ],
-//             ),
-//             isActive: _currentStep >= 1,
-//           ),
-
-//           // Step 3: Informations complémentaires
-//           Step(
-//             title: Row(
-//               children: [
-//                 Icon(Icons.directions_car, color: Colors.blue),
-//                 SizedBox(width: 8),
-//                 Text('Véhicule'),
-//               ],
-//             ),
-//             content: Column(
-//               children: [
-//                 SelectBrandModel(
-//                   onBrandSelected: (marque) {
-//                     setState(() {
-//                       selectedMarque = marque;
-//                     });
-//                   },
-//                   onModelSelected: (modele) {
-//                     setState(() {
-//                       selectedModele = modele;
-//                     });
-//                   },
-//                   onBrandIdSelected: (modele) {
-//                     setState(() {
-//                       selectedBrandId = modele;
-//                     });
-//                   },
-//                 ),
-
-//                 Column(
-//                   crossAxisAlignment: CrossAxisAlignment.start,
-//                   children: [
-//                     CustomeFieldVehiculeAnnonce(
-//                       controller: _kilometrageController,
-//                       label: 'Kilométrage',
-//                       inputType: TextInputType.number,
-//                       inputFormatters: [
-//                         FilteringTextInputFormatter.digitsOnly,
-//                       ],
-//                       validator: (value) {
-//                         if (value == null || value.isEmpty) {
-//                           return 'Veuillez entrer le kilométrage';
-//                         }
-//                         if (int.tryParse(value) == null) {
-//                           return 'Veuillez entrer un nombre valide';
-//                         }
-//                         return null;
-//                       },
-//                     ),
-//                     SizedBox(width: 10), // Espacement vertical entre les champs
-//                     CustomeFieldVehiculeAnnonce(
-//                       controller: _moteurController,
-//                       label: 'Moteur',
-//                       validator: (value) {
-//                         if (value == null || value.isEmpty) {
-//                           return 'Veuillez entrer le type de moteur';
-//                         }
-//                         return null;
-//                       },
-//                     ),
-//                   ],
-//                 ),
-
-//                 // Champ pour le kilométrage et le type de moteur
-//                 Column(
-//                   mainAxisAlignment: MainAxisAlignment.start,
-//                   children: [
-//                     CustomeFieldVehiculeAnnonce(
-//                       controller: _typePortController,
-//                       label: 'Nombre port',
-//                       inputType: TextInputType.number,
-//                       inputFormatters: [
-//                         FilteringTextInputFormatter.digitsOnly,
-//                       ],
-//                       validator: (value) {
-//                         if (value == null || value.isEmpty) {
-//                           return 'Veuillez entrer le type port';
-//                         }
-//                         if (int.tryParse(value) == null) {
-//                           return 'Veuillez entrer un nombre valide';
-//                         }
-//                         return null;
-//                       },
-//                     ),
-//                     SizedBox(width: 10),
-//                     CustomeFieldVehiculeAnnonce(
-//                       controller: _puissanceFiscalController,
-//                       label: 'Puissance fiscal',
-//                       inputType: TextInputType.number,
-//                       inputFormatters: [
-//                         FilteringTextInputFormatter.digitsOnly,
-//                       ],
-//                       validator: (value) {
-//                         if (value == null || value.isEmpty) {
-//                           return 'Veuillez entrer puissance fiscal';
-//                         }
-//                         if (int.tryParse(value) == null) {
-//                           return 'Veuillez entrer un nombre valide';
-//                         }
-//                         return null;
-//                       },
-//                     ),
-//                   ],
-//                 ),
-
-//                 // Champ pour le kilométrage et le type de moteur
-//                 Column(
-//                   mainAxisAlignment: MainAxisAlignment.start,
-//                   children: [
-//                     CustomeFieldVehiculeAnnonce(
-//                       controller: _nbrPlaceController,
-//                       label: 'Nombre de place',
-//                       inputType: TextInputType.number,
-//                       inputFormatters: [
-//                         FilteringTextInputFormatter.digitsOnly,
-//                       ],
-//                       validator: (value) {
-//                         if (value == null || value.isEmpty) {
-//                           return 'Veuillez entrer Nombre de place';
-//                         }
-//                         if (int.tryParse(value) == null) {
-//                           return 'Veuillez entrer un nombre valide';
-//                         }
-//                         return null;
-//                       },
-//                     ),
-//                     SizedBox(width: 10),
-//                     DropdownButtonFormField<String>(
-//                       value: _boiteVitesseController.text.isNotEmpty
-//                           ? _boiteVitesseController.text
-//                           : null,
-//                       decoration: InputDecoration(
-//                         labelText: 'Boite de vitesse',
-//                         filled: true,
-//                         // fillColor: Colors.grey[100],
-//                         border: OutlineInputBorder(
-//                           borderRadius: BorderRadius.circular(8),
-//                           borderSide: BorderSide.none,
-//                         ),
-//                       ),
-//                       items: [
-//                         DropdownMenuItem(
-//                           value: 'Automatique',
-//                           child: Text('Automatique'),
-//                         ),
-//                         DropdownMenuItem(
-//                           value: 'Manuelle',
-//                           child: Text('Manuelle'),
-//                         ),
-//                       ],
-//                       onChanged: (value) {
-//                         setState(() {
-//                           _boiteVitesseController.text = value!;
-//                         });
-//                       },
-//                       validator: (value) {
-//                         if (value == null || value.isEmpty) {
-//                           return 'Veuillez choisir un type de boite de vitesse';
-//                         }
-//                         return null;
-//                       },
-//                     ),
-//                   ],
-//                 ),
-//               ],
-//             ),
-//             isActive: _currentStep >= 2,
-//           ),
-//           // Step 4: Informations sur l'annonce
-//           Step(
-//             title: Row(
-//               children: [
-//                 Icon(Icons.settings, color: Colors.blue),
-//                 SizedBox(width: 8),
-//                 Text('Equipement'),
-//               ],
-//             ),
-//             content: AnnonceStep(
-//                 titleController: _titleController,
-//                 priceController: _priceController,
-//                 indicateurPriceController: _priceController,
-//                 descriptionController: _priceController),
-//             isActive: _currentStep >= 3,
-//           ),
-
-//           Step(
-//             title: Row(
-//               children: [
-//                 Icon(Icons.settings, color: Colors.blue),
-//                 SizedBox(width: 8),
-//                 Text('optionEquipement'),
-//               ],
-//             ),
-//             content: AnnonceStep(
-//                 titleController: _titleController,
-//                 priceController: _priceController,
-//                 indicateurPriceController: _priceController,
-//                 descriptionController: _priceController),
-//             isActive: _currentStep >= 4,
-//           ),
-
-//           // Step 5: Localisation
-//           Step(
-//             title: Text('Localisation'),
-//             content: Column(
-//               children: [
-//                 Text('Ajoutez une carte ici ou un sélecteur d\'adresse'),
-//               ],
-//             ),
-//             isActive: _currentStep >= 5,
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-
-//   bool _validateForm() {
-//     // Ajoutez vos validations ici
-//     return true;
-//   }
-// }
-
 import 'package:automoto/api/api_annonce.dart';
+import 'package:automoto/screens/annonce/controller/controllers.dart';
 import 'package:automoto/screens/annonce/step/annonce/description_annonce.dart';
 import 'package:automoto/screens/annonce/step/vehicule/all_equipement.dart';
 import 'package:automoto/screens/annonce/step/vehicule/consomation_vehicule.dart';
 import 'package:automoto/screens/annonce/step/vehicule/infogeneralvehicul.dart';
-import 'package:automoto/screens/annonce/step/vehicule/map_annonce_vehicule.dart';
 import 'package:flutter/material.dart';
 import 'package:automoto/screens/annonce/step/vehicule/other_infos_vehicule.dart';
 import 'package:automoto/screens/annonce/step/vehicule/type_vehicule_step.dart';
-import 'package:automoto/widgets/vehucle/add/data/energie.dart';
-import 'package:automoto/widgets/vehucle/add/energy_selection.dart';
 import 'package:automoto/screens/annonce/step/annonce/annonce_step.dart';
-import 'package:automoto/screens/annonce/step/vehicule/ImatriculationVehicule.dart';
 import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
 import 'package:automoto/widgets/vehucle/add/select_brand_model.dart';
+import 'package:automoto/screens/annonce/controller/form_keys_annonce.dart';
 
 class CreateAnnonceScreen extends StatefulWidget {
   @override
@@ -369,42 +23,12 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
   List<Map<String, String>> annonces = []; // Liste pour stocker les annonces
   final AnnonceApiService _apiAnnonce = AnnonceApiService();
   final GlobalKey<FormState> _formKeyStep1 = GlobalKey<FormState>();
-
-  final Map<String, TextEditingController> _controllers = {
-    'immatriculation': TextEditingController(),
-    'vin': TextEditingController(),
-    'moteur': TextEditingController(),
-    'kilometrage': TextEditingController(),
-    'title': TextEditingController(),
-    'price': TextEditingController(),
-    'typePort': TextEditingController(),
-    'puissanceFiscal': TextEditingController(),
-    'nbrPlace': TextEditingController(),
-    'boiteVitesse': TextEditingController(),
-    'nbrePort': TextEditingController(),
-    'year': TextEditingController(),
-    'puissance_dni': TextEditingController(),
-    'puissance_fiscal': TextEditingController(),
-    'type_de_carburant': TextEditingController(),
-    'cosommation': TextEditingController(),
-    'couleur_interieur': TextEditingController(),
-    'couleur_exterieur': TextEditingController(),
-    'type_vehicule': TextEditingController(),
-    'niveu_equipement': TextEditingController(),
-    'description': TextEditingController(),
-    'indicateur_price': TextEditingController(),
-    'type_de_vender': TextEditingController(),
-    'trasaction_type': TextEditingController(),
-    'garage_id': TextEditingController(),
-    'crit_airs': TextEditingController(),
-    'selerie': TextEditingController(),
-    'date_en_circulation': TextEditingController(),
-    'date_control_technique': TextEditingController(),
-    'permis': TextEditingController(),
-    'caracteristique': TextEditingController(),
-    'etat_vehicule': TextEditingController(),
-    'emission_c02': TextEditingController(),
-  };
+  final GlobalKey<FormState> _formKeyStep2 = GlobalKey<FormState>();
+  final GlobalKey<FormState> _formKeyStep3 = GlobalKey<FormState>();
+  final GlobalKey<FormState> _formKeyStep4 = GlobalKey<FormState>();
+  final GlobalKey<FormState> _formKeyStep5 = GlobalKey<FormState>();
+  final GlobalKey<FormState> _formKeyStep6 = GlobalKey<FormState>();
+  final GlobalKey<FormState> _formKeyStep7 = GlobalKey<FormState>();
 
   String? _selectedType;
   String? selectedMarque, selectedBrandId, selectedModele;
@@ -412,9 +36,7 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
 
   @override
   void dispose() {
-    for (var controller in _controllers.values) {
-      controller.dispose();
-    }
+    FormControllers.disposeControllers();
     super.dispose();
   }
 
@@ -429,16 +51,20 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
       _buildStep(
         title: _buildStepTitle(Icons.description, 'Détails de l’Annonce', 0),
         content: AnnonceStep(
-          titleController: _controllers['title']!,
-          indicateurPriceController: _controllers['indicateur_price']!,
-          typeVenderController: _controllers['type_de_vender']!,
+          titleController: FormControllers.getController('title'),
+          indicateurPriceController:
+              FormControllers.getController('indicateur_price'),
+          typeVenderController: FormControllers.getController('type_de_vender'),
+          transcationTypeController:
+              FormControllers.getController('trasaction_type'),
+          contredemandeTypeController:
+              FormControllers.getController('contre_demande'),
           formKey: _formKeyStep1,
         ),
         isActive: _currentStep >= 0,
       ),
-
       _buildStep(
-        title: _buildStepTitle(Icons.two_wheeler, 'Type Véhicule', 1),
+        title: _buildStepTitle(Icons.category, 'Category', 1),
         content: TypeVehiculeStep(
           selectedType: _selectedType,
           onTypeSelected: (type) {
@@ -446,6 +72,7 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
               _selectedType = type;
             });
           },
+          formKey: _formKeyStep2,
         ),
         isActive: _currentStep >= 1,
       ),
@@ -457,63 +84,62 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
       ),
       _buildStep(
         title: _buildStepTitle(
-            Icons.directions_car, 'Infos du Véhicule - Partie 2', 3),
+            Icons.car_repair, 'Infos du Véhicule - Partie 2', 3),
         content: OtherInfosVehicule(
-          kilometrageController: _controllers['kilometrage']!,
-          numberPlaceController: _controllers['nbrPlace']!,
-          numberPrtController: _controllers['nbrePort']!,
-          puissanceController: _controllers['puissance_dni']!,
-          puissanceFiscalController: _controllers['puissance_fiscal']!,
-          permisController: _controllers['permis']!,
-        ),
+            kilometrageController: FormControllers.getController('kilometrage'),
+            numberPlaceController: FormControllers.getController('nbrPlace'),
+            numberPrtController: FormControllers.getController('nbrePort'),
+            puissanceController: FormControllers.getController('puissance_dni'),
+            puissanceFiscalController:
+                FormControllers.getController('puissance_fiscal'),
+            permisController: FormControllers.getController('permis'),
+            formKey: _formKeyStep4),
         isActive: _currentStep >= 3,
       ),
       _buildStep(
-        title: _buildStepTitle(
-            Icons.directions_car, 'Infos du Véhicule - Partie 3', 4),
+        title: _buildStepTitle(Icons.speed, 'Infos du Véhicule - Partie 3', 4),
         content: ConsomationVehicule(
-          consommationcontroller: _controllers['cosommation']!,
-          couleurExterieurController: _controllers['couleur_interieur']!,
-          couleurInterieurController: _controllers['couleur_exterieur']!,
-          typeVehiculeController: _controllers['type_vehicule']!,
-          niveauEquipementController: _controllers['niveu_equipement']!,
-          sellerieController: _controllers['selerie']!,
-        ),
+            consommationcontroller:
+                FormControllers.getController('cosommation'),
+            couleurExterieurController:
+                FormControllers.getController('couleur_interieur'),
+            couleurInterieurController:
+                FormControllers.getController('couleur_exterieur'),
+            typeVehiculeController:
+                FormControllers.getController('type_vehicule'),
+            niveauEquipementController:
+                FormControllers.getController('niveu_equipement'),
+            sellerieController: FormControllers.getController('selerie'),
+            formKey: _formKeyStep5),
         isActive: _currentStep >= 4,
       ),
       _buildStep(
-        title: _buildStepTitle(
-            Icons.directions_car, 'Infos du Véhicule - Partie 4', 5),
+        title: _buildStepTitle(Icons.build, 'Infos du Véhicule - Partie 4', 5),
         content: AllEquipement(
-          onSelectionChanged: (selectedEquipments) {
-            print(selectedEquipments);
-          },
-          critaireControllers: _controllers['crit_airs']!,
-          caracteristiqueController: _controllers['caracteristique']!,
-          etatVehiculeController: _controllers['etat_vehicule']!,
-          emissionC02Controller: _controllers['emission_c02']!,
-        ),
+            onSelectionChanged: (selectedEquipments) {
+              print(selectedEquipments);
+            },
+            critaireControllers: FormControllers.getController('crit_airs'),
+            caracteristiqueController:
+                FormControllers.getController('caracteristique'),
+            etatVehiculeController:
+                FormControllers.getController('etat_vehicule'),
+            emissionC02Controller:
+                FormControllers.getController('emission_c02'),
+            formKey: _formKeyStep6),
         isActive: _currentStep >= 5,
       ),
-
       _buildStep(
-        title: _buildStepTitle(Icons.description, 'Descrition de l’Annonce', 6),
+        title:
+            _buildStepTitle(Icons.description, 'Description de l’Annonce', 6),
         content: DescriptionAnnonce(
-          // titleController: _controllers['title']!,
-          priceController: _controllers['price']!,
-          // indicateurPriceController: _controllers['indicateur_price']!,
-          descriptionController: _controllers['description']!,
-          transcationTypeController: _controllers['trasaction_type']!,
-          // typeVenderController: _controllers['type_de_vender']!
-        ),
+            priceController: FormControllers.getController('price'),
+            descriptionController: FormControllers.getController('description'),
+            transcationTypeController:
+                FormControllers.getController('trasaction_type'),
+            formKey: _formKeyStep7),
         isActive: _currentStep >= 6,
       ),
-
-      // _buildStep(
-      //   title: _buildStepTitle(Icons.map, 'Localisation', 7),
-      //   content: MapAddressPicker(), // Ajoutez votre composant ici
-      //   isActive: _currentStep >= 6,
-      // ),
     ];
   }
 
@@ -564,54 +190,88 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
     );
   }
 
-  void _handleStepContinue() {
-    final currentFormKey = _currentStep == 0 ? _formKeyStep1 : null;
+  // void _handleStepContinue() {
+  //   final currentFormKey = _currentStep == 0 ? _formKeyStep1 : null;
 
-    if (currentFormKey != null && !currentFormKey.currentState!.validate()) {
-      return; // Empêche d'avancer si non valide
+  //   if (currentFormKey != null && !currentFormKey.currentState!.validate()) {
+  //     return;
+  //   }
+
+  //   if (_currentStep < _generateSteps().length - 1) {
+  //     setState(() {
+  //       _currentStep++;
+  //     });
+  //   } else {
+  //     _submitForm(); // Soumettre à la dernière étape
+  //   }
+  // }
+
+  void _handleStepContinue() {
+    final currentFormKey;
+
+    switch (_currentStep) {
+      case 0:
+        currentFormKey = _formKeyStep1; // Étape 1 : Utilise _formKeyStep1
+        break;
+      case 1:
+        currentFormKey = _formKeyStep2; // Étape 2 : Utilise _formKeyStep2
+        break;
+      case 2:
+        currentFormKey = _formKeyStep3; // Étape 2 : Utilise _formKeyStep2
+        break;
+
+      case 3:
+        currentFormKey = _formKeyStep4; // Étape 2 : Utilise _formKeyStep2
+        break;
+      default:
+        currentFormKey = null;
+        break;
     }
 
+    // Vérification de la validation du formulaire
+    if (currentFormKey != null && !currentFormKey.currentState!.validate()) {
+      return; // Si la validation échoue, arrêtez l'exécution
+    }
+
+    // Vérifier si le type a été sélectionné pour l'étape 2 (par exemple)
+    if (_currentStep == 1 && _selectedType == null) {
+      return;
+    }
+
+    // Si la validation est réussie, continuez à l'étape suivante
     if (_currentStep < _generateSteps().length - 1) {
       setState(() {
-        _currentStep++;
+        _currentStep++; // Passe à l'étape suivante
       });
     } else {
-      _submitForm(); // Soumettre à la dernière étape
+      _submitForm(); // Soumettre le formulaire lorsque c'est la dernière étape
     }
   }
 
   // void _handleStepContinue() {
-  //   // Récupérer le formulaire actuel à l'étape courante
-  //   final currentFormKey = _generateSteps()[_currentStep].content is Form
-  //       ? (_generateSteps()[_currentStep].content as Form).key
-  //           as GlobalKey<FormState>?
-  //       : null;
+  //   // Liste des clés des formulaires de chaque étape
+  //   final formKeys = [
+  //     _formKeyStep1,
+  //     _formKeyStep2,
+  //     // _formKeyStep3,
+  //     // _formKeyStep4,
+  //     // _formKeyStep5,
+  //     // _formKeyStep6,
+  //     // _formKeyStep7,
+  //   ];
 
-  //   // Valider le formulaire avant de continuer
-  //   if (currentFormKey != null) {
-  //     final isValid = currentFormKey.currentState?.validate() ?? true;
-  //     if (!isValid) {
-  //       return; // Arrêter si le formulaire n'est pas valide
-  //     }
-  //   }
-
-  //   if (_currentStep < _generateSteps().length - 1) {
-  //     setState(() {
-  //       _currentStep++;
-  //     });
-  //   } else {
-  //     _submitForm(); // Soumettre le formulaire si c'est la dernière étape
-  //   }
-  // }
-
-  // void _handleStepContinue() {
-  //   if (_currentStep < _generateSteps().length - 1) {
-  //     setState(() {
-  //       _currentStep++;
-  //     });
-  //   } else {
-  //     _submitForm();
-  //   }
+  //   // Utilisation du StepService pour gérer la validation et le changement d'étape
+  //   StepAnnonce.handleStepContinue(
+  //     _currentStep, // Étape actuelle
+  //     formKeys, // Liste des clés des formulaires
+  //     setState, // Appeler setState pour actualiser l'UI
+  //     _submitForm, // Soumettre le formulaire si c'est la dernière étape
+  //     (newStep) {
+  //       setState(() {
+  //         _currentStep = newStep;
+  //       });
+  //     },
+  //   );
   // }
 
   void _handleStepCancel() {
@@ -636,7 +296,8 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
 
   Widget _buildStepTitle(IconData icon, String text, int index) {
     final isActive = _currentStep == index;
-    return Container(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: isActive ? Colors.green.withOpacity(0.1) : Colors.grey.shade100,
@@ -648,7 +309,10 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
       ),
       child: Row(
         children: [
-          Icon(icon, color: isActive ? Colors.green : Colors.grey),
+          Icon(
+            icon,
+            color: isActive ? Colors.green : Colors.grey,
+          ),
           const SizedBox(width: 8),
           Text(
             text,
@@ -662,108 +326,136 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
     );
   }
 
-  // Widget _buildStepTitle(IconData icon, String text, int index) {
-  //   final isActive = _currentStep == index;
-
-  //   return Row(
-  //     children: [
-  //       AnimatedContainer(
-  //         duration: const Duration(milliseconds: 300),
-  //         padding: const EdgeInsets.all(4),
-  //         decoration: BoxDecoration(
-  //           shape: BoxShape.circle,
-  //           color: isActive ? Colors.green : Colors.grey.shade300,
-  //         ),
-  //         child: Icon(icon, color: Colors.white),
-  //       ),
-  //       const SizedBox(width: 8),
-  //       Text(
-  //         text,
-  //         style: TextStyle(
-  //           color: isActive ? Colors.green : Colors.grey,
-  //           fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-  //         ),
-  //       ),
-  //     ],
-  //   );
-  // }
-
   bool _validateForm() {
     return true;
   }
 
   Widget _buildVehicleDetails() {
-    return Column(
-      children: [
-        CustomeFieldVehiculeAnnonce(
-          controller: _controllers['immatriculation']!,
-          label: 'Numéro d’immatriculation',
-          validator: (String? value) {
-            if (value == null || value.trim().isEmpty) {
-              return 'Veuillez entrer l\'immatriculation';
-            }
-            // Expression régulière pour valider le format de la plaque (par exemple : AB-123-CD)
-            if (!RegExp(r'^[A-Z]{2}-\d{3}-[A-Z]{2}$')
-                .hasMatch(value.toUpperCase())) {
-              return 'Format de l\'immatriculation invalide. Exemple : AB-123-CD';
-            }
-            return null;
-          },
-        ),
-        SizedBox(height: 5),
-        SelectBrandModel(
-          onBrandSelected: (marque) => setState(() => selectedMarque = marque),
-          onModelSelected: (modele) => setState(() => selectedModele = modele),
-          onBrandIdSelected: (id) => setState(() => selectedBrandId = id),
-        ),
-        const SizedBox(height: 15),
-        Infogeneralvehicul(
-          yearController: _controllers['year']!,
-          boiteVitessController: _controllers['boiteVitesse']!,
-          typedecarburantController: _controllers['type_de_carburant']!,
-          dateEncirculationController: _controllers['date_en_circulation']!,
-          controllerTechniqueController:
-              _controllers['date_control_technique']!,
-        )
-      ],
+    return Form(
+      key: _formKeyStep3,
+      child: Column(
+        children: [
+          CustomeFieldVehiculeAnnonce(
+            controller: FormControllers.getController('immatriculation'),
+            label: 'Numéro d’immatriculation',
+            required: true,
+            validator: (String? value) {
+              if (value == null || value.trim().isEmpty) {
+                return 'Veuillez entrer l\'immatriculation';
+              }
+              if (!RegExp(r'^[A-Z]{2}-\d{3}-[A-Z]{2}$')
+                  .hasMatch(value.toUpperCase())) {
+                return 'Format de l\'immatriculation invalide. Exemple : AB-123-CD';
+              }
+              return null;
+            },
+          ),
+          SizedBox(height: 5),
+          SelectBrandModel(
+            onBrandSelected: (marque) =>
+                setState(() => selectedMarque = marque),
+            onModelSelected: (modele) =>
+                setState(() => selectedModele = modele),
+            onBrandIdSelected: (id) => setState(() => selectedBrandId = id),
+          ),
+          const SizedBox(height: 15),
+          Infogeneralvehicul(
+            yearController: FormControllers.getController('year'),
+            boiteVitessController:
+                FormControllers.getController('boiteVitesse'),
+            typedecarburantController:
+                FormControllers.getController('type_de_carburant'),
+            dateEncirculationController:
+                FormControllers.getController('date_en_circulation'),
+            controllerTechniqueController:
+                FormControllers.getController('date_control_technique'),
+          ),
+        ],
+      ),
     );
   }
 
+  // Widget _buildVehicleDetails() {
+  //   return Column(
+  //     children: [
+  //       CustomeFieldVehiculeAnnonce(
+  //         controller: FormControllers.getController('immatriculation'),
+  //         label: 'Numéro d’immatriculation',
+  //         validator: (String? value) {
+  //           if (value == null || value.trim().isEmpty) {
+  //             return 'Veuillez entrer l\'immatriculation';
+  //           }
+  //           if (!RegExp(r'^[A-Z]{2}-\d{3}-[A-Z]{2}$')
+  //               .hasMatch(value.toUpperCase())) {
+  //             return 'Format de l\'immatriculation invalide. Exemple : AB-123-CD';
+  //           }
+  //           return null;
+  //         },
+  //       ),
+  //       SizedBox(height: 5),
+  //       SelectBrandModel(
+  //         onBrandSelected: (marque) => setState(() => selectedMarque = marque),
+  //         onModelSelected: (modele) => setState(() => selectedModele = modele),
+  //         onBrandIdSelected: (id) => setState(() => selectedBrandId = id),
+  //       ),
+  //       const SizedBox(height: 15),
+  //       Infogeneralvehicul(
+  //         yearController: FormControllers.getController('year'),
+  //         boiteVitessController: FormControllers.getController('boiteVitesse'),
+  //         typedecarburantController:
+  //             FormControllers.getController('type_de_carburant'),
+  //         dateEncirculationController:
+  //             FormControllers.getController('date_en_circulation'),
+  //         controllerTechniqueController:
+  //             FormControllers.getController('date_control_technique'),
+  //       ),
+  //     ],
+  //   );
+  // }
+
   Future<void> _submitForm() async {
     final nouvelleAnnonce = {
-      'indicateur_price': _controllers['indicateur_price']?.text ?? '',
-      'description': _controllers['description']?.text ?? '',
-      'trasaction_type': _controllers['trasaction_type']?.text ?? '',
-      'type_de_vender': _controllers['type_de_vender']?.text ?? '',
-      'title': _controllers['title']!.text,
-      'price': _controllers['price']!.text,
-      'garage_id': _controllers['price']!.text,
+      'indicateur_price':
+          FormControllers.getController('indicateur_price')?.text ?? '',
+      'description': FormControllers.getController('description')?.text ?? '',
+      'trasaction_type':
+          FormControllers.getController('trasaction_type')?.text ?? '',
+      'type_de_vender':
+          FormControllers.getController('type_de_vender')?.text ?? '',
+      'title': FormControllers.getController('title')!.text,
+      'price': FormControllers.getController('price')!.text,
+      'garage_id': FormControllers.getController('price')!.text,
     };
 
     // Ajoutez la nouvelle annonce dans le tableau
     annonces.add(nouvelleAnnonce);
 
     final formData = {
-      'immatriculation': _controllers['immatriculation']!.text,
-      'vin': _controllers['vin']!.text,
-      'kilometrage': _controllers['kilometrage']!.text,
-      'nombre_de_place': _controllers['nbrPlace']!.text,
-      'boite_de_vitesse': _controllers['boiteVitesse']!.text,
-      'nombre_de_porte': _controllers['nbrePort']!.text,
-      'annee': _controllers['year']!.text,
-      'puissance': _controllers['puissance_dni']!.text,
-      'puissance_fiscale': _controllers['puissance_fiscal']!.text,
-      'type_carburant': _controllers['type_de_carburant']!.text,
-      'consommation': _controllers['cosommation']!.text,
-      'couleur_interieur': _controllers['couleur_interieur']!.text,
-      'couleur_exterieur': _controllers['couleur_exterieur']!.text,
-      'type_vehicule': _controllers['type_vehicule']!.text,
-      'niveau_equipement': _controllers['niveu_equipement']!.text,
+      'immatriculation': FormControllers.getController('immatriculation')!.text,
+      'vin': FormControllers.getController('vin')!.text,
+      'kilometrage': FormControllers.getController('kilometrage')!.text,
+      'nombre_de_place': FormControllers.getController('nbrPlace')!.text,
+      'boite_de_vitesse': FormControllers.getController('boiteVitesse')!.text,
+      'nombre_de_porte': FormControllers.getController('nbrePort')!.text,
+      'annee': FormControllers.getController('year')!.text,
+      'puissance': FormControllers.getController('puissance_dni')!.text,
+      'puissance_fiscale':
+          FormControllers.getController('puissance_fiscal')!.text,
+      'type_carburant':
+          FormControllers.getController('type_de_carburant')!.text,
+      'consommation': FormControllers.getController('cosommation')!.text,
+      'couleur_interieur':
+          FormControllers.getController('couleur_interieur')!.text,
+      'couleur_exterieur':
+          FormControllers.getController('couleur_exterieur')!.text,
+      'type_vehicule': FormControllers.getController('type_vehicule')!.text,
+      'niveau_equipement':
+          FormControllers.getController('niveu_equipement')!.text,
       'marque': selectedMarque,
       'modele': selectedModele,
       'model_id': selectedBrandId,
-      'crit_airs': _controllers['crit_airs']!.text,
-      'annonces': annonces
+      'crit_airs': FormControllers.getController('crit_airs')!.text,
+      'annonces': annonces,
     };
 
     try {

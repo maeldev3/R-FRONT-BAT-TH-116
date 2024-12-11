@@ -15,6 +15,7 @@ class DescriptionAnnonce extends StatefulWidget {
   final TextEditingController descriptionController;
   final TextEditingController transcationTypeController;
   // final TextEditingController typeVenderController;
+  final GlobalKey<FormState> formKey;
   const DescriptionAnnonce({
     // required this.titleController,
     required this.priceController,
@@ -22,6 +23,7 @@ class DescriptionAnnonce extends StatefulWidget {
     required this.descriptionController,
     required this.transcationTypeController,
     // required this.typeVenderController,
+    required this.formKey,
     Key? key,
   }) : super(key: key);
 
@@ -42,7 +44,7 @@ class _AnnonceStepState extends State<DescriptionAnnonce> {
   @override
   Widget build(BuildContext context) {
     return Form(
-      key: _formKey,
+      key: widget.formKey,
       child: Column(
         children: [
           // Titre Field

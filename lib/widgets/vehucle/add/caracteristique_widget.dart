@@ -17,6 +17,7 @@ class CaracteristiqueWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomeFieldVehiculeAnnonce(
       label: 'Caractéristique', // Label pour le champ
+      required: false,
       isDropdown: true, // Indique qu'il s'agit d'un menu déroulant
       value: selectedEnergy, // La valeur sélectionnée
       onTap: () {

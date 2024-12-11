@@ -110,7 +110,7 @@ class _ImatriculationVehiculeState extends State<Infogeneralvehicul> {
       children: [
         CustomeFieldVehiculeAnnonce(
           controller: widget.yearController,
-          label: 'Année modèle*',
+          label: 'Année modèle',
           inputType: TextInputType.number,
         ),
         const SizedBox(height: 5),

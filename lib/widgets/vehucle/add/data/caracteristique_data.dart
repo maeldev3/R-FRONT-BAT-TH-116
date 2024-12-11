@@ -1,4 +1,4 @@
 final List<String> data_caracteristique = [
-  'Vehicule Nom fummeur',
+  'Vehicule Non fumeur',
   'Carnet d\'entretien disponible',
 ];

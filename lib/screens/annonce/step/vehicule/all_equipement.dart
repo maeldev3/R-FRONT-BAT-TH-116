@@ -46,12 +46,14 @@ class AllEquipement extends StatefulWidget {
   final TextEditingController caracteristiqueController;
   final TextEditingController etatVehiculeController;
   final TextEditingController emissionC02Controller;
+  final GlobalKey<FormState> formKey;
   const AllEquipement({
     required this.onSelectionChanged,
     required this.critaireControllers,
     required this.caracteristiqueController,
     required this.etatVehiculeController,
     required this.emissionC02Controller,
+    required this.formKey,
     Key? key,
   }) : super(key: key);
 
@@ -100,101 +102,104 @@ class _AllEquipementState extends State<AllEquipement> {
         ? Center(
             child:
                 CircularProgressIndicator()) // Afficher un indicateur de chargement
-        : Column(
-            children: [
-              SizedBox(height: 10),
-              Text(
-                'Crit\'Air',
-                style: TextStyle(fontSize: 13),
-              ),
-              SizedBox(height: 10),
-              Wrap(
-                spacing: 8.0,
-                runSpacing: 8.0,
-                children: data_critaires.map((option) {
-                  final isSelected = selectedCritaires == option;
-                  return ChoiceChip(
-                    label: Text(
-                      option,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: isSelected ? Colors.white : Colors.black,
+        : Form(
+            key: widget.formKey, // Utilisation correcte de la clé de formulaire
+            child: Column(
+              children: [
+                SizedBox(height: 10),
+                Text(
+                  'Crit\'Air',
+                  style: TextStyle(fontSize: 13),
+                ),
+                SizedBox(height: 10),
+                Wrap(
+                  spacing: 8.0,
+                  runSpacing: 8.0,
+                  children: data_critaires.map((option) {
+                    final isSelected = selectedCritaires == option;
+                    return ChoiceChip(
+                      label: Text(
+                        option,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: isSelected ? Colors.white : Colors.black,
+                        ),
                       ),
-                    ),
-                    selected: isSelected,
-                    selectedColor: critAirColors[option],
-                    backgroundColor: Colors.grey[200],
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(50),
-                      side: BorderSide(
-                        color: isSelected
-                            ? critAirColors[option]!
-                            : Colors.grey[400]!,
+                      selected: isSelected,
+                      selectedColor: critAirColors[option],
+                      backgroundColor: Colors.grey[200],
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(50),
+                        side: BorderSide(
+                          color: isSelected
+                              ? critAirColors[option]!
+                              : Colors.grey[400]!,
+                        ),
                       ),
-                    ),
-                    onSelected: (bool isSelected) {
-                      setState(() {
-                        selectedCritaires = isSelected ? option : null;
-                        widget.critaireControllers.text =
-                            selectedCritaires ?? '';
-                      });
-                    },
-                  );
-                }).toList(),
-              ),
-              SizedBox(height: 5),
-              CaracteristiqueWidget(
-                selectedEnergy: selectedCarateristique,
-                energies: data_caracteristique,
-                onChanged: (value) {
-                  setState(() {
-                    selectedCarateristique = value;
-                    widget.caracteristiqueController.text =
-                        selectedCarateristique ?? '';
-                  });
-                },
-              ),
-              SizedBox(height: 5),
-              Etatvehicule(
-                selectedEnergy: selectedEtatVehicule,
-                energies: etat_vehicules,
-                onChanged: (value) {
-                  setState(() {
-                    selectedEtatVehicule = value;
-                    widget.etatVehiculeController.text =
-                        selectedEtatVehicule ?? '';
-                  });
-                },
-              ),
-              Emissionc02(
-                selectedEnergy: selectedEmissionC02,
-                energies: data_emission_co02,
-                onChanged: (value) {
-                  setState(() {
-                    selectedEmissionC02 = value;
-                    widget.emissionC02Controller.text =
-                        selectedEmissionC02 ?? '';
-                  });
-                },
-              ),
-              SizedBox(height: 10),
-              MultiSelectEquipments(
-                allEquipments: equipements,
-                onSelectionChanged: (selected) {
-                  setState(() {
-                    // Si selected contient des int (IDs), trouvez les objets Equipement correspondants
-                    _selectedEquipments = equipements
-                        .where((equipement) => selected.contains(
-                            equipement.id)) // ici, vous filtrez par ID
-                        .toList();
+                      onSelected: (bool isSelected) {
+                        setState(() {
+                          selectedCritaires = isSelected ? option : null;
+                          widget.critaireControllers.text =
+                              selectedCritaires ?? '';
+                        });
+                      },
+                    );
+                  }).toList(),
+                ),
+                SizedBox(height: 5),
+                CaracteristiqueWidget(
+                  selectedEnergy: selectedCarateristique,
+                  energies: data_caracteristique,
+                  onChanged: (value) {
+                    setState(() {
+                      selectedCarateristique = value;
+                      widget.caracteristiqueController.text =
+                          selectedCarateristique ?? '';
+                    });
+                  },
+                ),
+                SizedBox(height: 5),
+                Etatvehicule(
+                  selectedEnergy: selectedEtatVehicule,
+                  energies: etat_vehicules,
+                  onChanged: (value) {
+                    setState(() {
+                      selectedEtatVehicule = value;
+                      widget.etatVehiculeController.text =
+                          selectedEtatVehicule ?? '';
+                    });
+                  },
+                ),
+                Emissionc02(
+                  selectedEnergy: selectedEmissionC02,
+                  energies: data_emission_co02,
+                  onChanged: (value) {
+                    setState(() {
+                      selectedEmissionC02 = value;
+                      widget.emissionC02Controller.text =
+                          selectedEmissionC02 ?? '';
+                    });
+                  },
+                ),
+                SizedBox(height: 10),
+                MultiSelectEquipments(
+                  allEquipments: equipements,
+                  onSelectionChanged: (selected) {
+                    setState(() {
+                      // Si selected contient des int (IDs), trouvez les objets Equipement correspondants
+                      _selectedEquipments = equipements
+                          .where((equipement) => selected.contains(
+                              equipement.id)) // ici, vous filtrez par ID
+                          .toList();
 
-                    // Passez la liste des objets Equipement à la fonction callback
-                    widget.onSelectionChanged(_selectedEquipments);
-                  });
-                },
-              ),
-              SizedBox(height: 10),
-            ],
+                      // Passez la liste des objets Equipement à la fonction callback
+                      widget.onSelectionChanged(_selectedEquipments);
+                    });
+                  },
+                ),
+                SizedBox(height: 10),
+              ],
+            ),
           );
   }
 }

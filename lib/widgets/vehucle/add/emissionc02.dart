@@ -17,6 +17,7 @@ class Emissionc02 extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomeFieldVehiculeAnnonce(
       label: 'Classe d\'émission',
+      required: false,
       isDropdown: true, // Indique qu'il s'agit d'un menu déroulant
       value: selectedEnergy, // La valeur sélectionnée
       onTap: () {
