@@ -738,6 +738,10 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                 ImageButtons(
                   onPickImage: _pickImage,
                   onCaptureImage: _captureImage,
+                  // images: [
+                  //   AssetImage(''),
+                  //   null, // Place-holder pour tester
+                  // ],
                 ),
 
                 SizedBox(height: 20),

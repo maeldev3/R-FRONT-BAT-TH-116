@@ -15,20 +15,6 @@ class Typevender extends StatelessWidget {
     this.errorText,
   }) : super(key: key);
 
-  // @override
-  // Widget build(BuildContext context) {
-  //   return CustomeFieldVehiculeAnnonce(
-  //     label: 'Type de vendeur',
-  //     required: true,
-  //     isDropdown: true,
-  //     value: selectedEnergy, // La valeur sélectionnée
-  //     onTap: () {
-  //       _showEnergyDialog(context); // Afficher la boîte de dialogue
-  //     },
-
-  //   );
-  // }
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -64,16 +50,30 @@ class Typevender extends StatelessWidget {
       ),
       builder: (context) {
         return Padding(
-          padding: EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
           child: Column(
             mainAxisSize:
                 MainAxisSize.min, // Ajuste la taille en fonction du contenu
             children: [
               Text(
                 'Type de vendeur',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 22, // Plus visible et professionnel.
+                  fontWeight: FontWeight.bold,
+                  color:
+                      Color(0xFFEF6C00), // Orange vibrant pour le thème garage.
+                  shadows: [
+                    Shadow(
+                      offset:
+                          Offset(2, 2), // Ombre pour un effet tridimensionnel.
+                      blurRadius: 6.0,
+                      color:
+                          Color(0x55000000), // Effet premium avec ombre douce.
+                    ),
+                  ],
+                ),
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               ConstrainedBox(
                 constraints: BoxConstraints(
                   maxHeight: MediaQuery.of(context).size.height * 0.5,
@@ -82,21 +82,55 @@ class Typevender extends StatelessWidget {
                   itemCount: data.length,
                   itemBuilder: (context, index) {
                     return ListTile(
-                      title: Text(data[index]),
+                      title: Text(
+                        data[index],
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black87, // Couleur lisible.
+                        ),
+                      ),
+                      // leading: Icon(
+                      //   Icons.storefront, // Icône de magasin pour un vendeur.
+                      //   color: Color(0xFFEF6C00),
+                      // ),
+                      tileColor: index % 2 == 0
+                          ? Color(0xFFF3F4F6) // Gris clair pour alternance.
+                          : Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
                       onTap: () {
                         onChanged(data[index]);
                         Navigator.pop(context); // Ferme la bottom sheet
                       },
+                      selected: false, // Par défaut, aucune sélection.
+                      selectedTileColor:
+                          Color(0xFFFFE0B2), // Orange pâle si sélectionné.
                     );
                   },
                 ),
               ),
-              SizedBox(height: 16),
-              ElevatedButton(
+              const SizedBox(height: 16),
+              ElevatedButton.icon(
                 onPressed: () {
                   Navigator.pop(context); // Ferme la bottom sheet
                 },
-                child: Text('Annuler'),
+                icon: const Icon(Icons.cancel, color: Colors.white),
+                label: const Text(
+                  'Annuler',
+                  style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor:
+                      const Color(0xFFB71C1C), // Rouge sombre pour annulation.
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
               ),
             ],
           ),

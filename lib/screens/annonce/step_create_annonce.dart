@@ -1,16 +1,18 @@
+import 'dart:io';
+
 import 'package:automoto/api/api_annonce.dart';
 import 'package:automoto/screens/annonce/controller/controllers.dart';
 import 'package:automoto/screens/annonce/step/annonce/description_annonce.dart';
 import 'package:automoto/screens/annonce/step/vehicule/all_equipement.dart';
 import 'package:automoto/screens/annonce/step/vehicule/consomation_vehicule.dart';
 import 'package:automoto/screens/annonce/step/vehicule/infogeneralvehicul.dart';
+import 'package:automoto/screens/annonce/step/vehicule/send_media_vehicule.dart';
 import 'package:flutter/material.dart';
 import 'package:automoto/screens/annonce/step/vehicule/other_infos_vehicule.dart';
 import 'package:automoto/screens/annonce/step/vehicule/type_vehicule_step.dart';
 import 'package:automoto/screens/annonce/step/annonce/annonce_step.dart';
 import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
 import 'package:automoto/widgets/vehucle/add/select_brand_model.dart';
-import 'package:automoto/screens/annonce/controller/form_keys_annonce.dart';
 
 class CreateAnnonceScreen extends StatefulWidget {
   @override
@@ -29,14 +31,19 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
   final GlobalKey<FormState> _formKeyStep5 = GlobalKey<FormState>();
   final GlobalKey<FormState> _formKeyStep6 = GlobalKey<FormState>();
   final GlobalKey<FormState> _formKeyStep7 = GlobalKey<FormState>();
+  final GlobalKey<FormState> _formKeyStep8 = GlobalKey<FormState>();
 
   String? _selectedType;
   String? selectedMarque, selectedBrandId, selectedModele;
   List<Step>? _steps;
+  ValueNotifier<List<File>> imagesNotifier = ValueNotifier<List<File>>([]);
 
   @override
   void dispose() {
-    FormControllers.disposeControllers();
+    // if (mounted) {
+    //   FormControllers.disposeControllers();
+    // }
+    imagesNotifier.dispose();
     super.dispose();
   }
 
@@ -47,6 +54,7 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
   }
 
   List<Step> _generateSteps() {
+    if (!mounted) return [];
     return [
       _buildStep(
         title: _buildStepTitle(Icons.description, 'Détails de l’Annonce', 0),
@@ -135,10 +143,14 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
         content: DescriptionAnnonce(
             priceController: FormControllers.getController('price'),
             descriptionController: FormControllers.getController('description'),
-            transcationTypeController:
-                FormControllers.getController('trasaction_type'),
             formKey: _formKeyStep7),
         isActive: _currentStep >= 6,
+      ),
+      _buildStep(
+        title: _buildStepTitle(Icons.photo_album, 'Photos vehicule', 7),
+        content: SendMediaVehicule(
+            imagesController: imagesNotifier!, formKey: _formKeyStep8),
+        isActive: _currentStep >= 7,
       ),
     ];
   }
@@ -190,88 +202,51 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
     );
   }
 
-  // void _handleStepContinue() {
-  //   final currentFormKey = _currentStep == 0 ? _formKeyStep1 : null;
+  void _handleStepContinue() {
+    // final currentFormKey = _currentStep == 0 ? _formKeyStep1 : null;
 
-  //   if (currentFormKey != null && !currentFormKey.currentState!.validate()) {
+    // if (currentFormKey != null && !currentFormKey.currentState!.validate()) {
+    //   return;
+    // }
+
+    if (_currentStep < _generateSteps().length - 1) {
+      setState(() {
+        _currentStep++;
+      });
+    } else {
+      _submitForm(); // Soumettre à la dernière étape
+    }
+  }
+
+  // void _handleStepContinue() {
+  //   final stepService = StepAnnonceService(
+  //     formKeyStep1: _formKeyStep1,
+  //     formKeyStep2: _formKeyStep2,
+  //     formKeyStep3: _formKeyStep3,
+  //     formKeyStep4: _formKeyStep4,
+  //     formKeyStep5: _formKeyStep5,
+  //     formKeyStep6: _formKeyStep6,
+  //     formKeyStep7: _formKeyStep7,
+  //   );
+
+  //   // Valider la clé du formulaire de l'étape actuelle
+  //   if (!stepService.validateStep(_currentStep)) {
   //     return;
   //   }
 
+  //   // Vérification spécifique pour l'étape 2
+  //   if (_currentStep == 1 && _selectedType == null) {
+  //     return;
+  //   }
+
+  //   // Avancer à l'étape suivante ou soumettre
   //   if (_currentStep < _generateSteps().length - 1) {
   //     setState(() {
   //       _currentStep++;
   //     });
   //   } else {
-  //     _submitForm(); // Soumettre à la dernière étape
+  //     _submitForm();
   //   }
-  // }
-
-  void _handleStepContinue() {
-    final currentFormKey;
-
-    switch (_currentStep) {
-      case 0:
-        currentFormKey = _formKeyStep1; // Étape 1 : Utilise _formKeyStep1
-        break;
-      case 1:
-        currentFormKey = _formKeyStep2; // Étape 2 : Utilise _formKeyStep2
-        break;
-      case 2:
-        currentFormKey = _formKeyStep3; // Étape 2 : Utilise _formKeyStep2
-        break;
-
-      case 3:
-        currentFormKey = _formKeyStep4; // Étape 2 : Utilise _formKeyStep2
-        break;
-      default:
-        currentFormKey = null;
-        break;
-    }
-
-    // Vérification de la validation du formulaire
-    if (currentFormKey != null && !currentFormKey.currentState!.validate()) {
-      return; // Si la validation échoue, arrêtez l'exécution
-    }
-
-    // Vérifier si le type a été sélectionné pour l'étape 2 (par exemple)
-    if (_currentStep == 1 && _selectedType == null) {
-      return;
-    }
-
-    // Si la validation est réussie, continuez à l'étape suivante
-    if (_currentStep < _generateSteps().length - 1) {
-      setState(() {
-        _currentStep++; // Passe à l'étape suivante
-      });
-    } else {
-      _submitForm(); // Soumettre le formulaire lorsque c'est la dernière étape
-    }
-  }
-
-  // void _handleStepContinue() {
-  //   // Liste des clés des formulaires de chaque étape
-  //   final formKeys = [
-  //     _formKeyStep1,
-  //     _formKeyStep2,
-  //     // _formKeyStep3,
-  //     // _formKeyStep4,
-  //     // _formKeyStep5,
-  //     // _formKeyStep6,
-  //     // _formKeyStep7,
-  //   ];
-
-  //   // Utilisation du StepService pour gérer la validation et le changement d'étape
-  //   StepAnnonce.handleStepContinue(
-  //     _currentStep, // Étape actuelle
-  //     formKeys, // Liste des clés des formulaires
-  //     setState, // Appeler setState pour actualiser l'UI
-  //     _submitForm, // Soumettre le formulaire si c'est la dernière étape
-  //     (newStep) {
-  //       setState(() {
-  //         _currentStep = newStep;
-  //       });
-  //     },
-  //   );
   // }
 
   void _handleStepCancel() {
@@ -345,7 +320,7 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
               }
               if (!RegExp(r'^[A-Z]{2}-\d{3}-[A-Z]{2}$')
                   .hasMatch(value.toUpperCase())) {
-                return 'Format de l\'immatriculation invalide. Exemple : AB-123-CD';
+                return 'Format invalide. Exemple : AB-123-CD';
               }
               return null;
             },
@@ -375,44 +350,6 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
     );
   }
 
-  // Widget _buildVehicleDetails() {
-  //   return Column(
-  //     children: [
-  //       CustomeFieldVehiculeAnnonce(
-  //         controller: FormControllers.getController('immatriculation'),
-  //         label: 'Numéro d’immatriculation',
-  //         validator: (String? value) {
-  //           if (value == null || value.trim().isEmpty) {
-  //             return 'Veuillez entrer l\'immatriculation';
-  //           }
-  //           if (!RegExp(r'^[A-Z]{2}-\d{3}-[A-Z]{2}$')
-  //               .hasMatch(value.toUpperCase())) {
-  //             return 'Format de l\'immatriculation invalide. Exemple : AB-123-CD';
-  //           }
-  //           return null;
-  //         },
-  //       ),
-  //       SizedBox(height: 5),
-  //       SelectBrandModel(
-  //         onBrandSelected: (marque) => setState(() => selectedMarque = marque),
-  //         onModelSelected: (modele) => setState(() => selectedModele = modele),
-  //         onBrandIdSelected: (id) => setState(() => selectedBrandId = id),
-  //       ),
-  //       const SizedBox(height: 15),
-  //       Infogeneralvehicul(
-  //         yearController: FormControllers.getController('year'),
-  //         boiteVitessController: FormControllers.getController('boiteVitesse'),
-  //         typedecarburantController:
-  //             FormControllers.getController('type_de_carburant'),
-  //         dateEncirculationController:
-  //             FormControllers.getController('date_en_circulation'),
-  //         controllerTechniqueController:
-  //             FormControllers.getController('date_control_technique'),
-  //       ),
-  //     ],
-  //   );
-  // }
-
   Future<void> _submitForm() async {
     final nouvelleAnnonce = {
       'indicateur_price':
@@ -422,45 +359,51 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
           FormControllers.getController('trasaction_type')?.text ?? '',
       'type_de_vender':
           FormControllers.getController('type_de_vender')?.text ?? '',
-      'title': FormControllers.getController('title')!.text,
-      'price': FormControllers.getController('price')!.text,
-      'garage_id': FormControllers.getController('price')!.text,
+      'title': FormControllers.getController('title')?.text ?? "",
+      'price': FormControllers.getController('price')?.text ?? "",
+      'garage_id': FormControllers.getController('price')?.text ?? "",
     };
 
     // Ajoutez la nouvelle annonce dans le tableau
     annonces.add(nouvelleAnnonce);
 
     final formData = {
-      'immatriculation': FormControllers.getController('immatriculation')!.text,
-      'vin': FormControllers.getController('vin')!.text,
-      'kilometrage': FormControllers.getController('kilometrage')!.text,
-      'nombre_de_place': FormControllers.getController('nbrPlace')!.text,
-      'boite_de_vitesse': FormControllers.getController('boiteVitesse')!.text,
-      'nombre_de_porte': FormControllers.getController('nbrePort')!.text,
-      'annee': FormControllers.getController('year')!.text,
-      'puissance': FormControllers.getController('puissance_dni')!.text,
+      'immatriculation':
+          FormControllers.getController('immatriculation')?.text ?? "",
+      'vin': FormControllers.getController('vin')?.text ?? "",
+      'kilometrage': FormControllers.getController('kilometrage')?.text ?? "",
+      'nombre_de_place': FormControllers.getController('nbrPlace')?.text ?? "",
+      'boite_de_vitesse':
+          FormControllers.getController('boiteVitesse')?.text ?? "",
+      'nombre_de_porte': FormControllers.getController('nbrePort')?.text ?? "",
+      'annee': FormControllers.getController('year')?.text ?? "",
+      'puissance': FormControllers.getController('puissance_dni')?.text ?? "",
       'puissance_fiscale':
-          FormControllers.getController('puissance_fiscal')!.text,
+          FormControllers.getController('puissance_fiscal')?.text ?? "",
       'type_carburant':
-          FormControllers.getController('type_de_carburant')!.text,
-      'consommation': FormControllers.getController('cosommation')!.text,
+          FormControllers.getController('type_de_carburant')?.text ?? "",
+      'consommation': FormControllers.getController('cosommation')?.text ?? "",
       'couleur_interieur':
-          FormControllers.getController('couleur_interieur')!.text,
+          FormControllers.getController('couleur_interieur')?.text ?? "",
       'couleur_exterieur':
-          FormControllers.getController('couleur_exterieur')!.text,
-      'type_vehicule': FormControllers.getController('type_vehicule')!.text,
+          FormControllers.getController('couleur_exterieur')?.text ?? "",
+      'type_vehicule':
+          FormControllers.getController('type_vehicule')?.text ?? "",
       'niveau_equipement':
-          FormControllers.getController('niveu_equipement')!.text,
+          FormControllers.getController('niveu_equipement')?.text ?? "",
       'marque': selectedMarque,
       'modele': selectedModele,
       'model_id': selectedBrandId,
-      'crit_airs': FormControllers.getController('crit_airs')!.text,
+      'crit_airs': FormControllers.getController('crit_airs')?.text ?? "",
       'annonces': annonces,
     };
 
     try {
-      final response = await _apiAnnonce.sendAnnonce(formData);
-      print("Annonce envoyée avec succès : ${response.body}");
+      // final response =
+      await _apiAnnonce.sendAnnonce(formData, imagesNotifier.value);
+      print('imagesNotifier.value ${imagesNotifier.value}');
+      // final response = await _apiAnnonce.sendAnnonce(formData);
+      // print("Annonce envoyée avec succès : ${response.body}");
     } catch (e) {
       print("Erreur lors de l'envoi de l'annonce : $e");
     }

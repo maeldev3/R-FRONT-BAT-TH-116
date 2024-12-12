@@ -119,16 +119,16 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
         CircleAvatar(
           radius: 24,
           backgroundColor:
-              widget.annonce.client?.user?.images.isNotEmpty == true &&
-                      widget.annonce.client!.user!.images[0].url!.isNotEmpty
+              widget.annonce?.client?.user?.images?.isNotEmpty == true &&
+                      widget.annonce!.client!.user!.images[0].url!.isNotEmpty
                   ? Colors.transparent
                   : Colors.grey[300],
           backgroundImage:
-              widget.annonce.client?.user?.images.isNotEmpty == true &&
-                      widget.annonce.client!.user!.images[0].url!.isNotEmpty
-                  ? NetworkImage(widget.annonce.client!.user!.images[0].url!)
+              widget.annonce.client?.user?.images?.isNotEmpty == true &&
+                      widget.annonce!.client!.user!.images[0].url!.isNotEmpty
+                  ? NetworkImage(widget.annonce!.client!.user!.images[0].url!)
                   : null,
-          child: widget.annonce.client?.user?.images.isNotEmpty != true
+          child: widget.annonce?.client?.user?.images?.isNotEmpty != true
               ? Icon(Icons.person, color: Colors.grey[600])
               : null,
         ),
@@ -137,8 +137,7 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              widget.annonce.client?.name ??
-                  widget.annonce!.garage!.user!.name!,
+              widget?.annonce?.client?.name ?? widget.annonce!.client!.name!,
               style: const TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
@@ -146,8 +145,8 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
               ),
             ),
             Text(
-              widget.annonce.createdAt != null
-                  ? timeago.format(widget.annonce.createdAt!, locale: 'fr')
+              widget?.annonce?.createdAt != null
+                  ? timeago.format(widget.annonce!.createdAt!, locale: 'fr')
                   : 'Date inconnue',
               style: const TextStyle(
                 color: Colors.grey,
@@ -167,9 +166,9 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
       icon: const Icon(Icons.more_vert),
       onSelected: (value) {
         if (value == 'edit') {
-          widget.onEdit(widget.annonce);
+          widget.onEdit(widget!.annonce);
         } else if (value == 'delete') {
-          widget.onDelete(widget.annonce);
+          widget.onDelete(widget!.annonce);
         }
       },
       itemBuilder: (BuildContext context) => [
@@ -246,18 +245,6 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
             maxLines: 1,
           ),
         ),
-        // Container(
-        //   padding: const EdgeInsets.all(6),
-        //   decoration: BoxDecoration(
-        //     color: Colors.blueAccent,
-        //     shape: BoxShape.circle,
-        //   ),
-        //   child: const Icon(
-        //     Icons.build,
-        //     color: Colors.white,
-        //     size: 16,
-        //   ),
-        // ),
         Container(
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
@@ -271,27 +258,6 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
             size: 16,
           ),
         ),
-
-        // Container(
-        //   padding: const EdgeInsets.all(6),
-        //   decoration: BoxDecoration(
-        //     color: widget.annonce.status == "En panne"
-        //         ? Colors.red
-        //         : Colors.green, // Couleur selon l'état
-        //     shape: BoxShape.circle,
-        //   ),
-        //   child: Icon(
-        //     type == "automobile"
-        //         ? (status == "En panne"
-        //             ? Icons.directions_car
-        //             : Icons.car_rental) // Icône automobile
-        //         : (status == "En panne"
-        //             ? Icons.motorcycle
-        //             : Icons.two_wheeler), // Icône moto
-        //     color: Colors.white,
-        //     size: 16,
-        //   ),
-        // ),
       ],
     );
   }

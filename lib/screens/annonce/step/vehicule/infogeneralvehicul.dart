@@ -1,85 +1,9 @@
-//   import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
-// import 'package:automoto/widgets/vehucle/add/energie.dart';
-// import 'package:automoto/widgets/vehucle/add/energy_selection.dart';
-// import 'package:flutter/material.dart';
-// import 'package:flutter/services.dart';
-
-// String ?selectedEnergy;
-// class ImatriculationVehicule extends StatelessWidget {
-//   final TextEditingController yearController;
-//   final TextEditingController boiteVitessController;
-//     final TextEditingController typedecarburantController;
-
-//   const ImatriculationVehicule({
-//     required this.yearController,
-//     required this.boiteVitessController,
-//     required this.typedecarburantController,
-//     Key? key,
-//   }) : super(key: key);
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Column(
-//       children: [
-
-//    CustomeFieldVehiculeAnnonce(
-//           controller:yearController!,
-//           label: 'Date de 1ere mise en circulation',
-//           inputType: TextInputType.number,
-//         ),
-//         const SizedBox(height: 10),
-
-//         DropdownButtonFormField<String>(
-//           value: boiteVitessController?.text.isNotEmpty == true
-//               ? boiteVitessController!.text
-//               : null,
-//           decoration: InputDecoration(
-//             labelText: 'Boite de vitesse',
-//             filled: true,
-//             border: OutlineInputBorder(
-//               borderRadius: BorderRadius.circular(8),
-//               borderSide: BorderSide.none,
-//             ),
-//             contentPadding:
-//                 EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
-//           ),
-//           items: [
-//             DropdownMenuItem(
-//               value: 'Automatique',
-//               child: Text('Automatique'),
-//             ),
-//             DropdownMenuItem(
-//               value: 'Manuelle',
-//               child: Text('Manuelle'),
-//             ),
-//           ],
-//           onChanged: (value) {
-//             setState(() {
-//               boiteVitessController!.text =
-//                   value ?? ''; // Utiliser une valeur par défaut vide
-//             });
-//           },
-//         ),
-//         const SizedBox(height: 10),
-//         EnergySelection(
-//           selectedEnergy: selectedEnergy,
-//           energies: data_energies,
-//           onChanged: (value) {
-//             setState(() {
-//               selectedEnergy = value;
-//               typedecarburantController!.text = selectedEnergy ?? '';
-//             });
-//           },
-//         ),
-//         const SizedBox(height: 10),
-//       ])}
-// }
-
 import 'package:automoto/screens/annonce/step/vehicule/dropdownfield.dart';
 import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
 import 'package:automoto/widgets/vehucle/add/data/energie.dart';
 import 'package:automoto/widgets/vehucle/add/energy_selection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class Infogeneralvehicul extends StatefulWidget {
   final TextEditingController yearController;
@@ -108,11 +32,34 @@ class _ImatriculationVehiculeState extends State<Infogeneralvehicul> {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        // CustomeFieldVehiculeAnnonce(
+        //   controller: widget.yearController,
+        //   label: 'Année modèle',
+        //   inputType: TextInputType.number,
+        // ),
         CustomeFieldVehiculeAnnonce(
           controller: widget.yearController,
           label: 'Année modèle',
-          inputType: TextInputType.number,
+          inputType:
+              TextInputType.datetime, // Change to datetime for date input
+          validator: (String? value) {
+            if (value == null || value.isEmpty) {
+              return 'Veuillez entrer l\'année du modèle';
+            }
+            // Vérifier que l'année est un nombre valide
+            final int? year = int.tryParse(value);
+            if (year == null) {
+              return 'Veuillez entrer une année valide';
+            }
+            final currentYear = DateTime.now().year;
+            // Vérifier que l'année ne dépasse pas l'année actuelle
+            if (year > currentYear) {
+              return 'L\'année ne peut pas être supérieure à l\'année actuelle';
+            }
+            return null; // Si aucune erreur, retourner null
+          },
         ),
+
         const SizedBox(height: 5),
         CustomeFieldVehiculeAnnonce(
           controller: widget.dateEncirculationController,
@@ -178,5 +125,25 @@ class _ImatriculationVehiculeState extends State<Infogeneralvehicul> {
         const SizedBox(height: 10),
       ],
     );
+  }
+}
+
+// Classe pour le TextInputFormatter personnalisé
+class _DateInputFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    // Si la longueur de la saisie est 2 (mois complet), ajoutez un slash
+    if (newValue.text.length == 2 && !oldValue.text.contains('/')) {
+      // Ajouter un slash après les deux premiers chiffres (mois)
+      String newText = newValue.text.substring(0, 2) + '/';
+      return TextEditingValue(
+        text: newText,
+        selection: TextSelection.collapsed(offset: newText.length),
+      );
+    }
+    return newValue;
   }
 }

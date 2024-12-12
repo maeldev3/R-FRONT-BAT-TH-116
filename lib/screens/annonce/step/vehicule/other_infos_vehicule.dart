@@ -179,26 +179,29 @@ class _OtherInfosVehiculeState extends State<OtherInfosVehicule> {
               required: true,
               validator: _validateKilometrage,
             ),
-            CustomeFieldVehiculeAnnonce(
+            _buildCustomField(
               controller: widget.numberPlaceController,
               label: 'Nombre de place(s)',
               required: true,
+              validator: _validateNumericField,
             ),
-            CustomeFieldVehiculeAnnonce(
+            _buildCustomField(
               controller: widget.numberPrtController,
               label: 'Nombre de Portes',
               required: true,
+              validator: _validateNumericField,
             ),
-            CustomeFieldVehiculeAnnonce(
+            _buildCustomField(
               controller: widget.puissanceController,
               label: 'Puissance DIN',
               required: true,
-              // validator: _validateNumericField,
+              validator: _validateNumericField,
             ),
-            CustomeFieldVehiculeAnnonce(
+            _buildCustomField(
               controller: widget.puissanceFiscalController,
               label: 'Puissance fiscale',
               required: true,
+              validator: _validateNumericField,
             ),
             _buildPermisSection(),
             const SizedBox(height: 10),
@@ -235,7 +238,7 @@ class _OtherInfosVehiculeState extends State<OtherInfosVehicule> {
   // Validation pour les champs numériques
   String? _validateNumericField(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Ce champ est requis';
+      return 'value';
     }
     if (int.tryParse(value) == null) {
       return 'Veuillez entrer un nombre valide';
