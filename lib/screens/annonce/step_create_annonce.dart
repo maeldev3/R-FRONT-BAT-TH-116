@@ -2,7 +2,9 @@ import 'dart:io';
 
 import 'package:automoto/api/api_annonce.dart';
 import 'package:automoto/screens/annonce/controller/controllers.dart';
+import 'package:automoto/screens/annonce/step/animate/animated_step_content.dart';
 import 'package:automoto/screens/annonce/step/annonce/description_annonce.dart';
+import 'package:automoto/screens/annonce/step/validator/step_validation.dart';
 import 'package:automoto/screens/annonce/step/vehicule/all_equipement.dart';
 import 'package:automoto/screens/annonce/step/vehicule/consomation_vehicule.dart';
 import 'package:automoto/screens/annonce/step/vehicule/infogeneralvehicul.dart';
@@ -13,6 +15,7 @@ import 'package:automoto/screens/annonce/step/vehicule/type_vehicule_step.dart';
 import 'package:automoto/screens/annonce/step/annonce/annonce_step.dart';
 import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
 import 'package:automoto/widgets/vehucle/add/select_brand_model.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 class CreateAnnonceScreen extends StatefulWidget {
   @override
@@ -37,12 +40,9 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
   String? selectedMarque, selectedBrandId, selectedModele;
   List<Step>? _steps;
   ValueNotifier<List<File>> imagesNotifier = ValueNotifier<List<File>>([]);
-
+  late AnimationController _controller;
   @override
   void dispose() {
-    // if (mounted) {
-    //   FormControllers.disposeControllers();
-    // }
     imagesNotifier.dispose();
     super.dispose();
   }
@@ -167,33 +167,83 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
         steps: _generateSteps(),
         controlsBuilder: (context, details) {
           final isLastStep = _currentStep == (_generateSteps().length - 1);
-
           return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              if (!isLastStep)
-                ElevatedButton(
-                  onPressed: details.onStepContinue,
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: Colors.blue, // couleur du texte
+              // "Retour" button with fade animation
+              AnimatedOpacity(
+                duration: const Duration(milliseconds: 300),
+                opacity: _currentStep > 0 ? 1.0 : 0.0,
+                child: TextButton(
+                  onPressed: details.onStepCancel,
+                  style: TextButton.styleFrom(
+                    foregroundColor: Colors.grey.shade500,
+                    textStyle: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                  child: const Text("Continuer"),
+                  child: const Text("Retour"),
                 ),
-              if (isLastStep)
-                ElevatedButton(
-                  onPressed: _submitForm,
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: Colors.green, // couleur du texte
+              ),
+              Row(
+                children: [
+                  // Button animations using AnimatedSwitcher
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 300),
+                    child: isLastStep
+                        ? ElevatedButton.icon(
+                            key: const ValueKey("EnvoyerButton"),
+                            onPressed: _submitForm,
+                            style: ElevatedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              backgroundColor: Colors.orange.shade700,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 12,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+                            icon: const Icon(
+                              Icons.send,
+                              size: 18,
+                              color: Colors.white,
+                            ),
+                            label: const Text(
+                              "Envoyer",
+                              style: TextStyle(
+                                  fontSize: 14, fontWeight: FontWeight.bold),
+                            ),
+                          )
+                        : ElevatedButton.icon(
+                            key: const ValueKey("ContinuerButton"),
+                            onPressed: details.onStepContinue,
+                            style: ElevatedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              backgroundColor: Colors.blue.shade800,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 12,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+                            icon: const Icon(
+                              Icons.arrow_forward,
+                              size: 18,
+                              color: Colors.white,
+                            ),
+                            label: const Text(
+                              "Continuer",
+                              style: TextStyle(
+                                  fontSize: 14, fontWeight: FontWeight.bold),
+                            ),
+                          ),
                   ),
-                  child: const Text("Envoyer"),
-                ),
-              TextButton(
-                onPressed: details.onStepCancel,
-                style: TextButton.styleFrom(
-                  foregroundColor: Colors.grey, // couleur du texte
-                ),
-                child: const Text("Retour"),
+                ],
               ),
             ],
           );
@@ -203,12 +253,54 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
   }
 
   void _handleStepContinue() {
-    // final currentFormKey = _currentStep == 0 ? _formKeyStep1 : null;
+    // Liste des clés de formulaire
+    final formKeys = [
+      _formKeyStep1,
+      _formKeyStep2,
+      _formKeyStep3,
+      _formKeyStep4,
+      _formKeyStep5,
+      _formKeyStep6,
+      _formKeyStep7,
+      _formKeyStep8,
+    ];
 
-    // if (currentFormKey != null && !currentFormKey.currentState!.validate()) {
-    //   return;
-    // }
+    // Liste des fonctions de validation pour chaque étape
+    final validationFunctions = [
+      () => validateStep1(
+            FormControllers.getController('indicateur_price')?.text ?? '',
+            FormControllers.getController('type_de_vender')?.text ?? '',
+            FormControllers.getController('trasaction_type')?.text ?? '',
+          ),
+      () => validateStep2(_selectedType),
+      () => validateStep3(selectedMarque, selectedModele),
+      () => true,
+      () => validateStep5(),
+      () => validateStep6(),
+      () => true,
+      () => true,
+    ];
 
+    // Récupération de la clé de formulaire pour l'étape actuelle
+    final currentFormKey =
+        _currentStep < formKeys.length ? formKeys[_currentStep] : null;
+
+    // Validation du formulaire pour l'étape actuelle
+    if (currentFormKey != null && !currentFormKey.currentState!.validate()) {
+      return;
+    }
+
+    // Validation de l'étape actuelle
+    final isValid = _currentStep < validationFunctions.length
+        ? validationFunctions[_currentStep]()
+        : false;
+
+    // Si la validation échoue, retourner sans continuer
+    if (!isValid) {
+      return;
+    }
+
+    // Passage à l'étape suivante ou soumission du formulaire
     if (_currentStep < _generateSteps().length - 1) {
       setState(() {
         _currentStep++;
@@ -217,37 +309,6 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
       _submitForm(); // Soumettre à la dernière étape
     }
   }
-
-  // void _handleStepContinue() {
-  //   final stepService = StepAnnonceService(
-  //     formKeyStep1: _formKeyStep1,
-  //     formKeyStep2: _formKeyStep2,
-  //     formKeyStep3: _formKeyStep3,
-  //     formKeyStep4: _formKeyStep4,
-  //     formKeyStep5: _formKeyStep5,
-  //     formKeyStep6: _formKeyStep6,
-  //     formKeyStep7: _formKeyStep7,
-  //   );
-
-  //   // Valider la clé du formulaire de l'étape actuelle
-  //   if (!stepService.validateStep(_currentStep)) {
-  //     return;
-  //   }
-
-  //   // Vérification spécifique pour l'étape 2
-  //   if (_currentStep == 1 && _selectedType == null) {
-  //     return;
-  //   }
-
-  //   // Avancer à l'étape suivante ou soumettre
-  //   if (_currentStep < _generateSteps().length - 1) {
-  //     setState(() {
-  //       _currentStep++;
-  //     });
-  //   } else {
-  //     _submitForm();
-  //   }
-  // }
 
   void _handleStepCancel() {
     if (_currentStep > 0) {
@@ -263,7 +324,11 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
       required bool isActive}) {
     return Step(
       title: title,
-      content: content,
+      content: AnimatedStepContent(
+        child: content,
+        isVisible:
+            isActive, // L'animation est déclenchée lorsque l'étape devient active
+      ),
       isActive: isActive,
       state: isActive ? StepState.editing : StepState.indexed,
     );
@@ -335,6 +400,11 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
           ),
           const SizedBox(height: 15),
           Infogeneralvehicul(
+            // immatriculationController:
+            //     FormControllers.getController('immatriculation'),
+            // brandController: selectedMarque ?? "",
+            // modelController: selectedModele ?? "",
+            // brandIdController: selectedBrandId ?? "",
             yearController: FormControllers.getController('year'),
             boiteVitessController:
                 FormControllers.getController('boiteVitesse'),
@@ -401,9 +471,7 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
     try {
       // final response =
       await _apiAnnonce.sendAnnonce(formData, imagesNotifier.value);
-      print('imagesNotifier.value ${imagesNotifier.value}');
-      // final response = await _apiAnnonce.sendAnnonce(formData);
-      // print("Annonce envoyée avec succès : ${response.body}");
+      _clearFormControllers();
     } catch (e) {
       print("Erreur lors de l'envoi de l'annonce : $e");
     }
@@ -432,5 +500,44 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
         );
       },
     );
+  }
+
+  /// Méthode pour vider tous les contrôleurs
+  void _clearFormControllers() {
+    final controllerKeys = [
+      'indicateur_price',
+      'description',
+      'trasaction_type',
+      'type_de_vender',
+      'title',
+      'price',
+      'garage_id',
+      'immatriculation',
+      'vin',
+      'kilometrage',
+      'nbrPlace',
+      'boiteVitesse',
+      'nbrePort',
+      'year',
+      'puissance_dni',
+      'puissance_fiscal',
+      'type_de_carburant',
+      'cosommation',
+      'couleur_interieur',
+      'couleur_exterieur',
+      'type_vehicule',
+      'niveu_equipement',
+      'crit_airs',
+    ];
+
+    for (final key in controllerKeys) {
+      FormControllers.getController(key)?.clear();
+    }
+
+    // Réinitialisation des valeurs sélectionnées
+    selectedMarque = '';
+    selectedModele = '';
+    selectedBrandId = null;
+    annonces.clear();
   }
 }

@@ -238,7 +238,7 @@ class _OtherInfosVehiculeState extends State<OtherInfosVehicule> {
   // Validation pour les champs numériques
   String? _validateNumericField(String? value) {
     if (value == null || value.isEmpty) {
-      return 'value';
+      return 'champ requise';
     }
     if (int.tryParse(value) == null) {
       return 'Veuillez entrer un nombre valide';

@@ -1,11 +1,15 @@
-import 'package:automoto/screens/annonce/step/vehicule/dropdownfield.dart';
 import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
 import 'package:automoto/widgets/vehucle/add/data/energie.dart';
 import 'package:automoto/widgets/vehucle/add/energy_selection.dart';
+import 'package:automoto/widgets/vehucle/add/select_brand_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class Infogeneralvehicul extends StatefulWidget {
+  // final TextEditingController immatriculationController;
+  // final String brandController;
+  // final String modelController;
+  // final String brandIdController;
   final TextEditingController yearController;
   final TextEditingController boiteVitessController;
   final TextEditingController typedecarburantController;
@@ -13,6 +17,10 @@ class Infogeneralvehicul extends StatefulWidget {
   final TextEditingController controllerTechniqueController;
 
   const Infogeneralvehicul({
+    // required this.immatriculationController,
+    // required this.brandController,
+    // required this.modelController,
+    // required this.brandIdController,
     required this.yearController,
     required this.boiteVitessController,
     required this.typedecarburantController,
@@ -27,15 +35,55 @@ class Infogeneralvehicul extends StatefulWidget {
 
 class _ImatriculationVehiculeState extends State<Infogeneralvehicul> {
   String? selectedEnergy;
+  late String selectedBrand;
+  late String selectedModel;
+  late String selectedBrandId;
+
+  @override
+  void initState() {
+    super.initState();
+    // selectedBrand = widget.brandController ?? '';
+    // selectedModel = widget.modelController ?? '';
+    // selectedBrandId = widget.brandIdController ?? '';
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
+        // const SizedBox(height: 5),
         // CustomeFieldVehiculeAnnonce(
-        //   controller: widget.yearController,
-        //   label: 'Année modèle',
-        //   inputType: TextInputType.number,
+        //   controller: widget.immatriculationController,
+        //   label: 'Numéro d’immatriculation',
+        //   required: true,
+        //   validator: (String? value) {
+        //     if (value == null || value.trim().isEmpty) {
+        //       return 'Veuillez entrer l\'immatriculation';
+        //     }
+        //     if (!RegExp(r'^[A-Z]{2}-\d{3}-[A-Z]{2}$')
+        //         .hasMatch(value.toUpperCase())) {
+        //       return 'Format invalide. Exemple : AB-123-CD';
+        //     }
+        //     return null;
+        //   },
+        // ),
+        // const SizedBox(height: 5),
+        // SelectBrandModel(
+        //   onBrandSelected: (marque) {
+        //     setState(() {
+        //       selectedBrand = marque ?? ''; // Utiliser une chaîne vide si null
+        //     });
+        //   },
+        //   onModelSelected: (modele) {
+        //     setState(() {
+        //       selectedModel = modele ?? ''; // Utiliser une chaîne vide si null
+        //     });
+        //   },
+        //   onBrandIdSelected: (id) {
+        //     setState(() {
+        //       selectedBrandId = id ?? ''; // Utiliser une chaîne vide si null
+        //     });
+        //   },
         // ),
         CustomeFieldVehiculeAnnonce(
           controller: widget.yearController,
@@ -59,7 +107,6 @@ class _ImatriculationVehiculeState extends State<Infogeneralvehicul> {
             return null; // Si aucune erreur, retourner null
           },
         ),
-
         const SizedBox(height: 5),
         CustomeFieldVehiculeAnnonce(
           controller: widget.dateEncirculationController,
