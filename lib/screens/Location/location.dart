@@ -93,8 +93,7 @@ class _MapScreenState extends State<MapScreen> {
   @override
   void initState() {
     super.initState();
-    futureGarages =
-        GaragesService().fetchAllGarages(); // Récupère la liste des garages
+    // futureGarages = GaragesService().fetchAllGarages();
   }
 
   @override

@@ -1,5 +1,7 @@
 import 'package:automoto/models/annonce.dart';
 import 'package:automoto/screens/annonce/add_annonce.dart';
+import 'package:automoto/screens/annonce/filtre/filters_annonce.dart';
+import 'package:automoto/screens/annonce/step_create_annonce.dart';
 import 'package:flutter/material.dart';
 import '../../repositories/annonce_repository.dart';
 import '../../api/api_annonce.dart';
@@ -49,34 +51,63 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
         child: Column(
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+                // Champ de recherche
                 Expanded(
                   child: Container(
-                    margin:
-                        EdgeInsets.only(top: 1, bottom: 1, right: 5, left: 13),
+                    margin: const EdgeInsets.only(
+                        top: 1, bottom: 1, right: 5, left: 13),
                     child: TextField(
                       decoration: InputDecoration(
                         hintText: 'Recherche une annonce',
-                        prefixIcon: Icon(Icons.search),
+                        prefixIcon: const Icon(Icons.search),
                         filled: true,
                         fillColor: Colors.grey[200],
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide: BorderSide.none,
                         ),
-                        contentPadding: EdgeInsets.symmetric(
+                        contentPadding: const EdgeInsets.symmetric(
                           vertical: 10,
                           horizontal: 16,
                         ),
                       ),
-                      style: TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: 14),
                       onChanged:
                           _onSearchChanged, // Lien avec la fonction de filtrage
                     ),
                   ),
                 ),
-                SizedBox(width: 10),
+                // Icône de filtre
+                TextButton.icon(
+                  style: TextButton.styleFrom(
+                    backgroundColor: Colors.black, // Arrière-plan noir
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 12), // Ajustez la taille du bouton
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(
+                          30), // Coins très arrondis pour un effet ovale
+                    ),
+                  ),
+                  onPressed: () {
+                    // Action lorsque l'utilisateur clique sur le bouton filtre
+                    _onFilterPressed();
+                  },
+                  icon: const Icon(
+                    Icons.filter_list,
+                    color: Colors.white, // Icône blanche
+                    size: 20, // Taille de l'icône
+                  ),
+                  label: const Text(
+                    "Filtre",
+                    style: TextStyle(
+                      color: Colors.white, // Couleur du texte en blanc
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
               ],
             ),
             SizedBox(height: 16),
@@ -99,6 +130,18 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
         child: Icon(Icons.add),
       ),
     );
+  }
+
+  void _onFilterPressed() async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const FiltersPage()),
+    );
+
+    if (result != null) {
+      // Utilisez les données des filtres appliqués ici
+      print('Filtres appliqués : $result');
+    }
   }
 
   void _onSearchChanged(String query) {
@@ -124,7 +167,7 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
       context,
       PageRouteBuilder(
         pageBuilder: (context, animation, secondaryAnimation) {
-          return AddAnnonceForme(); // Page qui contient le formulaire
+          return CreateAnnonceScreen(); // Page qui contient le formulaire
         },
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           // Animation de slide à partir de la droite

@@ -80,8 +80,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
   final TextEditingController _bioController = TextEditingController();
   final TextEditingController _statController = TextEditingController();
   final TextEditingController _codePostalController = TextEditingController();
-  final TextEditingController _latitudeController = TextEditingController();
-  final TextEditingController _longitudeController = TextEditingController();
+
   final TextEditingController _paysController = TextEditingController();
   final TextEditingController _villeController = TextEditingController();
   final TextEditingController _addressController = TextEditingController();
@@ -357,124 +356,125 @@ class _AddGaragePageState extends State<AddGarageScreen> {
           key: _formKey,
           child: ListView(
             children: [
-              _buildTextField(
-                  controller: _garageNameController, label: 'Nom du Garage'),
-              _buildTextField(
-                  controller: _responsibleNameController,
-                  label: 'Nom du Responsable'),
-
-              _buildTextField(
-                  controller: _technicianController,
-                  label: 'Nom du Technicien'),
-
-              // DropdownButtonFormField<Pays>(
-              //   decoration: InputDecoration(
-              //     labelText: 'Pays',
-              //     filled: true,
-              //     fillColor: const Color(0xFFF3F4F8),
-              //     // prefixIcon: Icon(prefixIcon, color: Colors.grey),
-              //     border: OutlineInputBorder(
-              //       borderRadius: BorderRadius.circular(12),
-              //       borderSide: BorderSide.none,
-              //     ),
-              //   ),
-              //   value: _selectedPays,
-              //   items: _paysList.map((Pays pays) {
-              //     return DropdownMenuItem<Pays>(
-              //       value: pays,
-              //       child: Text(pays.name ?? ''),
-              //     );
-              //   }).toList(),
-              //   onChanged: (Pays? newValue) {
-              //     setState(() {
-              //       _selectedPays = newValue;
-              //     });
-              //   },
-              //   validator: (value) {
-              //     if (value == null) {
-              //       return 'Veuillez sélectionner un pays';
-              //     }
-              //     return null;
-              //   },
-              // ),
-              // _buildTextField(controller: _villeController, label: 'Ville'),
-              // _buildTextField(
-              //     controller: _codePostalController, label: 'Code Postal'),
-              // _buildTextField(controller: _addressController, label: 'Adresse'),
-              // _buildTextField(
-              //     controller: _languageController, label: 'Langue Utilisée'),
-              DropdownButtonFormField(
-                decoration: InputDecoration(
-                  // hintText: hintText,
-                  labelText: 'Langue',
-                  filled: true,
-                  fillColor: const Color(0xFFF3F4F8),
-                  // prefixIcon: Icon(prefixIcon, color: Colors.grey),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildTextField(
+                      controller: _garageNameController,
+                      label: 'Nom du Garage',
+                    ),
                   ),
-                ),
-                value: _selectedLanguages,
-                items: _languages.map((String language) {
-                  return DropdownMenuItem<String>(
-                    value: language,
-                    child: Text(language),
-                  );
-                }).toList(),
-                onChanged: (String? newValue) {
-                  setState(() {
-                    _selectedLanguages = newValue;
-                  });
-                },
-                validator: (value) {
-                  if (value == null) {
-                    return 'Veuillez Sélectionner une language';
-                  }
-                  return null;
-                },
+                  const SizedBox(width: 10), // Espacement entre les champs
+                  Expanded(
+                    child: _buildTextField(
+                      controller: _responsibleNameController,
+                      label: 'Nom du Responsable',
+                    ),
+                  ),
+                ],
               ),
-              _buildTextField(
-                  controller: _phoneController,
-                  label: 'Téléphone',
-                  inputType: TextInputType.phone),
-              _buildTextField(controller: _siretController, label: 'SIRET'),
-              _buildTextField(controller: _sirenController, label: 'SIREN'),
-              _buildTextField(controller: _nifController, label: 'NIF'),
-              _buildTextField(controller: _statController, label: 'STAT'),
-              _buildTextField(
-                  controller: _emailController,
-                  label: 'E-mail',
-                  inputType: TextInputType.emailAddress),
-              DropdownButtonFormField(
-                decoration: InputDecoration(
-                  labelText: 'Spécialité',
-                  filled: true,
-                  fillColor: const Color(0xFFF3F4F8),
-                  // prefixIcon: Icon(prefixIcon, color: Colors.grey),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
+
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildTextField(
+                      controller: _technicianController,
+                      label: 'Nom du Technicien',
+                    ),
                   ),
-                ),
-                value: _selectedSpeciality,
-                items: _speciality.map((String speciality) {
-                  return DropdownMenuItem<String>(
-                    value: speciality,
-                    child: Text(speciality),
-                  );
-                }).toList(),
-                onChanged: (String? newValue) {
-                  setState(() {
-                    _selectedSpeciality = newValue;
-                  });
-                },
-                validator: (value) {
-                  if (value == null) {
-                    return 'Veuillez Sélectionner Votre Spécialité';
-                  }
-                  return null;
-                },
+                  const SizedBox(width: 10), // Espacement entre les champs
+                  Expanded(
+                    child: _buildTextField(
+                        controller: _phoneController,
+                        label: 'Téléphone',
+                        inputType: TextInputType.phone),
+                  ),
+                ],
+              ),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildTextField(
+                      controller: _siretController,
+                      label: 'SIRET',
+                    ),
+                  ),
+                  const SizedBox(width: 10), // Espacement entre les champs
+                  Expanded(
+                    child: _buildTextField(
+                      controller: _sirenController,
+                      label: 'SIREN',
+                    ),
+                  ),
+                ],
+              ),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildTextField(
+                      controller: _nifController,
+                      label: 'NIF',
+                    ),
+                  ),
+                  const SizedBox(width: 10), // Espacement entre les champs
+                  Expanded(
+                    child: _buildTextField(
+                      controller: _statController,
+                      label: 'STAT',
+                    ),
+                  ),
+                ],
+              ),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildTextField(
+                      controller: _specialityController,
+                      label: 'Spécialité',
+                    ),
+                  ),
+                  const SizedBox(width: 10), // Espacement entre les champs
+                  Expanded(
+                    child: _buildTextField(
+                      controller: _bioController,
+                      label: 'Biographie',
+                    ),
+                  ),
+                ],
+              ),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () =>
+                          _selectTime(context, _openingHoursController),
+                      child: AbsorbPointer(
+                        child: _buildTextField(
+                          controller: _openingHoursController,
+                          label: 'Heure d\'Ouverture',
+                          inputType: TextInputType.datetime,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10), // Espacement entre les champs
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () => _selectTime(context, _closeHoursController),
+                      child: AbsorbPointer(
+                        child: _buildTextField(
+                          controller: _closeHoursController,
+                          label: 'Heure de Fermeture',
+                          inputType: TextInputType.datetime,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
 
               GestureDetector(
@@ -488,42 +488,54 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                 ),
               ),
 
-              GestureDetector(
-                onTap: () => _selectTime(context, _openingHoursController),
-                child: AbsorbPointer(
-                  child: _buildTextField(
-                    controller: _openingHoursController,
-                    label: 'Heure d\'Ouverture',
-                    inputType: TextInputType.datetime,
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildTextField(
+                      controller: _certificationController,
+                      label: 'Certifications',
+                    ),
                   ),
-                ),
+                  const SizedBox(width: 10), // Espacement entre les champs
+                  Expanded(
+                    child: _buildTextField(
+                      controller: _insuranceController,
+                      label: 'Assurance',
+                    ),
+                  ),
+                ],
               ),
 
-              // Champ pour l'heure de fermeture
-              GestureDetector(
-                onTap: () => _selectTime(context, _closeHoursController),
-                child: AbsorbPointer(
-                  child: _buildTextField(
-                    controller: _closeHoursController,
-                    label: 'Heure de Fermeture',
-                    inputType: TextInputType.datetime,
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildTextField(
+                      controller: _emailController,
+                      label: 'Email',
+                    ),
                   ),
-                ),
+                  const SizedBox(width: 10), // Espacement entre les champs
+                  // Expanded(
+                  //   child: _buildTextField(
+                  //     controller: _insuranceController,
+                  //     label: 'Assurance',
+                  //   ),
+                  // ),
+                ],
               ),
-              _buildTextField(
-                  controller: _bioController, label: 'Biographie', maxLines: 3),
-              _buildTextField(
-                  controller: _certificationController,
-                  label: 'Certifications'),
-              _buildTextField(
-                  controller: _insuranceController, label: 'Assurance'),
 
               const SizedBox(height: 5),
 
               DropdownButtonFormField<Pays>(
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Pays',
-                  border: OutlineInputBorder(),
+                  filled: true,
+                  fillColor: const Color(0xFFF3F4F8),
+                  prefixIcon: const Icon(Icons.flag, color: Colors.grey),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
                 ),
                 value: _selectedPays,
                 items: _paysList.map((Pays pays) {
@@ -561,6 +573,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                       selectedCommune = null;
                       selectedFokontany = null;
                       _addressController.text = '';
+                      dataFeaturesmapMada = null;
                     } else {
                       _selectedRegions = null;
                       _selectedDepartement = null;
@@ -583,9 +596,15 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   const Center(child: CircularProgressIndicator()),
                 if (!isRegionsLoading)
                   DropdownButtonFormField<Region>(
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       labelText: 'Régions',
-                      border: OutlineInputBorder(),
+                      filled: true,
+                      fillColor: const Color(0xFFF3F4F8),
+                      prefixIcon: const Icon(Icons.map, color: Colors.grey),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
                     ),
                     value: _selectedRegions,
                     items: listregions.isEmpty
@@ -625,9 +644,16 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                 const SizedBox(height: 20),
                 if (!isDepartementLoading && _selectedRegions != null)
                   DropdownButtonFormField<Departement>(
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       labelText: 'Départements',
-                      border: OutlineInputBorder(),
+                      filled: true,
+                      fillColor: const Color(0xFFF3F4F8),
+                      prefixIcon:
+                          const Icon(Icons.location_on, color: Colors.grey),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
                     ),
                     value: _selectedDepartement,
                     items: listdepartement.isEmpty
@@ -664,10 +690,17 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   const Center(child: CircularProgressIndicator())
                 else if (_selectedDepartement != null)
                   DropdownButtonFormField<Commune>(
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       labelText: 'Commune',
-                      border: OutlineInputBorder(),
+                      filled: true,
+                      fillColor: const Color(0xFFF3F4F8),
+                      prefixIcon: const Icon(Icons.place, color: Colors.grey),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
                     ),
+
                     value: _selectedCommune,
                     items: listcommune.isEmpty
                         ? null
@@ -705,19 +738,46 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                 //   const Center(child: CircularProgressIndicator())
                 if (_selectedCommune != null)
                   DropdownButtonFormField<Address>(
-                    decoration: const InputDecoration(
-                      labelText: 'Address ',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: 'Address',
+                      filled: true,
+                      fillColor: const Color(0xFFF3F4F8),
+                      prefixIcon:
+                          const Icon(Icons.pin_drop, color: Colors.grey),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
                     ),
+
                     value: _selectedAddress,
                     items: listaddress.isEmpty
                         ? null
                         : listaddress.map((Address item) {
                             return DropdownMenuItem<Address>(
                               value: item,
-                              child: Text(
-                                item!.label!,
-                                style: const TextStyle(fontSize: 14),
+                              child:
+                                  // Text(
+                                  //   item!.label!,
+                                  //   style: const TextStyle(fontSize: 14),
+                                  // ),
+                                  //     SingleChildScrollView(
+                                  //   scrollDirection:
+                                  //       Axis.horizontal, // Défilement horizontal
+                                  //   child: Text(
+                                  //     item!.label!,
+                                  //     style: const TextStyle(fontSize: 14),
+                                  //   ),
+                                  // ),
+
+                                  SingleChildScrollView(
+                                child: Container(
+                                  // width: 500,
+                                  child: Text(
+                                    item!.label!,
+                                    style: const TextStyle(fontSize: 14),
+                                  ),
+                                ),
                               ),
                             );
                           }).toList(),
@@ -739,9 +799,19 @@ class _AddGaragePageState extends State<AddGarageScreen> {
               ] else if (_selectedPays?.name == 'Madagascar') ...[
                 DropdownButtonFormField<String>(
                   // hint: Text("Choisir Region"),
-                  decoration: const InputDecoration(
-                    labelText: 'Régions ',
-                    border: OutlineInputBorder(),
+                  // decoration: const InputDecoration(
+                  //   labelText: 'Régions ',
+                  //   border: OutlineInputBorder(),
+                  // ),
+                  decoration: InputDecoration(
+                    labelText: 'Régions',
+                    filled: true,
+                    fillColor: const Color(0xFFF3F4F8),
+                    prefixIcon: const Icon(Icons.map, color: Colors.grey),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                   value: selectedRegion,
                   onChanged: (String? newRegion) {
@@ -768,9 +838,16 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                 const SizedBox(height: 20),
                 // Dropdown pour la sélection du district
                 DropdownButtonFormField<String>(
-                  decoration: const InputDecoration(
-                    labelText: 'Département',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: 'Départements',
+                    filled: true,
+                    fillColor: const Color(0xFFF3F4F8),
+                    prefixIcon:
+                        const Icon(Icons.location_on, color: Colors.grey),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                   value: selectedDistrict,
                   onChanged: (String? newDistrict) {
@@ -793,9 +870,19 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                 const SizedBox(height: 20),
                 // Dropdown pour la sélection de la commune
                 DropdownButtonFormField<String>(
-                  decoration: const InputDecoration(
+                  // decoration: const InputDecoration(
+                  //   labelText: 'Commune',
+                  //   border: OutlineInputBorder(),
+                  // ),
+                  decoration: InputDecoration(
                     labelText: 'Commune',
-                    border: OutlineInputBorder(),
+                    filled: true,
+                    fillColor: const Color(0xFFF3F4F8),
+                    prefixIcon: const Icon(Icons.place, color: Colors.grey),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                   value: selectedCommune,
                   onChanged: (String? newCommune) {
@@ -817,9 +904,19 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                 const SizedBox(height: 20),
 
                 DropdownButtonFormField<String>(
-                  decoration: const InputDecoration(
-                    labelText: 'Quartier ',
-                    border: OutlineInputBorder(),
+                  // decoration: const InputDecoration(
+                  //   labelText: 'Quartier ',
+                  //   border: OutlineInputBorder(),
+                  // ),
+                  decoration: InputDecoration(
+                    labelText: 'Quartier',
+                    filled: true,
+                    fillColor: const Color(0xFFF3F4F8),
+                    prefixIcon: const Icon(Icons.pin_drop, color: Colors.grey),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                   value: selectedFokontany,
                   onChanged: (String? newFokontany) {
@@ -844,6 +941,44 @@ class _AddGaragePageState extends State<AddGarageScreen> {
 
                 const SizedBox(height: 20),
               ],
+
+              DropdownButtonFormField(
+                decoration: InputDecoration(
+                  // hintText: hintText,
+                  labelText: 'Langue',
+                  filled: true,
+                  fillColor: const Color(0xFFF3F4F8),
+                  // prefixIcon: Icon(prefixIcon, color: Colors.grey),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+                value: _selectedLanguages,
+                items: _languages.map((String language) {
+                  return DropdownMenuItem<String>(
+                    value: language,
+                    child: Text(language),
+                  );
+                }).toList(),
+                onChanged: (String? newValue) {
+                  setState(() {
+                    _selectedLanguages = newValue;
+                  });
+                },
+                validator: (value) {
+                  if (value == null) {
+                    return 'Veuillez Sélectionner une language';
+                  }
+                  return null;
+                },
+              ),
+
+              const SizedBox(height: 20),
+
+              // _buildTextField(
+              //     controller: _bioController, label: 'Biographie', maxLines: 2),
+              // const SizedBox(height: 20),
               // // Rendu des images sélectionnées
               SizedBox(
                 height: 20,
@@ -900,6 +1035,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   ),
                 ],
               ),
+
               SizedBox(height: 10),
               ElevatedButton(
                 onPressed: _submitGarage,
@@ -923,12 +1059,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
         controller: controller,
         keyboardType: inputType,
         maxLines: maxLines,
-        // decoration: InputDecoration(
-        //   labelText: label,
-        //   border: OutlineInputBorder(),
-        // ),
         decoration: InputDecoration(
-          // hintText: hintText,
           labelText: label,
           filled: true,
           fillColor: const Color(0xFFF3F4F8),

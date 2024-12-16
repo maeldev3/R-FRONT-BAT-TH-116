@@ -42,6 +42,56 @@ class GaragesService {
     }
   }
 
+  // Méthode pour récupérer les véhicules
+  // Future<List<dynamic>> fetchAllGarages() async {
+  //   try {
+  //     // Préparez l'
+  //     //URL de l'API
+  //     final uri = Uri.parse('$apiUrl/garages/all');
+
+  //     // Récupérer les en-têtes avec le token
+  //     final headers = await authService.getHeaders();
+
+  //     // Envoyer la requête GET avec les en-têtes
+  //     final response = await http.get(uri, headers: headers);
+
+  //     // Traiter la réponse
+  //     return _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la récupération des véhicules : $error');
+  //   }
+  // }
+
+  // Future<List<dynamic>> fetchAllGarages() async {
+  //   try {
+  //     // Préparer l'URL de l'API
+  //     final uri = Uri.parse('$apiUrl/garages/all');
+
+  //     // Récupérer les en-têtes avec le token
+  //     final headers = await authService.getHeaders();
+
+  //     // Effectuer la requête GET avec les en-têtes
+  //     final response = await http.get(uri, headers: headers);
+  //     // Print the status code and body of the response for debugging
+  //     print('Response Status Code: ${response.statusCode}');
+  //     print('Response Body: ${response.body}');
+
+  //     if (response.statusCode == 200 || response.statusCode == 201) {
+  //       // List<dynamic> jsonResponse = json.decode(response.body);
+
+  //       // if (jsonResponse.isEmpty) {
+  //       //   return []; // Retourner une liste vide si aucune donnée
+  //       // }
+  //       return json.decode(response.body);
+  //       // return jsonResponse.map((garage) => Garage.fromJson(garage)).toList();
+  //     } else {
+  //       throw Exception("Failed to load garages: ${response.statusCode}");
+  //     }
+  //   } catch (e) {
+  //     throw Exception("Error fetching garages: $e");
+  //   }
+  // }
+
   Future<List<Garage>> fetchAllGarages() async {
     try {
       // Préparer l'URL de l'API
@@ -52,6 +102,9 @@ class GaragesService {
 
       // Effectuer la requête GET avec les en-têtes
       final response = await http.get(uri, headers: headers);
+      // Print the status code and body of the response for debugging
+      print('Response Status Code: ${response.statusCode}');
+      print('Response Body: ${response.body}');
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         List<dynamic> jsonResponse = json.decode(response.body);
@@ -59,7 +112,7 @@ class GaragesService {
         if (jsonResponse.isEmpty) {
           return []; // Retourner une liste vide si aucune donnée
         }
-
+        // return json.decode(response.body);
         return jsonResponse.map((garage) => Garage.fromJson(garage)).toList();
       } else {
         throw Exception("Failed to load garages: ${response.statusCode}");

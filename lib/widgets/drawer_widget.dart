@@ -5,7 +5,6 @@ import 'package:automoto/screens/chat/contact.dart';
 import 'package:automoto/screens/chat/conversation.dart';
 import 'package:automoto/screens/inspections/inspection_list_screen.dart';
 import 'package:automoto/screens/users/profile.dart';
-import 'package:automoto/screens/users/user_list_screen.dart';
 import 'package:automoto/screens/vehicule/list_vehicule.dart';
 import 'package:automoto/services/auth_service.dart';
 import 'package:flutter/material.dart';
@@ -67,33 +66,9 @@ class _DrawerWidgetState extends State<DrawerWidget> {
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
-            // decoration: const BoxDecoration(
-            //   gradient: LinearGradient(
-            //     colors: [Colors.deepPurple, Colors.lightBlueAccent],
-            //     begin: Alignment.topLeft,
-            //     end: Alignment.bottomRight,
-            //   ),
-            // ),
-            // decoration: const BoxDecoration(
-            //   gradient: LinearGradient(
-            //     colors: [
-            //       Color(
-            //           0xFF455A64), // équivalent de Colors.blueGrey[700] en code hexadécimal
-            //       Color(
-            //           0xFF607D8B), // exemple pour une deuxième couleur (blueGrey[500])
-            //     ],
-            //     begin: Alignment.topLeft,
-            //     end: Alignment.bottomRight,
-            //   ),
-            // ),
-
             decoration: BoxDecoration(
-              color: Colors.blueGrey[700], // Couleur unique
+              color: Colors.blueGrey[700],
             ),
-            // decoration: BoxDecoration(
-            //   color: Color(0XFF212121), // Couleur au format hexadécimal
-            // ),
-
             child: Row(
               children: [
                 CircleAvatar(
@@ -225,21 +200,6 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                     ),
                   ),
                 ),
-                // const Padding(
-                //   padding: EdgeInsets.symmetric(horizontal: 20),
-                //   child: Text(
-                //     'Catégories Automobiles',
-                //     style: TextStyle(
-                //       color: Colors
-                //           .black87, // Couleur plus sombre pour un style mécanique
-                //       fontWeight: FontWeight.bold,
-                //       fontSize:
-                //           16, // Légèrement plus grand pour attirer l'attention
-                //       letterSpacing: 1.2, // Espacement pour un effet moderne
-                //     ),
-                //   ),
-                // ),
-
                 _buildListTile(
                   title: 'Inspections',
                   icon: Icons.check,
@@ -443,7 +403,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
         title,
         style: const TextStyle(
           fontSize: 16,
-          fontWeight: FontWeight.w500,
+          // fontWeight: FontWeight.w500,
         ),
       ),
       trailing: trailing != null
