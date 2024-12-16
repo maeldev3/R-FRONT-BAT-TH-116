@@ -77,6 +77,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
           style: const TextStyle(
             color: Colors.black,
             fontSize: 12,
+            fontWeight: FontWeight.bold,
           ),
         ),
         iconTheme: const IconThemeData(color: Colors.black),
