@@ -1,3 +1,4 @@
+import 'package:automoto/screens/annonce/list_annonce_screen.dart';
 import 'package:automoto/widgets/annonce/color/ext.dart';
 import 'package:automoto/widgets/annonce/filtre/ConsommationEuro.dart';
 import 'package:flutter/material.dart';
@@ -13,16 +14,20 @@ class SearchAnnonce extends StatefulWidget {
 class _SearchAnnonceState extends State<SearchAnnonce> {
   bool isAlarmSelected = false;
   bool isAntiDemarrageSelected = false;
+  ScrollController _scrollController = ScrollController();
+
   RangeValues _priceRange = const RangeValues(1000, 10000);
   bool isSectionVisible = true;
   bool isConsommationSectionVisible = true;
+  bool isYearSectionVisible = true;
+  bool isMileageSectionVisible = true;
   String? _selectedModel;
   String? _selectedBrand;
   String? _selectedLocation;
   String? _selectedPayment;
   int selectedEuroValue = 1; // Valeur initiale, Euro 1
 
-  List<String> selectedColors = []; // Liste pour les couleurs sélectionnées
+  List<String> items = []; // Liste pour les couleurs sélectionnées
 
   final List<String> _models = ['SUV', 'Berline', 'Moto'];
   final List<String> _brands = ['Toyota', 'BMW', 'Harley-Davidson'];
@@ -32,27 +37,58 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
   int _totalResults = 54;
 
   @override
+  void dispose() {
+    // Libérer le contrôleur lorsqu'il n'est plus nécessaire
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+// Fonction pour gérer l'ajout des éléments sans doublon
+  void _addColorToItems(color) {
+    setState(() {
+      // Ajouter l'élément seulement s'il n'existe pas déjà dans la liste
+      if (!items.contains(color)) {
+        items.add(color); // Ajoute un élément à la liste si non présent
+      }
+    });
+    _scrollToEnd();
+  }
+
+  // Fonction pour faire défiler vers la fin
+  void _scrollToEnd() {
+    // Utiliser Future.delayed pour s'assurer que l'ajout d'élément est fait avant le défilement
+    Future.delayed(Duration(milliseconds: 100), () {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          '$_totalResults Résultats',
+          'cherche',
           style: const TextStyle(
             color: Colors.black,
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
+            fontSize: 12,
           ),
         ),
         iconTheme: const IconThemeData(color: Colors.black),
         leading: IconButton(
-          icon: const Icon(Icons.close),
+          icon: const Icon(Icons.menu),
           onPressed: () {
             Navigator.of(context).pop();
           },
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: Colors.black),
+            icon: const Icon(Icons.delete, color: Colors.black),
             onPressed: () {
               setState(() {
                 isAlarmSelected = false;
@@ -62,8 +98,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
                 _selectedBrand = null;
                 _selectedLocation = null;
                 _selectedPayment = null;
-                selectedColors
-                    .clear(); // Réinitialiser les couleurs sélectionnées
+                items.clear(); // Réinitialiser les couleurs sélectionnées
               });
             },
             tooltip: 'Réinitialiser les filtres',
@@ -71,29 +106,43 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
         ],
       ),
       body: ListView(
-        padding: EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(12.0),
         children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 2.0),
+            child: Text(
+              'Ma recherche (${items.length})',
+              style: TextStyle(
+                fontSize: 16,
+                // fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
+            ),
+          ),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
+            controller: _scrollController, // Associer le contrôleur
             child: Wrap(
-              spacing: 8.0,
+              spacing: 8.0, // Espacement horizontal entre les Chips
               children: [
-                if (selectedColors.isNotEmpty)
-                  ...selectedColors.map((color) {
+                if (items.isNotEmpty)
+                  ...items.map((color) {
                     return Chip(
                       label: Text(color),
                       deleteIcon: Icon(Icons.close),
                       onDeleted: () {
                         setState(() {
-                          selectedColors.remove(color);
+                          items.remove(color);
                         });
+                        // Après la suppression, faire défiler vers la fin
+                        _scrollToEnd();
                       },
                     );
                   }).toList(),
               ],
             ),
           ),
-          SizedBox(height: 16.0),
+          SizedBox(height: 4.0),
           buildModelMarqueFilter(
             label: 'Modèle & marque',
             value: _selectedModel,
@@ -118,10 +167,10 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
                     spacing: 4.0,
                     runSpacing: 4.0,
                     children: [
-                      buildColorButton("Noir", Colors.black),
-                      buildColorButton("Rouge", Colors.red),
-                      buildColorButton("Blanc", Colors.white),
-                      buildColorButton("Bleu", Colors.blue),
+                      buildColorButton("Noir", Colors.black, _addColorToItems),
+                      buildColorButton("Rouge", Colors.red, _addColorToItems),
+                      buildColorButton("Blanc", Colors.white, _addColorToItems),
+                      buildColorButton("Bleu", Colors.blue, _addColorToItems),
                       InkWell(
                         onTap: () => _navigateToColorSelection(context),
                         child: Padding(
@@ -160,57 +209,46 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (isConsommationSectionVisible)
-                  Row(
-                    children: [
-                      Chip(
-                        label: Text('Euro 4'),
-                        shape: StadiumBorder(),
-                      ),
-                      SizedBox(width: 3.0),
-                      Chip(
-                        label: Text('Euro 5'),
-                        shape: StadiumBorder(),
-                      ),
-                      SizedBox(width: 3.0),
-                      Chip(
-                        label: Text('Euro 6'),
-                        shape: StadiumBorder(),
-                      ),
-                      SizedBox(width: 15.0),
-                      InkWell(
-                        onTap: () {
-                          showDialog(
-                            context: context,
-                            builder: (BuildContext context) {
-                              return AlertDialog(
-                                title: Text('Norme d\'émissions Euro'),
-                                content: ConsommationEuro(
-                                  selectedEuroValue: selectedEuroValue,
-                                  onEuroSelected: (int newValue) {
-                                    setState(() {
-                                      selectedEuroValue = newValue;
-                                    });
-                                  },
-                                ),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () {
-                                      Navigator.of(context).pop();
-                                    },
-                                    child: Text('Fermer'),
-                                  ),
-                                ],
-                              );
+                  buildFilterChips([
+                    "Euro 1",
+                    "Euro 2",
+                    "Euro 3",
+                    "Euro 4",
+                  ], _addColorToItems),
+
+                InkWell(
+                  onTap: () {
+                    showDialog(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return AlertDialog(
+                          title: Text('Norme d\'émissions Euro'),
+                          content: ConsommationEuro(
+                            selectedEuroValue: selectedEuroValue,
+                            onEuroSelected: (int newValue) {
+                              setState(() {
+                                selectedEuroValue = newValue;
+                              });
                             },
-                          );
-                        },
-                        child: Text(
-                          'Plus',
-                          style: TextStyle(color: Colors.blue, fontSize: 12),
-                        ),
-                      )
-                    ],
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: Text('Fermer'),
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                  child: Text(
+                    'Plus',
+                    style: TextStyle(color: Colors.blue, fontSize: 12),
                   ),
+                )
+                // ),
               ],
             ),
             isSectionVisible: isConsommationSectionVisible,
@@ -223,8 +261,121 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
                 ? "— Masquer tous les filtres inutilisés"
                 : "— +Normed'émissions Euro, Catalyseur", // Correction du texte ici
           ),
+          buildFilterSection(
+            title: "Données élémentaires",
+            icon: Icons.directions_car,
+            isSectionVisible: isYearSectionVisible,
+            toggleVisibility: () {
+              setState(() {
+                isYearSectionVisible = !isYearSectionVisible;
+              });
+            },
+            toggleText: isYearSectionVisible ? "Moins" : "Plus",
+            content: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("Année"),
+                SizedBox(height: 8.0),
+                buildFilterChips(["2024", "2023", "2022", "de 2021", "de 2019"],
+                    _addColorToItems),
+                SizedBox(height: 8.0),
+                if (isMileageSectionVisible) Text("Kilométrage (km)"),
+                SizedBox(height: 8.0),
+                if (isMileageSectionVisible)
+                  buildFilterChips([
+                    "à 20 000",
+                    "à 30 000",
+                    "à 50 000",
+                    "à 100 000",
+                    "50 000 - 100 000"
+                  ], _addColorToItems),
+                if (isMileageSectionVisible) Text("Type de châssis"),
+                SizedBox(height: 8.0),
+                if (isMileageSectionVisible)
+                  buildFilterChips([
+                    "Break",
+                    "4x4, suv & crossover",
+                    "Cabriolet",
+                    "Citadine",
+                    "Pick-up"
+                  ], _addColorToItems),
+              ],
+            ),
+          ),
+          buildFilterSection(
+              title: "Nombre de portes",
+              icon: Icons.door_sliding,
+              isSectionVisible: isMileageSectionVisible,
+              toggleVisibility: () {
+                setState(() {
+                  isMileageSectionVisible = !isMileageSectionVisible;
+                });
+              },
+              toggleText: isMileageSectionVisible ? "Moins" : "Plus",
+              content: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (isMileageSectionVisible)
+                      buildFilterChips(
+                          ["2 - 3", "4 - 5", "6 - 7"], _addColorToItems)
+                  ])),
+          buildFilterSection(
+              title: "Nombre de sièges",
+              icon: Icons.chair,
+              isSectionVisible: true,
+              toggleVisibility: () {},
+              toggleText: "",
+              content: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (isMileageSectionVisible)
+                      buildFilterChips(
+                          ["1 - 2", "3 - 5", "6 - 8", "9+"], _addColorToItems)
+                  ])),
+          SizedBox(height: 16.0),
         ],
       ),
+      floatingActionButton: SizedBox(
+        height: 56.0, // Hauteur souhaitée
+        child: FloatingActionButton.extended(
+          onPressed: () {
+            Navigator.push(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (context, animation, secondaryAnimation) =>
+                    AnnonceListScreen(),
+                transitionsBuilder:
+                    (context, animation, secondaryAnimation, child) {
+                  const begin = Offset(1.0, 0.0);
+                  const end = Offset.zero;
+                  final tween = Tween(begin: begin, end: end);
+                  final offsetAnimation = animation.drive(tween);
+
+                  return SlideTransition(
+                    position: offsetAnimation,
+                    child: child,
+                  );
+                },
+              ),
+            );
+          },
+          label: const Text(
+            "13 886 Résultats",
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+            ),
+          ),
+          icon: const Icon(Icons.search, size: 24),
+          backgroundColor: Colors.amber.shade700,
+          foregroundColor: Colors.white,
+          elevation: 8,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 

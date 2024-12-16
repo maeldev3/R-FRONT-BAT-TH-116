@@ -31,6 +31,17 @@ class _FiltersPageState extends State<FiltersPage> {
 
   int _totalResults = 54;
 
+// Fonction pour gérer l'ajout des éléments sans doublon
+  void _addColorToItems(color) {
+    setState(() {
+      // Ajouter l'élément seulement s'il n'existe pas déjà dans la liste
+      if (!selectedColors.contains(color)) {
+        selectedColors
+            .add(color); // Ajoute un élément à la liste si non présent
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -71,8 +82,21 @@ class _FiltersPageState extends State<FiltersPage> {
         ],
       ),
       body: ListView(
-        padding: EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(8.0),
         children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8.0),
+            child: Text(
+              'Ma recherche (${selectedColors.length})',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
+            ),
+          ),
+
+          // Liste des éléments sélectionnés sous forme de Chips
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Wrap(
@@ -88,12 +112,17 @@ class _FiltersPageState extends State<FiltersPage> {
                           selectedColors.remove(color);
                         });
                       },
+                      shape:
+                          StadiumBorder(), // Forme ovale (StadiumBorder pour un ovale)
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 12.0), // Ajuste l'espacement
                     );
                   }).toList(),
               ],
             ),
           ),
-          SizedBox(height: 16.0),
+
+          SizedBox(height: 8.0),
           buildModelMarqueFilter(
             label: 'Modèle & marque',
             value: _selectedModel,
@@ -118,10 +147,10 @@ class _FiltersPageState extends State<FiltersPage> {
                     spacing: 4.0,
                     runSpacing: 4.0,
                     children: [
-                      buildColorButton("Noir", Colors.black),
-                      buildColorButton("Rouge", Colors.red),
-                      buildColorButton("Blanc", Colors.white),
-                      buildColorButton("Bleu", Colors.blue),
+                      buildColorButton("Noir", Colors.black, _addColorToItems),
+                      buildColorButton("Rouge", Colors.red, _addColorToItems),
+                      buildColorButton("Blanc", Colors.white, _addColorToItems),
+                      buildColorButton("Bleu", Colors.blue, _addColorToItems),
                       InkWell(
                         onTap: () => _navigateToColorSelection(context),
                         child: Padding(

@@ -1,3 +1,4 @@
+import 'package:automoto/screens/annonce/search_annonce.dart';
 import 'package:automoto/widgets/MotifServices/allMotifWidget.dart';
 import 'package:automoto/widgets/SpecialOffertCar/special_offert_car.dart';
 import 'package:flutter/material.dart';
@@ -75,6 +76,66 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Center(
+                child: Container(
+                  width: double.infinity, // Prend toute la largeur de l'écran
+                  margin: const EdgeInsets.symmetric(
+                      horizontal: 16.0), // Marges latérales
+                  decoration: BoxDecoration(
+                    color: Colors.amber.shade700, // Couleur d'arrière-plan
+                    borderRadius: BorderRadius.circular(8.0), // Coins arrondis
+                  ),
+                  child: ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.amber
+                          .shade700, // Correspond à la couleur du container
+                      elevation: 0, // Retirer l'ombre
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 10.0), // Ajustement de la hauteur
+                      shape: RoundedRectangleBorder(
+                        borderRadius:
+                            BorderRadius.circular(8.0), // Coins arrondis
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        PageRouteBuilder(
+                          pageBuilder:
+                              (context, animation, secondaryAnimation) =>
+                                  SearchAnnonce(),
+                          transitionsBuilder:
+                              (context, animation, secondaryAnimation, child) {
+                            const begin = Offset(1.0, 0.0); // Commence à droite
+                            const end = Offset
+                                .zero; // Se termine à la position d'origine
+                            final tween = Tween(begin: begin, end: end);
+                            final offsetAnimation = animation.drive(tween);
+
+                            return SlideTransition(
+                              position: offsetAnimation,
+                              child: child, // La nouvelle page
+                            );
+                          },
+                        ),
+                      );
+                    },
+                    icon: const Icon(
+                      Icons.search,
+                      color: Colors.white, // Couleur de l'icône
+                    ),
+                    label: const Text(
+                      'Lancer la recherche',
+                      style: TextStyle(
+                        color: Colors.white, // Couleur du texte
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
               // Barre de recherche
               // Row(
               //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
