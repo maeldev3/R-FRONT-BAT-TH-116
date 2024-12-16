@@ -3,6 +3,7 @@ import 'package:automoto/models/appointment/appointment_model.dart';
 import 'package:automoto/models/motifs/motif_model.dart';
 import 'package:automoto/models/services/services_model.dart';
 import 'package:automoto/repositories/appointment/appointment_repository.dart';
+import 'package:automoto/screens/Appointement/appointement_list_screen.dart';
 import 'package:automoto/services/Motifs/motifs_service.dart';
 import 'package:automoto/services/auth_service.dart';
 import 'package:flutter/material.dart';
@@ -188,7 +189,10 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blueAccent,
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8)),
+                    borderRadius:
+                        BorderRadius.circular(12), // Slightly rounder button
+                  ),
+                  elevation: 5, // Adding shadow for depth
                 ),
                 icon: Icon(Icons.add, color: Colors.white),
                 label: Text('Ajouter Rendez-vous',
@@ -209,6 +213,7 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
     List<TextInputFormatter>? inputFormatters,
     String? Function(String?)? validator,
     int? maxLines, // Paramètre pour le nombre maximum de lignes
+    InputDecoration? decoration, // Allow custom decoration
   }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 1.0),
@@ -217,17 +222,34 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
         keyboardType: inputType,
         inputFormatters: inputFormatters,
         maxLines: maxLines ?? 1, // Définit le nombre de lignes, par défaut 1
+
+        // decoration: decoration ??
+        //     InputDecoration(
+        //       // Use passed decoration or default
+        //       labelText: label,
+        //       filled: true,
+        //       fillColor:
+        //           Colors.grey[200], // Slightly lighter gray for a subtle effect
+        //       border: OutlineInputBorder(
+        //         borderRadius: BorderRadius.circular(8),
+        //         borderSide: BorderSide.none,
+        //       ),
+        //       contentPadding:
+        //           EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
+        //     ),
+
         decoration: InputDecoration(
+          // hintText: hintText,
           labelText: label,
           filled: true,
-          fillColor: Colors.grey[300],
+          fillColor: const Color(0xFFF3F4F8),
+          // prefixIcon: Icon(prefixIcon, color: Colors.grey),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide.none,
           ),
-          contentPadding:
-              EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
         ),
+
         validator: validator ??
             (value) {
               if (value == null || value.isEmpty) {
@@ -253,7 +275,7 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
         decoration: InputDecoration(
           labelText: label,
           filled: true,
-          fillColor: Colors.grey[300],
+          fillColor: Colors.grey[200],
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
             borderSide: BorderSide.none,
@@ -313,8 +335,28 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
 
       try {
         final result = await _appointmentRepository.createRdv(appointment);
-        Fluttertoast.showToast(msg: 'Rendez-vous ajouté avec succès!');
+        // Fluttertoast.showToast(msg: 'Rendez-vous ajouté avec succès!');
         Navigator.pop(context);
+        Navigator.push(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation, secondaryAnimation) =>
+                // VehicleReparedScreen(),
+                ApppointementFormScreen(),
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
+              const begin = Offset(1.0, 0.0); // Commence à droite
+              const end = Offset.zero; // Se termine à la position d'origine
+              final tween = Tween(begin: begin, end: end);
+              final offsetAnimation = animation.drive(tween);
+
+              return SlideTransition(
+                position: offsetAnimation,
+                child: child, // La nouvelle page
+              );
+            },
+          ),
+        );
       } catch (e) {
         log(e.toString());
         Fluttertoast.showToast(

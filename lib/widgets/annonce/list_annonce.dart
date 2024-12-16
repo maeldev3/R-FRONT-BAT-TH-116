@@ -6,6 +6,7 @@ import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/vehicle.dart';
 import 'package:automoto/services/Customers/customers_service.dart';
 import 'package:automoto/services/Garages/garages_service.dart';
+import 'package:automoto/themes/automoto_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import './detail_annonce.dart';
@@ -33,6 +34,10 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
   Vehicle? _vehicle;
   Garage? _garage;
 
+  String type =
+      "automobile"; // Type du véhicule (peut être "automobile" ou "moto")
+  String status = "En panne"; // État du véhicule
+
   final GaragesService _garagesService = GaragesService();
   final CustomersService _customersService = CustomersService();
   final ApiVehicle _vehicleService = ApiVehicle();
@@ -44,57 +49,215 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
   }
 
+  // @override
+  // Widget build(BuildContext context) {
+  //   return GestureDetector(
+  //     onTap: () {
+  //       Navigator.push(
+  //         context,
+  //         PageRouteBuilder(
+  //           pageBuilder: (context, animation, secondaryAnimation) =>
+  //               AnnonceDetailPage(
+  //             annonce: widget.annonce,
+  //             client: widget.annonce.client,
+  //             vehicle: widget.annonce.automoto,
+  //             garage: widget.annonce.garage,
+  //           ),
+  //           transitionsBuilder:
+  //               (context, animation, secondaryAnimation, child) {
+  //             const begin = Offset(0.0, 1.0);
+  //             const end = Offset.zero;
+  //             const curve = Curves.easeInOut;
+
+  //             var tween =
+  //                 Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+  //             var offsetAnimation = animation.drive(tween);
+
+  //             return SlideTransition(position: offsetAnimation, child: child);
+  //           },
+  //         ),
+  //       );
+  //     },
+  //     child: Material(
+  //       elevation: 4,
+  //       borderRadius: BorderRadius.circular(12),
+  //       child: AnimatedContainer(
+  //         duration: const Duration(milliseconds: 300),
+  //         padding: const EdgeInsets.all(16),
+  //         decoration: BoxDecoration(
+  //           borderRadius: BorderRadius.circular(12),
+  //           color: Colors.white,
+  //           boxShadow: [
+  //             BoxShadow(
+  //               color: Colors.black.withOpacity(0.1),
+  //               blurRadius: 8,
+  //               offset: const Offset(0, 4),
+  //             ),
+  //           ],
+  //         ),
+  //         child: Column(
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           children: [
+  //             _buildHeader(),
+  //             const SizedBox(height: 16),
+  //             _buildImage(),
+  //             const SizedBox(height: 12),
+  //             _buildTitleAndIcon(),
+  //             const SizedBox(height: 8),
+  //             _buildDescription(),
+  //             const SizedBox(height: 8),
+  //             _buildPublicationDate(),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
+
   @override
   Widget build(BuildContext context) {
+    bool isFavorite = false; // Variable pour l'état des favoris
+
     return GestureDetector(
       onTap: () {
         Navigator.push(
           context,
-          PageRouteBuilder(
-            pageBuilder: (context, animation, secondaryAnimation) =>
-                AnnonceDetailPage(
+          MaterialPageRoute(
+            builder: (context) => AnnonceDetailPage(
               annonce: widget.annonce,
-              client: widget.annonce.client,
-              vehicle: widget.annonce.automoto,
-              garage: widget!.annonce!.garage,
+              client: widget.annonce?.client,
+              vehicle: widget.annonce?.automoto,
+              garage: widget.annonce?.garage,
             ),
-            transitionsBuilder:
-                (context, animation, secondaryAnimation, child) {
-              const begin = Offset(0.0, 1.0);
-              const end = Offset.zero;
-              const curve = Curves.easeInOut;
-
-              final tween =
-                  Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-              final offsetAnimation = animation.drive(tween);
-
-              return SlideTransition(
-                position: offsetAnimation,
-                child: child,
-              );
-            },
           ),
         );
       },
-      child: Card(
-        margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-        elevation: 4,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildHeader(),
-              const SizedBox(height: 16),
-              _buildImage(),
-              const SizedBox(height: 12),
-              _buildTitleAndIcon(),
-              const SizedBox(height: 8),
-              _buildDescription(),
-              _buildPublicationDate(),
-            ],
-          ),
+      child: Material(
+        elevation: 2,
+        borderRadius: BorderRadius.circular(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Image avec compteur
+            Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(12),
+                    topRight: Radius.circular(12),
+                  ),
+                  child: Image.network(
+                    widget.annonce?.automoto?.images?.isNotEmpty ?? false
+                        ? widget.annonce!.automoto!.images[0].url
+                        : 'https://via.placeholder.com/200',
+                    height: 200,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) return child;
+                      return Center(
+                        child: CircularProgressIndicator(
+                          value: loadingProgress.expectedTotalBytes != null
+                              ? loadingProgress.cumulativeBytesLoaded /
+                                  (loadingProgress.expectedTotalBytes ?? 1)
+                              : null,
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+
+            // Infos principales
+            Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      // Titre principal
+                      Expanded(
+                        child: Text(
+                          widget.annonce?.title ?? 'No Title',
+                          style: AutomotoTheme.titleStyle,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      // Icônes de partage et favoris
+                      Row(
+                        children: [
+                          // IconButton(
+                          //   onPressed: () {
+                          //     setState(() {
+                          //       isFavorite = !isFavorite;
+                          //     });
+                          //     print(isFavorite
+                          //         ? 'Favoris ajouté'
+                          //         : 'Favoris retiré');
+                          //   },
+                          //   icon: Icon(
+                          //     isFavorite
+                          //         ? Icons.favorite
+                          //         : Icons.favorite_border,
+                          //     color: Colors.redAccent,
+                          //   ),
+                          // ),
+                          // IconButton(
+                          //   onPressed: () {
+                          //     // Action pour partager
+                          //     print('Partage activé');
+                          //   },
+                          //   icon: const Icon(
+                          //     Icons.share,
+                          //     color: Colors.blueAccent,
+                          //   ),
+                          // ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '${widget.annonce?.automoto?.annee ?? 'N/A'} | '
+                    '${widget.annonce?.automoto?.kilometrage ?? 'N/A'} km | '
+                    '${widget.annonce?.automoto?.typeCarburant ?? 'N/A'}',
+                    style: AutomotoTheme.subtitleStyle,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'EUR ${widget.annonce?.price ?? 'N/A'}',
+                    style: AutomotoTheme.priceStyle,
+                  ),
+                ],
+              ),
+            ),
+
+            const Divider(height: 1),
+
+            // Footer
+            Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'MECANIC STORE',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  Row(
+                    children: const [
+                      Icon(Icons.star, color: Colors.orangeAccent, size: 18),
+                      SizedBox(width: 4),
+                      Text('4.5 (5)'),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -103,39 +266,42 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
   Widget _buildHeader() {
     return Row(
       children: [
-        widget.annonce.client != null &&
-                widget.annonce.client!.user != null &&
-                widget.annonce.client!.user!.images.isNotEmpty &&
-                widget.annonce.client!.user!.images[0].url!.isNotEmpty
-            ? CircleAvatar(
-                backgroundImage:
-                    NetworkImage(widget.annonce.client!.user!.images[0].url!),
-                radius: 24,
-              )
-            : CircleAvatar(
-                radius: 24,
-                backgroundColor:
-                    Colors.grey[300], // Couleur de fond pour le skeleton
-                child: Icon(
-                  Icons.person, // Icône utilisateur par défaut
-                  size: 30,
-                  color: Colors.grey[600],
-                ),
-              ),
-        const SizedBox(width: 10),
+        CircleAvatar(
+          radius: 24,
+          backgroundColor:
+              widget.annonce?.client?.user?.images?.isNotEmpty == true &&
+                      widget.annonce!.client!.user!.images[0].url!.isNotEmpty
+                  ? Colors.transparent
+                  : Colors.grey[300],
+          backgroundImage:
+              widget.annonce.client?.user?.images?.isNotEmpty == true &&
+                      widget.annonce!.client!.user!.images[0].url!.isNotEmpty
+                  ? NetworkImage(widget.annonce!.client!.user!.images[0].url!)
+                  : null,
+          child: widget.annonce?.client?.user?.images?.isNotEmpty != true
+              ? Icon(Icons.person, color: Colors.grey[600])
+              : null,
+        ),
+        const SizedBox(width: 12),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              widget.annonce.client?.name ?? 'Aucun nom',
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              widget?.annonce?.client?.name ?? widget.annonce!.client!.name!,
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 16,
+                color: Colors.black87,
+              ),
             ),
             Text(
-              widget.annonce.datePublication != null
-                  ? timeago.format(widget.annonce.datePublication!,
-                      locale: 'fr')
+              widget?.annonce?.createdAt != null
+                  ? timeago.format(widget.annonce!.createdAt!, locale: 'fr')
                   : 'Date inconnue',
-              style: const TextStyle(color: Colors.grey, fontSize: 12),
+              style: const TextStyle(
+                color: Colors.grey,
+                fontSize: 12,
+              ),
             ),
           ],
         ),
@@ -150,9 +316,9 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
       icon: const Icon(Icons.more_vert),
       onSelected: (value) {
         if (value == 'edit') {
-          widget.onEdit(widget.annonce);
+          widget.onEdit(widget!.annonce);
         } else if (value == 'delete') {
-          widget.onDelete(widget.annonce);
+          widget.onDelete(widget!.annonce);
         }
       },
       itemBuilder: (BuildContext context) => [
@@ -186,22 +352,28 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
       child: widget.annonce.automoto != null &&
               widget.annonce.automoto!.images.isNotEmpty &&
               widget.annonce.automoto!.images[0].url != null
-          ? Image.network(
-              widget.annonce.automoto!.images[0].url!,
+          ? FadeInImage.assetNetwork(
+              placeholder: 'assets/loading_placeholder.png',
+              image: widget.annonce.automoto!.images[0].url!,
               height: 200,
               width: double.infinity,
               fit: BoxFit.cover,
+              imageErrorBuilder: (context, error, stackTrace) => Container(
+                height: 200,
+                width: double.infinity,
+                color: Colors.grey[300],
+                child: const Center(
+                  child: Icon(Icons.image_not_supported,
+                      size: 50, color: Colors.grey),
+                ),
+              ),
             )
           : Container(
               height: 200,
               width: double.infinity,
-              color: Colors.grey[300], // Couleur de fond pour le skeleton
+              color: Colors.grey[300],
               child: Center(
-                child: Icon(
-                  Icons.image, // Icône d'image par défaut
-                  size: 50,
-                  color: Colors.grey[500],
-                ),
+                child: Icon(Icons.image, size: 50, color: Colors.grey[500]),
               ),
             ),
     );
@@ -211,17 +383,30 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          widget.annonce.title ?? 'No Title',
-          style: const TextStyle(
+        Flexible(
+          child: Text(
+            widget.annonce.title ?? 'Titre non spécifié',
+            style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: Colors.blueAccent),
+              color: Colors.black87,
+            ),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          ),
         ),
-        const CircleAvatar(
-          radius: 12,
-          backgroundColor: Colors.yellow,
-          child: Icon(Icons.build, color: Colors.white, size: 16),
+        Container(
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color:
+                widget.annonce.status == "controle" ? Colors.green : Colors.red,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            widget.annonce.status == "controle" ? Icons.check : Icons.person,
+            color: Colors.white,
+            size: 16,
+          ),
         ),
       ],
     );
@@ -229,15 +414,27 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
 
   Widget _buildDescription() {
     return Text(
-      widget.annonce.description ?? 'No Description',
-      style: const TextStyle(fontSize: 16),
+      widget.annonce.description ?? 'Aucune description fournie',
+      style: const TextStyle(
+        fontSize: 14,
+        color: Colors.black54,
+        height: 1.5,
+      ),
+      overflow: TextOverflow.ellipsis,
+      maxLines: 3,
     );
   }
 
   Widget _buildPublicationDate() {
-    return Text(
-      "Date d'expiration le : ${widget.annonce.dateExpiration != null ? DateFormat.yMMMd().format(widget.annonce.dateExpiration!) : 'Date inconnue'}",
-      style: const TextStyle(fontSize: 12, color: Colors.grey),
+    return Row(
+      children: [
+        const Icon(Icons.calendar_today, size: 14, color: Colors.grey),
+        const SizedBox(width: 4),
+        Text(
+          "Expire le : ${widget.annonce.dateExpiration != null ? DateFormat.yMMMd().format(widget.annonce.dateExpiration!) : 'Non spécifiée'}",
+          style: const TextStyle(fontSize: 12, color: Colors.grey),
+        ),
+      ],
     );
   }
 }

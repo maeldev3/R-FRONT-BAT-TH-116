@@ -33,4 +33,97 @@ class ApiClient {
           'Erreur lors de la récupération des utilisateurs : $error');
     }
   }
+
+  // Ajouter un utilisateur
+
+  // Future<void> createClientGarage(Map<String, dynamic> data) async {
+  //   try {
+  //     final response = await http.post(Uri.parse('$apiUrl/register-customer'),
+  //         headers: {"Content-Type": "application/json"},
+  //         body: json.encode(data));
+  //     _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la création de l\'utilisateur : $error');
+  //   }
+  // }
+
+  // Future<void> createClientGarage(Map<String, dynamic> data) async {
+  //   try {
+  //     final response = await http.post(
+  //       Uri.parse('$apiUrl/register-customer'),
+  //       headers: {"Content-Type": "application/json"},
+  //       body: json.encode(data),
+  //     );
+
+  //     if (response.statusCode == 201) {
+  //       // Création réussie
+  //       print('Client créé avec succès');
+  //     } else {
+  //       // Si la création échoue, extraire le message d'erreur
+  //       final Map<String, dynamic> errorResponse = json.decode(response.body);
+  //       final String errorMessage =
+  //           errorResponse['message'] ?? 'Erreur inconnue';
+  //       throw Exception('Erreur lors de la création du client : $errorMessage');
+  //     }
+  //   } catch (error) {
+  //     // Afficher une exception détaillée en cas d'échec
+  //     print('Erreur lors de la création de l\'utilisateur : $error');
+  //     throw Exception('Erreur lors de la création de l\'utilisateur : $error');
+  //   }
+  // }
+
+  // Future<void> createClientGarage(Map<String, dynamic> data) async {
+  //   try {
+  //     final response = await http.post(
+  //       Uri.parse('$apiUrl/register-customer'),
+  //       headers: {"Content-Type": "application/json"},
+  //       body: json.encode(data),
+  //     );
+
+  //     if (response.statusCode == 201) {
+  //       // Création réussie
+  //       print('Client créé avec succès');
+  //     } else {
+  //       // Si la création échoue, extraire le message d'erreur
+  //       final Map<String, dynamic> errorResponse = json.decode(response.body);
+  //       final String errorMessage = errorResponse['error'] ?? 'Erreur inconnue';
+  //       // Lancer une exception pour gérer l'erreur
+  //       throw Exception(errorMessage);
+  //     }
+  //   } catch (error) {
+  //     // Afficher une exception détaillée en cas d'échec
+  //     // print('Erreur lors de la création du client : $error');
+  //     throw Exception('$error');
+  //   }
+  // }
+
+  Future<void> createClientGarage(Map<String, dynamic> data) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$apiUrl/register'),
+        headers: {"Content-Type": "application/json"},
+        body: json.encode(data),
+      );
+
+      if (response.statusCode == 201) {
+        // Création réussie
+        print('Client créé avec succès');
+      } else {
+        // Si la création échoue, extraire le message d'erreur
+        final Map<String, dynamic> errorResponse = json.decode(response.body);
+        final String errorMessage = errorResponse['error'] ?? 'Erreur inconnue';
+        throw Exception(
+            errorMessage); // Lancez l'exception avec le message d'erreur
+      }
+    } catch (error) {
+      // Ne montrer que le message d'erreur sans les détails d'exception
+      String errorMessage = error.toString();
+      if (errorMessage.startsWith("Exception:")) {
+        errorMessage = errorMessage
+            .substring(10); // Enlevez "Exception:" du début du message
+      }
+      throw Exception(
+          errorMessage); // Lancez une exception avec uniquement le message d'erreur
+    }
+  }
 }

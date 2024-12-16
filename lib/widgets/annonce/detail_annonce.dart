@@ -224,26 +224,37 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                           ],
                         ),
                         SizedBox(height: 20),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            _infoTile(
-                              Icons.local_gas_station,
-                              "Type de Carburant",
-                              widget.vehicle?.typeCarburant ?? "Aucun Type",
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 10.0),
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                _infoTile(
+                                  Icons.local_gas_station,
+                                  "Type de Carburant",
+                                  widget.vehicle?.typeCarburant ?? "Aucun Type",
+                                ),
+                                SizedBox(
+                                    width: 16), // Espacement entre les tuiles
+                                _infoTile(
+                                  Icons.settings,
+                                  "Boite de vitesse",
+                                  widget.vehicle?.boite_de_vitesse ?? "Aucune",
+                                ),
+                                SizedBox(
+                                    width: 16), // Espacement entre les tuiles
+                                _infoTile(
+                                  Icons.event_seat,
+                                  "Nb de places",
+                                  widget.vehicle?.nombreDePlace.toString() ??
+                                      "Pas de places",
+                                ),
+                                // Ajoutez d'autres tuiles si nécessaire
+                              ],
                             ),
-                            _infoTile(
-                              Icons.settings,
-                              "Boite de vitesse",
-                              widget.vehicle?.boite_de_vitesse ?? "Aucune",
-                            ),
-                            _infoTile(
-                              Icons.event_seat,
-                              "Nb de places",
-                              widget.vehicle?.nombreDePlace.toString() ??
-                                  "Pas de places",
-                            ),
-                          ],
+                          ),
                         ),
                         Divider(height: 30, thickness: 1),
                         _additionalInfoTile("Consommation",
@@ -293,22 +304,57 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
     );
   }
 
+  // Widget _infoTile(IconData icon, String title, String subtitle) {
+  //   return Column(
+  //     children: [
+  //       Icon(icon, size: 30),
+  //       SizedBox(height: 5),
+  //       Text(title,
+  //           style: GoogleFonts.nunito(
+  //               fontSize: 14,
+  //               color: Colors.black,
+  //               fontWeight: FontWeight.bold)),
+  //       SizedBox(height: 2),
+  //       Text(
+  //         subtitle,
+  //         style: GoogleFonts.nunito(fontSize: 14, color: Colors.grey[700]),
+  //       ),
+  //     ],
+  //   );
+  // }
+
   Widget _infoTile(IconData icon, String title, String subtitle) {
-    return Column(
-      children: [
-        Icon(icon, size: 30),
-        SizedBox(height: 5),
-        Text(title,
+    return Container(
+      margin: EdgeInsets.all(8.0),
+      padding: EdgeInsets.all(12.0),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8.0),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.2),
+            spreadRadius: 2,
+            blurRadius: 5,
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Icon(icon, size: 30, color: Colors.blue),
+          SizedBox(height: 5),
+          Text(
+            title,
             style: GoogleFonts.nunito(
-                fontSize: 14,
-                color: Colors.black,
-                fontWeight: FontWeight.bold)),
-        SizedBox(height: 2),
-        Text(
-          subtitle,
-          style: GoogleFonts.nunito(fontSize: 14, color: Colors.grey[700]),
-        ),
-      ],
+                fontSize: 14, color: Colors.black, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 2),
+          Text(
+            subtitle,
+            style: GoogleFonts.nunito(fontSize: 14, color: Colors.grey[700]),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
     );
   }
 

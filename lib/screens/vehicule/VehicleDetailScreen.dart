@@ -160,6 +160,8 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> {
                                 'Kilométrage : ${widget.vehicle.kilometrage ?? ''}\n'
                                 'Capacité de la batterie : ${widget.vehicle.capacite_batterie ?? ''}\n'
                                 'Assurance : ${widget.vehicle.assurance ?? ''}\n'
+                                'Année : ${widget.vehicle.annee ?? ''}\n'
+                                'Nombre de porte : ${widget.vehicle.nombre_de_porte ?? ''}\n'
                                 'Couleur : ${widget.vehicle.couleur ?? ""}',
                                 style: TextStyle(fontSize: 16),
                               ),

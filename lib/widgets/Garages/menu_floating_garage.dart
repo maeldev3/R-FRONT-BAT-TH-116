@@ -25,23 +25,40 @@ class _MenuFloatingButtonState extends State<MenuFloatingButton> {
           FloatingActionButton(
             heroTag: 'Ajouter garages',
             onPressed: () async {
-              // Ouvre l'écran d'ajout d'utilisateur
-              await Navigator.push(
+              Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => AddGarageScreen()),
+                PageRouteBuilder(
+                  pageBuilder: (context, animation, secondaryAnimation) =>
+                      AddGarageScreen(),
+                  transitionsBuilder:
+                      (context, animation, secondaryAnimation, child) {
+                    var fadeAnimation =
+                        Tween(begin: 0.0, end: 1.0).animate(animation);
+                    var slideAnimation =
+                        Tween(begin: Offset(1.0, 0.0), end: Offset.zero)
+                            .chain(CurveTween(curve: Curves.easeInOut))
+                            .animate(animation);
+
+                    return FadeTransition(
+                      opacity: fadeAnimation,
+                      child: SlideTransition(
+                          position: slideAnimation, child: child),
+                    );
+                  },
+                ),
               );
             },
             child: Icon(Icons.add),
           ),
           SizedBox(height: 10),
-          FloatingActionButton(
-            heroTag: 'Liste Garages',
-            onPressed: () {
-              print("Twitter action");
-            },
-            child: Icon(Icons.list),
-          ),
-          SizedBox(height: 10),
+          // FloatingActionButton(
+          //   heroTag: 'Liste Garages',
+          //   onPressed: () {
+          //     print("Twitter action");
+          //   },
+          //   child: Icon(Icons.list),
+          // ),
+          // SizedBox(height: 10),
         ],
         SizedBox(
           width: 55.0, // Largeur personnalisée

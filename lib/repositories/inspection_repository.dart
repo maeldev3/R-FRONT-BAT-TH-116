@@ -19,15 +19,20 @@ class InspectionRepository {
   }
 
   /// Récupère la liste des inspections depuis l'API.
+  // Future<List<Inspections>> fetchInspections() async {
+  //   try {
+  //     // Appeler l'API pour récupérer la liste des inspections
+  //     List<dynamic> inspectionList = await _apiInspections.fetchInspection();
+  //     // Convertir chaque élément en objet Inspection
+  //     return inspectionList.map((item) => Inspections.fromJson(item)).toList();
+  //   } catch (e) {
+  //     // Gestion des erreurs lors de la récupération des inspections
+  //     throw Exception('Erreur lors de la récupération des inspections : $e');
+  //   }
+  // }
+
   Future<List<Inspections>> fetchInspections() async {
-    try {
-      // Appeler l'API pour récupérer la liste des inspections
-      List<dynamic> inspectionList = await _apiInspections.fetchInspection();
-      // Convertir chaque élément en objet Inspection
-      return inspectionList.map((item) => Inspections.fromJson(item)).toList();
-    } catch (e) {
-      // Gestion des erreurs lors de la récupération des inspections
-      throw Exception('Erreur lors de la récupération des inspections : $e');
-    }
+    List<dynamic> items = await _apiInspections.fetchInspection();
+    return items.map((item) => Inspections.fromJson(item)).toList();
   }
 }

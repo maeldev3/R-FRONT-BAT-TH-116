@@ -47,14 +47,17 @@ class GarageDetailScreen extends StatelessWidget {
           children: [
             Stack(
               children: [
-                Image.network(
-                  garage.images.isNotEmpty
-                      ? garage.images[0].url
-                      : AppConfig.defaultGarages,
-                  height: 300,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                ),
+                garage.images.isNotEmpty
+                    ? Image.network(
+                        garage.images[0].url,
+                        height: 300,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return _buildGarageSkeleton();
+                        },
+                      )
+                    : _buildGarageSkeleton(),
                 Container(
                   height: 300,
                   color: Colors.black.withOpacity(0.3),
@@ -77,7 +80,7 @@ class GarageDetailScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
-                          garage.speciality ?? "Spécialité",
+                          garage.speciality ?? "",
                           style: TextStyle(color: Colors.purple),
                         ),
                       ),
@@ -97,7 +100,7 @@ class GarageDetailScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 5),
                   Text(
-                    garage.address ?? "Aucune Adresse",
+                    garage.address ?? "",
                     style: GoogleFonts.nunito(
                       fontSize: 14,
                       color: Colors.grey[800],
@@ -190,7 +193,7 @@ class GarageDetailScreen extends StatelessWidget {
                                     TextButton(
                                       onPressed: () {},
                                       child: Text(
-                                        "Read more",
+                                        "Voir plus",
                                         style: TextStyle(color: Colors.purple),
                                       ),
                                     ),
@@ -239,6 +242,30 @@ class GarageDetailScreen extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  // Fonction pour créer le skeleton par défaut
+  Widget _buildGarageSkeleton() {
+    return Container(
+      height: 300,
+      width: double.infinity,
+      color: Colors.grey[300], // Couleur grise pour simuler le skeleton
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.store, // Icône de garage par défaut
+            color: Colors.grey[600],
+            size: 60,
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Aucune image disponible', // Texte par défaut
+            style: TextStyle(color: Colors.grey[600]),
+          ),
+        ],
       ),
     );
   }

@@ -50,7 +50,7 @@ class Appointement {
       'date': date?.toIso8601String(),
       'heure': time,
       'tarif': tarif,
-      'statut': statut,
+      // 'statut': statut,
       'description': description,
     };
   }

@@ -76,18 +76,33 @@ class _MediaButtonsState extends State<MediaButtons> {
     }
   }
 
+  // Future<void> _captureVideo(BuildContext context) async {
+  //   final pickedFile =
+  //       await widget.picker.pickVideo(source: ImageSource.camera);
+  //   if (pickedFile != null) {
+  //     // Vérifie s'il y a déjà une image, sinon on remplace la vidéo
+  //     widget.checking.mediaFiles!.removeWhere((file) =>
+  //         getMediaType(file.path) == 'video' ||
+  //         getMediaType(file.path) == 'image');
+  //     final file = File(pickedFile.path);
+  //     widget.checking.addMediaFile(file);
+  //     await _initializeVideoController(file);
+  //     _updateUI();
+  //   }
+  // }
+
   Future<void> _captureVideo(BuildContext context) async {
-    final pickedFile =
-        await widget.picker.pickVideo(source: ImageSource.camera);
+    final pickedFile = await widget.picker.pickVideo(
+      source: ImageSource.camera,
+      maxDuration: const Duration(seconds: 5), // Limite la durée à 5 secondes
+    );
+
     if (pickedFile != null) {
       // Vérifie s'il y a déjà une image, sinon on remplace la vidéo
-      widget.checking.mediaFiles!.removeWhere((file) =>
-          getMediaType(file.path) == 'video' ||
-          getMediaType(file.path) == 'image');
-      final file = File(pickedFile.path);
-      widget.checking.addMediaFile(file);
-      await _initializeVideoController(file);
-      _updateUI();
+      widget.checking.mediaFiles!
+          .removeWhere((file) => getMediaType(file.path) == 'video');
+      widget.checking.addMediaFile(File(pickedFile.path));
+      _initializeVideoController(File(pickedFile.path));
     }
   }
 

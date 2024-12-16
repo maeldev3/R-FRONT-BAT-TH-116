@@ -45,19 +45,30 @@ class CarCard extends StatelessWidget {
             SizedBox(height: 8),
             Row(
               children: [
-                Icon(Icons.settings, size: 16),
-                SizedBox(width: 4),
-                Text('Manuelle'),
-                SizedBox(width: 16),
-                Icon(Icons.local_gas_station, size: 16),
-                SizedBox(width: 4),
-                Text('Essence'),
-                SizedBox(width: 16),
-                Icon(Icons.airline_seat_recline_extra, size: 16),
-                SizedBox(width: 4),
-                Text('5 places'),
+                Expanded(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal, // Défilement horizontal
+                    child: Row(
+                      children: [
+                        Icon(Icons.settings, size: 16),
+                        SizedBox(width: 4),
+                        Text('Manuelle'),
+                        SizedBox(width: 16),
+                        Icon(Icons.local_gas_station, size: 16),
+                        SizedBox(width: 4),
+                        Text('Essence'),
+                        SizedBox(width: 16),
+                        Icon(Icons.airline_seat_recline_extra, size: 16),
+                        SizedBox(width: 4),
+                        Text('5 places'),
+                        SizedBox(width: 16),
+                        // Ajoutez d'autres éléments si nécessaire
+                      ],
+                    ),
+                  ),
+                ),
               ],
-            ),
+            )
           ],
         ),
       ),

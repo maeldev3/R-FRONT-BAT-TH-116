@@ -1,4 +1,9 @@
+import 'package:automoto/screens/brand/list_brand.dart';
+import 'package:automoto/screens/diagnostique/diagnostic_screen.dart';
 import 'package:automoto/screens/garages/garage_list_screen.dart';
+
+import 'package:automoto/widgets/Appoitment/all_appoitment.dart';
+import 'package:automoto/widgets/MotifServices/allMotifWidget.dart';
 import 'package:flutter/material.dart';
 import '../screens/home_screen.dart';
 import '../screens/checking_screen.dart';
@@ -55,7 +60,8 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
         ],
         currentIndex: _selectedIndex, // Index actuel de l'élément actif
         onTap: _onItemTapped, // Méthode à appeler quand un élément est tapé
-        selectedItemColor: Colors.blue, // Couleur bleue pour l'élément actif
+        selectedItemColor:
+            Colors.blueGrey[700], // Couleur bleue pour l'élément actif
         unselectedItemColor:
             Colors.grey, // Couleur grise pour les éléments inactifs
         backgroundColor: Colors.white, // Fond blanc pour la barre de navigation

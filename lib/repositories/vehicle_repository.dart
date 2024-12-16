@@ -21,18 +21,28 @@ class VehicleRepository {
     return vehicleList.map((vehicle) => Vehicle.fromJson(vehicle)).toList();
   }
 
-  Future<List<Vehicle>> fetchallVehicleschecked() async {
-    List<dynamic> vehicleList = await apiService.fetchallVehicleschecked();
+  Future<List<Vehicle>> fetchallVehiclesinpection() async {
+    List<dynamic> vehicleList = await apiService.fetchallVehiclesinpection();
     return vehicleList.map((vehicle) => Vehicle.fromJson(vehicle)).toList();
   }
 
-  Future<List<Vehicle>> fetchallVehiclesRepared() async {
-    List<dynamic> vehicleList = await apiService.fetchallVehiclesRepared();
-    return vehicleList.map((vehicle) => Vehicle.fromJson(vehicle)).toList();
-  }
+  // Future<List<Vehicle>> fetchallVehicleschecked() async {
+  //   List<dynamic> vehicleList = await apiService.fetchallVehicleschecked();
+  //   return vehicleList.map((vehicle) => Vehicle.fromJson(vehicle)).toList();
+  // }
 
-  Future<List<Vehicle>> fetchallVehiclesVente() async {
-    List<dynamic> vehicleList = await apiService.fetchallVehiclesVente();
+  // Future<List<Vehicle>> fetchallVehiclesRepared() async {
+  //   List<dynamic> vehicleList = await apiService.fetchallVehiclesRepared();
+  //   return vehicleList.map((vehicle) => Vehicle.fromJson(vehicle)).toList();
+  // }
+
+  // Future<List<Vehicle>> fetchallVehiclesVente() async {
+  //   List<dynamic> vehicleList = await apiService.fetchallVehiclesVente();
+  //   return vehicleList.map((vehicle) => Vehicle.fromJson(vehicle)).toList();
+  // }
+
+  Future<List<Vehicle>> fetchallVehiclesStatus(item) async {
+    List<dynamic> vehicleList = await apiService.fetchallVehiclesStatus(item);
     return vehicleList.map((vehicle) => Vehicle.fromJson(vehicle)).toList();
   }
 

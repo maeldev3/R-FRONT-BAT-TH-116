@@ -21,42 +21,6 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Brand> listbrands = [];
   bool isLoading = true;
 
-  final List<Map<String, dynamic>> garageActions = [
-    {
-      'action': 'Entretien',
-      'services': [
-        'Vidange',
-        'Révision',
-        'Contrôle des freins',
-        'Contrôle des pneus'
-      ]
-    },
-    {
-      'action': 'Réparation',
-      'services': [
-        'Réparation moteur',
-        'Changement de pare-brise',
-        'Réparation des freins'
-      ]
-    },
-    {
-      'action': 'Contrôle technique',
-      'services': [
-        'Contrôle des émissions',
-        'Vérification des éclairages',
-        'Test des freins'
-      ]
-    },
-    {
-      'action': 'Diagnostic',
-      'services': [
-        'Diagnostic électronique',
-        'Analyse des systèmes de sécurité',
-        'Diagnostic moteur'
-      ]
-    },
-  ];
-
   @override
   void initState() {
     super.initState();
@@ -67,22 +31,36 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       isLoading = true;
     });
+
     try {
       List<Brand> fetchedBrand = await _brandRepository.fetchBrands();
-      setState(() {
-        listbrands = fetchedBrand;
-        isLoading = false;
-      });
+
+      // Check if the widget is still mounted before calling setState
+      if (mounted) {
+        setState(() {
+          listbrands = fetchedBrand;
+          isLoading = false;
+        });
+      }
     } catch (error) {
-      setState(() {
-        isLoading = false;
-      });
+      // Check if the widget is still mounted before calling setState
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Erreur lors du chargement des marques : $error'),
         ),
       );
     }
+  }
+
+  @override
+  void dispose() {
+    // Cleanup resources if needed (e.g., canceling timers, stream subscriptions)
+    super.dispose();
   }
 
   @override
@@ -98,49 +76,46 @@ class _HomeScreenState extends State<HomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Barre de recherche
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: TextField(
-                      decoration: InputDecoration(
-                        hintText: 'Recherche',
-                        prefixIcon: Icon(Icons.search),
-                        filled: true,
-                        fillColor: Colors.grey[200],
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide.none,
-                        ),
-                        contentPadding:
-                            EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-                      ),
-                      style: TextStyle(
-                        fontSize:
-                            14, // Diminuez cette valeur pour réduire la taille de la police
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 10),
-                  // IconButton(
-                  //   icon: Icon(Icons.tune, color: Colors.blue),
-                  //   onPressed: () {},
-                  // ),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors
-                          .grey[300], // Couleur de fond grise pour l'icône
-                      borderRadius:
-                          BorderRadius.circular(12), // Arrondir les coins
-                    ),
-                    child: IconButton(
-                      icon: Icon(Icons.tune,
-                          color: Colors.blue), // Couleur de l'icône
-                      onPressed: () {},
-                    ),
-                  ),
-                ],
-              ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     Expanded(
+              //       child: TextField(
+              //         decoration: InputDecoration(
+              //           hintText: 'Recherche',
+              //           prefixIcon: Icon(Icons.search),
+              //           filled: true,
+              //           fillColor: Colors.grey[200],
+              //           border: OutlineInputBorder(
+              //             borderRadius: BorderRadius.circular(12),
+              //             borderSide: BorderSide.none,
+              //           ),
+              //           contentPadding:
+              //               EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+              //         ),
+              //         style: TextStyle(
+              //           fontSize:
+              //               14, // Diminuez cette valeur pour réduire la taille de la police
+              //         ),
+              //       ),
+              //     ),
+              //     SizedBox(width: 10),
+
+              //     Container(
+              //       decoration: BoxDecoration(
+              //         color: Colors
+              //             .grey[300], // Couleur de fond grise pour l'icône
+              //         borderRadius:
+              //             BorderRadius.circular(12), // Arrondir les coins
+              //       ),
+              //       child: IconButton(
+              //         icon: Icon(Icons.tune,
+              //             color: Colors.blue), // Couleur de l'icône
+              //         onPressed: () {},
+              //       ),
+              //     ),
+              //   ],
+              // ),
               SizedBox(height: 24),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -162,7 +137,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Ofrres',
+                    'Consultés récemment',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -199,22 +174,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  // Text(
-                  //   'Voir Tout',
-                  //   style: TextStyle(
-                  //     fontSize: 16,
-                  //     color: Colors.blue,
-                  //     // BrandIconAll
-                  //   ),
-                  // ),
                   GestureDetector(
                     onTap: () {
-                      // Naviguer vers la page BrandIconAll
-                      // Navigator.push(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //       builder: (context) => BrandListScreen()),
-                      // );
                       Navigator.push(
                         context,
                         PageRouteBuilder(
@@ -249,17 +210,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               SizedBox(height: 10),
 
-              // SingleChildScrollView(
-              //   scrollDirection: Axis.horizontal,
-              //   child: Row(
-              //     children: listbrands
-              //         .map<Widget>((brand) => BrandIcon(
-              //               imageUrl: brand.url ?? '',
-              //               brandName: brand.name ?? '',
-              //             ))
-              //         .toList(),
-              //   ),
-              // ),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
