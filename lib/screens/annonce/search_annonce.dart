@@ -62,42 +62,15 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       // Ajouter l'élément seulement s'il n'existe pas déjà dans la liste
       if (!items.contains(color)) {
         items.add(color); // Ajoute un élément à la liste si non présent
+      }else{
+        items.remove(color);
       }
     });
     _scrollToEnd();
   }
 
-//   // Fonction pour faire défiler vers la fin
-//   void _scrollToEnd() {
-//     // Utiliser Future.delayed pour s'assurer que l'ajout d'élément est fait avant le défilement
-//     Future.delayed(Duration(milliseconds: 100), () {
-//       if (_scrollController.hasClients) {
-//         _scrollController.animateTo(
-//           _scrollController.position.maxScrollExtent,
-//           duration: Duration(milliseconds: 300),
-//           curve: Curves.easeOut,
-//         );
-//       }
-//     });
-//   }
 
 
-// Future<void> _fetchAnnonces() async {
-//     try {
-//       final annonces = await _annonceRepository.filterAnnonce();
-//       setState(() {
-//         _annonces = annonces;
-//         print('annonces ${annonces}');
-//         // _filteredAnnonces = annonces; // Initialise la liste filtrée
-//         _isLoading = false;
-//       });
-//     } catch (error) {
-//       setState(() {
-//         _isLoading = false;
-//       });
-//       print(error); // Debug: print error message
-//     }
-//   }
 
 
 Future<void> _fetchAnnonces() async {
