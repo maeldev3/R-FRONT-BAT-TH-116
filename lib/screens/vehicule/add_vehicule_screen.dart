@@ -1,5 +1,18 @@
 import 'dart:io';
+import 'package:automoto/models/Equipement.dart';
+import 'package:automoto/repositories/equipement_reporitory.dart';
+import 'package:automoto/widgets/vehucle/add/consommation.dart';
+import 'package:automoto/widgets/vehucle/add/couleur_exterieur.dart';
+import 'package:automoto/widgets/vehucle/add/couleur_interieur.dart';
+import 'package:automoto/widgets/vehucle/add/data/energie.dart';
 import 'package:automoto/widgets/vehucle/add/multiselectequipement.dart';
+import 'package:automoto/widgets/vehucle/add/niveau_equipement.dart';
+import 'package:automoto/widgets/vehucle/add/typevehicule.dart';
+import 'package:automoto/widgets/vehucle/color/ext.dart';
+import 'package:automoto/widgets/vehucle/color/int.dart';
+import 'package:automoto/widgets/vehucle/add/data/consommation/consommation.dart';
+import 'package:automoto/widgets/vehucle/add/data/niveauquipement/niveau.dart';
+import 'package:automoto/widgets/vehucle/add/data/type.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter/material.dart';
 import '../../repositories/vehicle_repository.dart';
@@ -34,12 +47,15 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   final _formKey = GlobalKey<FormState>();
   final _vehicleRepository = VehicleRepository();
   final _brandRepository = BrandRepository();
+  final _equipementRepository = EquipementReporitory();
+
   final _modelbrandRepository = ModelBrandRepository();
   final ImageService _imageService = ImageService(); // Initialize the service
 
   List<Map<String, dynamic>> _selectedEquipments = [];
   List<Map<String, dynamic>> _selectedSecurity = [];
   List<Brand> brands = [];
+  List<Equipement> equipements = [];
   List<ModelBrand> modelsvehicule = [];
   bool isLoading = true;
   String? selectedValue; // Valeur sélectionnée
@@ -71,6 +87,11 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   final TextEditingController _puissanceController = TextEditingController();
   final TextEditingController _typeCarburantServicesController =
       TextEditingController();
+  final TextEditingController _colorextController = TextEditingController();
+  final TextEditingController _colorintController = TextEditingController();
+  final TextEditingController _typeVehiculeController = TextEditingController();
+  final TextEditingController _niveauEquipementController =
+      TextEditingController();
   final TextEditingController _capaciteBateryController =
       TextEditingController();
 
@@ -78,18 +99,11 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
   Brand? _selectedBrand;
   List<File> _selectedImages = [];
   String? selectedEnergy; // Variable pour stocker l'énergie sélectionnée
-
-  final List<String> energies = [
-    'Diesel',
-    'Essence',
-    'Électrique',
-    'Hybrides',
-    'Hybrides rechargeables',
-    'Hybrides non rechargeables',
-    'Bicarburation essence / GPL',
-    'Bicarburation essence bioéthanol',
-    'Autres énergies alternatives'
-  ];
+  String? selectedColorExt; // Variable pour stocker l'énergie sélectionnée
+  String? selectedColorInt; // Variable pour stocker l'énergie sélectionnée
+  String? selectedConsommation;
+  String? selectedTypevehicule;
+  String? selectedniveauEquipement;
 
   @override
   void initState() {
@@ -99,6 +113,7 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
 
     fetchBrands();
     fetchModelbrand();
+    fetchEquipement();
   }
 
   // Future<void> _requestPermissions() async {
@@ -140,6 +155,29 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
       List<Brand> fetchedBrand = await _brandRepository.fetchBrands();
       setState(() {
         brands = fetchedBrand;
+        isLoading = false;
+      });
+    } catch (error) {
+      setState(() {
+        isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Erreur lors du chargement des marques : $error'),
+        ),
+      );
+    }
+  }
+
+  void fetchEquipement() async {
+    setState(() {
+      isLoading = true;
+    });
+    try {
+      List<Equipement> fetchedquipement =
+          await _equipementRepository.fetchEquipement();
+      setState(() {
+        equipements = fetchedquipement;
         isLoading = false;
       });
     } catch (error) {
@@ -476,14 +514,14 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                     ),
                   ],
                 ),
-
+                SizedBox(width: 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
                       child: EnergySelection(
                         selectedEnergy: selectedEnergy,
-                        energies: energies,
+                        energies: data_energies,
                         onChanged: (value) {
                           setState(() {
                             selectedEnergy = value;
@@ -496,7 +534,7 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                     ),
                   ],
                 ),
-
+                SizedBox(height: 16),
                 // Champ pour le kilométrage et le type de moteur
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -529,19 +567,21 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                     ),
                     SizedBox(width: 10),
                     Expanded(
-                      child: CustomTextField(
-                        controller: _emissionController,
-                        label: 'Consommation',
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Veuillez entrer le Consommation';
-                          }
-                          return null;
+                      child: Consommation(
+                        selectedEnergy: selectedConsommation,
+                        energies: data_consommation,
+                        onChanged: (value) {
+                          setState(() {
+                            selectedConsommation = value;
+                            _emissionController.text =
+                                selectedConsommation ?? '';
+                          });
                         },
                       ),
                     ),
                   ],
                 ),
+                SizedBox(width: 10),
 
                 Row(
                   children: [
@@ -580,11 +620,92 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                     ),
                   ],
                 ),
-
                 SizedBox(width: 10),
 
+                Row(
+                  children: [
+                    // Champ Description
+                    Expanded(
+                      child: ColorInt(
+                        selectedEnergy: selectedColorInt,
+                        energies: color_int,
+                        onChanged: (value) {
+                          setState(() {
+                            selectedColorInt = value;
+                            // Set the text controller or handle the selection accordingly
+                            _colorintController.text = selectedColorInt ?? '';
+                          });
+                        },
+                      ),
+                    ),
+                    SizedBox(width: 16), // Espacement entre les champs
+
+                    // Champ Note
+                    Expanded(
+                      child: ColorExt(
+                        selectedEnergy: selectedColorExt,
+                        energies: color_ext,
+                        onChanged: (value) {
+                          setState(() {
+                            selectedColorExt = value;
+                            _colorextController.text = selectedColorExt ?? '';
+                          });
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 16),
+
+                Row(
+                  children: [
+                    // Champ Description
+                    Expanded(
+                      child: Typevehicule(
+                        selectedEnergy: selectedTypevehicule,
+                        energies: data_type_vehicle,
+                        onChanged: (value) {
+                          setState(() {
+                            selectedTypevehicule = value;
+                            _typeVehiculeController.text =
+                                selectedTypevehicule ?? '';
+                          });
+                        },
+                      ),
+                    ),
+                    SizedBox(width: 10),
+
+                    // Champ Note
+                    Expanded(
+                      child: NiveauEquipement(
+                        selectedEnergy: selectedniveauEquipement,
+                        energies: data_niveau_equipement,
+                        onChanged: (value) {
+                          setState(() {
+                            selectedniveauEquipement = value;
+                            _niveauEquipementController.text =
+                                selectedniveauEquipement ?? '';
+                          });
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+
+                SizedBox(height: 10),
+
+                // MultiSelectEquipments(
+                //   allEquipments: allEquipments,
+                //   onSelectionChanged: (selected) {
+                //     setState(() {
+                //       _selectedEquipments =
+                //           selected.cast<Map<String, dynamic>>();
+                //     });
+                //   },
+                // ),
+
                 MultiSelectEquipments(
-                  allEquipments: allEquipments,
+                  allEquipments: equipements,
                   onSelectionChanged: (selected) {
                     setState(() {
                       _selectedEquipments =
@@ -595,14 +716,14 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
 
                 SizedBox(height: 10),
 
-                MultiSelectSecurity(
-                  allSecurity: allSecurity,
-                  onSelectionChanged: (selected) {
-                    setState(() {
-                      _selectedSecurity = selected.cast<Map<String, dynamic>>();
-                    });
-                  },
-                ),
+                // MultiSelectSecurity(
+                //   allSecurity: allSecurity,
+                //   onSelectionChanged: (selected) {
+                //     setState(() {
+                //       _selectedSecurity = selected.cast<Map<String, dynamic>>();
+                //     });
+                //   },
+                // ),
 
                 SizedBox(height: 20),
 
@@ -617,6 +738,10 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
                 ImageButtons(
                   onPickImage: _pickImage,
                   onCaptureImage: _captureImage,
+                  // images: [
+                  //   AssetImage(''),
+                  //   null, // Place-holder pour tester
+                  // ],
                 ),
 
                 SizedBox(height: 20),
