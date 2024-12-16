@@ -109,7 +109,7 @@ class AnnonceApiService {
     }
   }
 
-  Future<List<Annonce>> fetchfilterAnnonces() async {
+  Future<List<dynamic>> fetchfilterAnnonces() async {
     try {
       // final response = await http.get(Uri.parse('$apiUrl/annonces'));
       final uri = Uri.parse('$apiUrl/annonces/filter');
@@ -119,6 +119,7 @@ class AnnonceApiService {
 
       // Envoyer la requête GET avec les en-têtes
       final response = await http.get(uri, headers: headers);
+      print('response $response');
 
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(response.body);

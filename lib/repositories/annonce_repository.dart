@@ -15,7 +15,7 @@ class AnnonceRepository {
     return await apiService.fetchAnnonces();
   }
 
-  Future<List<Annonce>> filterAnnonce() async {
+  Future<List<dynamic>> filterAnnonce() async {
     return await apiService.fetchfilterAnnonces();
   }
 
