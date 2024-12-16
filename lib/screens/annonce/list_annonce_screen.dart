@@ -1,6 +1,7 @@
 import 'package:automoto/models/annonce.dart';
 import 'package:automoto/screens/annonce/add_annonce.dart';
-import 'package:automoto/screens/annonce/filtre/filters_annonce.dart';
+import 'package:automoto/screens/annonce/filtre/filters_page.dart';
+import 'package:automoto/screens/annonce/search_annonce.dart';
 import 'package:automoto/screens/annonce/step_create_annonce.dart';
 import 'package:flutter/material.dart';
 import '../../repositories/annonce_repository.dart';

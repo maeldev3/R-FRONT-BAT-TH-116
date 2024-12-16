@@ -144,10 +144,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: Colors.blueGrey[800],
                     ),
                   ),
-                  TextButton(
-                      onPressed: () {},
-                      child: Text('Voir Tout',
-                          style: TextStyle(color: Colors.blue))),
+                  // TextButton(
+                  //     onPressed: () {},
+                  //     child: Text('Voir Tout',
+                  //         style: TextStyle(color: Colors.blue))),
                 ],
               ),
               SizedBox(height: 10),
