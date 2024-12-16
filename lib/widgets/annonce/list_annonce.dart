@@ -6,6 +6,7 @@ import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/vehicle.dart';
 import 'package:automoto/services/Customers/customers_service.dart';
 import 'package:automoto/services/Garages/garages_service.dart';
+import 'package:automoto/themes/automoto_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import './detail_annonce.dart';
@@ -48,66 +49,215 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
   }
 
+  // @override
+  // Widget build(BuildContext context) {
+  //   return GestureDetector(
+  //     onTap: () {
+  //       Navigator.push(
+  //         context,
+  //         PageRouteBuilder(
+  //           pageBuilder: (context, animation, secondaryAnimation) =>
+  //               AnnonceDetailPage(
+  //             annonce: widget.annonce,
+  //             client: widget.annonce.client,
+  //             vehicle: widget.annonce.automoto,
+  //             garage: widget.annonce.garage,
+  //           ),
+  //           transitionsBuilder:
+  //               (context, animation, secondaryAnimation, child) {
+  //             const begin = Offset(0.0, 1.0);
+  //             const end = Offset.zero;
+  //             const curve = Curves.easeInOut;
+
+  //             var tween =
+  //                 Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+  //             var offsetAnimation = animation.drive(tween);
+
+  //             return SlideTransition(position: offsetAnimation, child: child);
+  //           },
+  //         ),
+  //       );
+  //     },
+  //     child: Material(
+  //       elevation: 4,
+  //       borderRadius: BorderRadius.circular(12),
+  //       child: AnimatedContainer(
+  //         duration: const Duration(milliseconds: 300),
+  //         padding: const EdgeInsets.all(16),
+  //         decoration: BoxDecoration(
+  //           borderRadius: BorderRadius.circular(12),
+  //           color: Colors.white,
+  //           boxShadow: [
+  //             BoxShadow(
+  //               color: Colors.black.withOpacity(0.1),
+  //               blurRadius: 8,
+  //               offset: const Offset(0, 4),
+  //             ),
+  //           ],
+  //         ),
+  //         child: Column(
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           children: [
+  //             _buildHeader(),
+  //             const SizedBox(height: 16),
+  //             _buildImage(),
+  //             const SizedBox(height: 12),
+  //             _buildTitleAndIcon(),
+  //             const SizedBox(height: 8),
+  //             _buildDescription(),
+  //             const SizedBox(height: 8),
+  //             _buildPublicationDate(),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
+
   @override
   Widget build(BuildContext context) {
+    bool isFavorite = false; // Variable pour l'état des favoris
+
     return GestureDetector(
       onTap: () {
         Navigator.push(
           context,
-          PageRouteBuilder(
-            pageBuilder: (context, animation, secondaryAnimation) =>
-                AnnonceDetailPage(
+          MaterialPageRoute(
+            builder: (context) => AnnonceDetailPage(
               annonce: widget.annonce,
-              client: widget.annonce.client,
-              vehicle: widget.annonce.automoto,
-              garage: widget.annonce.garage,
+              client: widget.annonce?.client,
+              vehicle: widget.annonce?.automoto,
+              garage: widget.annonce?.garage,
             ),
-            transitionsBuilder:
-                (context, animation, secondaryAnimation, child) {
-              const begin = Offset(0.0, 1.0);
-              const end = Offset.zero;
-              const curve = Curves.easeInOut;
-
-              var tween =
-                  Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-              var offsetAnimation = animation.drive(tween);
-
-              return SlideTransition(position: offsetAnimation, child: child);
-            },
           ),
         );
       },
       child: Material(
-        elevation: 4,
+        elevation: 2,
         borderRadius: BorderRadius.circular(12),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 300),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: Colors.white,
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.1),
-                blurRadius: 8,
-                offset: const Offset(0, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Image avec compteur
+            Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(12),
+                    topRight: Radius.circular(12),
+                  ),
+                  child: Image.network(
+                    widget.annonce?.automoto?.images?.isNotEmpty ?? false
+                        ? widget.annonce!.automoto!.images[0].url
+                        : 'https://via.placeholder.com/200',
+                    height: 200,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) return child;
+                      return Center(
+                        child: CircularProgressIndicator(
+                          value: loadingProgress.expectedTotalBytes != null
+                              ? loadingProgress.cumulativeBytesLoaded /
+                                  (loadingProgress.expectedTotalBytes ?? 1)
+                              : null,
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+
+            // Infos principales
+            Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      // Titre principal
+                      Expanded(
+                        child: Text(
+                          widget.annonce?.title ?? 'No Title',
+                          style: AutomotoTheme.titleStyle,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      // Icônes de partage et favoris
+                      Row(
+                        children: [
+                          // IconButton(
+                          //   onPressed: () {
+                          //     setState(() {
+                          //       isFavorite = !isFavorite;
+                          //     });
+                          //     print(isFavorite
+                          //         ? 'Favoris ajouté'
+                          //         : 'Favoris retiré');
+                          //   },
+                          //   icon: Icon(
+                          //     isFavorite
+                          //         ? Icons.favorite
+                          //         : Icons.favorite_border,
+                          //     color: Colors.redAccent,
+                          //   ),
+                          // ),
+                          // IconButton(
+                          //   onPressed: () {
+                          //     // Action pour partager
+                          //     print('Partage activé');
+                          //   },
+                          //   icon: const Icon(
+                          //     Icons.share,
+                          //     color: Colors.blueAccent,
+                          //   ),
+                          // ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '${widget.annonce?.automoto?.annee ?? 'N/A'} | '
+                    '${widget.annonce?.automoto?.kilometrage ?? 'N/A'} km | '
+                    '${widget.annonce?.automoto?.typeCarburant ?? 'N/A'}',
+                    style: AutomotoTheme.subtitleStyle,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'EUR ${widget.annonce?.price ?? 'N/A'}',
+                    style: AutomotoTheme.priceStyle,
+                  ),
+                ],
               ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildHeader(),
-              const SizedBox(height: 16),
-              _buildImage(),
-              const SizedBox(height: 12),
-              _buildTitleAndIcon(),
-              const SizedBox(height: 8),
-              _buildDescription(),
-              const SizedBox(height: 8),
-              _buildPublicationDate(),
-            ],
-          ),
+            ),
+
+            const Divider(height: 1),
+
+            // Footer
+            Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'MECANIC STORE',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  Row(
+                    children: const [
+                      Icon(Icons.star, color: Colors.orangeAccent, size: 18),
+                      SizedBox(width: 4),
+                      Text('4.5 (5)'),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -76,49 +76,46 @@ class _HomeScreenState extends State<HomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Barre de recherche
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: TextField(
-                      decoration: InputDecoration(
-                        hintText: 'Recherche',
-                        prefixIcon: Icon(Icons.search),
-                        filled: true,
-                        fillColor: Colors.grey[200],
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide.none,
-                        ),
-                        contentPadding:
-                            EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-                      ),
-                      style: TextStyle(
-                        fontSize:
-                            14, // Diminuez cette valeur pour réduire la taille de la police
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 10),
-                  // IconButton(
-                  //   icon: Icon(Icons.tune, color: Colors.blue),
-                  //   onPressed: () {},
-                  // ),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors
-                          .grey[300], // Couleur de fond grise pour l'icône
-                      borderRadius:
-                          BorderRadius.circular(12), // Arrondir les coins
-                    ),
-                    child: IconButton(
-                      icon: Icon(Icons.tune,
-                          color: Colors.blue), // Couleur de l'icône
-                      onPressed: () {},
-                    ),
-                  ),
-                ],
-              ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     Expanded(
+              //       child: TextField(
+              //         decoration: InputDecoration(
+              //           hintText: 'Recherche',
+              //           prefixIcon: Icon(Icons.search),
+              //           filled: true,
+              //           fillColor: Colors.grey[200],
+              //           border: OutlineInputBorder(
+              //             borderRadius: BorderRadius.circular(12),
+              //             borderSide: BorderSide.none,
+              //           ),
+              //           contentPadding:
+              //               EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+              //         ),
+              //         style: TextStyle(
+              //           fontSize:
+              //               14, // Diminuez cette valeur pour réduire la taille de la police
+              //         ),
+              //       ),
+              //     ),
+              //     SizedBox(width: 10),
+
+              //     Container(
+              //       decoration: BoxDecoration(
+              //         color: Colors
+              //             .grey[300], // Couleur de fond grise pour l'icône
+              //         borderRadius:
+              //             BorderRadius.circular(12), // Arrondir les coins
+              //       ),
+              //       child: IconButton(
+              //         icon: Icon(Icons.tune,
+              //             color: Colors.blue), // Couleur de l'icône
+              //         onPressed: () {},
+              //       ),
+              //     ),
+              //   ],
+              // ),
               SizedBox(height: 24),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -140,7 +137,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Offres',
+                    'Consultés récemment',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,

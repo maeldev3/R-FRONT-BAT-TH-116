@@ -82,10 +82,12 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
                 TextButton.icon(
                   style: TextButton.styleFrom(
                     backgroundColor: Colors.black, // Arrière-plan noir
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 12), // Ajustez la taille du bouton
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8), // Coins arrondis
+                      borderRadius: BorderRadius.circular(
+                          30), // Coins très arrondis pour un effet ovale
                     ),
                   ),
                   onPressed: () {

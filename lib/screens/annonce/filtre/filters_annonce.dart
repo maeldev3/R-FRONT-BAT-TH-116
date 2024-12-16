@@ -431,6 +431,7 @@
 // }
 
 import 'package:automoto/widgets/annonce/color/ext.dart';
+import 'package:automoto/widgets/annonce/filtre/ConsommationEuro.dart';
 import 'package:flutter/material.dart';
 import 'package:automoto/widgets/annonce/filtre/filters_widgets.dart'; // Assurez-vous d'importer le bon fichier
 
@@ -451,6 +452,8 @@ class _FiltersPageState extends State<FiltersPage> {
   String? _selectedBrand;
   String? _selectedLocation;
   String? _selectedPayment;
+  int selectedEuroValue = 1; // Valeur initiale, Euro 1
+
   List<String> selectedColors = []; // Liste pour les couleurs sélectionnées
 
   final List<String> _models = ['SUV', 'Berline', 'Moto'];
@@ -553,11 +556,15 @@ class _FiltersPageState extends State<FiltersPage> {
                       buildColorButton("Bleu", Colors.blue),
                       InkWell(
                         onTap: () => _navigateToColorSelection(context),
-                        child: Text(
-                          'Plus',
-                          style: TextStyle(color: Colors.blue, fontSize: 16),
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                              top: 16.0), // Ajouter un padding en haut
+                          child: Text(
+                            'Plus',
+                            style: TextStyle(color: Colors.blue, fontSize: 12),
+                          ),
                         ),
-                      ),
+                      )
                     ],
                   ),
                 SizedBox(height: 5.0),
@@ -601,13 +608,39 @@ class _FiltersPageState extends State<FiltersPage> {
                         label: Text('Euro 6'),
                         shape: StadiumBorder(),
                       ),
-                      SizedBox(width: 10.0),
-                      Text(
-                        'Plus',
-                        style: TextStyle(
-                            color: Colors
-                                .blue), // Utilisez Colors.blue pour spécifier la couleur
-                      ),
+                      SizedBox(width: 15.0),
+                      InkWell(
+                        onTap: () {
+                          showDialog(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return AlertDialog(
+                                title: Text('Norme d\'émissions Euro'),
+                                content: ConsommationEuro(
+                                  selectedEuroValue: selectedEuroValue,
+                                  onEuroSelected: (int newValue) {
+                                    setState(() {
+                                      selectedEuroValue = newValue;
+                                    });
+                                  },
+                                ),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.of(context).pop();
+                                    },
+                                    child: Text('Fermer'),
+                                  ),
+                                ],
+                              );
+                            },
+                          );
+                        },
+                        child: Text(
+                          'Plus',
+                          style: TextStyle(color: Colors.blue, fontSize: 12),
+                        ),
+                      )
                     ],
                   ),
               ],
