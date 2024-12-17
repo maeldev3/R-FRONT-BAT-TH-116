@@ -109,7 +109,7 @@ class AnnonceApiService {
     }
   }
 
-  Future<List<Annonce>> fetchfilterAnnonces() async {
+  Future<List<dynamic>> fetchfilterAnnonces() async {
     try {
       // final response = await http.get(Uri.parse('$apiUrl/annonces'));
       final uri = Uri.parse('$apiUrl/annonces/filter');

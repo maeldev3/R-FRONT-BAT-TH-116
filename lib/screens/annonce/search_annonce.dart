@@ -1,3 +1,6 @@
+import 'package:automoto/api/api_annonce.dart';
+import 'package:automoto/models/annonce.dart';
+import 'package:automoto/repositories/annonce_repository.dart';
 import 'package:automoto/screens/annonce/list_annonce_screen.dart';
 import 'package:automoto/widgets/annonce/color/ext.dart';
 import 'package:automoto/widgets/annonce/filtre/ConsommationEuro.dart';
@@ -33,8 +36,10 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
   final List<String> _brands = ['Toyota', 'BMW', 'Harley-Davidson'];
   final List<String> _locations = ['Paris', 'Lyon', 'Marseille'];
   final List<String> _payments = ['Espèces', 'Carte', 'Virement'];
-
+  late AnnonceRepository _annonceRepository;
   int _totalResults = 54;
+  bool _isLoading = true;
+  List<Annonce> _annonces = [];
 
   @override
   void dispose() {
@@ -43,30 +48,59 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
     super.dispose();
   }
 
+  @override
+  void initState() {
+    super.initState();
+    _annonceRepository = AnnonceRepository(apiService: AnnonceApiService());
+    _fetchAnnonces();
+  }
+
+
 // Fonction pour gérer l'ajout des éléments sans doublon
   void _addColorToItems(color) {
     setState(() {
       // Ajouter l'élément seulement s'il n'existe pas déjà dans la liste
       if (!items.contains(color)) {
         items.add(color); // Ajoute un élément à la liste si non présent
+      }else{
+        items.remove(color);
       }
     });
     _scrollToEnd();
   }
 
-  // Fonction pour faire défiler vers la fin
-  void _scrollToEnd() {
-    // Utiliser Future.delayed pour s'assurer que l'ajout d'élément est fait avant le défilement
-    Future.delayed(Duration(milliseconds: 100), () {
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: Duration(milliseconds: 300),
-          curve: Curves.easeOut,
-        );
-      }
+
+
+
+
+Future<void> _fetchAnnonces() async {
+  try {
+    final annonces = await _annonceRepository.filterAnnonce();
+    if (!mounted) return; // Ensure the widget is still in the tree
+    setState(() {
+      // _annonces = annonces;
+      print('annonces ${annonces}');
+      _isLoading = false;
     });
+  } catch (error) {
+    if (!mounted) return;
+    setState(() {
+      _isLoading = false;
+    });
+    print(error);
   }
+}
+
+void _scrollToEnd() {
+  Future.delayed(Duration(milliseconds: 100), () {
+    if (!mounted || !_scrollController.hasClients) return; // Ensure the widget is mounted
+    _scrollController.animateTo(
+      _scrollController.position.maxScrollExtent,
+      duration: Duration(milliseconds: 300),
+      curve: Curves.easeOut,
+    );
+  });
+}
 
   @override
   Widget build(BuildContext context) {
@@ -361,7 +395,8 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
             );
           },
           label: const Text(
-            "13 886 Résultats",
+            "15266 Résultats", // Utilisation de l'opérateur null-aware pour éviter les erreurs si _annonces est null
+           
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 16,
