@@ -119,6 +119,7 @@ class AnnonceApiService {
 
       // Envoyer la requête GET avec les en-têtes
       final response = await http.get(uri, headers: headers);
+      print('response $response');
 
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(response.body);
