@@ -42,32 +42,6 @@ Widget buildFilterSection({
   );
 }
 
-// Widget buildFilterChips(List<String> items) {
-//   return Wrap(
-//     spacing: 6.0, // Espacement horizontal entre les Chips
-//     runSpacing: 2.0, // Espacement vertical entre les lignes de Chips
-//     children: items
-//         .map((item) => Chip(
-//               label: Text(
-//                 item,
-//                 style: const TextStyle(
-//                   color: Colors.black87,
-//                   fontSize: 12.0, // Taille de la police ajustée
-//                 ),
-//               ),
-//               backgroundColor: Colors.grey.shade200, // Couleur de fond
-//               shape: RoundedRectangleBorder(
-//                 borderRadius: BorderRadius.circular(50), // Bordure ovale
-//               ),
-//               padding: const EdgeInsets.symmetric(
-//                 vertical: 2.0, // Espacement vertical interne (hauteur)
-//                 horizontal: 10.0, // Espacement horizontal interne (largeur)
-//               ),
-//             ))
-//         .toList(),
-//   );
-// }
-
 void showModelSelection(
     BuildContext context, List<String> models, Function(String?) onChanged) {
   showModalBottomSheet(
@@ -141,16 +115,22 @@ Widget buildModelMarqueFilter({
   );
 }
 
-Widget buildColorButton(label, color, Function(String) onPressed) {
+Widget buildColorButton(String label, Color color, String? selectedColor,
+    Function(String) onPressed) {
+  bool isSelected =
+      selectedColor == label; // Vérifie si le bouton est sélectionné
   return OutlinedButton(
     style: OutlinedButton.styleFrom(
       side: BorderSide(color: Colors.grey.shade300, width: 1.5),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),
-      backgroundColor: Colors.white,
+      backgroundColor: isSelected
+          ? color.withOpacity(0.2) // Fond différent pour le bouton sélectionné
+          : Colors.grey.shade100, // Fond par défaut
       padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
     ),
-    onPressed: () =>
-        onPressed(label), // Appel de la fonction pour ajouter l'élément
+    onPressed: () {
+      onPressed(label); // Met à jour la couleur sélectionnée
+    },
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -158,7 +138,7 @@ Widget buildColorButton(label, color, Function(String) onPressed) {
           width: 14,
           height: 14,
           decoration: BoxDecoration(
-            color: color,
+            color: color, // La couleur réelle affichée dans le cercle
             shape: BoxShape.circle,
           ),
         ),
@@ -166,7 +146,8 @@ Widget buildColorButton(label, color, Function(String) onPressed) {
         Text(
           label,
           style: TextStyle(
-            color: Colors.black,
+            color: isSelected ? Colors.black : Colors.grey.shade700,
+            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
             fontSize: 12.0,
           ),
         ),
@@ -205,44 +186,71 @@ Widget buildFilterChips(List<String> items, Function(String) onPressed) {
   );
 }
 
+// Widget pour les prix
+Widget priceChip(String label, bool isSelected) {
+  return Container(
+    padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+    decoration: BoxDecoration(
+      color: isSelected ? Colors.black : Colors.grey.shade200,
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Column(
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            color: isSelected ? Colors.white : Colors.black,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        SizedBox(height: 4),
+        Container(
+          height: 4,
+          width: 60,
+          decoration: BoxDecoration(
+            color: Colors.green,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+      ],
+    ),
+  );
+}
 
+// Widget pour les filtres sous forme de Chip
+Widget filterChip(String label, {IconData? icon, Color? iconColor}) {
+  return Container(
+    decoration: BoxDecoration(
+      color: Colors.grey.shade200,
+      borderRadius: BorderRadius.circular(20.0),
+    ),
+    padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (icon != null) ...[
+          Icon(icon, size: 16.0, color: iconColor ?? Colors.black),
+          SizedBox(width: 4.0),
+        ],
+        Text(
+          label,
+          style: TextStyle(fontSize: 14.0, fontWeight: FontWeight.w500),
+        ),
+      ],
+    ),
+  );
+}
 
-// Widget buildColorButton(String label, Color color) {
-//   return OutlinedButton(
-//     style: OutlinedButton.styleFrom(
-//       side: BorderSide(color: Colors.grey.shade300, width: 1.5),
-//       shape: RoundedRectangleBorder(
-//           borderRadius: BorderRadius.circular(
-//               30.0)), // Ajustement pour une forme plus ovale
-//       backgroundColor: Colors.white,
-//       padding: EdgeInsets.symmetric(
-//           horizontal: 16.0,
-//           vertical: 8.0), // Augmentation de la hauteur pour plus de forme ovale
-//     ),
-//     onPressed: () {},
-//     child: Row(
-//       mainAxisSize: MainAxisSize.min,
-//       children: [
-//         Container(
-//           width:
-//               16, // Augmentation de la taille du cercle pour plus de visibilité
-//           height: 16,
-//           decoration: BoxDecoration(
-//             color: color,
-//             shape: BoxShape.circle,
-//           ),
-//         ),
-//         SizedBox(width: 12.0), // Augmenter l'espace entre le cercle et le texte
-//         Text(
-//           label,
-//           style: TextStyle(
-//             color: Colors.black,
-//             fontSize:
-//                 14.0, // Légèrement plus grand pour correspondre à la taille du bouton
-//           ),
-//         ),
-//       ],
-//     ),
-//   );
-// }
-
+// Widget pour les sous-titres
+Widget buildSectionTitle(String title) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8.0),
+    child: Text(
+      title,
+      style: TextStyle(
+        fontSize: 16.0,
+        fontWeight: FontWeight.bold,
+      ),
+    ),
+  );
+}

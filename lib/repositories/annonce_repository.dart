@@ -1,4 +1,5 @@
 import 'package:automoto/config.dart';
+import 'package:automoto/models/annonces_response.dart';
 import 'package:http/http.dart';
 import 'package:http/http.dart';
 
@@ -15,8 +16,13 @@ class AnnonceRepository {
     return await apiService.fetchAnnonces();
   }
 
-  Future<List<dynamic>> filterAnnonce() async {
-    return await apiService.fetchfilterAnnonces();
+  // Future<AnnoncesResponse> filterAnnonce() async {
+  //   return await apiService.fetchfilterAnnonces();
+  // }
+
+  Future<AnnoncesResponse> filterAnnonce(Map<String, String> filters) async {
+    return await apiService
+        .fetchfilterAnnonces(filters); // Passez les filtres à l'API
   }
 
   Future<Annonce> createAnnonce(Annonce annonce) async {

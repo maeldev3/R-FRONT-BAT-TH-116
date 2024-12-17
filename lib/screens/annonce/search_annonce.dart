@@ -1,11 +1,13 @@
 import 'package:automoto/api/api_annonce.dart';
 import 'package:automoto/models/annonce.dart';
+import 'package:automoto/models/annonces_response.dart';
 import 'package:automoto/repositories/annonce_repository.dart';
 import 'package:automoto/screens/annonce/list_annonce_screen.dart';
-import 'package:automoto/widgets/annonce/color/ext.dart';
+import 'package:automoto/widgets/annonce/filtre/color/modal_color_exterieur.dart';
 import 'package:automoto/widgets/annonce/filtre/ConsommationEuro.dart';
+import 'package:automoto/widgets/annonce/filtre/ma_recherche/ma_recherche.dart';
 import 'package:flutter/material.dart';
-import 'package:automoto/widgets/annonce/filtre/filters_widgets.dart'; // Assurez-vous d'importer le bon fichier
+import 'package:automoto/widgets/annonce/filtre/commun/filters_widgets.dart'; // Assurez-vous d'importer le bon fichier
 
 class SearchAnnonce extends StatefulWidget {
   const SearchAnnonce({Key? key}) : super(key: key);
@@ -24,14 +26,22 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
   bool isConsommationSectionVisible = true;
   bool isYearSectionVisible = true;
   bool isMileageSectionVisible = true;
+  bool isVisiblePrix = true;
+  bool togglePowerVisibility = true;
+  bool isPowerSectionVisible = true;
+  bool isVisibleEquipement = true;
+
   String? _selectedModel;
   String? _selectedBrand;
   String? _selectedLocation;
   String? _selectedPayment;
   int selectedEuroValue = 1; // Valeur initiale, Euro 1
+  String? _selectedColor; // Variable d'état pour stocker l'élément sélectionné
+
+  List<String> selectedExteriorColors = [];
+  List<String> selectedInteriorColors = [];
 
   List<String> items = []; // Liste pour les couleurs sélectionnées
-
   final List<String> _models = ['SUV', 'Berline', 'Moto'];
   final List<String> _brands = ['Toyota', 'BMW', 'Harley-Davidson'];
   final List<String> _locations = ['Paris', 'Lyon', 'Marseille'];
@@ -40,6 +50,17 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
   int _totalResults = 54;
   bool _isLoading = true;
   List<Annonce> _annonces = [];
+  int count_annonce = 0;
+  late Future<AnnoncesResponse> _annoncesResponse;
+
+  // Liste des équipements avec état des cases à cocher
+  final Map<String, bool> equipmentList = {
+    "4x4": false,
+    "ABS": false,
+    "Attache remorque": false,
+    "Régulateur de distance": false,
+    "Vitres électriques": false,
+  };
 
   @override
   void dispose() {
@@ -55,59 +76,121 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
     _fetchAnnonces();
   }
 
-
 // Fonction pour gérer l'ajout des éléments sans doublon
-  void _addColorToItems(color) {
+  void _addCToItems(color) {
     setState(() {
       // Ajouter l'élément seulement s'il n'existe pas déjà dans la liste
       if (!items.contains(color)) {
         items.add(color); // Ajoute un élément à la liste si non présent
-      }else{
+      } else {
         items.remove(color);
       }
     });
     _scrollToEnd();
   }
 
-
-
-
-
-Future<void> _fetchAnnonces() async {
-  try {
-    final annonces = await _annonceRepository.filterAnnonce();
-    if (!mounted) return; // Ensure the widget is still in the tree
+  void _addColorToItems(String color, String type) {
     setState(() {
-      // _annonces = annonces;
-      print('annonces ${annonces}');
-      _isLoading = false;
+      String prefixedColor = (type == 'exterieur')
+          ? "La couleur de l'extérieur : $color"
+          : "La couleur de l'intérieur : $color";
+
+      if (type == 'exterieur') {
+        // Gestion des couleurs extérieures
+        if (selectedExteriorColors.contains(color)) {
+          // Si la couleur est déjà sélectionnée, on la retire
+          selectedExteriorColors.remove(color);
+          items.remove(color);
+          // Si la couleur sélectionnée est celle actuellement active, on la réinitialise
+          _selectedColor = (_selectedColor == color) ? null : _selectedColor;
+        } else {
+          // Sinon, on l'ajoute à la sélection
+          selectedExteriorColors.add(color);
+          items.add(color);
+          // On met à jour la couleur sélectionnée
+          _selectedColor = color;
+        }
+        _fetchAnnonces(); // Actualise les annonces après modification
+      } else if (type == 'interieur') {
+        // Gestion des couleurs intérieures
+        if (selectedInteriorColors.contains(color)) {
+          // Si la couleur est déjà sélectionnée, on la retire
+          selectedInteriorColors.remove(color);
+          items.remove(color);
+          // Si la couleur sélectionnée est celle actuellement active, on la réinitialise
+          _selectedColor = (_selectedColor == color) ? null : _selectedColor;
+        } else {
+          // Sinon, on l'ajoute à la sélection
+          selectedInteriorColors.add(color);
+          items.add(color);
+          // On met à jour la couleur sélectionnée
+          _selectedColor = color;
+        }
+        _fetchAnnonces(); // Actualise les annonces après modification
+      }
     });
-  } catch (error) {
-    if (!mounted) return;
-    setState(() {
-      _isLoading = false;
-    });
-    print(error);
+
+    _scrollToEnd(); // Optionnel pour faire défiler la vue vers la fin
   }
-}
 
-void _scrollToEnd() {
-  Future.delayed(Duration(milliseconds: 100), () {
-    if (!mounted || !_scrollController.hasClients) return; // Ensure the widget is mounted
+  void _handleItemDeletion(String color) {
+    setState(() {
+      items.remove(color);
+      selectedExteriorColors.remove(color);
+      selectedInteriorColors.remove(color);
+    });
+
+    _fetchAnnonces();
     _scrollController.animateTo(
       _scrollController.position.maxScrollExtent,
-      duration: Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 300),
       curve: Curves.easeOut,
     );
-  });
-}
+  }
+
+  // Méthode pour récupérer les annonces
+  Future<void> _fetchAnnonces() async {
+    Map<String, String> filters = {
+      'couleur_exterieur': selectedExteriorColors.isNotEmpty
+          ? '[${selectedExteriorColors.map((color) => '"$color"').join(', ')}]'
+          : '[]',
+      'couleur_interieur': selectedInteriorColors.isNotEmpty
+          ? '[${selectedInteriorColors.map((color) => '"$color"').join(', ')}]'
+          : '[]',
+    };
+    print('selectedExteriorColors $selectedInteriorColors');
+    try {
+      final response = await _annonceRepository.filterAnnonce(filters);
+      setState(() {
+        count_annonce = response.count;
+        // _annonces = response.annonces;
+      });
+      print('count $count_annonce');
+      // print('annonces $_annonces');
+    } catch (e) {
+      // Gérer l'erreur si nécessaire
+      print('Erreur lors de la récupération des annonces: $e');
+    }
+  }
+
+  void _scrollToEnd() {
+    Future.delayed(Duration(milliseconds: 100), () {
+      if (!mounted || !_scrollController.hasClients)
+        return; // Ensure the widget is mounted
+      _scrollController.animateTo(
+        _scrollController.position.maxScrollExtent,
+        duration: Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'cherche',
+          'chercher',
           style: const TextStyle(
             color: Colors.black,
             fontSize: 12,
@@ -143,39 +226,11 @@ void _scrollToEnd() {
       body: ListView(
         padding: EdgeInsets.all(12.0),
         children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 2.0),
-            child: Text(
-              'Ma recherche (${items.length})',
-              style: TextStyle(
-                fontSize: 16,
-                // fontWeight: FontWeight.bold,
-                color: Colors.black87,
-              ),
-            ),
-          ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            controller: _scrollController, // Associer le contrôleur
-            child: Wrap(
-              spacing: 8.0, // Espacement horizontal entre les Chips
-              children: [
-                if (items.isNotEmpty)
-                  ...items.map((color) {
-                    return Chip(
-                      label: Text(color),
-                      deleteIcon: Icon(Icons.close),
-                      onDeleted: () {
-                        setState(() {
-                          items.remove(color);
-                        });
-                        // Après la suppression, faire défiler vers la fin
-                        _scrollToEnd();
-                      },
-                    );
-                  }).toList(),
-              ],
-            ),
+          MaRecherche(
+            title: 'Ma recherche',
+            items: items,
+            scrollController: _scrollController,
+            onItemDeleted: _handleItemDeletion,
           ),
           SizedBox(height: 4.0),
           buildModelMarqueFilter(
@@ -190,41 +245,107 @@ void _scrollToEnd() {
           ),
           SizedBox(height: 16.0),
           buildFilterSection(
-            title: "Couleur et Garnissage Intérieur",
+            title: "Couleur et Garnissage Intérieur,Exterieur",
             icon: Icons.color_lens,
             content: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (isSectionVisible)
-                  Text("Additif de couleur", style: TextStyle()),
+                Text(
+                  "La couleur de l'exterieur",
+                ),
                 if (isSectionVisible)
                   Wrap(
-                    spacing: 4.0,
-                    runSpacing: 4.0,
+                    spacing: 8.0,
+                    runSpacing: 8.0,
                     children: [
-                      buildColorButton("Noir", Colors.black, _addColorToItems),
-                      buildColorButton("Rouge", Colors.red, _addColorToItems),
-                      buildColorButton("Blanc", Colors.white, _addColorToItems),
-                      buildColorButton("Bleu", Colors.blue, _addColorToItems),
+                      buildColorButton("Noir", Colors.black, _selectedColor,
+                          (color) => _addColorToItems(color, 'exterieur')),
+                      buildColorButton("Gris", Colors.grey, _selectedColor,
+                          (color) => _addColorToItems(color, 'exterieur')),
+                      buildColorButton(
+                          "Argent",
+                          Colors.blueGrey,
+                          _selectedColor,
+                          (color) => _addColorToItems(color, 'exterieur')),
+                      buildColorButton("Blanc", Colors.white, _selectedColor,
+                          (color) => _addColorToItems(color, 'exterieur')),
+                      buildColorButton("Bleu", Colors.blue, _selectedColor,
+                          (color) => _addColorToItems(color, 'exterieur')),
                       InkWell(
                         onTap: () => _navigateToColorSelection(context),
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                              top: 16.0), // Ajouter un padding en haut
-                          child: Text(
-                            'Plus',
-                            style: TextStyle(color: Colors.blue, fontSize: 12),
-                          ),
-                        ),
-                      )
+                        child: Text('Plus',
+                            style: TextStyle(color: Colors.blue, fontSize: 12)),
+                      ),
                     ],
                   ),
-                SizedBox(height: 5.0),
+                SizedBox(height: 10),
+                Text("Peinture"),
+                buildFilterChips([
+                  "Métallisé",
+                ], _addCToItems),
+                SizedBox(height: 10),
+                Text(
+                  "La couleur de l'intérieur",
+                ),
                 if (isSectionVisible)
-                  Text("Peinture",
-                      style: TextStyle(fontWeight: FontWeight.bold)),
-                if (isSectionVisible)
-                  OutlinedButton(onPressed: () {}, child: Text('Métallisé')),
+                  Wrap(
+                    spacing: 8.0,
+                    runSpacing: 4.0,
+                    children: [
+                      if (isSectionVisible)
+                        buildColorButton(
+                            "Fauve",
+                            Color(0xFFC19A6B),
+                            _selectedColor,
+                            (color) => _addColorToItems(color, 'interieur')),
+                      buildColorButton(
+                          "Ivoire",
+                          Color(0xFFFFFFF0),
+                          _selectedColor,
+                          (color) => _addColorToItems(color, 'interieur')),
+                      buildColorButton(
+                          "Marron",
+                          Color(0xFFA52A2A),
+                          _selectedColor,
+                          (color) => _addColorToItems(color, 'interieur')),
+                      buildColorButton(
+                          "Rouge",
+                          Color(0xFFFF0000),
+                          _selectedColor,
+                          (color) => _addColorToItems(color, 'interieur')),
+                      buildColorButton(
+                          "Beige",
+                          Color(0xFFFFE4C4),
+                          _selectedColor,
+                          (color) => _addColorToItems(color, 'interieur')),
+                      InkWell(
+                        onTap: () => _navigateToColorSelection(context),
+                        child: Text('Plus',
+                            style: TextStyle(color: Colors.blue, fontSize: 12)),
+                      ),
+                    ],
+                  ),
+                SizedBox(height: 10),
+                Text(
+                  "Garniture",
+                ),
+                Wrap(
+                  spacing: 8.0,
+                  children: [
+                    buildFilterChips([
+                      "Alcantara",
+                      "Tissu",
+                      "Cuir",
+                      "Cuir partiel",
+                      "Autres",
+                    ], _addCToItems),
+                    InkWell(
+                      onTap: () => print('Plus'),
+                      child: Text('Plus',
+                          style: TextStyle(color: Colors.blue, fontSize: 12)),
+                    ),
+                  ],
+                ),
               ],
             ),
             isSectionVisible: isSectionVisible,
@@ -249,7 +370,7 @@ void _scrollToEnd() {
                     "Euro 2",
                     "Euro 3",
                     "Euro 4",
-                  ], _addColorToItems),
+                  ], _addCToItems),
 
                 InkWell(
                   onTap: () {
@@ -312,7 +433,7 @@ void _scrollToEnd() {
                 Text("Année"),
                 SizedBox(height: 8.0),
                 buildFilterChips(["2024", "2023", "2022", "de 2021", "de 2019"],
-                    _addColorToItems),
+                    _addCToItems),
                 SizedBox(height: 8.0),
                 if (isMileageSectionVisible) Text("Kilométrage (km)"),
                 SizedBox(height: 8.0),
@@ -323,7 +444,7 @@ void _scrollToEnd() {
                     "à 50 000",
                     "à 100 000",
                     "50 000 - 100 000"
-                  ], _addColorToItems),
+                  ], _addCToItems),
                 if (isMileageSectionVisible) Text("Type de châssis"),
                 SizedBox(height: 8.0),
                 if (isMileageSectionVisible)
@@ -333,7 +454,7 @@ void _scrollToEnd() {
                     "Cabriolet",
                     "Citadine",
                     "Pick-up"
-                  ], _addColorToItems),
+                  ], _addCToItems),
               ],
             ),
           ),
@@ -352,7 +473,7 @@ void _scrollToEnd() {
                   children: [
                     if (isMileageSectionVisible)
                       buildFilterChips(
-                          ["2 - 3", "4 - 5", "6 - 7"], _addColorToItems)
+                          ["2 - 3", "4 - 5", "6 - 7"], _addCToItems)
                   ])),
           buildFilterSection(
               title: "Nombre de sièges",
@@ -365,13 +486,165 @@ void _scrollToEnd() {
                   children: [
                     if (isMileageSectionVisible)
                       buildFilterChips(
-                          ["1 - 2", "3 - 5", "6 - 8", "9+"], _addColorToItems)
+                          ["1 - 2", "3 - 5", "6 - 8", "9+"], _addCToItems)
                   ])),
           SizedBox(height: 16.0),
+          buildFilterSection(
+            title: 'Prix et paiement',
+            icon: Icons.euro,
+            isSectionVisible: isSectionVisible,
+            toggleVisibility: () {
+              setState(() {
+                isVisiblePrix = !isVisiblePrix;
+              });
+            },
+            toggleText: isVisiblePrix
+                ? 'Masquer tous les filtres inutilisés'
+                : 'Afficher tous les filtres',
+            content: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Prix d'achat
+                ElevatedButton(
+                  onPressed: () {},
+                  child: Text('Prix d\'achat'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.black,
+                    foregroundColor: Colors.white,
+                  ),
+                ),
+                SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        decoration: InputDecoration(
+                          labelText: 'De',
+                          border: OutlineInputBorder(),
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 16),
+                    Expanded(
+                      child: TextField(
+                        decoration: InputDecoration(
+                          labelText: 'À',
+                          border: OutlineInputBorder(),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 16),
+                // SuperDEAL et TVA déductible
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('SuperDEAL'),
+                    Checkbox(value: false, onChanged: (value) {}),
+                  ],
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('TVA déductible'),
+                    Checkbox(value: false, onChanged: (value) {}),
+                  ],
+                ),
+                SizedBox(height: 16),
+                // Estimation de prix
+                Row(
+                  children: [
+                    Icon(Icons.info_outline, color: Colors.grey),
+                    SizedBox(width: 8),
+                    Text(
+                      'Estimation de prix',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 8),
+                // Les différents niveaux de prix
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    priceChip('Très bon prix', true),
+                    priceChip('Bon prix', false),
+                    priceChip('Prix correct', true),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          buildFilterSection(
+            title: 'Données techniques',
+            icon: Icons.electrical_services,
+            isSectionVisible: true,
+            toggleVisibility: () {
+              setState(() {
+                togglePowerVisibility = !togglePowerVisibility;
+              });
+            },
+            toggleText:
+                isPowerSectionVisible ? "Masquer la puissance" : "Puissance",
+            content:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              buildSectionTitle("Carburant"),
+              Wrap(
+                spacing: 8.0,
+                runSpacing: 8.0,
+                children: [
+                  filterChip("Essence"),
+                  filterChip("Diesel"),
+                  filterChip("Électrique/Essence",
+                      icon: Icons.bolt, iconColor: Colors.teal),
+                  filterChip("Électrique",
+                      icon: Icons.bolt, iconColor: Colors.blue),
+                  GestureDetector(
+                    onTap: () {},
+                    child: Text("Plus", style: TextStyle(color: Colors.blue)),
+                  ),
+                ],
+              ),
+            ]),
+          ),
+          buildFilterSection(
+            title: 'Équipements du véhicule',
+            icon: Icons.chair, // Icône correspondant
+            isSectionVisible: isSectionVisible,
+            toggleVisibility: () {
+              setState(() {
+                isVisibleEquipement = !isVisibleEquipement;
+              });
+            },
+            toggleText: isSectionVisible ? "Masquer tout" : "Afficher tout",
+            content: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Affichage dynamique des cases à cocher avec checkbox à droite
+                ...equipmentList.entries.map((entry) {
+                  return CheckboxListTile(
+                    value: entry.value,
+                    onChanged: (bool? value) {
+                      setState(() {
+                        equipmentList[entry.key] = value ?? false;
+                      });
+                    },
+                    title: Text(entry.key),
+                    controlAffinity:
+                        ListTileControlAffinity.trailing, // Checkbox à droite
+                    activeColor: Colors.blue,
+                    dense: true,
+                  );
+                }).toList(),
+              ],
+            ),
+          ),
         ],
       ),
       floatingActionButton: SizedBox(
-        height: 56.0, // Hauteur souhaitée
+        height: 45.0, // Hauteur souhaitée
+        width: 350.0, // Largeur souhaitée
         child: FloatingActionButton.extended(
           onPressed: () {
             Navigator.push(
@@ -394,9 +667,8 @@ void _scrollToEnd() {
               ),
             );
           },
-          label: const Text(
-            "15266 Résultats", // Utilisation de l'opérateur null-aware pour éviter les erreurs si _annonces est null
-           
+          label: Text(
+            "$count_annonce Résultats", // Affichage du nombre d'annonces
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 16,

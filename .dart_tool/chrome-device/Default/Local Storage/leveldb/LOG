@@ -1,11 +1,2 @@
-2024/12/16-13:33:06.880 4c30 Reusing MANIFEST C:\Users\SBS\AppData\Local\Temp\flutter_tools.215afaa7\flutter_tools_chrome_device.3f9aa5f8\Default\Local Storage\leveldb/MANIFEST-000001
-2024/12/16-13:33:06.890 4c30 Recovering log #20
-2024/12/16-13:33:06.893 4c30 Reusing old log C:\Users\SBS\AppData\Local\Temp\flutter_tools.215afaa7\flutter_tools_chrome_device.3f9aa5f8\Default\Local Storage\leveldb/000020.log 
-2024/12/16-13:33:06.895 4c30 Delete type=0 #3
-2024/12/16-13:33:06.896 4c30 Delete type=2 #7
-2024/12/16-13:33:06.896 4c30 Delete type=2 #9
-2024/12/16-13:33:06.896 4c30 Delete type=0 #10
-2024/12/16-13:33:06.896 4c30 Delete type=2 #11
-2024/12/16-13:33:06.896 4c30 Delete type=0 #13
-2024/12/16-13:33:06.896 4c30 Delete type=2 #14
-2024/12/16-13:33:06.896 4c30 Delete type=0 #16
+2024/12/17-09:15:35.339 1d30 Creating DB C:\Users\SBS\AppData\Local\Temp\flutter_tools.a80c39b0\flutter_tools_chrome_device.ca3bcc00\Default\Local Storage\leveldb since it was missing.
+2024/12/17-09:15:35.431 1d30 Reusing MANIFEST C:\Users\SBS\AppData\Local\Temp\flutter_tools.a80c39b0\flutter_tools_chrome_device.ca3bcc00\Default\Local Storage\leveldb/MANIFEST-000001

@@ -1,7 +1,7 @@
-import 'package:automoto/widgets/annonce/color/ext.dart';
+import 'package:automoto/widgets/annonce/filtre/color/modal_color_exterieur.dart';
 import 'package:automoto/widgets/annonce/filtre/ConsommationEuro.dart';
 import 'package:flutter/material.dart';
-import 'package:automoto/widgets/annonce/filtre/filters_widgets.dart'; // Assurez-vous d'importer le bon fichier
+import 'package:automoto/widgets/annonce/filtre/commun/filters_widgets.dart'; // Assurez-vous d'importer le bon fichier
 
 class FiltersPage extends StatefulWidget {
   const FiltersPage({Key? key}) : super(key: key);
@@ -147,10 +147,10 @@ class _FiltersPageState extends State<FiltersPage> {
                     spacing: 4.0,
                     runSpacing: 4.0,
                     children: [
-                      buildColorButton("Noir", Colors.black, _addColorToItems),
-                      buildColorButton("Rouge", Colors.red, _addColorToItems),
-                      buildColorButton("Blanc", Colors.white, _addColorToItems),
-                      buildColorButton("Bleu", Colors.blue, _addColorToItems),
+                      // buildColorButton("Noir", Colors.black, _addColorToItems),
+                      // buildColorButton("Rouge", Colors.red, _addColorToItems),
+                      // buildColorButton("Blanc", Colors.white, _addColorToItems),
+                      // buildColorButton("Bleu", Colors.blue, _addColorToItems),
                       InkWell(
                         onTap: () => _navigateToColorSelection(context),
                         child: Padding(

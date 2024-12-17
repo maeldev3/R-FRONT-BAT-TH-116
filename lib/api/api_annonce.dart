@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:automoto/models/annonces_response.dart';
 import 'package:automoto/services/auth_service.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
@@ -109,30 +110,67 @@ class AnnonceApiService {
     }
   }
 
-  Future<List<dynamic>> fetchfilterAnnonces() async {
+  Future<AnnoncesResponse> fetchfilterAnnonces(
+      Map<String, String> filters) async {
     try {
-      // final response = await http.get(Uri.parse('$apiUrl/annonces'));
-      final uri = Uri.parse('$apiUrl/annonces/filter');
+      // Construire l'URL avec les filtres
+      final uri = Uri.parse('$apiUrl/annonces/filter')
+          .replace(queryParameters: filters);
 
       // Récupérer les en-têtes avec le token
       final headers = await authService.getHeaders();
 
       // Envoyer la requête GET avec les en-têtes
       final response = await http.get(uri, headers: headers);
-      print('response $response');
 
       if (response.statusCode == 200) {
-        final List<dynamic> data = json.decode(response.body);
-        return data
-            .map((json) => Annonce.fromJson(json))
-            .toList(); // Convert List<dynamic> to List<Annonce>
+        // Décoder la réponse JSON
+        final Map<String, dynamic> jsonResponse = json.decode(response.body);
+
+        // Vérifier si la clé 'annonces' est présente
+        if (jsonResponse.containsKey('annonces')) {
+          // Créer et retourner un objet AnnoncesResponse
+          return AnnoncesResponse.fromJson(jsonResponse);
+        } else {
+          throw Exception('La clé "annonces" n\'existe pas dans la réponse.');
+        }
       } else {
-        throw Exception('Failed to load annonces');
+        throw Exception('Erreur lors du chargement des annonces.');
       }
     } catch (e) {
-      throw Exception('Error fetching annonces: $e');
+      throw Exception('Erreur lors de la récupération des annonces: $e');
     }
   }
+
+  // Future<AnnoncesResponse> fetchfilterAnnonces() async {
+  //   try {
+  //     final uri = Uri.parse('$apiUrl/annonces/filter');
+
+  //     // Récupérer les en-têtes avec le token
+  //     final headers = await authService.getHeaders();
+
+  //     // Envoyer la requête GET avec les en-têtes
+  //     final response = await http.get(uri, headers: headers);
+  //     print('response ${response.body}');
+
+  //     if (response.statusCode == 200) {
+  //       // Décoder la réponse JSON
+  //       final Map<String, dynamic> jsonResponse = json.decode(response.body);
+
+  //       // Vérifier si la clé 'annonces' est présente
+  //       if (jsonResponse.containsKey('annonces')) {
+  //         // Créer et retourner un objet AnnoncesResponse
+  //         return AnnoncesResponse.fromJson(jsonResponse);
+  //       } else {
+  //         throw Exception('La clé "annonces" n\'existe pas dans la réponse.');
+  //       }
+  //     } else {
+  //       throw Exception('Erreur lors du chargement des annonces.');
+  //     }
+  //   } catch (e) {
+  //     throw Exception('Erreur lors de la récupération des annonces: $e');
+  //   }
+  // }
 
   dynamic _handleResponse(http.Response response) {
     if (response.statusCode >= 200 && response.statusCode < 300) {

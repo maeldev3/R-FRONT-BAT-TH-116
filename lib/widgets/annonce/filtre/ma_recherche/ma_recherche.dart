@@ -1,0 +1,96 @@
+import 'package:flutter/material.dart';
+
+class MaRecherche extends StatelessWidget {
+  final String title;
+  final List<String> items;
+  final ScrollController scrollController;
+  final Function(String) onItemDeleted;
+  final String emptyMessage; // Message pour les listes vides
+  final Color dividerColor; // Couleur de la ligne
+
+  const MaRecherche({
+    Key? key,
+    required this.title,
+    required this.items,
+    required this.scrollController,
+    required this.onItemDeleted,
+    this.emptyMessage = 'Aucun filtre sélectionné.',
+    this.dividerColor = Colors.grey,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Titre
+        Padding(
+          padding: const EdgeInsets.only(bottom: 2.0),
+          child: Text(
+            '$title (${items.length}):',
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: Colors.black87,
+            ),
+          ),
+        ),
+
+        // Liste horizontale des filtres ou message vide
+        if (items.isNotEmpty)
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            controller: scrollController,
+            child: Wrap(
+              spacing: 8.0,
+              children: items.map((color) {
+                return Chip(
+                  label: Text(
+                    color,
+                    style: const TextStyle(fontSize: 14.0),
+                  ),
+                  deleteIcon: const Icon(Icons.close),
+                  onDeleted: () => onItemDeleted(color),
+                  backgroundColor:
+                      Colors.grey.shade200, // Couleur personnalisée
+                  elevation: 2, // Ombre
+                );
+              }).toList(),
+            ),
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16.0),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.info_outline,
+                  color: Colors.grey,
+                  size: 18,
+                ),
+                const SizedBox(width: 8.0),
+                Text(
+                  emptyMessage,
+                  style: const TextStyle(
+                    fontSize: 12.0,
+                    color: Colors.grey,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+        // Ligne horizontale (HR)
+        Padding(
+          padding: const EdgeInsets.only(top: 2.0),
+          child: Divider(
+            thickness: 1.5,
+            color: dividerColor,
+            indent: 16.0,
+            endIndent: 16.0,
+          ),
+        ),
+      ],
+    );
+  }
+}
