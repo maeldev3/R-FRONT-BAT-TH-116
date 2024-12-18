@@ -22,7 +22,11 @@ Widget buildFilterSection({
             children: [
               Icon(icon, color: Colors.black),
               SizedBox(width: 8.0),
-              Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
+              Text(title,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13.0,
+                  )),
             ],
           ),
           SizedBox(height: 16.0),
@@ -55,6 +59,42 @@ void showModelSelection(
         onChanged: onChanged,
       );
     },
+  );
+}
+
+Widget buildVignette(int value, Color color, selectedVignette) {
+  return GestureDetector(
+    // onTap: () {
+    //   setState(() {
+    //     selectedVignette = value;
+    //   });
+    // },
+    child: CircleAvatar(
+      radius: 15,
+      backgroundColor: color,
+      child: selectedVignette == value
+          ? Icon(Icons.check, color: Colors.white, size: 18)
+          : Text(
+              value.toString(),
+              style:
+                  TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            ),
+    ),
+  );
+}
+
+Widget buildInputField(String hintText) {
+  return Expanded(
+    child: TextField(
+      decoration: InputDecoration(
+        hintText: hintText,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8.0),
+        ),
+        contentPadding: EdgeInsets.symmetric(horizontal: 12.0),
+      ),
+      keyboardType: TextInputType.number,
+    ),
   );
 }
 
@@ -156,10 +196,55 @@ Widget buildColorButton(String label, Color color, String? selectedColor,
   );
 }
 
+// Widget buildColorButton(String label, Color color, String? selectedColor,
+//     Function(String) onPressed) {
+//   bool isSelected =
+//       selectedColor == label; // Vérifie si le bouton est sélectionné
+//   return OutlinedButton(
+//     style: OutlinedButton.styleFrom(
+//       side: BorderSide(color: Colors.grey.shade300, width: 1.5),
+//       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),
+//       backgroundColor: isSelected
+//           ? Colors.black // Fond noir si sélectionné
+//           : Colors.grey.shade100, // Fond par défaut
+//       padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
+//     ),
+//     onPressed: () {
+//       onPressed(label); // Met à jour la couleur sélectionnée
+//     },
+//     child: Row(
+//       mainAxisSize: MainAxisSize.min,
+//       children: [
+//         Container(
+//           width: 14,
+//           height: 14,
+//           decoration: BoxDecoration(
+//             color: isSelected
+//                 ? Colors.white // Cercle blanc si sélectionné
+//                 : color, // Couleur normale sinon
+//             shape: BoxShape.circle,
+//           ),
+//         ),
+//         SizedBox(width: 8.0),
+//         Text(
+//           label,
+//           style: TextStyle(
+//             color: isSelected
+//                 ? Colors.white // Texte blanc si sélectionné
+//                 : Colors.grey.shade700, // Texte normal sinon
+//             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+//             fontSize: 12.0,
+//           ),
+//         ),
+//       ],
+//     ),
+//   );
+// }
+
 Widget buildFilterChips(List<String> items, Function(String) onPressed) {
   return Wrap(
     spacing: 6.0, // Espacement horizontal entre les Chips
-    runSpacing: 2.0, // Espacement vertical entre les lignes de Chips
+    runSpacing: 3.0, // Espacement vertical entre les lignes de Chips
     children: items.map((item) {
       return GestureDetector(
         onTap: () =>
@@ -169,7 +254,7 @@ Widget buildFilterChips(List<String> items, Function(String) onPressed) {
             item,
             style: const TextStyle(
               color: Colors.black87,
-              fontSize: 12.0, // Taille de la police ajustée
+              fontSize: 11.0, // Taille de la police ajustée
             ),
           ),
           backgroundColor: Colors.grey.shade200, // Couleur de fond
@@ -177,7 +262,45 @@ Widget buildFilterChips(List<String> items, Function(String) onPressed) {
             borderRadius: BorderRadius.circular(50), // Bordure ovale
           ),
           padding: const EdgeInsets.symmetric(
-            vertical: 2.0, // Espacement vertical interne (hauteur)
+            vertical: 0.0, // Espacement vertical interne (hauteur)
+            horizontal: 10.0, // Espacement horizontal interne (largeur)
+          ),
+        ),
+      );
+    }).toList(),
+  );
+}
+
+Widget buildFilterChipsList(List<String> items, Function(String) onPressed,
+    List<String> selectedItems) {
+  return Wrap(
+    spacing: 6.0, // Espacement horizontal entre les Chips
+    runSpacing: 3.0, // Espacement vertical entre les lignes de Chips
+    children: items.map((item) {
+      bool isSelected =
+          selectedItems.contains(item); // Vérifie si l'élément est sélectionné
+      return GestureDetector(
+        onTap: () =>
+            onPressed(item), // Appelle la fonction de gestion des clics
+        child: Chip(
+          label: Text(
+            item,
+            style: TextStyle(
+              color: isSelected
+                  ? Colors.white
+                  : Colors.black87, // Texte blanc si sélectionné
+              fontSize: 11.0, // Taille de la police ajustée
+              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+            ),
+          ),
+          backgroundColor: isSelected
+              ? Colors.black // Fond noir si sélectionné
+              : Colors.grey.shade200, // Fond par défaut sinon
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(50), // Bordure ovale
+          ),
+          padding: const EdgeInsets.symmetric(
+            vertical: 0.0, // Espacement vertical interne (hauteur)
             horizontal: 10.0, // Espacement horizontal interne (largeur)
           ),
         ),
@@ -248,8 +371,8 @@ Widget buildSectionTitle(String title) {
     child: Text(
       title,
       style: TextStyle(
-        fontSize: 16.0,
-        fontWeight: FontWeight.bold,
+        fontSize: 14.0,
+        // fontWeight: FontWeight.bold,
       ),
     ),
   );

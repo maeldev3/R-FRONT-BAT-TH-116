@@ -80,10 +80,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Container(
                   width: double.infinity, // Prend toute la largeur de l'écran
                   margin: const EdgeInsets.symmetric(
-                      horizontal: 16.0), // Marges latérales
+                      horizontal: 5.0), // Marges latérales
                   decoration: BoxDecoration(
                     color: Colors.amber.shade700, // Couleur d'arrière-plan
-                    borderRadius: BorderRadius.circular(8.0), // Coins arrondis
+                    borderRadius: BorderRadius.circular(5.0), // Coins arrondis
                   ),
                   child: ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(

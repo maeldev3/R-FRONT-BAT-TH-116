@@ -1,10 +1,13 @@
+import 'package:automoto/models/filter_item.dart';
 import 'package:flutter/material.dart';
 
 class MaRecherche extends StatelessWidget {
   final String title;
-  final List<String> items;
+  // final List<String> items;
+  final List<FilterItem> items; // Mise à jour ici
+
   final ScrollController scrollController;
-  final Function(String) onItemDeleted;
+  final Function(FilterItem) onItemDeleted;
   final String emptyMessage; // Message pour les listes vides
   final Color dividerColor; // Couleur de la ligne
 
@@ -43,14 +46,14 @@ class MaRecherche extends StatelessWidget {
             controller: scrollController,
             child: Wrap(
               spacing: 8.0,
-              children: items.map((color) {
+              children: items.map((item) {
                 return Chip(
                   label: Text(
-                    color,
+                    item!.name!,
                     style: const TextStyle(fontSize: 14.0),
                   ),
                   deleteIcon: const Icon(Icons.close),
-                  onDeleted: () => onItemDeleted(color),
+                  onDeleted: () => onItemDeleted(item),
                   backgroundColor:
                       Colors.grey.shade200, // Couleur personnalisée
                   elevation: 2, // Ombre
