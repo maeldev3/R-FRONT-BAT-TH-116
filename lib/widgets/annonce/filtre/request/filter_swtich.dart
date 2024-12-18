@@ -30,6 +30,8 @@ class FilterSwtich {
 
       case 'annee':
         return filterState.selectedAnnee;
+      case 'kilometrage':
+        return filterState.selectedKilometrage;
 
       default:
         throw ArgumentError('Type inconnu: $type');
@@ -56,8 +58,9 @@ class FilterSwtich {
       case 'type_carburant':
         return 'Type de carburant : $item';
       case 'annee':
-        return 'Année : $item';
-
+        return 'de : $item';
+      case 'kilometrage':
+        return ' à: $item';
       default:
         return item;
     }

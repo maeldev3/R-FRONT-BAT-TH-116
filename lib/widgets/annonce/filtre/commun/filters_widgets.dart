@@ -196,51 +196,6 @@ Widget buildColorButton(String label, Color color, String? selectedColor,
   );
 }
 
-// Widget buildColorButton(String label, Color color, String? selectedColor,
-//     Function(String) onPressed) {
-//   bool isSelected =
-//       selectedColor == label; // Vérifie si le bouton est sélectionné
-//   return OutlinedButton(
-//     style: OutlinedButton.styleFrom(
-//       side: BorderSide(color: Colors.grey.shade300, width: 1.5),
-//       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),
-//       backgroundColor: isSelected
-//           ? Colors.black // Fond noir si sélectionné
-//           : Colors.grey.shade100, // Fond par défaut
-//       padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
-//     ),
-//     onPressed: () {
-//       onPressed(label); // Met à jour la couleur sélectionnée
-//     },
-//     child: Row(
-//       mainAxisSize: MainAxisSize.min,
-//       children: [
-//         Container(
-//           width: 14,
-//           height: 14,
-//           decoration: BoxDecoration(
-//             color: isSelected
-//                 ? Colors.white // Cercle blanc si sélectionné
-//                 : color, // Couleur normale sinon
-//             shape: BoxShape.circle,
-//           ),
-//         ),
-//         SizedBox(width: 8.0),
-//         Text(
-//           label,
-//           style: TextStyle(
-//             color: isSelected
-//                 ? Colors.white // Texte blanc si sélectionné
-//                 : Colors.grey.shade700, // Texte normal sinon
-//             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-//             fontSize: 12.0,
-//           ),
-//         ),
-//       ],
-//     ),
-//   );
-// }
-
 Widget buildFilterChips(List<String> items, Function(String) onPressed) {
   return Wrap(
     spacing: 6.0, // Espacement horizontal entre les Chips
@@ -302,6 +257,136 @@ Widget buildFilterChipsList(List<String> items, Function(String) onPressed,
           padding: const EdgeInsets.symmetric(
             vertical: 0.0, // Espacement vertical interne (hauteur)
             horizontal: 10.0, // Espacement horizontal interne (largeur)
+          ),
+        ),
+      );
+    }).toList(),
+  );
+}
+
+// Widget buildFilterTabInt(
+//   List<dynamic> items,
+//   Function(String) onPressed,
+//   List<String> selectedItems,
+// ) {
+//   return Wrap(
+//     spacing: 6.0, // Espacement horizontal entre les Chips
+//     runSpacing: 4.0, // Espacement vertical entre les lignes de Chips
+//     children: items.map((item) {
+//       // Convertit chaque élément en une chaîne de caractères
+//       String itemLabel = item.join(' - '); // Par exemple, "45768 - 105768"
+//       bool isSelected = selectedItems.contains(itemLabel);
+
+//       return GestureDetector(
+//         // onTap: () => onPressed(itemLabel), // Appelle la fonction de clic
+//         onTap: () {
+//           if (!isSelected) {
+//             selectedItems.clear(); // Efface les sélections précédentes
+//             onPressed(itemLabel); // Envoie l'élément sélectionné
+//           }
+//           // Si l'élément est déjà sélectionné, aucune action n'est effectuée
+//         },
+
+//         child: AnimatedContainer(
+//           duration: const Duration(milliseconds: 200),
+//           decoration: BoxDecoration(
+//             color: isSelected
+//                 ? Colors.black // Couleur de fond si sélectionné
+//                 : Colors.grey.shade200, // Couleur de fond par défaut
+//             borderRadius: BorderRadius.circular(50), // Bordure arrondie
+//             border: Border.all(
+//               color: isSelected ? Colors.blue : Colors.grey.shade400,
+//               width: 1.5,
+//             ),
+//           ),
+//           padding: const EdgeInsets.symmetric(
+//             vertical: 8.0, // Espacement vertical interne
+//             horizontal: 16.0, // Espacement horizontal interne
+//           ),
+//           child: Row(
+//             mainAxisSize: MainAxisSize.min,
+//             children: [
+//               if (isSelected)
+//                 Icon(
+//                   Icons.check, // Icône à afficher si sélectionné
+//                   color: Colors.white,
+//                   size: 14,
+//                 ),
+//               SizedBox(
+//                   width: isSelected ? 6.0 : 0.0), // Espacement pour l'icône
+//               Text(
+//                 itemLabel,
+//                 style: TextStyle(
+//                   color: isSelected ? Colors.white : Colors.black87,
+//                   fontSize: 12.0, // Taille de la police ajustée
+//                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       );
+//     }).toList(),
+//   );
+// }
+
+Widget buildFilterTabInt(
+  List<List<String>> items,
+  Function(String) onPressed,
+  List<String> selectedItems,
+) {
+  return Wrap(
+    spacing: 6.0, // Espacement horizontal entre les Chips
+    runSpacing: 3.0, // Espacement vertical entre les lignes de Chips
+    children: items.map((item) {
+      String itemLabel = item.join(' - '); // Par exemple, "45768 - 105768"
+      bool isSelected = selectedItems.contains(itemLabel);
+
+      return GestureDetector(
+        onTap: () {
+          if (!isSelected) {
+            // Si l'élément n'est pas sélectionné, alors effectuez l'action
+            selectedItems.clear(); // Efface les sélections précédentes
+            onPressed(itemLabel); // Envoie l'élément sélectionné
+          }
+          // Si l'élément est déjà sélectionné, aucune action n'est effectuée
+        },
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          decoration: BoxDecoration(
+            color: isSelected
+                ? Colors.black // Couleur de fond si sélectionné
+                : Colors.grey.shade200, // Couleur de fond par défaut
+            borderRadius: BorderRadius.circular(50), // Bordure arrondie
+            border: Border.all(
+              color: isSelected ? Colors.blue : Colors.grey.shade400,
+              width: 1.5,
+            ),
+          ),
+          padding: const EdgeInsets.symmetric(
+            vertical: 8.0, // Espacement vertical interne
+            horizontal: 16.0, // Espacement horizontal interne
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (isSelected)
+                Icon(
+                  Icons.check, // Icône à afficher si sélectionné
+                  color: Colors.white,
+                  size: 14,
+                ),
+              SizedBox(
+                  width: isSelected ? 6.0 : 0.0), // Espacement pour l'icône
+              Text(
+                itemLabel,
+                style: TextStyle(
+                  color: isSelected ? Colors.white : Colors.black87,
+                  fontSize: 12.0, // Taille de la police ajustée
+                  fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                ),
+              ),
+            ],
           ),
         ),
       );

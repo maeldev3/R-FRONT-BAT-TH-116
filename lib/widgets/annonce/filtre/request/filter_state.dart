@@ -45,6 +45,7 @@ class FilterState {
   List<String> selectedAnnee = [];
   List<String> selectedModele = [];
   List<String> selectedMarque = [];
+  List<String> selectedKilometrage = [];
 
   bool? isFiltreParticules;
   bool? isCatalyseur;

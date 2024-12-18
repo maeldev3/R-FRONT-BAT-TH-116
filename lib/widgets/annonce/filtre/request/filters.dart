@@ -2,15 +2,17 @@
 
 // Fonction pour créer un Map de filtres basé sur les couleurs sélectionnées
 Map<String, String> createFilters(
-    List<String> selectedExteriorColors,
-    List<String> selectedInteriorColors,
-    List<String> selectedGarniture,
-    List<String> selectedEmissionc02,
-    List<String> selectedCritairs,
-    List<String> selectedType_vehicule,
-    List<String> selectedBoitedeVitesse,
-    List<String> selectedtypecarburant,
-    List<String> selectedAnnee) {
+  List<String> selectedExteriorColors,
+  List<String> selectedInteriorColors,
+  List<String> selectedGarniture,
+  List<String> selectedEmissionc02,
+  List<String> selectedCritairs,
+  List<String> selectedType_vehicule,
+  List<String> selectedBoitedeVitesse,
+  List<String> selectedtypecarburant,
+  List<String> selectedAnnee,
+  List<String> selectedKilometrage,
+) {
   return {
     'couleur_exterieur': selectedExteriorColors.isNotEmpty
         ? '[${selectedExteriorColors.map((item) => '"$item"').join(', ')}]'
@@ -39,5 +41,22 @@ Map<String, String> createFilters(
     'annee': selectedAnnee.isNotEmpty
         ? '[${selectedAnnee.map((item) => '"$item"').join(', ')}]'
         : '[]',
+    // 'kilometrage': selectedKilometrage.isNotEmpty
+    //     ? '[${selectedKilometrage.map((item) => '"$item"').join(', ')}]'
+    //     : '[]',
+    'kilometrage': selectedKilometrage.isNotEmpty
+        ? '[${selectedKilometrage.map((item) => _formatKilometrage(item)).join(', ')}]'
+        : '[]',
   };
+}
+
+// Fonction utilitaire pour formater chaque valeur de kilométrage
+String _formatKilometrage(String item) {
+  if (item.contains(' - ')) {
+    // Si l'élément est une plage (ex : "57190 - 84147")
+    return item.split(' - ').map((e) => '"$e"').join(', ');
+  } else {
+    // Si l'élément est une seule valeur (ex : "20000")
+    return '"$item"';
+  }
 }

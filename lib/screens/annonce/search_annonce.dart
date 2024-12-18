@@ -62,8 +62,9 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
     _scrollToEnd();
   }
 
-  void _addTabToItems(String item, String type) {
+  void _addTabToItems(item, String type) {
     setState(() {
+      print('item $item');
       // Déterminer la liste cible et le texte associé
       // List<String> targetList = _getTargetList(type);
       FilterSwtich filterSwtich = FilterSwtich(filterState);
@@ -89,7 +90,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       _fetchAnnonces(); // Actualise les annonces
     });
 
-    _scrollToEnd(); // Optionnel pour faire défiler la vue vers la fin
+    _scrollToEnd();
   }
 
   void _handleItemDeletion(item) {
@@ -104,6 +105,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       filterState.selectedBoitedeVitesse.remove(item.key);
       filterState.selectedAnnee.remove(item.key);
       filterState.selectedtypecarburant.remove(item.key);
+      filterState.selectedKilometrage.remove(item.key);
     });
 
     _fetchAnnonces();
@@ -129,6 +131,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       filterState.selectedBoitedeVitesse = [];
       filterState.selectedtypecarburant = [];
       filterState.selectedAnnee = [];
+      filterState.selectedKilometrage = [];
 
       filterState.items.clear();
     });
@@ -138,15 +141,17 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
   // Méthode pour récupérer les annonces
   Future<void> _fetchAnnonces() async {
     Map<String, String> filters = createFilters(
-        filterState.selectedExteriorColors,
-        filterState.selectedInteriorColors,
-        filterState.selectedGarniture,
-        filterState.selectedEmissionc02,
-        filterState.selectedCritairs,
-        filterState.selectedType_vehicule,
-        filterState.selectedBoitedeVitesse,
-        filterState.selectedtypecarburant,
-        filterState.selectedAnnee);
+      filterState.selectedExteriorColors,
+      filterState.selectedInteriorColors,
+      filterState.selectedGarniture,
+      filterState.selectedEmissionc02,
+      filterState.selectedCritairs,
+      filterState.selectedType_vehicule,
+      filterState.selectedBoitedeVitesse,
+      filterState.selectedtypecarburant,
+      filterState.selectedAnnee,
+      filterState.selectedKilometrage,
+    );
 
     try {
       final response =
@@ -515,7 +520,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
           ),
           buildFilterSection(
             title: "Données élémentaires",
-            icon: Icons.directions_car,
+            icon: Icons.info,
             isSectionVisible: filterState.isYearSectionVisible,
             toggleVisibility: () {
               setState(() {
@@ -560,13 +565,13 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
                   Text("Kilométrage (km)"),
                 SizedBox(height: 8.0),
                 if (filterState.isMileageSectionVisible)
-                  buildFilterChips([
-                    "à 20 000",
-                    "à 30 000",
-                    "à 50 000",
-                    "à 100 000",
-                    "50 000 - 100 000"
-                  ], _addCToItems),
+                  buildFilterTabInt([
+                    ["20000"],
+                    ["57190"],
+                    ["84147"],
+                    ["57190 - 84147"]
+                  ], (item) => _addTabToItems(item, 'kilometrage'),
+                      filterState.selectedKilometrage),
                 if (filterState.isMileageSectionVisible)
                   Text("Type de châssis"),
                 SizedBox(height: 8.0),
