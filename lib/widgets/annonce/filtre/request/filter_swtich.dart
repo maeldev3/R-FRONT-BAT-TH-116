@@ -32,6 +32,15 @@ class FilterSwtich {
         return filterState.selectedAnnee;
       case 'kilometrage':
         return filterState.selectedKilometrage;
+      case 'nombre_de_porte':
+        return filterState.selectedNombreDePorte;
+
+      case 'nombre_de_place':
+        return filterState.selectedNombreDePlace;
+      case 'puissance_din':
+        return filterState.selectedPuissanceDin;
+      case 'puissance_fiscale':
+        return filterState.selectedPuissanceFiscal;
 
       default:
         throw ArgumentError('Type inconnu: $type');
@@ -61,6 +70,14 @@ class FilterSwtich {
         return 'de : $item';
       case 'kilometrage':
         return ' à: $item';
+      case 'nombre_de_porte':
+        return ' Nombre de porte: $item';
+      case 'nombre_de_place':
+        return 'Nombre de place : $item';
+      case 'puissance_din':
+        return ' (KH) $item';
+      case 'puissance_fiscale':
+        return '(CH) $item';
       default:
         return item;
     }

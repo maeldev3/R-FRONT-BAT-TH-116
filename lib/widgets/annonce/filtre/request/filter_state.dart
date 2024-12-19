@@ -6,6 +6,8 @@ class FilterState {
   bool isAlarmSelected = false;
   bool isAntiDemarrageSelected = false;
 
+  bool isFromValid = false;
+  bool isToValid = false;
   // Contrôleurs
   ScrollController scrollController = ScrollController();
 
@@ -46,6 +48,16 @@ class FilterState {
   List<String> selectedModele = [];
   List<String> selectedMarque = [];
   List<String> selectedKilometrage = [];
+  List<String> selectedNombreDePorte = [];
+  List<String> selectedNombreDePlace = [];
+  List<List<String>> selectedPowerRanges = [];
+
+  List<String> selectedPuissanceDin = [];
+  List<String> selectedPuissanceFiscal = [];
+
+  bool isCHSelected = true; // Default selection for CH (puissance_fiscal)
+  TextEditingController fromController = TextEditingController();
+  TextEditingController toController = TextEditingController();
 
   bool? isFiltreParticules;
   bool? isCatalyseur;
@@ -67,4 +79,13 @@ class FilterState {
   late dynamic annonceRepository;
   late Future<dynamic> annoncesResponse;
   int count_annonce = 0;
+
+  /// Méthode pour récupérer les données sous forme de chaîne formatée
+  String getFormattedPowerRange() {
+    String unit = isCHSelected ? "CH" : "KW"; // Déterminer l'unité sélectionnée
+    String fromValue = fromController.text.isEmpty ? "-" : fromController.text;
+    String toValue = toController.text.isEmpty ? "-" : toController.text;
+
+    return "$fromValue - $toValue ($unit)";
+  }
 }

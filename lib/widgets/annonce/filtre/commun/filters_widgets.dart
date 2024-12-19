@@ -83,17 +83,86 @@ Widget buildVignette(int value, Color color, selectedVignette) {
   );
 }
 
-Widget buildInputField(String hintText) {
+// Widget buildInputField(
+//     String hintText, TextEditingController controller, VoidCallback onChanged) {
+//   return Expanded(
+//     child: TextField(
+//       controller: controller,
+//       decoration: InputDecoration(
+//         hintText: hintText,
+//         border: OutlineInputBorder(
+//           borderRadius: BorderRadius.circular(8.0),
+//         ),
+//         contentPadding: EdgeInsets.symmetric(horizontal: 12.0),
+//       ),
+//       keyboardType: TextInputType.number,
+//       onChanged: (value) =>
+//           onChanged(), // Appelle onChanged à chaque modification
+//     ),
+//   );
+// }
+
+// Widget buildInputField(String hintText, TextEditingController controller,
+//     VoidCallback onChanged, bool isValid) {
+//   return Expanded(
+//     child: TextField(
+//       controller: controller,
+//       decoration: InputDecoration(
+//         hintText: hintText,
+//         border: OutlineInputBorder(
+//           borderRadius: BorderRadius.circular(8.0),
+//           borderSide: BorderSide(
+//             color: isValid ? Colors.grey : Colors.red, // Couleur conditionnelle
+//             width: 1.5,
+//           ),
+//         ),
+//         contentPadding: EdgeInsets.symmetric(horizontal: 12.0),
+//         errorText: isValid ? null : 'Valeur invalide', // Message d'erreur
+//       ),
+//       keyboardType: TextInputType.number,
+//       onChanged: (value) => onChanged(),
+//     ),
+//   );
+// }
+
+Widget buildInputField(
+  String hintText,
+  TextEditingController controller,
+  VoidCallback onChanged,
+  bool isValid,
+) {
   return Expanded(
-    child: TextField(
-      decoration: InputDecoration(
-        hintText: hintText,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8.0),
+    child: Stack(
+      alignment: Alignment.centerRight,
+      children: [
+        TextField(
+          controller: controller,
+          decoration: InputDecoration(
+            hintText: hintText,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.0),
+              borderSide: BorderSide(
+                color: isValid
+                    ? Colors.grey
+                    : Colors.red, // Couleur conditionnelle
+                width: 1.5,
+              ),
+            ),
+            contentPadding: EdgeInsets.symmetric(horizontal: 12.0),
+          ),
+          keyboardType: TextInputType.number,
+          onChanged: (value) => onChanged(),
         ),
-        contentPadding: EdgeInsets.symmetric(horizontal: 12.0),
-      ),
-      keyboardType: TextInputType.number,
+        // Affiche une icône de croix si le champ n'est pas vide
+        if (controller.text.isNotEmpty)
+          IconButton(
+            icon: Icon(Icons.close, color: Colors.grey),
+            onPressed: () {
+              controller.clear();
+              onChanged();
+            },
+          ),
+      ],
     ),
   );
 }

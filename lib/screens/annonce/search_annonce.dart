@@ -106,6 +106,10 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       filterState.selectedAnnee.remove(item.key);
       filterState.selectedtypecarburant.remove(item.key);
       filterState.selectedKilometrage.remove(item.key);
+      filterState.selectedNombreDePorte.remove(item.key);
+      filterState.selectedNombreDePlace.remove(item.key);
+      filterState.selectedPuissanceDin.remove(item.key);
+      filterState.selectedPuissanceFiscal.remove(item.key);
     });
 
     _fetchAnnonces();
@@ -132,6 +136,10 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       filterState.selectedtypecarburant = [];
       filterState.selectedAnnee = [];
       filterState.selectedKilometrage = [];
+      filterState.selectedNombreDePorte = [];
+      filterState.selectedNombreDePlace = [];
+      filterState.selectedPuissanceDin = [];
+      filterState.selectedPuissanceFiscal = [];
 
       filterState.items.clear();
     });
@@ -141,17 +149,20 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
   // Méthode pour récupérer les annonces
   Future<void> _fetchAnnonces() async {
     Map<String, String> filters = createFilters(
-      filterState.selectedExteriorColors,
-      filterState.selectedInteriorColors,
-      filterState.selectedGarniture,
-      filterState.selectedEmissionc02,
-      filterState.selectedCritairs,
-      filterState.selectedType_vehicule,
-      filterState.selectedBoitedeVitesse,
-      filterState.selectedtypecarburant,
-      filterState.selectedAnnee,
-      filterState.selectedKilometrage,
-    );
+        filterState.selectedExteriorColors,
+        filterState.selectedInteriorColors,
+        filterState.selectedGarniture,
+        filterState.selectedEmissionc02,
+        filterState.selectedCritairs,
+        filterState.selectedType_vehicule,
+        filterState.selectedBoitedeVitesse,
+        filterState.selectedtypecarburant,
+        filterState.selectedAnnee,
+        filterState.selectedKilometrage,
+        filterState.selectedNombreDePorte,
+        filterState.selectedNombreDePlace,
+        filterState.selectedPuissanceDin,
+        filterState.selectedPuissanceFiscal);
 
     try {
       final response =
@@ -177,6 +188,63 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
         duration: Duration(milliseconds: 300),
         curve: Curves.easeOut,
       );
+    });
+  }
+
+  // void _handlePowerRangeUpdate() {
+  //   String fromText = filterState.fromController.text;
+  //   String toText = filterState.toController.text;
+
+  //   if (fromText.isNotEmpty && toText.isNotEmpty) {
+  //     int from = int.tryParse(fromText) ?? 0;
+  //     int to = int.tryParse(toText) ?? 0;
+
+  //     if (from > 0 && to > 0 && from < to) {
+  //       String unit =
+  //           filterState.isCHSelected ? 'puissance_fiscale' : 'puissance_din';
+  //       String formattedRange = '$from - $to';
+  //       _addTabToItems(formattedRange, unit);
+  //     }
+  //   }
+  // }
+
+  void _handlePowerRangeUpdate() {
+    String fromText = filterState.fromController.text;
+    String toText = filterState.toController.text;
+
+    // Variables de validation
+    bool isFromValid = true;
+    bool isToValid = true;
+
+    if (fromText.isNotEmpty && toText.isNotEmpty) {
+      int from = int.tryParse(fromText) ?? 0;
+      int to = int.tryParse(toText) ?? 0;
+
+      if (from <= 0) {
+        isFromValid = false;
+      }
+
+      if (to <= 0 || to <= from) {
+        isToValid = false;
+      }
+
+      // Si les deux valeurs sont valides
+      if (isFromValid && isToValid) {
+        String unit =
+            filterState.isCHSelected ? 'puissance_fiscale' : 'puissance_din';
+        String formattedRange = '$from - $to';
+        _addTabToItems(formattedRange, unit);
+      }
+    } else {
+      // Gérer les cas où l'un des champs est vide
+      if (fromText.isEmpty) isFromValid = false;
+      if (toText.isEmpty) isToValid = false;
+    }
+
+    // Met à jour l'état pour refléter les validations
+    setState(() {
+      filterState.isFromValid = isFromValid;
+      filterState.isToValid = isToValid;
     });
   }
 
@@ -219,6 +287,108 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
             onItemDeleted: _handleItemDeletion,
           ),
           SizedBox(height: 4.0),
+
+          buildFilterSection(
+            title: 'Données techniques',
+            icon: Icons.electrical_services,
+            isSectionVisible: true,
+            toggleVisibility: () {
+              setState(() {
+                filterState.togglePowerVisibility =
+                    !filterState.togglePowerVisibility;
+              });
+            },
+            toggleText: filterState.isPowerSectionVisible
+                ? "Masquer tous les filtres inutilisés"
+                : "Afficher les filtres",
+            content:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              buildSectionTitle("Carburant"),
+              Wrap(
+                spacing: 8.0,
+                runSpacing: 8.0,
+                children: [
+                  buildSectionTitle("Puissance"),
+                  Row(
+                    children: [
+                      ToggleButtons(
+                        isSelected: [
+                          filterState.isCHSelected,
+                          !filterState.isCHSelected
+                        ],
+                        onPressed: (int index) {
+                          setState(() {
+                            filterState.isCHSelected = index == 0;
+                            filterState.fromController.clear();
+                            filterState.toController.clear();
+                          });
+                        },
+                        borderRadius: BorderRadius.circular(20),
+                        selectedColor: Colors.white,
+                        color: Colors.black,
+                        fillColor: Colors.black,
+                        constraints:
+                            BoxConstraints(minHeight: 36.0, minWidth: 60.0),
+                        children: [
+                          Text("CH"), // puissance_fiscal
+                          Text("KW"), // puissance_din
+                        ],
+                      ),
+                    ],
+                  ),
+
+                  Row(
+                    children: [
+                      buildInputField(
+                        "De",
+                        filterState.fromController,
+                        _handlePowerRangeUpdate,
+                        filterState.isFromValid,
+                      ),
+                      SizedBox(width: 12.0),
+                      buildInputField(
+                        "À",
+                        filterState.toController,
+                        _handlePowerRangeUpdate,
+                        filterState.isToValid,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 16.0),
+                  // buildFilterTabInt(
+                  //   filterState
+                  //       .selectedPowerRanges, // Liste des plages ajoutées
+                  //   (item) => print("Selected: $item"),
+                  //   filterState.selectedNombreDePlace,
+                  // ),
+                  buildFilterChipsList([
+                    "Essence",
+                    "Diesel",
+                    "Électrique",
+                    "hybride",
+                  ], (item) => _addTabToItems(item, 'type_carburant'),
+                      filterState.selectedtypecarburant),
+                  GestureDetector(
+                    onTap: () {},
+                    child: Text("Plus", style: TextStyle(color: Colors.blue)),
+                  ),
+                ],
+              ),
+              buildSectionTitle("Transmission"),
+              Wrap(
+                spacing: 8.0,
+                runSpacing: 8.0,
+                children: [
+                  buildFilterChipsList([
+                    "Automatique",
+                    "Manuelle",
+                  ], (item) => _addTabToItems(item, 'boite_de_vitesse'),
+                      filterState.selectedBoitedeVitesse),
+                ],
+              ),
+            ]),
+          ),
+
           buildModelMarqueFilter(
             label: 'Modèle & marque',
             value: filterState.selectedModel,
@@ -603,8 +773,12 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (filterState.isMileageSectionVisible)
-                      buildFilterChips(
-                          ["2 - 3", "4 - 5", "6 - 7"], _addCToItems)
+                      buildFilterTabInt([
+                        ["2 - 3"],
+                        ["4 - 5"],
+                        ["6 - 7"],
+                      ], (item) => _addTabToItems(item, 'nombre_de_porte'),
+                          filterState.selectedNombreDePorte),
                   ])),
           buildFilterSection(
               title: "Nombre de sièges",
@@ -616,8 +790,13 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (filterState.isMileageSectionVisible)
-                      buildFilterChips(
-                          ["1 - 2", "3 - 5", "6 - 8", "9+"], _addCToItems)
+                      buildFilterTabInt([
+                        ["1 - 2"],
+                        ["3 - 5"],
+                        ["6 - 8"],
+                        ["9 - 32"]
+                      ], (item) => _addTabToItems(item, 'nombre_de_place'),
+                          filterState.selectedNombreDePlace),
                   ])),
           SizedBox(height: 16.0),
           buildFilterSection(
@@ -707,70 +886,14 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
               ],
             ),
           ),
-          buildFilterSection(
-            title: 'Données techniques',
-            icon: Icons.electrical_services,
-            isSectionVisible: true,
-            toggleVisibility: () {
-              setState(() {
-                filterState.togglePowerVisibility =
-                    !filterState.togglePowerVisibility;
-              });
-            },
-            toggleText: filterState.isPowerSectionVisible
-                ? "Masquer la puissance"
-                : "Puissance",
-            content:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              buildSectionTitle("Carburant"),
-              Wrap(
-                spacing: 8.0,
-                runSpacing: 8.0,
-                children: [
-                  // selectedType_vehicule
-                  // filterChip("Essence"),
-                  // filterChip("Diesel"),
-                  // filterChip("Électrique/Essence",
-                  //     icon: Icons.bolt, iconColor: Colors.teal),
-                  // filterChip("Électrique",
-                  //     icon: Icons.bolt, iconColor: Colors.blue),
+          // selectedType_vehicule
+          // filterChip("Essence"),
+          // filterChip("Diesel"),
+          // filterChip("Électrique/Essence",
+          //     icon: Icons.bolt, iconColor: Colors.teal),
+          // filterChip("Électrique",
+          //     icon: Icons.bolt, iconColor: Colors.blue),
 
-                  buildFilterChipsList([
-                    "Essence",
-                    "Diesel",
-                    "Électrique",
-                    "hybride",
-                  ], (item) => _addTabToItems(item, 'type_carburant'),
-                      filterState.selectedtypecarburant),
-
-                  GestureDetector(
-                    onTap: () {},
-                    child: Text("Plus", style: TextStyle(color: Colors.blue)),
-                  ),
-                ],
-              ),
-              buildSectionTitle("Transmission"),
-              Wrap(
-                spacing: 8.0,
-                runSpacing: 8.0,
-                children: [
-                  buildFilterChipsList([
-                    "Automatique",
-                    "Manuelle",
-                  ], (item) => _addTabToItems(item, 'boite_de_vitesse'),
-                      filterState.selectedBoitedeVitesse),
-                ],
-              ),
-              buildSectionTitle("Puissance"),
-              Row(
-                children: [
-                  buildInputField("De"),
-                  SizedBox(width: 12.0),
-                  buildInputField("À"),
-                ],
-              ),
-            ]),
-          ),
           buildFilterSection(
             title: 'Équipements du véhicule',
             icon: Icons.chair, // Icône correspondant

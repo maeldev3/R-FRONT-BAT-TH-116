@@ -12,6 +12,10 @@ Map<String, String> createFilters(
   List<String> selectedtypecarburant,
   List<String> selectedAnnee,
   List<String> selectedKilometrage,
+  List<String> selectedNombreDePorte,
+  List<String> selectedNombreDePlace,
+  List<String> selectedPuissanceDin,
+  List<String> selectedPuissanceFiscal,
 ) {
   return {
     'couleur_exterieur': selectedExteriorColors.isNotEmpty
@@ -41,17 +45,26 @@ Map<String, String> createFilters(
     'annee': selectedAnnee.isNotEmpty
         ? '[${selectedAnnee.map((item) => '"$item"').join(', ')}]'
         : '[]',
-    // 'kilometrage': selectedKilometrage.isNotEmpty
-    //     ? '[${selectedKilometrage.map((item) => '"$item"').join(', ')}]'
-    //     : '[]',
     'kilometrage': selectedKilometrage.isNotEmpty
-        ? '[${selectedKilometrage.map((item) => _formatKilometrage(item)).join(', ')}]'
+        ? '[${selectedKilometrage.map((item) => _formatItem(item)).join(', ')}]'
+        : '[]',
+    'nombre_de_porte': selectedNombreDePorte.isNotEmpty
+        ? '[${selectedNombreDePorte.map((item) => _formatItem(item)).join(', ')}]'
+        : '[]',
+    'nombre_de_place': selectedNombreDePlace.isNotEmpty
+        ? '[${selectedNombreDePlace.map((item) => _formatItem(item)).join(', ')}]'
+        : '[]',
+    'puissance': selectedPuissanceDin.isNotEmpty
+        ? '[${selectedPuissanceDin.map((item) => _formatItem(item)).join(', ')}]'
+        : '[]',
+    'puissance_fiscale': selectedPuissanceFiscal.isNotEmpty
+        ? '[${selectedPuissanceFiscal.map((item) => _formatItem(item)).join(', ')}]'
         : '[]',
   };
 }
 
 // Fonction utilitaire pour formater chaque valeur de kilométrage
-String _formatKilometrage(String item) {
+String _formatItem(String item) {
   if (item.contains(' - ')) {
     // Si l'élément est une plage (ex : "57190 - 84147")
     return item.split(' - ').map((e) => '"$e"').join(', ');
