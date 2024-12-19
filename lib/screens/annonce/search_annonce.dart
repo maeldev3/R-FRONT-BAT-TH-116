@@ -191,22 +191,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
     });
   }
 
-  // void _handlePowerRangeUpdate() {
-  //   String fromText = filterState.fromController.text;
-  //   String toText = filterState.toController.text;
 
-  //   if (fromText.isNotEmpty && toText.isNotEmpty) {
-  //     int from = int.tryParse(fromText) ?? 0;
-  //     int to = int.tryParse(toText) ?? 0;
-
-  //     if (from > 0 && to > 0 && from < to) {
-  //       String unit =
-  //           filterState.isCHSelected ? 'puissance_fiscale' : 'puissance_din';
-  //       String formattedRange = '$from - $to';
-  //       _addTabToItems(formattedRange, unit);
-  //     }
-  //   }
-  // }
 
   void _handlePowerRangeUpdate() {
     String fromText = filterState.fromController.text;
@@ -280,12 +265,18 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       body: ListView(
         padding: EdgeInsets.all(12.0),
         children: [
+
+      
+
           MaRecherche(
             title: 'Ma recherche',
             items: filterState.items,
             scrollController: filterState.scrollController,
             onItemDeleted: _handleItemDeletion,
           ),
+
+       
+
           SizedBox(height: 4.0),
 
           buildFilterSection(
