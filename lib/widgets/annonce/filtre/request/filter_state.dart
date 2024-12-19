@@ -1,3 +1,4 @@
+import 'package:automoto/models/annonce.dart';
 import 'package:automoto/models/filter_item.dart';
 import 'package:flutter/material.dart';
 
@@ -79,6 +80,8 @@ class FilterState {
   late dynamic annonceRepository;
   late Future<dynamic> annoncesResponse;
   int count_annonce = 0;
+
+  List<Annonce> annonces = [];
 
   /// Méthode pour récupérer les données sous forme de chaîne formatée
   String getFormattedPowerRange() {

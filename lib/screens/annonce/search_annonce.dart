@@ -25,7 +25,7 @@ class SearchAnnonce extends StatefulWidget {
 
 class _SearchAnnonceState extends State<SearchAnnonce> {
   final FilterState filterState = FilterState();
-  final FilterItem _filterItem = FilterItem();
+  // final FilterItem _filterItem = FilterItem();
 
   final Map<String, bool> equipmentList = {
     "4x4": false,
@@ -169,7 +169,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
           await filterState.annonceRepository.filterAnnonce(filters);
       setState(() {
         filterState.count_annonce = response.count;
-        // _annonces = response.annonces;
+        filterState.annonces = response.annonces;
       });
       // print('count $filterState.count_annonce');
       // print('annonces $_annonces');
@@ -303,7 +303,6 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
                 : "Afficher les filtres",
             content:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              buildSectionTitle("Carburant"),
               Wrap(
                 spacing: 8.0,
                 runSpacing: 8.0,
@@ -361,6 +360,8 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
                   //   (item) => print("Selected: $item"),
                   //   filterState.selectedNombreDePlace,
                   // ),
+                  buildSectionTitle("Carburant"),
+
                   buildFilterChipsList([
                     "Essence",
                     "Diesel",
@@ -939,7 +940,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
               context,
               PageRouteBuilder(
                 pageBuilder: (context, animation, secondaryAnimation) =>
-                    AnnonceListScreen(),
+                    AnnonceListScreen(annonces: filterState.annonces),
                 transitionsBuilder:
                     (context, animation, secondaryAnimation, child) {
                   const begin = Offset(1.0, 0.0);
@@ -956,7 +957,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
             );
           },
           label: Text(
-            "${filterState.count_annonce} Résultats", // Affichage du nombre d'annonces
+            "${filterState.count_annonce} Résultats",
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 16,

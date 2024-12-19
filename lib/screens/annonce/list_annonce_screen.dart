@@ -10,7 +10,11 @@ import '../../widgets/annonce/add_annonce.dart';
 import '../../widgets/annonce/list_annonce.dart';
 
 class AnnonceListScreen extends StatefulWidget {
+  final List<Annonce> annonces; // Déclaration du paramètre 'annonces'
+
   @override
+  const AnnonceListScreen({Key? key, required this.annonces}) : super(key: key);
+
   _AnnonceListScreenState createState() => _AnnonceListScreenState();
 }
 
@@ -23,25 +27,29 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
   @override
   void initState() {
     super.initState();
-    _annonceRepository = AnnonceRepository(apiService: AnnonceApiService());
-    _fetchAnnonces();
+
+    _annonces = widget.annonces;
+    _filteredAnnonces = _annonces;
+
+    // _annonceRepository = AnnonceRepository(apiService: AnnonceApiService());
+    // _fetchAnnonces();
   }
 
-  Future<void> _fetchAnnonces() async {
-    try {
-      final annonces = await _annonceRepository.getAllAnnonces();
-      setState(() {
-        _annonces = annonces;
-        _filteredAnnonces = annonces; // Initialise la liste filtrée
-        _isLoading = false;
-      });
-    } catch (error) {
-      setState(() {
-        _isLoading = false;
-      });
-      print(error); // Debug: print error message
-    }
-  }
+  // Future<void> _fetchAnnonces() async {
+  //   try {
+  //     final annonces = await _annonceRepository.getAllAnnonces();
+  //     setState(() {
+  //       _annonces = annonces;
+  //       _filteredAnnonces = annonces; // Initialise la liste filtrée
+  //       _isLoading = false;
+  //     });
+  //   } catch (error) {
+  //     setState(() {
+  //       _isLoading = false;
+  //     });
+  //     print(error); // Debug: print error message
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
