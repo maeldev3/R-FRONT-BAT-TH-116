@@ -56,6 +56,9 @@ class FilterState {
   List<String> selectedPuissanceDin = [];
   List<String> selectedPuissanceFiscal = [];
 
+  List<String> selectedEtatVehicule = [];
+  List<String> selectedVender = [];
+
   bool isCHSelected = true; // Default selection for CH (puissance_fiscal)
   TextEditingController fromController = TextEditingController();
   TextEditingController toController = TextEditingController();

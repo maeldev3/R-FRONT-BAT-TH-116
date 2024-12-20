@@ -299,7 +299,7 @@ Widget buildFilterChipsList(List<String> items, Function(String) onPressed,
     List<String> selectedItems) {
   return Wrap(
     spacing: 6.0, // Espacement horizontal entre les Chips
-    runSpacing: 3.0, // Espacement vertical entre les lignes de Chips
+    runSpacing: 0.0, // Espacement vertical entre les lignes de Chips
     children: items.map((item) {
       bool isSelected =
           selectedItems.contains(item); // Vérifie si l'élément est sélectionné
@@ -406,7 +406,7 @@ Widget buildFilterTabInt(
 ) {
   return Wrap(
     spacing: 6.0, // Espacement horizontal entre les Chips
-    runSpacing: 3.0, // Espacement vertical entre les lignes de Chips
+    runSpacing: 6.0, // Espacement vertical entre les lignes de Chips
     children: items.map((item) {
       String itemLabel = item.join(' - '); // Par exemple, "45768 - 105768"
       bool isSelected = selectedItems.contains(itemLabel);
@@ -477,12 +477,12 @@ Widget priceChip(String label, bool isSelected) {
           label,
           style: TextStyle(
             color: isSelected ? Colors.white : Colors.black,
-            fontWeight: FontWeight.bold,
+            // fontWeight: FontWeight.bold,
           ),
         ),
         SizedBox(height: 4),
         Container(
-          height: 4,
+          height: 2,
           width: 60,
           decoration: BoxDecoration(
             color: Colors.green,

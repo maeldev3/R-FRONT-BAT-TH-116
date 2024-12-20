@@ -99,6 +99,7 @@ class AnnonceApiService {
 
       if (response.statusCode == 200) {
         final List<dynamic> data = json.decode(response.body);
+
         return data
             .map((json) => Annonce.fromJson(json))
             .toList(); // Convert List<dynamic> to List<Annonce>
@@ -126,7 +127,7 @@ class AnnonceApiService {
       if (response.statusCode == 200) {
         // Décoder la réponse JSON
         final Map<String, dynamic> jsonResponse = json.decode(response.body);
-
+        print('jsonResponse $jsonResponse');
         // Vérifier si la clé 'annonces' est présente
         if (jsonResponse.containsKey('annonces')) {
           // Créer et retourner un objet AnnoncesResponse

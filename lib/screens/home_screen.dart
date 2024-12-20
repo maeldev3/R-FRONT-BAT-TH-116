@@ -1,4 +1,5 @@
 import 'package:automoto/screens/annonce/search_annonce.dart';
+import 'package:automoto/themes/code_couleur.dart';
 import 'package:automoto/widgets/MotifServices/allMotifWidget.dart';
 import 'package:automoto/widgets/SpecialOffertCar/special_offert_car.dart';
 import 'package:flutter/material.dart';
@@ -82,13 +83,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   margin: const EdgeInsets.symmetric(
                       horizontal: 5.0), // Marges latérales
                   decoration: BoxDecoration(
-                    color: Colors.amber.shade700, // Couleur d'arrière-plan
+                    color: CodeCouleur
+                        .lightTheme.primaryColor, // Couleur d'arrière-plan
                     borderRadius: BorderRadius.circular(5.0), // Coins arrondis
                   ),
                   child: ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.amber
-                          .shade700, // Correspond à la couleur du container
+                      backgroundColor: CodeCouleur.lightTheme
+                          .primaryColor, // Correspond à la couleur du container
                       elevation: 0, // Retirer l'ombre
                       padding: const EdgeInsets.symmetric(
                           vertical: 10.0), // Ajustement de la hauteur

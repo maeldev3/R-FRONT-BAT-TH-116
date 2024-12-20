@@ -3,6 +3,7 @@ import 'package:automoto/screens/annonce/add_annonce.dart';
 import 'package:automoto/screens/annonce/filtre/filters_page.dart';
 import 'package:automoto/screens/annonce/search_annonce.dart';
 import 'package:automoto/screens/annonce/step_create_annonce.dart';
+import 'package:automoto/themes/code_couleur.dart';
 import 'package:flutter/material.dart';
 import '../../repositories/annonce_repository.dart';
 import '../../api/api_annonce.dart';
@@ -10,10 +11,13 @@ import '../../widgets/annonce/add_annonce.dart';
 import '../../widgets/annonce/list_annonce.dart';
 
 class AnnonceListScreen extends StatefulWidget {
-  final List<Annonce> annonces; // Déclaration du paramètre 'annonces'
+  final List<Annonce> annonces;
+  final count;
 
   @override
-  const AnnonceListScreen({Key? key, required this.annonces}) : super(key: key);
+  const AnnonceListScreen(
+      {Key? key, required this.annonces, required this.count})
+      : super(key: key);
 
   _AnnonceListScreenState createState() => _AnnonceListScreenState();
 }
@@ -54,7 +58,69 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Annonces')),
+      appBar: AppBar(
+        title: Text(
+          '${widget.count} Résultats',
+          style: TextStyle(
+            fontSize: 18, // Ajustez la taille de la police
+            fontWeight:
+                FontWeight.bold, // Mettre en gras pour plus de visibilité
+            color: Colors.black, // Changez la couleur si nécessaire
+          ),
+        ),
+        // actions: <Widget>[
+        //   IconButton(
+        //     icon: Icon(Icons.arrow_upward), // Icône de flèche vers le haut
+        //     onPressed: () {
+        //       // Action à exécuter lorsque l'icône est pressée
+        //     },
+        //   ),
+        //   IconButton(
+        //     icon: Icon(Icons.arrow_downward), // Icône de flèche vers le bas
+        //     onPressed: () {
+        //       // Action à exécuter lorsque l'icône est pressée
+        //     },
+        //   ),
+        // ],
+
+        actions: <Widget>[
+          PopupMenuButton<String>(
+            icon: Icon(Icons.sort), // Icône principale
+            onSelected: (value) {
+              if (value == 'up') {
+                // Action pour "Haut"
+                print("Flèche vers le haut sélectionnée");
+              } else if (value == 'down') {
+                // Action pour "Bas"
+                print("Flèche vers le bas sélectionnée");
+              }
+            },
+            itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+              PopupMenuItem<String>(
+                value: 'up',
+                child: Row(
+                  children: [
+                    Icon(Icons.arrow_upward),
+                    SizedBox(width: 8),
+                    Text('Trier par haut'),
+                  ],
+                ),
+              ),
+              PopupMenuItem<String>(
+                value: 'down',
+                child: Row(
+                  children: [
+                    Icon(Icons.arrow_downward),
+                    SizedBox(width: 8),
+                    Text('Trier par bas'),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Column(
@@ -88,43 +154,58 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
                   ),
                 ),
                 // Icône de filtre
-                TextButton.icon(
-                  style: TextButton.styleFrom(
-                    backgroundColor: Colors.black, // Arrière-plan noir
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 12), // Ajustez la taille du bouton
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                          30), // Coins très arrondis pour un effet ovale
-                    ),
-                  ),
-                  onPressed: () {
-                    // Action lorsque l'utilisateur clique sur le bouton filtre
-                    _onFilterPressed();
-                  },
-                  icon: const Icon(
-                    Icons.filter_list,
-                    color: Colors.white, // Icône blanche
-                    size: 20, // Taille de l'icône
-                  ),
-                  label: const Text(
-                    "Filtre",
-                    style: TextStyle(
-                      color: Colors.white, // Couleur du texte en blanc
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
+                // TextButton.icon(
+                //   style: TextButton.styleFrom(
+                //     backgroundColor: Colors.black, // Arrière-plan noir
+                //     padding: const EdgeInsets.symmetric(
+                //         horizontal: 20,
+                //         vertical: 12), // Ajustez la taille du bouton
+                //     shape: RoundedRectangleBorder(
+                //       borderRadius: BorderRadius.circular(
+                //           30), // Coins très arrondis pour un effet ovale
+                //     ),
+                //   ),
+                //   onPressed: () {
+                //     // Action lorsque l'utilisateur clique sur le bouton filtre
+                //     _onFilterPressed();
+                //   },
+                //   icon: const Icon(
+                //     Icons.filter_list,
+                //     color: Colors.white, // Icône blanche
+                //     size: 20, // Taille de l'icône
+                //   ),
+                //   label: const Text(
+                //     "Filtre",
+                //     style: TextStyle(
+                //       color: Colors.white, // Couleur du texte en blanc
+                //       fontSize: 14,
+                //       fontWeight: FontWeight.bold,
+                //     ),
+                //   ),
+                // ),
               ],
             ),
             SizedBox(height: 16),
+            // Expanded(
+            //   child: _isLoading
+            //       ? Center(child: CircularProgressIndicator())
+            //       : _filteredAnnonces.isEmpty
+            //           ? Center(child: Text('Aucune annonce disponible.'))
+            //           : AnnonceList(
+            //               annonces: _filteredAnnonces,
+            //               onEdit: _editAnnonce,
+            //               onDelete: _deleteAnnonce,
+            //             ),
+            // ),
             Expanded(
-              child: _isLoading
-                  ? Center(child: CircularProgressIndicator())
+              child: _filteredAnnonces.isEmpty
+                  ? Center(
+                      child:
+                          CircularProgressIndicator()) // Affiche un indicateur de chargement si la liste est vide
                   : _filteredAnnonces.isEmpty
-                      ? Center(child: Text('Aucune annonce disponible.'))
+                      ? Center(
+                          child: Text(
+                              'Aucune annonce disponible.')) // Affiche un message si aucune annonce n'est disponible
                       : AnnonceList(
                           annonces: _filteredAnnonces,
                           onEdit: _editAnnonce,
@@ -134,9 +215,63 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _showAddAnnonceModal(context),
-        child: Icon(Icons.add),
+
+      // floatingActionButton: FloatingActionButton(
+      //   onPressed: () => _showAddAnnonceModal(context),
+      //   child: Icon(Icons.add),
+      // ),
+
+      floatingActionButton: Stack(
+        children: [
+          Align(
+            alignment:
+                Alignment.bottomCenter, // Centre l'élément horizontalement
+            child: Padding(
+              padding: const EdgeInsets.only(
+                bottom: 80.0,
+                left: 20.0, // Espace à droite
+              ), // Espace au-dessus du bouton "Ajouter une annonce"
+              child: SizedBox(
+                height: 50.0, // Hauteur souhaitée
+                width: 300.0, // Largeur souhaitée
+                child: FloatingActionButton.extended(
+                  onPressed: () {
+                    // Action pour "Sauvegarder la recherche"
+                    print("Recherche sauvegardée");
+                  },
+                  label: Text(
+                    "Sauvegarder la recherche",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
+                  ),
+                  icon: const Icon(Icons.search, size: 24),
+                  backgroundColor: CodeCouleur.lightTheme.primaryColor,
+                  foregroundColor: Colors.white,
+                  elevation: 8,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Align(
+            alignment: Alignment.bottomRight, // Place le bouton en bas à droite
+            child: Padding(
+              padding: const EdgeInsets.only(
+                  right: 16.0, bottom: 16.0), // Espacement du bord
+              child: FloatingActionButton(
+                onPressed: () => _showAddAnnonceModal(context),
+                child: Icon(Icons.add),
+                backgroundColor: Theme.of(context)
+                    .primaryColor, // Couleur principale du thème
+                foregroundColor: Colors.white, // Contraste pour l'icône
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

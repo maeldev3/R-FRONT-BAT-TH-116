@@ -2,21 +2,22 @@
 
 // Fonction pour créer un Map de filtres basé sur les couleurs sélectionnées
 Map<String, String> createFilters(
-  List<String> selectedExteriorColors,
-  List<String> selectedInteriorColors,
-  List<String> selectedGarniture,
-  List<String> selectedEmissionc02,
-  List<String> selectedCritairs,
-  List<String> selectedType_vehicule,
-  List<String> selectedBoitedeVitesse,
-  List<String> selectedtypecarburant,
-  List<String> selectedAnnee,
-  List<String> selectedKilometrage,
-  List<String> selectedNombreDePorte,
-  List<String> selectedNombreDePlace,
-  List<String> selectedPuissanceDin,
-  List<String> selectedPuissanceFiscal,
-) {
+    List<String> selectedExteriorColors,
+    List<String> selectedInteriorColors,
+    List<String> selectedGarniture,
+    List<String> selectedEmissionc02,
+    List<String> selectedCritairs,
+    List<String> selectedType_vehicule,
+    List<String> selectedBoitedeVitesse,
+    List<String> selectedtypecarburant,
+    List<String> selectedAnnee,
+    List<String> selectedKilometrage,
+    List<String> selectedNombreDePorte,
+    List<String> selectedNombreDePlace,
+    List<String> selectedPuissanceDin,
+    List<String> selectedPuissanceFiscal,
+    List<String> selectedEtatVehicule,
+    List<String> selectedVender) {
   return {
     'couleur_exterieur': selectedExteriorColors.isNotEmpty
         ? '[${selectedExteriorColors.map((item) => '"$item"').join(', ')}]'
@@ -59,6 +60,12 @@ Map<String, String> createFilters(
         : '[]',
     'puissance_fiscale': selectedPuissanceFiscal.isNotEmpty
         ? '[${selectedPuissanceFiscal.map((item) => _formatItem(item)).join(', ')}]'
+        : '[]',
+    'etat_vehicule': selectedEtatVehicule.isNotEmpty
+        ? '[${selectedEtatVehicule.map((item) => '"$item"').join(', ')}]'
+        : '[]',
+    'vendeur': selectedVender.isNotEmpty
+        ? '[${selectedVender.map((item) => '"$item"').join(', ')}]'
         : '[]',
   };
 }

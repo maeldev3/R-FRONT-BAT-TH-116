@@ -155,26 +155,26 @@ class SpecialOfferCard extends StatelessWidget {
                       ),
                       Spacer(),
                       // Bouton "Claim"
-                      Align(
-                        alignment: Alignment.bottomRight,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.orange,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                          ),
-                          onPressed: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => AnnonceListScreen(),
-                              ),
-                            );
-                          },
-                          child: Text("Voir les annonces"),
-                        ),
-                      ),
+                      // Align(
+                      //   alignment: Alignment.bottomRight,
+                      //   child: ElevatedButton(
+                      //     style: ElevatedButton.styleFrom(
+                      //       backgroundColor: Colors.orange,
+                      //       shape: RoundedRectangleBorder(
+                      //         borderRadius: BorderRadius.circular(20),
+                      //       ),
+                      //     ),
+                      //     onPressed: () async {
+                      //       await Navigator.push(
+                      //         context,
+                      //         MaterialPageRoute(
+                      //           builder: (context) => AnnonceListScreen(),
+                      //         ),
+                      //       );
+                      //     },
+                      //     child: Text("Voir les annonces"),
+                      //   ),
+                      // ),
                     ],
                   ),
                 ),
@@ -272,26 +272,26 @@ class SpecialOfferCard extends StatelessWidget {
                       ),
                       Spacer(),
                       // Bouton "Claim"
-                      Align(
-                        alignment: Alignment.bottomRight,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.orange,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                          ),
-                          onPressed: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => AnnonceListScreen(),
-                              ),
-                            );
-                          },
-                          child: Text("Voir les annonces"),
-                        ),
-                      ),
+                      // Align(
+                      //   alignment: Alignment.bottomRight,
+                      //   child: ElevatedButton(
+                      //     style: ElevatedButton.styleFrom(
+                      //       backgroundColor: Colors.orange,
+                      //       shape: RoundedRectangleBorder(
+                      //         borderRadius: BorderRadius.circular(20),
+                      //       ),
+                      //     ),
+                      //     onPressed: () async {
+                      //       await Navigator.push(
+                      //         context,
+                      //         MaterialPageRoute(
+                      //           builder: (context) => AnnonceListScreen(),
+                      //         ),
+                      //       );
+                      //     },
+                      //     child: Text("Voir les annonces"),
+                      //   ),
+                      // ),
                     ],
                   ),
                 ),

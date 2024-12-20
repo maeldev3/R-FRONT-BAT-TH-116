@@ -14,7 +14,7 @@ import '../../models/annonce.dart';
 class AnnonceDetailPage extends StatefulWidget {
   final Annonce annonce;
   final Client? client;
-  final Automoto? vehicle;
+  final Vehicule? vehicle;
   final Garage? garage;
 
   AnnonceDetailPage({

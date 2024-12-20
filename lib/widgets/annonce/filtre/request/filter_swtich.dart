@@ -41,6 +41,11 @@ class FilterSwtich {
         return filterState.selectedPuissanceDin;
       case 'puissance_fiscale':
         return filterState.selectedPuissanceFiscal;
+      case 'etat_vehicule':
+        return filterState.selectedEtatVehicule;
+
+      case 'vendeur':
+        return filterState.selectedVender;
 
       default:
         throw ArgumentError('Type inconnu: $type');
@@ -75,9 +80,14 @@ class FilterSwtich {
       case 'nombre_de_place':
         return 'Nombre de place : $item';
       case 'puissance_din':
-        return ' (KH) $item';
+        return '  $item (KH)';
       case 'puissance_fiscale':
-        return '(CH) $item';
+        return ' $item (CH)';
+      case 'etat_vehicule':
+        return 'Etat vehicule : $item';
+      case 'vendeur':
+        return 'type de vender : $item';
+
       default:
         return item;
     }

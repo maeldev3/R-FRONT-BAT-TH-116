@@ -14,6 +14,7 @@ import 'package:timeago/timeago.dart' as timeago;
 
 class AnnonceCard extends StatefulWidget {
   final Annonce annonce;
+
   final Function(Annonce) onEdit;
   final Function(Annonce) onDelete;
 
@@ -31,7 +32,7 @@ class AnnonceCard extends StatefulWidget {
 class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
   List<Garage> allGarages = [];
   Client? _client;
-  Vehicle? _vehicle;
+  Vehicule? _vehicle;
   Garage? _garage;
 
   String type =
@@ -126,7 +127,7 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
             builder: (context) => AnnonceDetailPage(
               annonce: widget.annonce,
               client: widget.annonce?.client,
-              vehicle: widget.annonce?.automoto,
+              vehicle: widget.annonce?.vehicule,
               garage: widget.annonce?.garage,
             ),
           ),
@@ -147,8 +148,8 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
                     topRight: Radius.circular(12),
                   ),
                   child: Image.network(
-                    widget.annonce?.automoto?.images?.isNotEmpty ?? false
-                        ? widget.annonce!.automoto!.images[0].url
+                    widget.annonce?.vehicule?.images?.isNotEmpty ?? false
+                        ? widget.annonce!.vehicule!.images[0].url
                         : 'https://via.placeholder.com/200',
                     height: 200,
                     width: double.infinity,
@@ -188,42 +189,15 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
                       ),
                       // Icônes de partage et favoris
                       Row(
-                        children: [
-                          // IconButton(
-                          //   onPressed: () {
-                          //     setState(() {
-                          //       isFavorite = !isFavorite;
-                          //     });
-                          //     print(isFavorite
-                          //         ? 'Favoris ajouté'
-                          //         : 'Favoris retiré');
-                          //   },
-                          //   icon: Icon(
-                          //     isFavorite
-                          //         ? Icons.favorite
-                          //         : Icons.favorite_border,
-                          //     color: Colors.redAccent,
-                          //   ),
-                          // ),
-                          // IconButton(
-                          //   onPressed: () {
-                          //     // Action pour partager
-                          //     print('Partage activé');
-                          //   },
-                          //   icon: const Icon(
-                          //     Icons.share,
-                          //     color: Colors.blueAccent,
-                          //   ),
-                          // ),
-                        ],
+                        children: [],
                       ),
                     ],
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    '${widget.annonce?.automoto?.annee ?? 'N/A'} | '
-                    '${widget.annonce?.automoto?.kilometrage ?? 'N/A'} km | '
-                    '${widget.annonce?.automoto?.typeCarburant ?? 'N/A'}',
+                    '${widget.annonce?.vehicule?.annee ?? 'N/A'} | '
+                    '${widget.annonce?.vehicule?.kilometrage ?? 'N/A'} km | '
+                    '${widget.annonce?.vehicule?.typeCarburant ?? 'N/A'}',
                     style: AutomotoTheme.subtitleStyle,
                   ),
                   const SizedBox(height: 6),
@@ -263,53 +237,53 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
     );
   }
 
-  Widget _buildHeader() {
-    return Row(
-      children: [
-        CircleAvatar(
-          radius: 24,
-          backgroundColor:
-              widget.annonce?.client?.user?.images?.isNotEmpty == true &&
-                      widget.annonce!.client!.user!.images[0].url!.isNotEmpty
-                  ? Colors.transparent
-                  : Colors.grey[300],
-          backgroundImage:
-              widget.annonce.client?.user?.images?.isNotEmpty == true &&
-                      widget.annonce!.client!.user!.images[0].url!.isNotEmpty
-                  ? NetworkImage(widget.annonce!.client!.user!.images[0].url!)
-                  : null,
-          child: widget.annonce?.client?.user?.images?.isNotEmpty != true
-              ? Icon(Icons.person, color: Colors.grey[600])
-              : null,
-        ),
-        const SizedBox(width: 12),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              widget?.annonce?.client?.name ?? widget.annonce!.client!.name!,
-              style: const TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 16,
-                color: Colors.black87,
-              ),
-            ),
-            Text(
-              widget?.annonce?.createdAt != null
-                  ? timeago.format(widget.annonce!.createdAt!, locale: 'fr')
-                  : 'Date inconnue',
-              style: const TextStyle(
-                color: Colors.grey,
-                fontSize: 12,
-              ),
-            ),
-          ],
-        ),
-        const Spacer(),
-        _buildPopupMenu(),
-      ],
-    );
-  }
+  // Widget _buildHeader() {
+  //   return Row(
+  //     children: [
+  //       CircleAvatar(
+  //         radius: 24,
+  //         backgroundColor:
+  //             widget.annonce?.client?.user?.images?.isNotEmpty == true &&
+  //                     widget.annonce!.client!.user!.images[0].url!.isNotEmpty
+  //                 ? Colors.transparent
+  //                 : Colors.grey[300],
+  //         backgroundImage:
+  //             widget.annonce.client?.user?.images?.isNotEmpty == true &&
+  //                     widget.annonce!.client!.user!.images[0].url!.isNotEmpty
+  //                 ? NetworkImage(widget.annonce!.client!.user!.images[0].url!)
+  //                 : null,
+  //         child: widget.annonce?.client?.user?.images?.isNotEmpty != true
+  //             ? Icon(Icons.person, color: Colors.grey[600])
+  //             : null,
+  //       ),
+  //       const SizedBox(width: 12),
+  //       Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         children: [
+  //           Text(
+  //             widget?.annonce?.client?.name ?? widget.annonce!.client!.name!,
+  //             style: const TextStyle(
+  //               fontWeight: FontWeight.w600,
+  //               fontSize: 16,
+  //               color: Colors.black87,
+  //             ),
+  //           ),
+  //           Text(
+  //             widget?.annonce?.createdAt != null
+  //                 ? timeago.format(widget.annonce!.createdAt!, locale: 'fr')
+  //                 : 'Date inconnue',
+  //             style: const TextStyle(
+  //               color: Colors.grey,
+  //               fontSize: 12,
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //       const Spacer(),
+  //       _buildPopupMenu(),
+  //     ],
+  //   );
+  // }
 
   Widget _buildPopupMenu() {
     return PopupMenuButton<String>(
@@ -346,95 +320,95 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
     );
   }
 
-  Widget _buildImage() {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(8),
-      child: widget.annonce.automoto != null &&
-              widget.annonce.automoto!.images.isNotEmpty &&
-              widget.annonce.automoto!.images[0].url != null
-          ? FadeInImage.assetNetwork(
-              placeholder: 'assets/loading_placeholder.png',
-              image: widget.annonce.automoto!.images[0].url!,
-              height: 200,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              imageErrorBuilder: (context, error, stackTrace) => Container(
-                height: 200,
-                width: double.infinity,
-                color: Colors.grey[300],
-                child: const Center(
-                  child: Icon(Icons.image_not_supported,
-                      size: 50, color: Colors.grey),
-                ),
-              ),
-            )
-          : Container(
-              height: 200,
-              width: double.infinity,
-              color: Colors.grey[300],
-              child: Center(
-                child: Icon(Icons.image, size: 50, color: Colors.grey[500]),
-              ),
-            ),
-    );
-  }
+  // Widget _buildImage() {
+  //   return ClipRRect(
+  //     borderRadius: BorderRadius.circular(8),
+  //     child: widget.annonce.vehicule != null &&
+  //             widget.annonce.vehicule!.images.isNotEmpty &&
+  //             widget.annonce.vehicule!.images[0].url != null
+  //         ? FadeInImage.assetNetwork(
+  //             placeholder: 'assets/loading_placeholder.png',
+  //             image: widget.annonce.vehicule!.images[0].url!,
+  //             height: 200,
+  //             width: double.infinity,
+  //             fit: BoxFit.cover,
+  //             imageErrorBuilder: (context, error, stackTrace) => Container(
+  //               height: 200,
+  //               width: double.infinity,
+  //               color: Colors.grey[300],
+  //               child: const Center(
+  //                 child: Icon(Icons.image_not_supported,
+  //                     size: 50, color: Colors.grey),
+  //               ),
+  //             ),
+  //           )
+  //         : Container(
+  //             height: 200,
+  //             width: double.infinity,
+  //             color: Colors.grey[300],
+  //             child: Center(
+  //               child: Icon(Icons.image, size: 50, color: Colors.grey[500]),
+  //             ),
+  //           ),
+  //   );
+  // }
 
-  Widget _buildTitleAndIcon() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Flexible(
-          child: Text(
-            widget.annonce.title ?? 'Titre non spécifié',
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Colors.black87,
-            ),
-            overflow: TextOverflow.ellipsis,
-            maxLines: 1,
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.all(6),
-          decoration: BoxDecoration(
-            color:
-                widget.annonce.status == "controle" ? Colors.green : Colors.red,
-            shape: BoxShape.circle,
-          ),
-          child: Icon(
-            widget.annonce.status == "controle" ? Icons.check : Icons.person,
-            color: Colors.white,
-            size: 16,
-          ),
-        ),
-      ],
-    );
-  }
+  // Widget _buildTitleAndIcon() {
+  //   return Row(
+  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //     children: [
+  //       Flexible(
+  //         child: Text(
+  //           widget.annonce.title ?? 'Titre non spécifié',
+  //           style: const TextStyle(
+  //             fontSize: 18,
+  //             fontWeight: FontWeight.bold,
+  //             color: Colors.black87,
+  //           ),
+  //           overflow: TextOverflow.ellipsis,
+  //           maxLines: 1,
+  //         ),
+  //       ),
+  //       Container(
+  //         padding: const EdgeInsets.all(6),
+  //         decoration: BoxDecoration(
+  //           color:
+  //               widget.annonce.status == "controle" ? Colors.green : Colors.red,
+  //           shape: BoxShape.circle,
+  //         ),
+  //         child: Icon(
+  //           widget.annonce.status == "controle" ? Icons.check : Icons.person,
+  //           color: Colors.white,
+  //           size: 16,
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
 
-  Widget _buildDescription() {
-    return Text(
-      widget.annonce.description ?? 'Aucune description fournie',
-      style: const TextStyle(
-        fontSize: 14,
-        color: Colors.black54,
-        height: 1.5,
-      ),
-      overflow: TextOverflow.ellipsis,
-      maxLines: 3,
-    );
-  }
+  // Widget _buildDescription() {
+  //   return Text(
+  //     widget.annonce.description ?? 'Aucune description fournie',
+  //     style: const TextStyle(
+  //       fontSize: 14,
+  //       color: Colors.black54,
+  //       height: 1.5,
+  //     ),
+  //     overflow: TextOverflow.ellipsis,
+  //     maxLines: 3,
+  //   );
+  // }
 
-  Widget _buildPublicationDate() {
-    return Row(
-      children: [
-        const Icon(Icons.calendar_today, size: 14, color: Colors.grey),
-        const SizedBox(width: 4),
-        Text(
-          "Expire le : ${widget.annonce.dateExpiration != null ? DateFormat.yMMMd().format(widget.annonce.dateExpiration!) : 'Non spécifiée'}",
-          style: const TextStyle(fontSize: 12, color: Colors.grey),
-        ),
-      ],
-    );
-  }
+  // Widget _buildPublicationDate() {
+  //   return Row(
+  //     children: [
+  //       const Icon(Icons.calendar_today, size: 14, color: Colors.grey),
+  //       const SizedBox(width: 4),
+  //       Text(
+  //         "Expire le : ${widget.annonce.dateExpiration != null ? DateFormat.yMMMd().format(widget.annonce.dateExpiration!) : 'Non spécifiée'}",
+  //         style: const TextStyle(fontSize: 12, color: Colors.grey),
+  //       ),
+  //     ],
+  //   );
+  // }
 }

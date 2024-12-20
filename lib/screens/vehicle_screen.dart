@@ -22,7 +22,7 @@ class VehicleScreen extends StatefulWidget {
 
 class _VehicleScreenState extends State<VehicleScreen> {
   final VehicleRepository vehicleRepository = VehicleRepository();
-  List<Vehicle> vehicles = [];
+  List<Vehicule> vehicles = [];
   bool isLoading = true;
   bool isBrandLoading =
       true; // Nouvelle variable pour le chargement des marques
@@ -47,7 +47,7 @@ class _VehicleScreenState extends State<VehicleScreen> {
       isLoading = true;
     });
     try {
-      List<Vehicle> fetchedVehicles = await vehicleRepository.fetchVehicles();
+      List<Vehicule> fetchedVehicles = await vehicleRepository.fetchVehicles();
       if (mounted) {
         setState(() {
           vehicles = fetchedVehicles;

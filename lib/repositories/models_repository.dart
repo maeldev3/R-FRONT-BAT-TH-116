@@ -1,6 +1,7 @@
+import 'package:automoto/models/vehicle.dart';
+
 import '../models/model_marque.dart';
 import '../api/api_models.dart';
-import '../models/Vehicle.dart';
 
 class ModelsWithVehiculeRepository {
   final ApiModels apiModels = ApiModels();
@@ -22,7 +23,7 @@ class ModelsWithVehiculeRepository {
           brandList.map((item) => ModelBrand.fromJson(item)).toList();
 
       // Prepare a map to hold model and vehicle data
-      Map<String, List<Vehicle>> vehiclesMap = {};
+      Map<String, List<Vehicule>> vehiclesMap = {};
 
       print('vehicleList $vehicleList');
 

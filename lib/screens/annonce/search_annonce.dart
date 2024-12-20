@@ -3,6 +3,7 @@ import 'package:automoto/models/annonce.dart';
 import 'package:automoto/models/annonces_response.dart';
 import 'package:automoto/repositories/annonce_repository.dart';
 import 'package:automoto/screens/annonce/list_annonce_screen.dart';
+import 'package:automoto/themes/code_couleur.dart';
 import 'package:automoto/widgets/annonce/filtre/color/color_and_furnishing_filter.dart';
 import 'package:automoto/widgets/annonce/filtre/color/modal_color_exterieur.dart';
 import 'package:automoto/widgets/annonce/filtre/ConsommationEuro.dart';
@@ -29,10 +30,20 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
 
   final Map<String, bool> equipmentList = {
     "4x4": false,
-    "ABS": false,
+    "ABS": true,
     "Attache remorque": false,
     "Régulateur de distance": false,
     "Vitres électriques": false,
+  };
+
+  final Map<String, bool> historique_vehicule = {
+    "Voiture non-fumeur": false,
+    "Avec carnet d'entretient ": false,
+  };
+
+  final Map<String, bool> garanties = {
+    "Garantie": false,
+    "HU/AU nouveau ": false,
   };
 
   @override
@@ -110,6 +121,8 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       filterState.selectedNombreDePlace.remove(item.key);
       filterState.selectedPuissanceDin.remove(item.key);
       filterState.selectedPuissanceFiscal.remove(item.key);
+      filterState.selectedEtatVehicule.remove(item.key);
+      filterState.selectedVender.remove(item.key);
     });
 
     _fetchAnnonces();
@@ -141,6 +154,9 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       filterState.selectedPuissanceDin = [];
       filterState.selectedPuissanceFiscal = [];
 
+      filterState.selectedEtatVehicule = [];
+      filterState.selectedVender = [];
+
       filterState.items.clear();
     });
     _fetchAnnonces();
@@ -149,20 +165,23 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
   // Méthode pour récupérer les annonces
   Future<void> _fetchAnnonces() async {
     Map<String, String> filters = createFilters(
-        filterState.selectedExteriorColors,
-        filterState.selectedInteriorColors,
-        filterState.selectedGarniture,
-        filterState.selectedEmissionc02,
-        filterState.selectedCritairs,
-        filterState.selectedType_vehicule,
-        filterState.selectedBoitedeVitesse,
-        filterState.selectedtypecarburant,
-        filterState.selectedAnnee,
-        filterState.selectedKilometrage,
-        filterState.selectedNombreDePorte,
-        filterState.selectedNombreDePlace,
-        filterState.selectedPuissanceDin,
-        filterState.selectedPuissanceFiscal);
+      filterState.selectedExteriorColors,
+      filterState.selectedInteriorColors,
+      filterState.selectedGarniture,
+      filterState.selectedEmissionc02,
+      filterState.selectedCritairs,
+      filterState.selectedType_vehicule,
+      filterState.selectedBoitedeVitesse,
+      filterState.selectedtypecarburant,
+      filterState.selectedAnnee,
+      filterState.selectedKilometrage,
+      filterState.selectedNombreDePorte,
+      filterState.selectedNombreDePlace,
+      filterState.selectedPuissanceDin,
+      filterState.selectedPuissanceFiscal,
+      filterState.selectedEtatVehicule,
+      filterState.selectedVender,
+    );
 
     try {
       final response =
@@ -190,8 +209,6 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       );
     });
   }
-
-
 
   void _handlePowerRangeUpdate() {
     String fromText = filterState.fromController.text;
@@ -265,9 +282,6 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       body: ListView(
         padding: EdgeInsets.all(12.0),
         children: [
-
-      
-
           MaRecherche(
             title: 'Ma recherche',
             items: filterState.items,
@@ -275,112 +289,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
             onItemDeleted: _handleItemDeletion,
           ),
 
-       
-
           SizedBox(height: 4.0),
-
-          buildFilterSection(
-            title: 'Données techniques',
-            icon: Icons.electrical_services,
-            isSectionVisible: true,
-            toggleVisibility: () {
-              setState(() {
-                filterState.togglePowerVisibility =
-                    !filterState.togglePowerVisibility;
-              });
-            },
-            toggleText: filterState.isPowerSectionVisible
-                ? "Masquer tous les filtres inutilisés"
-                : "Afficher les filtres",
-            content:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Wrap(
-                spacing: 8.0,
-                runSpacing: 8.0,
-                children: [
-                  buildSectionTitle("Puissance"),
-                  Row(
-                    children: [
-                      ToggleButtons(
-                        isSelected: [
-                          filterState.isCHSelected,
-                          !filterState.isCHSelected
-                        ],
-                        onPressed: (int index) {
-                          setState(() {
-                            filterState.isCHSelected = index == 0;
-                            filterState.fromController.clear();
-                            filterState.toController.clear();
-                          });
-                        },
-                        borderRadius: BorderRadius.circular(20),
-                        selectedColor: Colors.white,
-                        color: Colors.black,
-                        fillColor: Colors.black,
-                        constraints:
-                            BoxConstraints(minHeight: 36.0, minWidth: 60.0),
-                        children: [
-                          Text("CH"), // puissance_fiscal
-                          Text("KW"), // puissance_din
-                        ],
-                      ),
-                    ],
-                  ),
-
-                  Row(
-                    children: [
-                      buildInputField(
-                        "De",
-                        filterState.fromController,
-                        _handlePowerRangeUpdate,
-                        filterState.isFromValid,
-                      ),
-                      SizedBox(width: 12.0),
-                      buildInputField(
-                        "À",
-                        filterState.toController,
-                        _handlePowerRangeUpdate,
-                        filterState.isToValid,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 16.0),
-                  // buildFilterTabInt(
-                  //   filterState
-                  //       .selectedPowerRanges, // Liste des plages ajoutées
-                  //   (item) => print("Selected: $item"),
-                  //   filterState.selectedNombreDePlace,
-                  // ),
-                  buildSectionTitle("Carburant"),
-
-                  buildFilterChipsList([
-                    "Essence",
-                    "Diesel",
-                    "Électrique",
-                    "hybride",
-                  ], (item) => _addTabToItems(item, 'type_carburant'),
-                      filterState.selectedtypecarburant),
-                  GestureDetector(
-                    onTap: () {},
-                    child: Text("Plus", style: TextStyle(color: Colors.blue)),
-                  ),
-                ],
-              ),
-              buildSectionTitle("Transmission"),
-              Wrap(
-                spacing: 8.0,
-                runSpacing: 8.0,
-                children: [
-                  buildFilterChipsList([
-                    "Automatique",
-                    "Manuelle",
-                  ], (item) => _addTabToItems(item, 'boite_de_vitesse'),
-                      filterState.selectedBoitedeVitesse),
-                ],
-              ),
-            ]),
-          ),
-
           buildModelMarqueFilter(
             label: 'Modèle & marque',
             value: filterState.selectedModel,
@@ -391,6 +300,109 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
             }),
             context: context,
           ),
+          SizedBox(height: 4.0),
+
+          buildFilterSection(
+            title: 'Prix et paiement',
+            icon: Icons.euro,
+            isSectionVisible: filterState.isSectionVisible,
+            toggleVisibility: () {
+              setState(() {
+                filterState.isVisiblePrix = !filterState.isVisiblePrix;
+              });
+            },
+            toggleText: filterState.isVisiblePrix
+                ? 'Masquer tous les filtres inutilisés'
+                : 'Afficher tous les filtres',
+            content: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (filterState.isVisiblePrix)
+                  // Prix d'achat
+                  ElevatedButton(
+                    onPressed: () {},
+                    child: Text(
+                      'Prix d\'achat',
+                      style: TextStyle(
+                        fontSize: 14,
+                      ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.black,
+                      foregroundColor: Colors.white,
+                      padding: EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 14), // Ajuste la hauteur ici
+                    ),
+                  ),
+                if (filterState.isVisiblePrix) SizedBox(height: 16),
+                if (filterState.isVisiblePrix)
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          decoration: InputDecoration(
+                            labelText: 'De',
+                            border: OutlineInputBorder(),
+                            contentPadding: EdgeInsets.symmetric(
+                                vertical: 11,
+                                horizontal: 10), // Ajuste la hauteur ici
+                            isDense: true, // Rend le champ plus compact
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 16),
+                      Expanded(
+                        child: TextField(
+                          decoration: InputDecoration(
+                            labelText: 'À',
+                            border: OutlineInputBorder(),
+                            contentPadding: EdgeInsets.symmetric(
+                                vertical: 11,
+                                horizontal: 10), // Ajuste la hauteur ici
+                            isDense: true, // Rend le champ plus compact
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                // Estimation de prix
+                SizedBox(height: 8),
+                if (filterState.isVisiblePrix)
+                  Row(
+                    children: [
+                      Icon(Icons.info_outline, color: Colors.grey),
+                      SizedBox(width: 8),
+                      Text(
+                        'Estimation de prix',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                SizedBox(height: 8),
+                // Les différents niveaux de prix
+                if (filterState.isVisiblePrix)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      priceChip('Offre équitable', false),
+                      SizedBox(width: 15),
+                      priceChip('Bonne affaire', false),
+                    ],
+                  ),
+                SizedBox(height: 8),
+                priceChip('Très bonne affaire', false),
+              ],
+            ),
+          ),
+          // selectedType_vehicule
+          // filterChip("Essence"),
+          // filterChip("Diesel"),
+          // filterChip("Électrique/Essence",
+          //     icon: Icons.bolt, iconColor: Colors.teal),
+          // filterChip("Électrique",
+          //     icon: Icons.bolt, iconColor: Colors.blue),
+
           SizedBox(height: 8.0),
           buildFilterSection(
             title: "Couleur et Garnissage Intérieur,Exterieur",
@@ -398,9 +410,10 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
             content: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "La couleur de l'exterieur",
-                ),
+                if (filterState.isSectionVisible)
+                  Text(
+                    "La couleur de l'exterieur",
+                  ),
                 if (filterState.isSectionVisible)
                   Container(
                     margin: EdgeInsets.only(top: 8.0), // Marge externe en haut
@@ -455,15 +468,17 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
                       ],
                     ),
                   ),
-                SizedBox(height: 8),
-                Text("Peinture"),
-                buildFilterChips([
-                  "Métallisé",
-                ], _addCToItems),
+                if (filterState.isSectionVisible) SizedBox(height: 8),
+                if (filterState.isSectionVisible) Text("Peinture"),
+                if (filterState.isSectionVisible)
+                  buildFilterChips([
+                    "Métallisé",
+                  ], _addCToItems),
                 SizedBox(height: 10),
-                Text(
-                  "La couleur de l'intérieur",
-                ),
+                if (filterState.isSectionVisible)
+                  Text(
+                    "La couleur de l'intérieur",
+                  ),
                 if (filterState.isSectionVisible)
                   Container(
                     margin: EdgeInsets.only(top: 8.0), // Marge externe en haut
@@ -518,28 +533,30 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
                       ],
                     ),
                   ),
-                SizedBox(height: 10),
-                Text(
-                  "Garniture",
-                ),
-                Wrap(
-                  spacing: 8.0,
-                  children: [
-                    buildFilterChipsList([
-                      "Alcantara",
-                      "Tissu",
-                      "Cuir",
-                      "Cuir partiel",
-                      "Autres"
-                    ], (item) => _addTabToItems(item, 'garniture'),
-                        filterState.selectedGarniture),
-                    InkWell(
-                      onTap: () => print('Plus'),
-                      child: Text('Plus',
-                          style: TextStyle(color: Colors.blue, fontSize: 12)),
-                    ),
-                  ],
-                ),
+                if (filterState.isSectionVisible) SizedBox(height: 10),
+                if (filterState.isSectionVisible)
+                  Text(
+                    "Garniture",
+                  ),
+                if (filterState.isSectionVisible)
+                  Wrap(
+                    spacing: 8.0,
+                    children: [
+                      buildFilterChipsList([
+                        "Alcantara",
+                        "Tissu",
+                        "Cuir",
+                        "Cuir partiel",
+                        "Autres"
+                      ], (item) => _addTabToItems(item, 'garniture'),
+                          filterState.selectedGarniture),
+                      InkWell(
+                        onTap: () => print('Plus'),
+                        child: Text('Plus',
+                            style: TextStyle(color: Colors.blue, fontSize: 12)),
+                      ),
+                    ],
+                  ),
               ],
             ),
             isSectionVisible: filterState.isSectionVisible,
@@ -560,110 +577,116 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
               children: [
                 if (filterState.isConsommationSectionVisible)
                   Text("Consommations"),
-                buildFilterChipsList(
-                    ["Euro 1", "Euro 2", "Euro 3", "Euro 4"],
-                    (item) => _addTabToItems(item, 'emission_co2'),
-                    filterState.selectedEmissionc02),
-                InkWell(
-                  onTap: () {
-                    showDialog(
-                      context: context,
-                      builder: (BuildContext context) {
-                        return AlertDialog(
-                          title: Text('Norme d\'émissions Euro'),
-                          content: ConsommationEuro(
-                            selectedEuroValue: filterState.selectedEuroValue,
-                            onEuroSelected: (int newValue) {
-                              setState(() {
-                                filterState.selectedEuroValue = newValue;
-                              });
-                            },
-                          ),
-                          actions: [
-                            TextButton(
-                              onPressed: () {
-                                Navigator.of(context).pop();
+                if (filterState.isConsommationSectionVisible)
+                  buildFilterChipsList(
+                      ["Euro 1", "Euro 2", "Euro 3", "Euro 4"],
+                      (item) => _addTabToItems(item, 'emission_co2'),
+                      filterState.selectedEmissionc02),
+                if (filterState.isConsommationSectionVisible)
+                  InkWell(
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return AlertDialog(
+                            title: Text('Norme d\'émissions Euro'),
+                            content: ConsommationEuro(
+                              selectedEuroValue: filterState.selectedEuroValue,
+                              onEuroSelected: (int newValue) {
+                                setState(() {
+                                  filterState.selectedEuroValue = newValue;
+                                });
                               },
-                              child: Text('Fermer'),
                             ),
-                          ],
-                        );
-                      },
-                    );
-                  },
-                  child: Text(
-                    'Plus',
-                    style: TextStyle(color: Colors.blue, fontSize: 12),
+                            actions: [
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                },
+                                child: Text('Fermer'),
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    },
+                    child: Text(
+                      'Plus',
+                      style: TextStyle(color: Colors.blue, fontSize: 12),
+                    ),
                   ),
-                ),
-
-                Text("Critaires"),
+                if (filterState.isConsommationSectionVisible) Text("Critaires"),
                 SizedBox(height: 8.0),
-                Row(
-                  children: [
-                    buildColorButton(
-                        "0",
-                        Colors.green,
-                        filterState.selectedColor,
-                        (color) => _addTabToItems(color, 'crit_air')),
-                    SizedBox(width: 3.0),
-                    buildColorButton(
-                        "1",
-                        Colors.purple,
-                        filterState.selectedColor,
-                        (color) => _addTabToItems(color, 'crit_air')),
-                    SizedBox(width: 3.0),
-                    buildColorButton(
-                        "2",
-                        Colors.yellow,
-                        filterState.selectedColor,
-                        (color) => _addTabToItems(color, 'crit_air')),
-                    SizedBox(width: 3.0),
-                    buildColorButton(
-                        "3",
-                        Colors.orange,
-                        filterState.selectedColor,
-                        (color) => _addTabToItems(color, 'crit_air')),
-                    SizedBox(width: 3.0),
-                    buildColorButton(
-                        "4",
-                        Colors.brown,
-                        filterState.selectedColor,
-                        (color) => _addTabToItems(color, 'crit_air')),
-                  ],
-                ),
-                InkWell(
-                  onTap: () {
-                    showDialog(
-                      context: context,
-                      builder: (BuildContext context) {
-                        return AlertDialog(
-                          title: Text('Norme d\'émissions Euro'),
-                          content: ConsommationEuro(
-                            selectedEuroValue: filterState.selectedEuroValue,
-                            onEuroSelected: (int newValue) {
-                              setState(() {
-                                filterState.selectedEuroValue = newValue;
-                              });
-                            },
-                          ),
-                          actions: [
-                            TextButton(
-                              onPressed: () {
-                                Navigator.of(context).pop();
-                              },
-                              child: Text('Fermer'),
-                            ),
-                          ],
-                        );
-                      },
-                    );
-                  },
-                  child: Text(
-                    'Plus',
-                    style: TextStyle(color: Colors.blue, fontSize: 12),
+                if (filterState.isConsommationSectionVisible)
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal, // Défilement horizontal
+                    child: Row(
+                      children: [
+                        buildColorButton(
+                            "0",
+                            Colors.green,
+                            filterState.selectedColor,
+                            (color) => _addTabToItems(color, 'crit_air')),
+                        SizedBox(width: 3.0),
+                        buildColorButton(
+                            "1",
+                            Colors.purple,
+                            filterState.selectedColor,
+                            (color) => _addTabToItems(color, 'crit_air')),
+                        SizedBox(width: 3.0),
+                        buildColorButton(
+                            "2",
+                            Colors.yellow,
+                            filterState.selectedColor,
+                            (color) => _addTabToItems(color, 'crit_air')),
+                        SizedBox(width: 3.0),
+                        buildColorButton(
+                            "3",
+                            Colors.orange,
+                            filterState.selectedColor,
+                            (color) => _addTabToItems(color, 'crit_air')),
+                        SizedBox(width: 3.0),
+                        buildColorButton(
+                            "4",
+                            Colors.brown,
+                            filterState.selectedColor,
+                            (color) => _addTabToItems(color, 'crit_air')),
+                      ],
+                    ),
                   ),
-                ),
+                if (filterState.isConsommationSectionVisible)
+                  InkWell(
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return AlertDialog(
+                            title: Text('Norme d\'émissions Euro'),
+                            content: ConsommationEuro(
+                              selectedEuroValue: filterState.selectedEuroValue,
+                              onEuroSelected: (int newValue) {
+                                setState(() {
+                                  filterState.selectedEuroValue = newValue;
+                                });
+                              },
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                },
+                                child: Text('Fermer'),
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    },
+                    child: Text(
+                      'Plus',
+                      style: TextStyle(color: Colors.blue, fontSize: 12),
+                    ),
+                  ),
                 SizedBox(height: 16.0),
 
                 // Vignette écologique
@@ -694,46 +717,51 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
             content: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("Année"),
-                SizedBox(height: 8.0),
-                buildFilterChipsList([
-                  "2024",
-                  "2023",
-                  "2022",
-                  "2021",
-                  "2019",
-                  "2018",
-                  "2017",
-                  "2015",
-                  "2000",
-                ], (item) => _addTabToItems(item, 'annee'),
-                    filterState.selectedAnnee),
-                InkWell(
-                  onTap: () => _navigateToColorSelection(context),
-                  child: Container(
-                    margin: EdgeInsets.only(
-                        top: 14.0), // Marge pour l'élément "Plus"
-                    child: Text(
-                      'Plus',
-                      style: TextStyle(
-                        color: Colors.blue,
-                        fontSize: 11,
+                if (filterState.isYearSectionVisible) Text("Année"),
+                if (filterState.isYearSectionVisible) SizedBox(height: 8.0),
+                if (filterState.isYearSectionVisible)
+                  buildFilterChipsList([
+                    "2024",
+                    "2023",
+                    "2022",
+                    "2021",
+                    "2019",
+                    "2018",
+                    "2017",
+                    "2015",
+                    "2000",
+                  ], (item) => _addTabToItems(item, 'annee'),
+                      filterState.selectedAnnee),
+                if (filterState.isYearSectionVisible)
+                  InkWell(
+                    onTap: () => _navigateToColorSelection(context),
+                    child: Container(
+                      margin: EdgeInsets.only(
+                          top: 14.0), // Marge pour l'élément "Plus"
+                      child: Text(
+                        'Plus',
+                        style: TextStyle(
+                          color: Colors.blue,
+                          fontSize: 11,
+                        ),
                       ),
                     ),
                   ),
-                ),
+                if (filterState.isYearSectionVisible) SizedBox(height: 8.0),
+                if (filterState.isYearSectionVisible)
+                  if (filterState.isMileageSectionVisible)
+                    if (filterState.isYearSectionVisible)
+                      Text("Kilométrage (km)"),
                 SizedBox(height: 8.0),
-                if (filterState.isMileageSectionVisible)
-                  Text("Kilométrage (km)"),
-                SizedBox(height: 8.0),
-                if (filterState.isMileageSectionVisible)
-                  buildFilterTabInt([
-                    ["20000"],
-                    ["57190"],
-                    ["84147"],
-                    ["57190 - 84147"]
-                  ], (item) => _addTabToItems(item, 'kilometrage'),
-                      filterState.selectedKilometrage),
+                if (filterState.isYearSectionVisible)
+                  if (filterState.isMileageSectionVisible)
+                    buildFilterTabInt([
+                      ["20000"],
+                      ["57190"],
+                      ["84147"],
+                      ["57190 - 84147"]
+                    ], (item) => _addTabToItems(item, 'kilometrage'),
+                        filterState.selectedKilometrage),
                 if (filterState.isMileageSectionVisible)
                   Text("Type de châssis"),
                 SizedBox(height: 8.0),
@@ -749,143 +777,130 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
               ],
             ),
           ),
+
           buildFilterSection(
-              title: "Nombre de portes",
-              icon: Icons.door_sliding,
-              isSectionVisible: filterState.isMileageSectionVisible,
-              toggleVisibility: () {
-                setState(() {
-                  filterState.isMileageSectionVisible =
-                      !filterState.isMileageSectionVisible;
-                });
-              },
-              toggleText:
-                  filterState.isMileageSectionVisible ? "Moins" : "Plus",
-              content: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (filterState.isMileageSectionVisible)
-                      buildFilterTabInt([
-                        ["2 - 3"],
-                        ["4 - 5"],
-                        ["6 - 7"],
-                      ], (item) => _addTabToItems(item, 'nombre_de_porte'),
-                          filterState.selectedNombreDePorte),
-                  ])),
-          buildFilterSection(
-              title: "Nombre de sièges",
-              icon: Icons.chair,
-              isSectionVisible: true,
-              toggleVisibility: () {},
-              toggleText: "",
-              content: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (filterState.isMileageSectionVisible)
-                      buildFilterTabInt([
-                        ["1 - 2"],
-                        ["3 - 5"],
-                        ["6 - 8"],
-                        ["9 - 32"]
-                      ], (item) => _addTabToItems(item, 'nombre_de_place'),
-                          filterState.selectedNombreDePlace),
-                  ])),
-          SizedBox(height: 16.0),
-          buildFilterSection(
-            title: 'Prix et paiement',
-            icon: Icons.euro,
-            isSectionVisible: filterState.isSectionVisible,
+            title: 'Données techniques',
+            icon: Icons.electrical_services,
+            isSectionVisible: true,
             toggleVisibility: () {
               setState(() {
-                filterState.isVisiblePrix = !filterState.isVisiblePrix;
+                filterState.togglePowerVisibility =
+                    !filterState.togglePowerVisibility;
               });
             },
-            toggleText: filterState.isVisiblePrix
-                ? 'Masquer tous les filtres inutilisés'
-                : 'Afficher tous les filtres',
-            content: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Prix d'achat
-                ElevatedButton(
-                  onPressed: () {},
-                  child: Text('Prix d\'achat'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black,
-                    foregroundColor: Colors.white,
-                  ),
-                ),
-                SizedBox(height: 16),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        decoration: InputDecoration(
-                          labelText: 'De',
-                          border: OutlineInputBorder(),
+            toggleText: filterState.isPowerSectionVisible
+                ? "Masquer tous les filtres inutilisés"
+                : "Afficher les filtres",
+            content:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Wrap(
+                spacing: 8.0,
+                runSpacing: 8.0,
+                children: [
+                  if (filterState.togglePowerVisibility)
+                    buildSectionTitle("Puissance"),
+                  if (filterState.togglePowerVisibility)
+                    Row(
+                      children: [
+                        ToggleButtons(
+                          isSelected: [
+                            filterState.isCHSelected,
+                            !filterState.isCHSelected
+                          ],
+                          onPressed: (int index) {
+                            setState(() {
+                              filterState.isCHSelected = index == 0;
+                              filterState.fromController.clear();
+                              filterState.toController.clear();
+                            });
+                          },
+                          borderRadius: BorderRadius.circular(20),
+                          selectedColor: Colors.white,
+                          color: Colors.black,
+                          fillColor: Colors.black,
+                          constraints:
+                              BoxConstraints(minHeight: 36.0, minWidth: 60.0),
+                          children: [
+                            Text("CH"), // puissance_fiscal
+                            Text("KW"), // puissance_din
+                          ],
                         ),
-                      ),
+                      ],
                     ),
-                    SizedBox(width: 16),
-                    Expanded(
-                      child: TextField(
-                        decoration: InputDecoration(
-                          labelText: 'À',
-                          border: OutlineInputBorder(),
+                  if (filterState.togglePowerVisibility)
+                    Row(
+                      children: [
+                        buildInputField(
+                          "De",
+                          filterState.fromController,
+                          _handlePowerRangeUpdate,
+                          filterState.isFromValid,
                         ),
-                      ),
+                        SizedBox(width: 12.0),
+                        buildInputField(
+                          "À",
+                          filterState.toController,
+                          _handlePowerRangeUpdate,
+                          filterState.isToValid,
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-                SizedBox(height: 16),
-                // SuperDEAL et TVA déductible
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('SuperDEAL'),
-                    Checkbox(value: false, onChanged: (value) {}),
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('TVA déductible'),
-                    Checkbox(value: false, onChanged: (value) {}),
-                  ],
-                ),
-                SizedBox(height: 16),
-                // Estimation de prix
-                Row(
-                  children: [
-                    Icon(Icons.info_outline, color: Colors.grey),
-                    SizedBox(width: 8),
-                    Text(
-                      'Estimation de prix',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                  SizedBox(height: 16.0),
+                  if (filterState.togglePowerVisibility)
+                    buildSectionTitle("Carburant"),
+                  if (filterState.togglePowerVisibility)
+                    buildFilterChipsList([
+                      "Essence",
+                      "Diesel",
+                      "Électrique",
+                      "hybride",
+                    ], (item) => _addTabToItems(item, 'type_carburant'),
+                        filterState.selectedtypecarburant),
+                  if (filterState.togglePowerVisibility)
+                    GestureDetector(
+                      onTap: () {},
+                      child: Text("Plus", style: TextStyle(color: Colors.blue)),
                     ),
-                  ],
-                ),
-                SizedBox(height: 8),
-                // Les différents niveaux de prix
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                ],
+              ),
+              if (filterState.togglePowerVisibility)
+                buildSectionTitle("Transmission"),
+              if (filterState.togglePowerVisibility)
+                Wrap(
+                  spacing: 8.0,
+                  runSpacing: 8.0,
                   children: [
-                    priceChip('Très bon prix', true),
-                    priceChip('Bon prix', false),
-                    priceChip('Prix correct', true),
+                    if (filterState.togglePowerVisibility)
+                      buildFilterChipsList([
+                        "Automatique",
+                        "Manuelle",
+                      ], (item) => _addTabToItems(item, 'boite_de_vitesse'),
+                          filterState.selectedBoitedeVitesse),
                   ],
                 ),
-              ],
-            ),
+              if (filterState.togglePowerVisibility)
+                buildSectionTitle("Nombre de porte"),
+              if (filterState.togglePowerVisibility)
+                buildFilterTabInt([
+                  ["2 - 3"],
+                  ["4 - 5"],
+                  ["6 - 7"],
+                ], (item) => _addTabToItems(item, 'nombre_de_porte'),
+                    filterState.selectedNombreDePorte),
+              if (filterState.togglePowerVisibility)
+                buildSectionTitle("Nombre de siège"),
+              if (filterState.togglePowerVisibility)
+                buildFilterTabInt([
+                  ["1 - 2"],
+                  ["3 - 5"],
+                  ["6 - 8"],
+                  ["9 - 32"]
+                ], (item) => _addTabToItems(item, 'nombre_de_place'),
+                    filterState.selectedNombreDePlace),
+            ]),
           ),
-          // selectedType_vehicule
-          // filterChip("Essence"),
-          // filterChip("Diesel"),
-          // filterChip("Électrique/Essence",
-          //     icon: Icons.bolt, iconColor: Colors.teal),
-          // filterChip("Électrique",
-          //     icon: Icons.bolt, iconColor: Colors.blue),
 
+          SizedBox(height: 16.0),
           buildFilterSection(
             title: 'Équipements du véhicule',
             icon: Icons.chair, // Icône correspondant
@@ -920,6 +935,93 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
               ],
             ),
           ),
+
+          buildFilterSection(
+            title: 'Historique du véhicule',
+            icon: Icons.chair, // Icône correspondant
+            isSectionVisible: filterState.isSectionVisible,
+            toggleVisibility: () {
+              setState(() {
+                filterState.isVisibleEquipement =
+                    !filterState.isVisibleEquipement;
+              });
+            },
+            toggleText:
+                filterState.isSectionVisible ? "Masquer tout" : "Afficher tout",
+            content: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Affichage dynamique des cases à cocher avec checkbox à droite
+                ...historique_vehicule.entries.map((entry) {
+                  return CheckboxListTile(
+                    value: entry.value,
+                    onChanged: (bool? value) {
+                      setState(() {
+                        historique_vehicule[entry.key] = value ?? false;
+                      });
+                    },
+                    title: Text(entry.key),
+                    controlAffinity:
+                        ListTileControlAffinity.trailing, // Checkbox à droite
+                    activeColor: Colors.blue,
+                    dense: true,
+                  );
+                }).toList(),
+                Text("Etat du vehicule"),
+                buildFilterChipsList([
+                  "Non endommagé",
+                  "Endommagé",
+                ], (item) => _addTabToItems(item, 'etat_vehicule'),
+                    filterState.selectedEtatVehicule),
+              ],
+            ),
+          ),
+
+          buildFilterSection(
+            title: 'Vendeur et certifications',
+            icon: Icons.chair, // Icône correspondant
+            isSectionVisible: filterState.isSectionVisible,
+            toggleVisibility: () {
+              setState(() {
+                filterState.isVisibleEquipement =
+                    !filterState.isVisibleEquipement;
+              });
+            },
+            toggleText:
+                filterState.isSectionVisible ? "Masquer tout" : "Afficher tout",
+            content: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                buildSectionTitle("Vendeur"),
+
+                buildFilterChipsList([
+                  "Professionnel",
+                  "Particuliers",
+                  "Agent",
+                  "Garagiste",
+                  "Intermédiaire",
+                ], (item) => _addTabToItems(item, 'vendeur'),
+                    filterState.selectedVender),
+
+                // Affichage dynamique des cases à cocher avec checkbox à droite
+                ...garanties.entries.map((entry) {
+                  return CheckboxListTile(
+                    value: entry.value,
+                    onChanged: (bool? value) {
+                      setState(() {
+                        garanties[entry.key] = value ?? false;
+                      });
+                    },
+                    title: Text(entry.key),
+                    controlAffinity:
+                        ListTileControlAffinity.trailing, // Checkbox à droite
+                    activeColor: Colors.blue,
+                    dense: true,
+                  );
+                }).toList(),
+              ],
+            ),
+          ),
         ],
       ),
       floatingActionButton: SizedBox(
@@ -931,7 +1033,9 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
               context,
               PageRouteBuilder(
                 pageBuilder: (context, animation, secondaryAnimation) =>
-                    AnnonceListScreen(annonces: filterState.annonces),
+                    AnnonceListScreen(
+                        annonces: filterState.annonces,
+                        count: filterState.count_annonce),
                 transitionsBuilder:
                     (context, animation, secondaryAnimation, child) {
                   const begin = Offset(1.0, 0.0);
@@ -955,7 +1059,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
             ),
           ),
           icon: const Icon(Icons.search, size: 24),
-          backgroundColor: Colors.amber.shade700,
+          backgroundColor: CodeCouleur.lightTheme.primaryColor,
           foregroundColor: Colors.white,
           elevation: 8,
           shape: RoundedRectangleBorder(
