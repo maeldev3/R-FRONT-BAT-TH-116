@@ -66,7 +66,14 @@ class _DrawerWidgetState extends State<DrawerWidget> {
       child: Column(
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+            // padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+            padding: const EdgeInsets.only(
+                left: 20, // Padding à gauche
+                right: 20, // Padding à droite
+                top: 40, // Padding en haut
+                bottom: 40 // Padding en bas
+                ),
+
             decoration: BoxDecoration(
               color: Colors.blueGrey[700],
             ),
@@ -390,44 +397,6 @@ class _DrawerWidgetState extends State<DrawerWidget> {
       ),
     );
   }
-
-// // The updated _buildListTile method
-//   Widget _buildListTile({
-//     required String title,
-//     required IconData icon,
-//     String? trailing,
-//     required BuildContext context,
-//     required VoidCallback onTap, // Add the onTap parameter
-//   }) {
-//     return ListTile(
-//       leading: Icon(icon, color: Colors.deepPurple),
-//       title: Text(
-//         title,
-//         style: const TextStyle(
-//           fontSize: 16,
-//           // fontWeight: FontWeight.w500,
-//         ),
-//       ),
-//       trailing: trailing != null
-//           ? Container(
-//               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-//               decoration: BoxDecoration(
-//                 color: Colors.green,
-//                 borderRadius: BorderRadius.circular(12),
-//               ),
-//               child: Text(
-//                 trailing,
-//                 style: const TextStyle(
-//                   color: Colors.white,
-//                   fontSize: 12,
-//                   fontWeight: FontWeight.bold,
-//                 ),
-//               ),
-//             )
-//           : null,
-//       onTap: onTap, // Pass the onTap callback
-//     );
-//   }
 
   Widget _buildListTile({
     required String title,

@@ -12,25 +12,25 @@ class AnnonceApiService {
   final String apiUrl = AppConfig.baseUrl;
   final AuthService authService = AuthService();
 
-  // Future<http.Response> sendAnnonce(Map<String, dynamic> data) async {
-  //   final uri = Uri.parse('$apiUrl/annonces/store');
+  Future<http.Response> saveSearche(Map<String, dynamic> data) async {
+    final uri = Uri.parse('$apiUrl/saved-searches');
 
-  //   // Récupérer les en-têtes d'authentification
-  //   final headers = await authService.getHeaders();
+    // Récupérer les en-têtes d'authentification
+    final headers = await authService.getHeaders();
 
-  //   // Envoyer les données à l'API en utilisant la méthode POST
-  //   final response = await http.post(
-  //     uri,
-  //     headers: headers,
-  //     body: jsonEncode(data),
-  //   );
+    // Envoyer les données à l'API en utilisant la méthode POST
+    final response = await http.post(
+      uri,
+      headers: headers,
+      body: jsonEncode(data),
+    );
 
-  //   if (response.statusCode == 201) {
-  //     return jsonDecode(response.body);
-  //   } else {
-  //     throw Exception('Failed to create annonce');
-  //   }
-  // }
+    if (response.statusCode == 201) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception('Failed to create save searche');
+    }
+  }
 
   Future<void> sendAnnonce(
       Map<String, dynamic> data, List<File> _selectedImages) async {
@@ -127,7 +127,6 @@ class AnnonceApiService {
       if (response.statusCode == 200) {
         // Décoder la réponse JSON
         final Map<String, dynamic> jsonResponse = json.decode(response.body);
-        print('jsonResponse $jsonResponse');
         // Vérifier si la clé 'annonces' est présente
         if (jsonResponse.containsKey('annonces')) {
           // Créer et retourner un objet AnnoncesResponse

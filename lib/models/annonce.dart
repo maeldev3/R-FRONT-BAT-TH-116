@@ -10,6 +10,7 @@ class Annonce {
   final String? type;
   final String? transactionType;
   final String? status;
+  final String? indicateur_de_prix;
   final double? price;
   final bool? isSold;
   int? client_id;
@@ -56,6 +57,7 @@ class Annonce {
     this.garage,
     this.status,
     this.vehicule,
+    this.indicateur_de_prix,
   });
 
   factory Annonce.fromJson(Map<String, dynamic> json) {
@@ -66,6 +68,7 @@ class Annonce {
       type: json['type'] as String? ?? 'Type inconnu',
       transactionType: json['transaction_type'] as String? ?? 'Non spécifié',
       status: json['status'] as String? ?? 'Non spécifié',
+      indicateur_de_prix: json['status'] as String? ?? '',
       client_id: json['client_id'] as int?,
       automoto_id: json['automoto_id'] as int?,
       garage_id: json['garage_id'] as int?,

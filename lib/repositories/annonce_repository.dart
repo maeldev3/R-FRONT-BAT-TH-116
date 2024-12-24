@@ -20,6 +20,8 @@ class AnnonceRepository {
   //   return await apiService.fetchfilterAnnonces();
   // }
 
+  // saveSearche
+
   Future<AnnoncesResponse> filterAnnonce(Map<String, String> filters) async {
     return await apiService
         .fetchfilterAnnonces(filters); // Passez les filtres à l'API

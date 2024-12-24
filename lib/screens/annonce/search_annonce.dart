@@ -75,7 +75,6 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
 
   void _addTabToItems(item, String type) {
     setState(() {
-      print('item $item');
       // Déterminer la liste cible et le texte associé
       // List<String> targetList = _getTargetList(type);
       FilterSwtich filterSwtich = FilterSwtich(filterState);
@@ -106,6 +105,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
 
   void _handleItemDeletion(item) {
     setState(() {
+      print('deletes $item');
       filterState.items.remove(item);
       filterState.selectedExteriorColors.remove(item.key);
       filterState.selectedInteriorColors.remove(item.key);
@@ -164,7 +164,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
 
   // Méthode pour récupérer les annonces
   Future<void> _fetchAnnonces() async {
-    Map<String, String> filters = createFilters(
+    filterState.filters = createFilters(
       filterState.selectedExteriorColors,
       filterState.selectedInteriorColors,
       filterState.selectedGarniture,
@@ -184,8 +184,8 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
     );
 
     try {
-      final response =
-          await filterState.annonceRepository.filterAnnonce(filters);
+      final response = await filterState.annonceRepository
+          .filterAnnonce(filterState.filters);
       setState(() {
         filterState.count_annonce = response.count;
         filterState.annonces = response.annonces;
@@ -430,27 +430,32 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
                               "Noir",
                               Colors.black,
                               filterState.selectedColor,
-                              (color) => _addTabToItems(color, 'exterieur')),
+                              (color) =>
+                                  _addTabToItems(color, 'couleur_exterieur')),
                         buildColorButton(
                             "Gris",
                             Colors.grey,
                             filterState.selectedColor,
-                            (color) => _addTabToItems(color, 'exterieur')),
+                            (color) =>
+                                _addTabToItems(color, 'couleur_exterieur')),
                         buildColorButton(
                             "Argent",
                             Colors.blueGrey,
                             filterState.selectedColor,
-                            (color) => _addTabToItems(color, 'exterieur')),
+                            (color) =>
+                                _addTabToItems(color, 'couleur_exterieur')),
                         buildColorButton(
                             "Blanc",
                             Colors.white,
                             filterState.selectedColor,
-                            (color) => _addTabToItems(color, 'exterieur')),
+                            (color) =>
+                                _addTabToItems(color, 'couleur_exterieur')),
                         buildColorButton(
                             "Bleu",
                             Colors.blue,
                             filterState.selectedColor,
-                            (color) => _addTabToItems(color, 'exterieur')),
+                            (color) =>
+                                _addTabToItems(color, 'couleur_exterieur')),
                         InkWell(
                           onTap: () => _navigateToColorSelection(context),
                           child: Container(
@@ -1009,7 +1014,14 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
                     value: entry.value,
                     onChanged: (bool? value) {
                       setState(() {
+                        // Met à jour la valeur de la garantie
                         garanties[entry.key] = value ?? false;
+
+                        // Ajoute l'élément à l'état si la case est cochée
+                        if (value == true) {
+                          _addTabToItems(entry.key, 'garanties');
+                          filterState.selectedGaranties = entry.key;
+                        }
                       });
                     },
                     title: Text(entry.key),
@@ -1034,8 +1046,12 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
               PageRouteBuilder(
                 pageBuilder: (context, animation, secondaryAnimation) =>
                     AnnonceListScreen(
-                        annonces: filterState.annonces,
-                        count: filterState.count_annonce),
+                  annonces: filterState.annonces,
+                  count: filterState.count_annonce,
+                  filters: filterState.filters,
+                  items: filterState.items,
+                  onItemDeleted: _handleItemDeletion,
+                ),
                 transitionsBuilder:
                     (context, animation, secondaryAnimation, child) {
                   const begin = Offset(1.0, 0.0);

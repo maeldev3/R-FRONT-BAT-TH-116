@@ -1,5 +1,6 @@
 import 'package:automoto/models/Equipement.dart';
 import 'package:automoto/repositories/equipement_reporitory.dart';
+import 'package:automoto/widgets/annonce/custome_field_vehicule_annonce.dart';
 import 'package:automoto/widgets/vehucle/add/caracteristique_widget.dart';
 import 'package:automoto/widgets/vehucle/add/data/caracteristique_data.dart';
 import 'package:automoto/widgets/vehucle/add/emissionc02.dart';
@@ -20,7 +21,12 @@ final List<String> data_critaires = [
   '5',
   'Non classé'
 ];
-final List<String> etat_vehicules = ['Non endommagé', 'Endommagé'];
+final List<String> etat_vehicules = [
+  'Non endommage',
+  'Endommagé',
+  'Excellent',
+  'Mauvais'
+];
 
 final List<String> data_emission_co02 = [
   'Euro 1',
@@ -46,6 +52,8 @@ class AllEquipement extends StatefulWidget {
   final TextEditingController caracteristiqueController;
   final TextEditingController etatVehiculeController;
   final TextEditingController emissionC02Controller;
+  final TextEditingController valeurNeuveController;
+
   final GlobalKey<FormState> formKey;
   const AllEquipement({
     required this.onSelectionChanged,
@@ -53,6 +61,7 @@ class AllEquipement extends StatefulWidget {
     required this.caracteristiqueController,
     required this.etatVehiculeController,
     required this.emissionC02Controller,
+    required this.valeurNeuveController,
     required this.formKey,
     Key? key,
   }) : super(key: key);
@@ -196,6 +205,13 @@ class _AllEquipementState extends State<AllEquipement> {
                       widget.onSelectionChanged(_selectedEquipments);
                     });
                   },
+                ),
+                SizedBox(height: 10),
+                CustomeFieldVehiculeAnnonce(
+                  controller: widget.valeurNeuveController,
+                  label: 'Valeur neuve',
+                  required: true,
+                  inputType: TextInputType.number,
                 ),
                 SizedBox(height: 10),
               ],

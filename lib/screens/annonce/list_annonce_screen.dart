@@ -1,9 +1,40 @@
+// import 'package:automoto/models/annonce.dart';
+// import 'package:automoto/screens/annonce/add_annonce.dart';
+// import 'package:automoto/screens/annonce/filtre/filters_page.dart';
+// import 'package:automoto/screens/annonce/search_annonce.dart';
+// import 'package:automoto/screens/annonce/step_create_annonce.dart';
+// import 'package:automoto/themes/code_couleur.dart';
+// import 'package:flutter/material.dart';
+// import '../../repositories/annonce_repository.dart';
+// import '../../api/api_annonce.dart';
+// import '../../widgets/annonce/add_annonce.dart';
+// import '../../widgets/annonce/list_annonce.dart';
+
+// class AnnonceListScreen extends StatefulWidget {
+//   final List<Annonce> annonces;
+//   final count;
+//   final Map<String, String> filters; // Type spécifié pour les filtres
+
+//   @override
+//   const AnnonceListScreen(
+//       {Key? key, required this.annonces, required this.count})
+//       : super(key: key);
+
+//   _AnnonceListScreenState createState() => _AnnonceListScreenState();
+// }
+
+import 'dart:convert';
+
 import 'package:automoto/models/annonce.dart';
+import 'package:automoto/models/filter_item.dart';
 import 'package:automoto/screens/annonce/add_annonce.dart';
 import 'package:automoto/screens/annonce/filtre/filters_page.dart';
 import 'package:automoto/screens/annonce/search_annonce.dart';
 import 'package:automoto/screens/annonce/step_create_annonce.dart';
 import 'package:automoto/themes/code_couleur.dart';
+import 'package:automoto/widgets/annonce/filtre/ma_recherche/ma_recherche.dart';
+import 'package:automoto/widgets/annonce/filtre/request/filter_state.dart';
+import 'package:automoto/widgets/annonce/filtre/request/filters.dart';
 import 'package:flutter/material.dart';
 import '../../repositories/annonce_repository.dart';
 import '../../api/api_annonce.dart';
@@ -12,13 +43,21 @@ import '../../widgets/annonce/list_annonce.dart';
 
 class AnnonceListScreen extends StatefulWidget {
   final List<Annonce> annonces;
-  final count;
+  final int count; // Ajout d'un type explicite
+  final Map<String, String> filters; // Type spécifié pour les filtres
+  final List<FilterItem> items;
+  final Function(dynamic item) onItemDeleted;
+
+  const AnnonceListScreen({
+    Key? key,
+    required this.annonces,
+    required this.count,
+    required this.filters,
+    this.items = const [], // Initialisation par défaut pour `items`
+    required this.onItemDeleted, // Inclusion du callback
+  }) : super(key: key);
 
   @override
-  const AnnonceListScreen(
-      {Key? key, required this.annonces, required this.count})
-      : super(key: key);
-
   _AnnonceListScreenState createState() => _AnnonceListScreenState();
 }
 
@@ -27,16 +66,100 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
   List<Annonce> _annonces = [];
   late AnnonceRepository _annonceRepository;
   List<Annonce> _filteredAnnonces = [];
+  final FilterState filterState = FilterState();
+  List<FilterItem> _items = [];
+  int _count = 0;
+  Map<String, String> _filters = {};
+  final AnnonceApiService _apiAnnonce = AnnonceApiService();
 
   @override
   void initState() {
     super.initState();
 
-    _annonces = widget.annonces;
-    _filteredAnnonces = _annonces;
+    // _annonces = widget.annonces;
+    // _filteredAnnonces = _annonces;
+    print('filtesrs ${widget.filters}');
 
-    // _annonceRepository = AnnonceRepository(apiService: AnnonceApiService());
-    // _fetchAnnonces();
+    filterState.annonceRepository =
+        AnnonceRepository(apiService: AnnonceApiService());
+    _fetchAnnonces();
+
+    _items = widget.items;
+    _count = widget.count;
+    _filters = widget.filters;
+  }
+
+  // void _handleItemDeletion(item) {
+  //   setState(() {
+  //     print('Item supprimé : $item');
+
+  //     // Supprimer l'élément de la liste _items
+  //     _items.remove(item);
+
+  //     // Supprimer l'élément dans chaque catégorie du filterState
+  //     _removeItemFromFilter(filterState.selectedExteriorColors, item.key);
+  //     _removeItemFromFilter(filterState.selectedInteriorColors, item.key);
+  //     _removeItemFromFilter(filterState.selectedGarniture, item.key);
+  //     _removeItemFromFilter(filterState.selectedEmissionc02, item.key);
+  //     _removeItemFromFilter(filterState.selectedCritairs, item.key);
+  //     _removeItemFromFilter(filterState.selectedType_vehicule, item.key);
+  //     _removeItemFromFilter(filterState.selectedBoitedeVitesse, item.key);
+  //     _removeItemFromFilter(filterState.selectedAnnee, item.key);
+  //     _removeItemFromFilter(filterState.selectedtypecarburant, item.key);
+  //     _removeItemFromFilter(filterState.selectedKilometrage, item.key);
+  //     _removeItemFromFilter(filterState.selectedNombreDePorte, item.key);
+  //     _removeItemFromFilter(filterState.selectedNombreDePlace, item.key);
+  //     _removeItemFromFilter(filterState.selectedPuissanceDin, item.key);
+  //     _removeItemFromFilter(filterState.selectedPuissanceFiscal, item.key);
+  //     _removeItemFromFilter(filterState.selectedEtatVehicule, item.key);
+  //     _removeItemFromFilter(filterState.selectedVender, item.key);
+  //   });
+
+  //   _fetchAnnonces();
+  //   filterState.scrollController.animateTo(
+  //     filterState.scrollController.position.maxScrollExtent,
+  //     duration: const Duration(milliseconds: 300),
+  //     curve: Curves.easeOut,
+  //   );
+  // }
+
+// Fonction utilitaire pour supprimer un élément d'une liste
+  void _removeItemFromFilter(List<String>? filterList, String? key) {
+    if (filterList != null && key != null) {
+      filterList.remove(key);
+    }
+  }
+
+  // Méthode pour récupérer les annonces
+  Future<void> _fetchAnnonces() async {
+    try {
+      final response =
+          await filterState.annonceRepository.filterAnnonce(_filters);
+      setState(() {
+        filterState.count_annonce = response.count;
+        filterState.annonces = response.annonces;
+        _filteredAnnonces = widget.annonces;
+      });
+      print('count ${filterState.count_annonce}');
+      print('response $response');
+      //  print('count ${filterState.annonces}');
+      // print('annonces $_annonces');
+    } catch (e) {
+      // Gérer l'erreur si nécessaire
+      print('Erreur lors de la récupération des annonces: $e');
+    }
+  }
+
+  // Fonction pour gérer la suppression d'un élément
+  void _handleItemDeleted(FilterItem item) {
+    setState(() {
+      print(item);
+      _items.remove(item);
+      // List<String> valuesList = _filters.values.toList();
+      // print(valuesList); // ['Noir', 'Gris', 'Manuelle']
+    });
+    widget.onItemDeleted(item);
+    _fetchAnnonces();
   }
 
   // Future<void> _fetchAnnonces() async {
@@ -54,7 +177,6 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
   //     print(error); // Debug: print error message
   //   }
   // }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -68,21 +190,6 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
             color: Colors.black, // Changez la couleur si nécessaire
           ),
         ),
-        // actions: <Widget>[
-        //   IconButton(
-        //     icon: Icon(Icons.arrow_upward), // Icône de flèche vers le haut
-        //     onPressed: () {
-        //       // Action à exécuter lorsque l'icône est pressée
-        //     },
-        //   ),
-        //   IconButton(
-        //     icon: Icon(Icons.arrow_downward), // Icône de flèche vers le bas
-        //     onPressed: () {
-        //       // Action à exécuter lorsque l'icône est pressée
-        //     },
-        //   ),
-        // ],
-
         actions: <Widget>[
           PopupMenuButton<String>(
             icon: Icon(Icons.sort), // Icône principale
@@ -120,14 +227,28 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
           ),
         ],
       ),
-
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Column(
           children: [
+            // MaRecherche(
+            //   title: 'Ma recherche',
+            //   items: widget.items,
+            //   scrollController: filterState.scrollController,
+            //   onItemDeleted: (item) => widget.onItemDeleted(item),
+            // ),
+
+            MaRecherche(
+              title: 'Ma recherche',
+              items: _items, // Passez les items mis à jour ici
+              scrollController: filterState.scrollController,
+              onItemDeleted: (item) => _handleItemDeleted(item),
+            ),
+
             Row(
               children: [
                 // Champ de recherche
+
                 Expanded(
                   child: Container(
                     margin: const EdgeInsets.only(
@@ -215,12 +336,6 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
           ],
         ),
       ),
-
-      // floatingActionButton: FloatingActionButton(
-      //   onPressed: () => _showAddAnnonceModal(context),
-      //   child: Icon(Icons.add),
-      // ),
-
       floatingActionButton: Stack(
         children: [
           Align(
@@ -235,9 +350,15 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
                 height: 50.0, // Hauteur souhaitée
                 width: 300.0, // Largeur souhaitée
                 child: FloatingActionButton.extended(
-                  onPressed: () {
+                  onPressed: () async {
                     // Action pour "Sauvegarder la recherche"
                     print("Recherche sauvegardée");
+                    final Map<String, dynamic> data = {
+                      'name': 'search',
+                      'criteria': _filters,
+                    };
+
+                    await _apiAnnonce.saveSearche(data);
                   },
                   label: Text(
                     "Sauvegarder la recherche",
