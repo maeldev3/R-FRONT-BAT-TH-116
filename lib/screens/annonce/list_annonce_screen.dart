@@ -358,7 +358,35 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
                       'criteria': _filters,
                     };
 
-                    await _apiAnnonce.saveSearche(data);
+                    // await _apiAnnonce.saveSearche(data);
+                    try {
+                      // Appeler la méthode pour sauvegarder la recherche
+                      await _apiAnnonce.saveSearche(data);
+
+                      // Afficher un Snackbar si la sauvegarde est réussie
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            "Recherche sauvegardée avec succès !",
+                            style: TextStyle(fontSize: 16),
+                          ),
+                          backgroundColor: Colors.green,
+                          duration: Duration(seconds: 3),
+                        ),
+                      );
+                    } catch (e) {
+                      // Afficher un message d'erreur si la sauvegarde échoue
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            "Échec de la sauvegarde. Veuillez réessayer.",
+                            style: TextStyle(fontSize: 16),
+                          ),
+                          backgroundColor: Colors.red,
+                          duration: Duration(seconds: 3),
+                        ),
+                      );
+                    }
                   },
                   label: Text(
                     "Sauvegarder la recherche",
