@@ -228,22 +228,22 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
 
               SizedBox(height: 24),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Les services du garages',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.blueGrey[800],
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 10),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     Text(
+              //       'Les services du garages',
+              //       style: TextStyle(
+              //         fontSize: 16,
+              //         fontWeight: FontWeight.bold,
+              //         color: Colors.blueGrey[800],
+              //       ),
+              //     ),
+              //   ],
+              // ),
+              // SizedBox(height: 10),
 
-              const AllMotifWidget(),
+              // const AllMotifWidget(),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

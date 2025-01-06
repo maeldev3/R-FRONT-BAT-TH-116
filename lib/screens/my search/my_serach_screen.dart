@@ -1,5 +1,7 @@
 import 'package:automoto/models/annonce_search_response.dart';
+import 'package:automoto/models/filter_item.dart';
 import 'package:automoto/screens/annonce/list_annonce_screen.dart';
+import 'package:automoto/widgets/annonce/filtre/request/update_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:automoto/models/annonce.dart';
 import 'package:automoto/repositories/myserach_repository.dart';
@@ -16,6 +18,9 @@ final _mysearchRepository = MyserachRepository();
 class _SearchPageState extends State<MySerachScreen> {
   bool isLoadingViewRecent = false;
   List<AnnonceSearchResponse> data = [];
+  List<FilterItem> _items = [];
+
+  FilterupdateSwitch filterUpdateSwtich = FilterupdateSwitch();
 
   List<Annonce> annonces = [];
   List<dynamic> listsearchAnnone = [];
@@ -84,7 +89,7 @@ class _SearchPageState extends State<MySerachScreen> {
   @override
   void initState() {
     super.initState();
-    fetchRecentView(); // Call the function on widget initialization
+    // fetchRecentView(); // Call the function on widget initialization
     fetchMysearchAll();
   }
 
@@ -106,7 +111,7 @@ class _SearchPageState extends State<MySerachScreen> {
                 final search = listsearchAnnone[index]['search'];
                 print('search $search');
 
-                // final vehicule = annonce['vehicule'];
+                final dataItems = filterUpdateSwtich.processCriteria(search);
 
                 final dynamic annonce = listsearchAnnone[index]['annonce'];
 
@@ -117,8 +122,6 @@ class _SearchPageState extends State<MySerachScreen> {
                         return Annonce.fromJson(item as Map<String, dynamic>);
                       }).toList()
                     : [Annonce.fromJson(annonce as Map<String, dynamic>)];
-
-                print('items $items');
 
                 return SavedSearchCard(
                   title: 'Recherche sauvegardée',
@@ -135,9 +138,8 @@ class _SearchPageState extends State<MySerachScreen> {
                             Annonce.fromJson(annonce as Map<String, dynamic>)
                           ],
                           count: 1, // Nombre d'annonces à afficher
-                          filters: Map<String, String>.from(
-                              search), // Conversion explicite
-                          items: [], // Items supplémentaires si nécessaires
+                          filters: Map<String, String>.from(search),
+                          items: dataItems,
                           onItemDeleted: (deletedAnnonce) {
                             // Supprimer l'annonce de la liste locale
                             setState(() {

@@ -41,7 +41,7 @@ class ApiMysearch {
 
   Future<List<dynamic>> fetchMysearchAll() async {
     try {
-      final uri = Uri.parse('$apiUrl/recent-view/search');
+      final uri = Uri.parse('$apiUrl/recent-view/search?all=true');
       final headers = await authService.getHeaders();
 
       final response = await http.get(uri, headers: headers);

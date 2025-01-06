@@ -184,6 +184,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
     );
 
     try {
+      print('filterState.filters ${filterState.filters}');
       final response = await filterState.annonceRepository
           .filterAnnonce(filterState.filters);
       setState(() {

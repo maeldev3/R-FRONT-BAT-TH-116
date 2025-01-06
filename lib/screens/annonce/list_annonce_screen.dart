@@ -33,6 +33,7 @@ import 'package:automoto/screens/annonce/search_annonce.dart';
 import 'package:automoto/screens/annonce/step_create_annonce.dart';
 import 'package:automoto/themes/code_couleur.dart';
 import 'package:automoto/widgets/annonce/filtre/ma_recherche/ma_recherche.dart';
+import 'package:automoto/widgets/annonce/filtre/request/filter_helper.dart';
 import 'package:automoto/widgets/annonce/filtre/request/filter_state.dart';
 import 'package:automoto/widgets/annonce/filtre/request/filters.dart';
 import 'package:flutter/material.dart';
@@ -68,85 +69,23 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
   List<Annonce> _filteredAnnonces = [];
   final FilterState filterState = FilterState();
   List<FilterItem> _items = [];
-  int _count = 0;
+
   Map<String, String> _filters = {};
   final AnnonceApiService _apiAnnonce = AnnonceApiService();
-
+  final int counterSerach = 0;
   @override
   void initState() {
     super.initState();
 
-    // _annonces = widget.annonces;
-    // _filteredAnnonces = _annonces;
-    print('filtesrs ${widget.filters}');
-
     filterState.annonceRepository =
         AnnonceRepository(apiService: AnnonceApiService());
-    _fetchAnnonces();
 
     _items = widget.items;
-    _count = widget.count;
+    // _count = widget.count;
     _filters = widget.filters;
-  }
 
-  // void _handleItemDeletion(item) {
-  //   setState(() {
-  //     print('Item supprimé : $item');
-
-  //     // Supprimer l'élément de la liste _items
-  //     _items.remove(item);
-
-  //     // Supprimer l'élément dans chaque catégorie du filterState
-  //     _removeItemFromFilter(filterState.selectedExteriorColors, item.key);
-  //     _removeItemFromFilter(filterState.selectedInteriorColors, item.key);
-  //     _removeItemFromFilter(filterState.selectedGarniture, item.key);
-  //     _removeItemFromFilter(filterState.selectedEmissionc02, item.key);
-  //     _removeItemFromFilter(filterState.selectedCritairs, item.key);
-  //     _removeItemFromFilter(filterState.selectedType_vehicule, item.key);
-  //     _removeItemFromFilter(filterState.selectedBoitedeVitesse, item.key);
-  //     _removeItemFromFilter(filterState.selectedAnnee, item.key);
-  //     _removeItemFromFilter(filterState.selectedtypecarburant, item.key);
-  //     _removeItemFromFilter(filterState.selectedKilometrage, item.key);
-  //     _removeItemFromFilter(filterState.selectedNombreDePorte, item.key);
-  //     _removeItemFromFilter(filterState.selectedNombreDePlace, item.key);
-  //     _removeItemFromFilter(filterState.selectedPuissanceDin, item.key);
-  //     _removeItemFromFilter(filterState.selectedPuissanceFiscal, item.key);
-  //     _removeItemFromFilter(filterState.selectedEtatVehicule, item.key);
-  //     _removeItemFromFilter(filterState.selectedVender, item.key);
-  //   });
-
-  //   _fetchAnnonces();
-  //   filterState.scrollController.animateTo(
-  //     filterState.scrollController.position.maxScrollExtent,
-  //     duration: const Duration(milliseconds: 300),
-  //     curve: Curves.easeOut,
-  //   );
-  // }
-
-// Fonction utilitaire pour supprimer un élément d'une liste
-  void _removeItemFromFilter(List<String>? filterList, String? key) {
-    if (filterList != null && key != null) {
-      filterList.remove(key);
-    }
-  }
-
-  // Méthode pour récupérer les annonces
-  Future<void> _fetchAnnonces() async {
-    try {
-      final response =
-          await filterState.annonceRepository.filterAnnonce(_filters);
-      setState(() {
-        filterState.count_annonce = response.count;
-        filterState.annonces = response.annonces;
-        _filteredAnnonces = widget.annonces;
-      });
-      print('count ${filterState.count_annonce}');
-      print('response $response');
-      //  print('count ${filterState.annonces}');
-      // print('annonces $_annonces');
-    } catch (e) {
-      // Gérer l'erreur si nécessaire
-      print('Erreur lors de la récupération des annonces: $e');
+    if (_filters != null && _filters.isNotEmpty) {
+      _fetchAnnonces();
     }
   }
 
@@ -155,34 +94,74 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
     setState(() {
       print(item);
       _items.remove(item);
-      // List<String> valuesList = _filters.values.toList();
-      // print(valuesList); // ['Noir', 'Gris', 'Manuelle']
+      print('item $item');
+      // Vérifier si la clé (item.name) existe dans _filters
+      if (_filters.containsKey(item.name)) {
+        // Vérifier si la valeur associée à la clé est une liste
+        var filterValue = _filters[item.name];
+
+        print('filterValue $filterValue');
+        // Vérifier que filterValue n'est pas null et est bien une liste
+        if (filterValue is List?) {
+          // Si filterValue n'est pas null et est une liste, supprimer l'élément item.key
+          // filterValue?.remove(item.key);
+          print('filterValue $filterValue');
+          // Si la liste devient vide après suppression, supprimer la clé de _filters
+          if (filterValue != null && filterValue.isEmpty) {
+            _filters.remove(item.name);
+          }
+        }
+      }
     });
     widget.onItemDeleted(item);
     _fetchAnnonces();
   }
 
-  // Future<void> _fetchAnnonces() async {
-  //   try {
-  //     final annonces = await _annonceRepository.getAllAnnonces();
-  //     setState(() {
-  //       _annonces = annonces;
-  //       _filteredAnnonces = annonces; // Initialise la liste filtrée
-  //       _isLoading = false;
-  //     });
-  //   } catch (error) {
-  //     setState(() {
-  //       _isLoading = false;
-  //     });
-  //     print(error); // Debug: print error message
-  //   }
-  // }
+  // Méthode pour récupérer les annonces
+  Future<void> _fetchAnnonces() async {
+    try {
+      final filters = {
+        'couleur_exterieur': _filters['couleur_exterieur'],
+        'couleur_interieur': _filters['couleur_interieur'],
+        'garniture': _filters['garniture'],
+        'emission_co2': _filters['emission_co2'],
+        'crit_air': _filters['crit_air'],
+        'type_de_vehicule': _filters['type_de_vehicule'],
+        'boite_de_vitesse': _filters['boite_de_vitesse'],
+        'type_carburant': _filters['type_carburant'],
+        'annee': _filters['annee'],
+        'kilometrage': _filters['kilometrage'],
+        'nombre_de_porte': _filters['nombre_de_porte'],
+        'nombre_de_place': _filters['nombre_de_place'],
+        'puissance_din': _filters['puissance_din'],
+        'puissance_fiscale': _filters['puissance_fiscale'],
+        'etat_vehicule': _filters['etat_vehicule'],
+      };
+      final payload = FilterProcessor.createPayload(filters);
+      // Effectuer la requête pour récupérer les annonces
+      print('payload $payload');
+      final response =
+          await filterState.annonceRepository.filterAnnonce(payload);
+
+      // Mettre à jour l'état avec les données récupérées
+      setState(() {
+        filterState.count_annonce = response.count ?? 0;
+        filterState.annonces = response.annonces ?? [];
+        _filteredAnnonces = filterState.annonces;
+      });
+    } catch (e, stackTrace) {
+      // Gérer les erreurs et afficher des informations détaillées pour le débogage
+      print('Erreur lors de la récupération des annonces: $e');
+      print('Stack trace: $stackTrace');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          '${widget.count} Résultats',
+          '${filterState.annonces.length} Résultats',
           style: TextStyle(
             fontSize: 18, // Ajustez la taille de la police
             fontWeight:
@@ -245,79 +224,39 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
               onItemDeleted: (item) => _handleItemDeleted(item),
             ),
 
-            Row(
-              children: [
-                // Champ de recherche
+            // Row(
+            //   children: [
+            // Champ de recherche
 
-                Expanded(
-                  child: Container(
-                    margin: const EdgeInsets.only(
-                        top: 1, bottom: 1, right: 5, left: 13),
-                    child: TextField(
-                      decoration: InputDecoration(
-                        hintText: 'Recherche une annonce',
-                        prefixIcon: const Icon(Icons.search),
-                        filled: true,
-                        fillColor: Colors.grey[200],
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide.none,
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(
-                          vertical: 10,
-                          horizontal: 16,
-                        ),
-                      ),
-                      style: const TextStyle(fontSize: 14),
-                      onChanged:
-                          _onSearchChanged, // Lien avec la fonction de filtrage
-                    ),
-                  ),
-                ),
-                // Icône de filtre
-                // TextButton.icon(
-                //   style: TextButton.styleFrom(
-                //     backgroundColor: Colors.black, // Arrière-plan noir
-                //     padding: const EdgeInsets.symmetric(
-                //         horizontal: 20,
-                //         vertical: 12), // Ajustez la taille du bouton
-                //     shape: RoundedRectangleBorder(
-                //       borderRadius: BorderRadius.circular(
-                //           30), // Coins très arrondis pour un effet ovale
-                //     ),
-                //   ),
-                //   onPressed: () {
-                //     // Action lorsque l'utilisateur clique sur le bouton filtre
-                //     _onFilterPressed();
-                //   },
-                //   icon: const Icon(
-                //     Icons.filter_list,
-                //     color: Colors.white, // Icône blanche
-                //     size: 20, // Taille de l'icône
-                //   ),
-                //   label: const Text(
-                //     "Filtre",
-                //     style: TextStyle(
-                //       color: Colors.white, // Couleur du texte en blanc
-                //       fontSize: 14,
-                //       fontWeight: FontWeight.bold,
-                //     ),
-                //   ),
-                // ),
-              ],
-            ),
-            SizedBox(height: 16),
             // Expanded(
-            //   child: _isLoading
-            //       ? Center(child: CircularProgressIndicator())
-            //       : _filteredAnnonces.isEmpty
-            //           ? Center(child: Text('Aucune annonce disponible.'))
-            //           : AnnonceList(
-            //               annonces: _filteredAnnonces,
-            //               onEdit: _editAnnonce,
-            //               onDelete: _deleteAnnonce,
-            //             ),
+            //   child: Container(
+            //     margin: const EdgeInsets.only(
+            //         top: 1, bottom: 1, right: 5, left: 13),
+            //     child: TextField(
+            //       decoration: InputDecoration(
+            //         hintText: 'Recherche une annonce',
+            //         prefixIcon: const Icon(Icons.search),
+            //         filled: true,
+            //         fillColor: Colors.grey[200],
+            //         border: OutlineInputBorder(
+            //           borderRadius: BorderRadius.circular(12),
+            //           borderSide: BorderSide.none,
+            //         ),
+            //         contentPadding: const EdgeInsets.symmetric(
+            //           vertical: 10,
+            //           horizontal: 16,
+            //         ),
+            //       ),
+            //       style: const TextStyle(fontSize: 14),
+            //       onChanged:
+            //           _onSearchChanged, // Lien avec la fonction de filtrage
+            //     ),
+            //   ),
             // ),
+            //   ],
+            // ),
+            // SizedBox(height: 16),
+
             Expanded(
               child: _filteredAnnonces.isEmpty
                   ? Center(
@@ -508,6 +447,40 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
     );
   }
 }
+
+// void _handleItemDeletion(item) {
+//   setState(() {
+//     print('Item supprimé : $item');
+
+//     // Supprimer l'élément de la liste _items
+//     _items.remove(item);
+
+//     // Supprimer l'élément dans chaque catégorie du filterState
+//     _removeItemFromFilter(filterState.selectedExteriorColors, item.key);
+//     _removeItemFromFilter(filterState.selectedInteriorColors, item.key);
+//     _removeItemFromFilter(filterState.selectedGarniture, item.key);
+//     _removeItemFromFilter(filterState.selectedEmissionc02, item.key);
+//     _removeItemFromFilter(filterState.selectedCritairs, item.key);
+//     _removeItemFromFilter(filterState.selectedType_vehicule, item.key);
+//     _removeItemFromFilter(filterState.selectedBoitedeVitesse, item.key);
+//     _removeItemFromFilter(filterState.selectedAnnee, item.key);
+//     _removeItemFromFilter(filterState.selectedtypecarburant, item.key);
+//     _removeItemFromFilter(filterState.selectedKilometrage, item.key);
+//     _removeItemFromFilter(filterState.selectedNombreDePorte, item.key);
+//     _removeItemFromFilter(filterState.selectedNombreDePlace, item.key);
+//     _removeItemFromFilter(filterState.selectedPuissanceDin, item.key);
+//     _removeItemFromFilter(filterState.selectedPuissanceFiscal, item.key);
+//     _removeItemFromFilter(filterState.selectedEtatVehicule, item.key);
+//     _removeItemFromFilter(filterState.selectedVender, item.key);
+//   });
+
+//   _fetchAnnonces();
+//   filterState.scrollController.animateTo(
+//     filterState.scrollController.position.maxScrollExtent,
+//     duration: const Duration(milliseconds: 300),
+//     curve: Curves.easeOut,
+//   );
+// }
 
 class AnnonceList extends StatelessWidget {
   final List<Annonce> annonces;
