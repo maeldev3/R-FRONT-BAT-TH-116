@@ -17,7 +17,9 @@ Map<String, String> createFilters(
     List<String> selectedPuissanceDin,
     List<String> selectedPuissanceFiscal,
     List<String> selectedEtatVehicule,
-    List<String> selectedVender) {
+    List<String> selectedVender
+    
+    ) {
   return {
     'couleur_exterieur': selectedExteriorColors.isNotEmpty
         ? '[${selectedExteriorColors.map((item) => '"$item"').join(', ')}]'
@@ -61,12 +63,14 @@ Map<String, String> createFilters(
     'puissance_fiscale': selectedPuissanceFiscal.isNotEmpty
         ? '[${selectedPuissanceFiscal.map((item) => _formatItem(item)).join(', ')}]'
         : '[]',
-    'etat_vehicule': selectedEtatVehicule.isNotEmpty
+
+          'etat_vehicule': selectedEtatVehicule.isNotEmpty
         ? '[${selectedEtatVehicule.map((item) => '"$item"').join(', ')}]'
         : '[]',
     'vendeur': selectedVender.isNotEmpty
         ? '[${selectedVender.map((item) => '"$item"').join(', ')}]'
         : '[]',
+  
   };
 }
 

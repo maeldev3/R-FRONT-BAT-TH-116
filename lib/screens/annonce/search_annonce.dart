@@ -1022,6 +1022,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
               ],
             ),
           ),
+        
         ],
       ),
       floatingActionButton: SizedBox(
