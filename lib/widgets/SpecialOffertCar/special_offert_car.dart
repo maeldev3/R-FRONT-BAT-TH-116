@@ -531,8 +531,8 @@ class SpecialOfferCard extends StatelessWidget {
                       SizedBox(height: 8),
                       _buildDescription(),
                       SizedBox(height: 8),
-                      _buildRecentlyViewedText(),
-                      Spacer(),
+                      // _buildRecentlyViewedText(),
+                      // Spacer(),
                     ],
                   ),
                 ),
@@ -552,7 +552,7 @@ class SpecialOfferCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Text(
-        "Durée limitée !",
+        "Annonce !",
         style: TextStyle(
           color: Colors.black,
           fontWeight: FontWeight.bold,
@@ -597,11 +597,16 @@ class SpecialOfferCard extends StatelessWidget {
   }
 
   Widget _buildDescription() {
-    return Text(
-      description,
-      style: TextStyle(
-        color: Colors.grey[300],
-        fontSize: 12,
+    return Container(
+      padding: const EdgeInsets.all(8.0), // Ajoute un peu d'espace autour
+      child: Text(
+        description,
+        style: TextStyle(
+          color: Colors.grey[300],
+          fontSize: 12,
+        ),
+        maxLines: 2, // Affiche au maximum 3 lignes
+        overflow: TextOverflow.ellipsis, // Tronque avec "..." si nécessaire
       ),
     );
   }

@@ -265,7 +265,7 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
         ),
         iconTheme: const IconThemeData(color: Colors.black),
         leading: IconButton(
-          icon: const Icon(Icons.menu),
+          icon: const Icon(Icons.close),
           onPressed: () {
             Navigator.of(context).pop();
           },
@@ -283,6 +283,23 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       body: ListView(
         padding: EdgeInsets.all(12.0),
         children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+            child: TextField(
+              // controller: '',
+              decoration: InputDecoration(
+                labelText: 'Rechercher un garage',
+                prefixIcon: const Icon(Icons.search),
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+          ),
+
           MaRecherche(
             title: 'Ma recherche',
             items: filterState.items,

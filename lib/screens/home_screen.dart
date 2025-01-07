@@ -137,36 +137,6 @@ class _HomeScreenState extends State<HomeScreen> {
                             BorderRadius.circular(8.0), // Coins arrondis
                       ),
                     ),
-                    // onPressed: () {
-                    //   Navigator.push(
-                    //     context,
-                    //     PageRouteBuilder(
-                    //       pageBuilder:
-                    //           (context, animation, secondaryAnimation) =>
-                    //               SearchAnnonce(),
-                    //       transitionsBuilder:
-                    //           (context, animation, secondaryAnimation, child) {
-                    //         const begin =
-                    //             Offset(1.0, 0.0); // Transition depuis la droite
-                    //         const end = Offset
-                    //             .zero; // Terminaison à la position normale
-                    //         const curve =
-                    //             Curves.easeInOut; // Courbe d'animation fluide
-
-                    //         var tween = Tween(begin: begin, end: end)
-                    //             .chain(CurveTween(curve: curve));
-                    //         var offsetAnimation = animation.drive(tween);
-
-                    //         return SlideTransition(
-                    //           position: offsetAnimation,
-                    //           child: child,
-                    //         );
-                    //       },
-                    //       transitionDuration: const Duration(
-                    //           milliseconds: 100), // Durée rapide de transition
-                    //     ),
-                    //   );
-                    // },
                     onPressed: () {
                       Navigator.push(
                         context,
@@ -176,41 +146,22 @@ class _HomeScreenState extends State<HomeScreen> {
                                   SearchAnnonce(),
                           transitionsBuilder:
                               (context, animation, secondaryAnimation, child) {
-                            const begin =
-                                Offset(1.0, 0.0); // Transition depuis la droite
-                            const end = Offset
-                                .zero; // Terminaison à la position normale
-                            const curve =
-                                Curves.easeInOut; // Courbe d'animation fluide
-
-                            // Tween pour la translation
-                            var tween = Tween(begin: begin, end: end)
-                                .chain(CurveTween(curve: curve));
-                            var offsetAnimation = animation.drive(tween);
-
-                            // Animation de l'opacité et de l'échelle pour rendre la transition plus fluide
-                            var opacityAnimation =
+                            var fadeAnimation =
                                 Tween(begin: 0.0, end: 1.0).animate(animation);
-                            var scaleAnimation =
-                                Tween(begin: 0.95, end: 1.0).animate(animation);
+                            var slideAnimation =
+                                Tween(begin: Offset(1.0, 0.0), end: Offset.zero)
+                                    .chain(CurveTween(curve: Curves.easeInOut))
+                                    .animate(animation);
 
-                            return SlideTransition(
-                              position: offsetAnimation,
-                              child: FadeTransition(
-                                opacity: opacityAnimation,
-                                child: ScaleTransition(
-                                  scale: scaleAnimation,
-                                  child: child, // La nouvelle page
-                                ),
-                              ),
+                            return FadeTransition(
+                              opacity: fadeAnimation,
+                              child: SlideTransition(
+                                  position: slideAnimation, child: child),
                             );
                           },
-                          transitionDuration: const Duration(
-                              milliseconds: 100), // Durée fluide de transition
                         ),
                       );
                     },
-
                     icon: const Icon(
                       Icons.search,
                       color: Colors.white, // Couleur de l'icône
@@ -282,8 +233,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     return SpecialOfferCard(
                       title: annonce.title ??
                           'Titre indisponible', // Titre par défaut si null
-                      description: annonce.description ??
-                          'Description non fournie', // Description par défaut si null
+                      description:
+                          annonce.description ?? 'Description non fournie',
                       indicateurDePrix: annonce.indicateur_de_prix ??
                           'Offre équitable', // Offre équitable par défaut si null
                       imageUrl:

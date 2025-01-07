@@ -1,28 +1,3 @@
-// import 'package:automoto/models/annonce.dart';
-// import 'package:automoto/screens/annonce/add_annonce.dart';
-// import 'package:automoto/screens/annonce/filtre/filters_page.dart';
-// import 'package:automoto/screens/annonce/search_annonce.dart';
-// import 'package:automoto/screens/annonce/step_create_annonce.dart';
-// import 'package:automoto/themes/code_couleur.dart';
-// import 'package:flutter/material.dart';
-// import '../../repositories/annonce_repository.dart';
-// import '../../api/api_annonce.dart';
-// import '../../widgets/annonce/add_annonce.dart';
-// import '../../widgets/annonce/list_annonce.dart';
-
-// class AnnonceListScreen extends StatefulWidget {
-//   final List<Annonce> annonces;
-//   final count;
-//   final Map<String, String> filters; // Type spécifié pour les filtres
-
-//   @override
-//   const AnnonceListScreen(
-//       {Key? key, required this.annonces, required this.count})
-//       : super(key: key);
-
-//   _AnnonceListScreenState createState() => _AnnonceListScreenState();
-// }
-
 import 'dart:convert';
 
 import 'package:automoto/models/annonce.dart';
@@ -83,6 +58,7 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
     _items = widget.items;
     // _count = widget.count;
     _filters = widget.filters;
+    print('type_de_vehicule ${_filters['type_de_vehicule']}');
 
     if (_filters != null && _filters.isNotEmpty) {
       _fetchAnnonces();
@@ -92,26 +68,11 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
   // Fonction pour gérer la suppression d'un élément
   void _handleItemDeleted(FilterItem item) {
     setState(() {
-      print(item);
+      // print(item);
       _items.remove(item);
       print('item $item');
-      // Vérifier si la clé (item.name) existe dans _filters
-      if (_filters.containsKey(item.name)) {
-        // Vérifier si la valeur associée à la clé est une liste
-        var filterValue = _filters[item.name];
-
-        print('filterValue $filterValue');
-        // Vérifier que filterValue n'est pas null et est bien une liste
-        if (filterValue is List?) {
-          // Si filterValue n'est pas null et est une liste, supprimer l'élément item.key
-          // filterValue?.remove(item.key);
-          print('filterValue $filterValue');
-          // Si la liste devient vide après suppression, supprimer la clé de _filters
-          if (filterValue != null && filterValue.isEmpty) {
-            _filters.remove(item.name);
-          }
-        }
-      }
+      final test = _filters as List;
+      print('convertir $test');
     });
     widget.onItemDeleted(item);
     _fetchAnnonces();
@@ -298,34 +259,38 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
                     };
 
                     // await _apiAnnonce.saveSearche(data);
-                    try {
-                      // Appeler la méthode pour sauvegarder la recherche
-                      await _apiAnnonce.saveSearche(data);
 
-                      // Afficher un Snackbar si la sauvegarde est réussie
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            "Recherche sauvegardée avec succès !",
-                            style: TextStyle(fontSize: 16),
-                          ),
-                          backgroundColor: Colors.green,
-                          duration: Duration(seconds: 3),
+                    // Appeler la méthode pour sauvegarder la recherche
+                    // final  res =   await _apiAnnonce.saveSearche(data);
+
+                    // try {
+                    // Attempt to save the search
+                    await _apiAnnonce.saveSearche(data);
+
+                    // If no exception was thrown, the request was successful
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          "Recherche sauvegardée avec succès !",
+                          style: TextStyle(fontSize: 16),
                         ),
-                      );
-                    } catch (e) {
-                      // Afficher un message d'erreur si la sauvegarde échoue
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            "Échec de la sauvegarde. Veuillez réessayer.",
-                            style: TextStyle(fontSize: 16),
-                          ),
-                          backgroundColor: Colors.red,
-                          duration: Duration(seconds: 3),
-                        ),
-                      );
-                    }
+                        backgroundColor: Colors.green,
+                        duration: Duration(seconds: 3),
+                      ),
+                    );
+                    // } catch (e) {
+                    //   // If an exception was thrown, the save operation failed
+                    //   ScaffoldMessenger.of(context).showSnackBar(
+                    //     SnackBar(
+                    //       content: Text(
+                    //         "Échec de la sauvegarde. Veuillez réessayer.",
+                    //         style: TextStyle(fontSize: 16),
+                    //       ),
+                    //       backgroundColor: Colors.red,
+                    //       duration: Duration(seconds: 3),
+                    //     ),
+                    //   );
+                    // }
                   },
                   label: Text(
                     "Sauvegarder la recherche",

@@ -107,7 +107,6 @@ class _SearchPageState extends State<MySerachScreen> {
               padding: EdgeInsets.all(8.0),
               itemCount: listsearchAnnone.length,
               itemBuilder: (context, index) {
-                // final annonce = listsearchAnnone[index]['annonce'];
                 final search = listsearchAnnone[index]['search'];
                 print('search $search');
 
@@ -230,56 +229,6 @@ class SavedSearchCard extends StatelessWidget {
     required this.onDelete,
     required this.onTap, // Passer la fonction dans le constructeur
   });
-
-  // @override
-  // Widget build(BuildContext context) {
-  //   return Card(
-  //     margin: EdgeInsets.symmetric(vertical: 8.0),
-  //     elevation: 5, // Ajouter une ombre pour plus de profondeur
-  //     child: Padding(
-  //       padding: EdgeInsets.all(16.0),
-  //       child: Column(
-  //         crossAxisAlignment: CrossAxisAlignment.start,
-  //         children: [
-  //           Text(
-  //             title,
-  //             style: TextStyle(
-  //               fontSize: 13.0,
-  //               fontWeight: FontWeight.bold,
-  //               color: Colors.black, // Changer la couleur du titre
-  //             ),
-  //           ),
-  //           SizedBox(height: 8.0),
-  //           Text(
-  //             details,
-  //             style: TextStyle(
-  //               fontSize: 12.0,
-  //               color: Colors.grey[700],
-  //             ),
-  //           ),
-  //           SizedBox(height: 16.0),
-  //           Row(
-  //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //             children: [
-  //               Text(
-  //                 'Prix: \$${price}',
-  //                 style: TextStyle(
-  //                   fontSize: 11.0,
-  //                   fontWeight: FontWeight.bold,
-  //                   color: Colors.grey, // Couleur du prix
-  //                 ),
-  //               ),
-  //               IconButton(
-  //                 icon: Icon(Icons.delete, color: Colors.black),
-  //                 onPressed: onDelete, // Appel de la fonction de suppression
-  //               ),
-  //             ],
-  //           ),
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
 
   @override
   Widget build(BuildContext context) {
