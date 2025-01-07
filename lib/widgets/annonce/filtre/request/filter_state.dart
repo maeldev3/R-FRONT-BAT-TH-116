@@ -58,6 +58,9 @@ class FilterState {
 
   List<String> selectedEtatVehicule = [];
   List<String> selectedVender = [];
+  Map<String, String> filters = {};
+
+  String selectedGaranties = '';
 
   bool isCHSelected = true; // Default selection for CH (puissance_fiscal)
   TextEditingController fromController = TextEditingController();

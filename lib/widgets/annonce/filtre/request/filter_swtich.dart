@@ -9,7 +9,7 @@ class FilterSwtich {
   // Fonction pour obtenir la liste cible en fonction du type
   List<String> getTargetList(String type) {
     switch (type) {
-      case 'exterieur':
+      case 'couleur_exterieur':
         return filterState.selectedExteriorColors;
       case 'interieur':
         return filterState.selectedInteriorColors;
@@ -47,6 +47,9 @@ class FilterSwtich {
       case 'vendeur':
         return filterState.selectedVender;
 
+      // case 'garanties':
+      //   return filterState.selectedGaranties;
+
       default:
         throw ArgumentError('Type inconnu: $type');
     }
@@ -55,7 +58,7 @@ class FilterSwtich {
   // Fonction pour ajouter un préfixe en fonction du type
   String getItemWithPrefix(String item, String type) {
     switch (type) {
-      case 'exterieur':
+      case 'couleur_exterieur':
         return 'La couleur de l\'extérieur: $item';
       case 'interieur':
         return 'La couleur de Intérieur: $item';
@@ -87,6 +90,9 @@ class FilterSwtich {
         return 'Etat vehicule : $item';
       case 'vendeur':
         return 'type de vender : $item';
+
+      case 'garanties':
+        return 'garanties';
 
       default:
         return item;

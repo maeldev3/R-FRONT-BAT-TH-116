@@ -67,10 +67,9 @@ Map<String, String> createFilters(
           'etat_vehicule': selectedEtatVehicule.isNotEmpty
         ? '[${selectedEtatVehicule.map((item) => '"$item"').join(', ')}]'
         : '[]',
-    'vendeur': selectedVender.isNotEmpty
-        ? '[${selectedVender.map((item) => '"$item"').join(', ')}]'
-        : '[]',
-  
+    // 'vendeur': selectedVender.isNotEmpty
+    //     ? '[${selectedVender.map((item) => '"$item"').join(', ')}]'
+    //     : '[]',
   };
 }
 

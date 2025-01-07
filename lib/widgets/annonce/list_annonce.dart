@@ -50,71 +50,6 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
   }
 
-  // @override
-  // Widget build(BuildContext context) {
-  //   return GestureDetector(
-  //     onTap: () {
-  //       Navigator.push(
-  //         context,
-  //         PageRouteBuilder(
-  //           pageBuilder: (context, animation, secondaryAnimation) =>
-  //               AnnonceDetailPage(
-  //             annonce: widget.annonce,
-  //             client: widget.annonce.client,
-  //             vehicle: widget.annonce.automoto,
-  //             garage: widget.annonce.garage,
-  //           ),
-  //           transitionsBuilder:
-  //               (context, animation, secondaryAnimation, child) {
-  //             const begin = Offset(0.0, 1.0);
-  //             const end = Offset.zero;
-  //             const curve = Curves.easeInOut;
-
-  //             var tween =
-  //                 Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-  //             var offsetAnimation = animation.drive(tween);
-
-  //             return SlideTransition(position: offsetAnimation, child: child);
-  //           },
-  //         ),
-  //       );
-  //     },
-  //     child: Material(
-  //       elevation: 4,
-  //       borderRadius: BorderRadius.circular(12),
-  //       child: AnimatedContainer(
-  //         duration: const Duration(milliseconds: 300),
-  //         padding: const EdgeInsets.all(16),
-  //         decoration: BoxDecoration(
-  //           borderRadius: BorderRadius.circular(12),
-  //           color: Colors.white,
-  //           boxShadow: [
-  //             BoxShadow(
-  //               color: Colors.black.withOpacity(0.1),
-  //               blurRadius: 8,
-  //               offset: const Offset(0, 4),
-  //             ),
-  //           ],
-  //         ),
-  //         child: Column(
-  //           crossAxisAlignment: CrossAxisAlignment.start,
-  //           children: [
-  //             _buildHeader(),
-  //             const SizedBox(height: 16),
-  //             _buildImage(),
-  //             const SizedBox(height: 12),
-  //             _buildTitleAndIcon(),
-  //             const SizedBox(height: 8),
-  //             _buildDescription(),
-  //             const SizedBox(height: 8),
-  //             _buildPublicationDate(),
-  //           ],
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
-
   @override
   Widget build(BuildContext context) {
     bool isFavorite = false; // Variable pour l'état des favoris
@@ -140,6 +75,36 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Image avec compteur
+            // Stack(
+            //   children: [
+            //     ClipRRect(
+            //       borderRadius: const BorderRadius.only(
+            //         topLeft: Radius.circular(12),
+            //         topRight: Radius.circular(12),
+            //       ),
+            //       child: Image.network(
+            //         widget.annonce?.vehicule?.images?.isNotEmpty ?? false
+            //             ? widget.annonce!.vehicule!.images[0].url
+            //             : _buildAnnonceSkeleton,
+            //         height: 200,
+            //         width: double.infinity,
+            //         fit: BoxFit.cover,
+            //         loadingBuilder: (context, child, loadingProgress) {
+            //           if (loadingProgress == null) return child;
+            //           return Center(
+            //             child: CircularProgressIndicator(
+            //               value: loadingProgress.expectedTotalBytes != null
+            //                   ? loadingProgress.cumulativeBytesLoaded /
+            //                       (loadingProgress.expectedTotalBytes ?? 1)
+            //                   : null,
+            //             ),
+            //           );
+            //         },
+            //       ),
+            //     ),
+            //   ],
+            // ),
+
             Stack(
               children: [
                 ClipRRect(
@@ -147,25 +112,30 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
                     topLeft: Radius.circular(12),
                     topRight: Radius.circular(12),
                   ),
-                  child: Image.network(
-                    widget.annonce?.vehicule?.images?.isNotEmpty ?? false
-                        ? widget.annonce!.vehicule!.images[0].url
-                        : 'https://via.placeholder.com/200',
-                    height: 200,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    loadingBuilder: (context, child, loadingProgress) {
-                      if (loadingProgress == null) return child;
-                      return Center(
-                        child: CircularProgressIndicator(
-                          value: loadingProgress.expectedTotalBytes != null
-                              ? loadingProgress.cumulativeBytesLoaded /
-                                  (loadingProgress.expectedTotalBytes ?? 1)
-                              : null,
-                        ),
-                      );
-                    },
-                  ),
+                  child: widget.annonce?.vehicule?.images?.isNotEmpty ?? false
+                      ? Image.network(
+                          widget.annonce!.vehicule!.images[0].url,
+                          height: 200,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                          loadingBuilder: (context, child, loadingProgress) {
+                            if (loadingProgress == null) return child;
+                            return Center(
+                              child: CircularProgressIndicator(
+                                value: loadingProgress.expectedTotalBytes !=
+                                        null
+                                    ? loadingProgress.cumulativeBytesLoaded /
+                                        (loadingProgress.expectedTotalBytes ??
+                                            1)
+                                    : null,
+                              ),
+                            );
+                          },
+                          errorBuilder: (context, error, stackTrace) {
+                            return _buildAnnonceSkeleton(); // Affichage du squelette en cas d'erreur
+                          },
+                        )
+                      : _buildAnnonceSkeleton(), // Affichage du squelette si aucune image n'est présente
                 ),
               ],
             ),
@@ -317,6 +287,29 @@ class _AnnonceCardState extends State<AnnonceCard> with WidgetsBindingObserver {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildAnnonceSkeleton() {
+    return Container(
+      height: 200,
+      width: double.infinity,
+      color: Colors.grey[300], // Couleur grise pour simuler le skeleton
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.store, // Icône de garage par défaut
+            color: Colors.grey[600],
+            size: 60,
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Aucune image disponible', // Texte par défaut
+            style: TextStyle(color: Colors.grey[600]),
+          ),
+        ],
+      ),
     );
   }
 
