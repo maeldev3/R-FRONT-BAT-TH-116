@@ -106,14 +106,14 @@ class _GaragesListScreenState extends State<GaragesListScreen> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(right: 15, top: 15),
+                padding: EdgeInsets.only(right: 15, top: 0),
                 child: GestureDetector(
                   onTap: () {
                     Navigator.push(
                       context,
                       PageRouteBuilder(
                         pageBuilder: (context, animation, secondaryAnimation) =>
-                            GaragefiltreListScreen(),
+                            GarageFiltreListScreen(),
                         transitionsBuilder:
                             (context, animation, secondaryAnimation, child) {
                           var fadeAnimation =
@@ -741,73 +741,73 @@ Widget _buildGarageSkeleton() {
     ),
   );
 }
-  
-// class SearchSection extends StatelessWidget {
-//   const SearchSection({super.key});
+
+// import 'package:automoto/models/garage/garages_model.dart';
+// import 'package:automoto/widgets/Garages/filter/dropdown_filter.dart';
+// import 'package:automoto/widgets/Garages/filter/filter_card.dart';
+// import 'package:automoto/widgets/Garages/filter/garage_card.dart';
+// import 'package:flutter/material.dart';
+
+// class GarageFiltreListScreen extends StatefulWidget {
+//   @override
+//   _GarageFiltreListScreenState createState() => _GarageFiltreListScreenState();
+// }
+
+// class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
+//   // Toutes vos variables (selectedVille, etc.) ici.
 
 //   @override
 //   Widget build(BuildContext context) {
-//     return Container(
-//       color: Colors.grey[200],
-//       padding: EdgeInsets.fromLTRB(10, 25, 10, 10),
-//       child: Column(
-//         children: [
-//           Row(
-//             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//     return Scaffold(
+//       appBar: AppBar(
+//         title: const Text('Filtres des garages'),
+//       ),
+//       body: SingleChildScrollView(
+//         child: Padding(
+//           padding: const EdgeInsets.all(16.0),
+//           child: Column(
 //             children: [
-//               Expanded(
+//               FilterCard(
+//                 title: 'Localisation',
+//                 icon: Icons.location_on,
 //                 child: TextField(
-//                   decoration: InputDecoration(
-//                     hintText: 'Recherche',
+//                   decoration: const InputDecoration(
+//                     labelText: 'Lieu ou CP',
 //                     prefixIcon: Icon(Icons.search),
-//                     filled: true,
-//                     fillColor: Colors.white,
-//                     border: OutlineInputBorder(
-//                       borderRadius: BorderRadius.circular(12),
-//                       borderSide: BorderSide.none,
-//                     ),
-//                     contentPadding:
-//                         EdgeInsets.symmetric(vertical: 10, horizontal: 15),
 //                   ),
-//                 ),
-//               ),
-//               SizedBox(width: 10),
-//               Container(
-//                 decoration: BoxDecoration(
-//                   color: Colors.grey[300],
-//                   borderRadius: BorderRadius.circular(12),
-//                 ),
-//                 child: IconButton(
-//                   icon: Icon(Icons.tune, color: Colors.blue),
-//                   onPressed: () {},
-//                 ),
-//               ),
-//               SizedBox(width: 10),
-//               Container(
-//                 decoration: BoxDecoration(
-//                   color: Colors.grey[300],
-//                   borderRadius: BorderRadius.circular(12),
-//                 ),
-//                 child: IconButton(
-//                   onPressed: () {
-//                     Navigator.push(
-//                       context,
-//                       MaterialPageRoute(
-//                         builder: (context) => Location(),
-//                       ),
-//                     );
+//                   onChanged: (value) {
+//                     // Update filtre
 //                   },
-//                   icon: Icon(
-//                     Icons.place,
-//                     color: Colors.black,
-//                     size: 20,
-//                   ),
 //                 ),
+//               ),
+//               const SizedBox(height: 16),
+//               DropdownFilter(
+//                 label: 'Ville',
+//                 items: ['Paris', 'Lyon'], // Exemple
+//                 selectedValue: null,
+//                 onChanged: (value) {
+//                   setState(() {
+//                     // Update selectedVille
+//                   });
+//                 },
+//               ),
+//               // Liste des garages
+//               ListView.builder(
+//                 shrinkWrap: true,
+//                 itemCount: 2, // Exemple
+//                 itemBuilder: (context, index) {
+//                   return GarageCard(
+//                     garage: Garage(
+//                       name: 'Garage Example',
+//                       ville: 'Paris',
+//                       images: [],
+//                     ),
+//                   );
+//                 },
 //               ),
 //             ],
 //           ),
-//           SizedBox(height: 15),
-//         ],
+//         ),
 //       ),
 //     );
 //   }
