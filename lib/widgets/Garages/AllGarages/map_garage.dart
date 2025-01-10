@@ -117,7 +117,7 @@ class StaticMapDialog extends StatelessWidget {
             child: FlutterMap(
               options: MapOptions(
                 initialCenter: LatLng(latitude, longitude),
-                initialZoom: 17,
+                initialZoom: 10,
               ),
               children: [
                 // Utilisation de tuiles avec un style coloré

@@ -194,7 +194,7 @@ class _HomeScreenState extends State<HomeScreen> {
               // ),
               // SizedBox(height: 10),
 
-              // const AllMotifWidget(),
+              const AllMotifWidget(),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

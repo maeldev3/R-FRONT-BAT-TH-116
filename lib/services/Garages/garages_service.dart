@@ -33,6 +33,83 @@ class GaragesService {
     }
   }
 
+  // Future<void> fetchFilteredGarages(Map<String, dynamic> filters,
+  //     List<int>? filterMotif, List<int>? filterServiceIds) async {
+  //   // Créer un corps de requête JSON
+  //   Map<String, dynamic> body = {
+  //     'filters': filters,
+  //     'motif_id': filterMotif != null ? json.encode(filterMotif) : null,
+  //     'service_id':
+  //         filterServiceIds != null ? json.encode(filterServiceIds) : null,
+  //   };
+
+  //   // Envoyer une requête POST à l'API
+  //   try {
+  //     final uri =
+  //         Uri.parse('$apiUrl/garages/filter').replace(queryParameters: body);
+
+  //     final headers = await authService.getHeaders();
+
+  //     final response = await http.get(uri, headers: headers);
+
+  //     return _handleResponse(response);
+
+  //   } catch (e) {
+  //     // Gérer les erreurs de requête
+  //     print('Erreur de requête: $e');
+  //   }
+  // }
+  // Fonction pour récupérer les garages filtrés
+
+  Future<List<dynamic>> fetchFilteredGarages(
+      Map<String, String> filters,
+      List<int>? filterMotif,
+      List<int>? filterServiceIds,
+      List<int>? selectedVehicleIds,
+      List<int>? modelIds,
+      double lat,
+      double long,
+      int distance) async {
+    Map<String, String> queryParameters = {
+      'speciality': filters['speciality'] ?? '',
+      'motif_id': json.encode(filterMotif ?? []),
+      'service_id': json.encode(filterServiceIds ?? []),
+      'type_vehicule_id': json.encode(selectedVehicleIds ?? []),
+      'model_id': json.encode(modelIds ?? []),
+      'latitude': json.encode(lat),
+      'longitude': json.encode(long),
+      'max_distance': json.encode(distance),
+
+      // 'latitude': (lat ?? 0.0).toString(),
+      // 'longitude': (long ?? 0.0).toString(),
+      // 'distance': (distance ?? 0).toString(),
+      // 'code_postal': filters['code_postal'] ?? '',
+    };
+
+    try {
+      // Construire l'URL avec les paramètres de la requête
+
+      final uri = Uri.parse('$apiUrl/garages/filters')
+          .replace(queryParameters: queryParameters);
+
+      print('uri $uri');
+      // final uri =
+      //     Uri.parse('$apiUrl/garages/filter?${queryParameters.join('&')}');
+
+      // Récupérer les en-têtes avec le token d'authentification
+      final headers = await authService.getHeaders();
+
+      // Envoyer la requête GET avec les en-têtes
+      final response = await http.get(uri, headers: headers);
+
+      return _handleResponse(response);
+    } catch (e) {
+      // Gérer les erreurs de requête
+      print('Api Erreur de requête: $e');
+      throw Exception('Api Erreur lors de la récupération des garages.');
+    }
+  }
+
   dynamic _handleResponse(http.Response response) {
     if (response.statusCode >= 200 && response.statusCode < 300) {
       return json.decode(response.body);

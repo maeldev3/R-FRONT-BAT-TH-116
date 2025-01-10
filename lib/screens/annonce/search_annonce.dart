@@ -105,7 +105,6 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
 
   void _handleItemDeletion(item) {
     setState(() {
-      print('deletes $item');
       filterState.items.remove(item);
       filterState.selectedExteriorColors.remove(item.key);
       filterState.selectedInteriorColors.remove(item.key);
@@ -283,30 +282,12 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       body: ListView(
         padding: EdgeInsets.all(12.0),
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-            child: TextField(
-              // controller: '',
-              decoration: InputDecoration(
-                labelText: 'Rechercher un garage',
-                prefixIcon: const Icon(Icons.search),
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
-                ),
-              ),
-            ),
-          ),
-
           MaRecherche(
             title: 'Ma recherche',
             items: filterState.items,
             scrollController: filterState.scrollController,
             onItemDeleted: _handleItemDeletion,
           ),
-
           SizedBox(height: 4.0),
           buildModelMarqueFilter(
             label: 'Modèle & marque',
@@ -319,7 +300,6 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
             context: context,
           ),
           SizedBox(height: 4.0),
-
           buildFilterSection(
             title: 'Prix et paiement',
             icon: Icons.euro,
@@ -413,14 +393,6 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
               ],
             ),
           ),
-          // selectedType_vehicule
-          // filterChip("Essence"),
-          // filterChip("Diesel"),
-          // filterChip("Électrique/Essence",
-          //     icon: Icons.bolt, iconColor: Colors.teal),
-          // filterChip("Électrique",
-          //     icon: Icons.bolt, iconColor: Colors.blue),
-
           SizedBox(height: 8.0),
           buildFilterSection(
             title: "Couleur et Garnissage Intérieur,Exterieur",
@@ -800,7 +772,6 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
               ],
             ),
           ),
-
           buildFilterSection(
             title: 'Données techniques',
             icon: Icons.electrical_services,
@@ -922,7 +893,6 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
                     filterState.selectedNombreDePlace),
             ]),
           ),
-
           SizedBox(height: 16.0),
           buildFilterSection(
             title: 'Équipements du véhicule',
@@ -958,7 +928,6 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
               ],
             ),
           ),
-
           buildFilterSection(
             title: 'Historique du véhicule',
             icon: Icons.chair, // Icône correspondant
@@ -999,7 +968,6 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
               ],
             ),
           ),
-
           buildFilterSection(
             title: 'Vendeur et certifications',
             icon: Icons.chair, // Icône correspondant

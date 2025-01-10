@@ -179,6 +179,8 @@ class Garage {
   final String? certifications;
   final String? insurance;
   final String? languages;
+  final double? distance;
+  final double? totalTarif;
   final Region? region;
   final Departement? department;
   final Commune? municipality;
@@ -246,6 +248,8 @@ class Garage {
     this.departementMada,
     this.communeMada,
     this.quartierMada,
+    this.distance,
+    this.totalTarif,
   });
 
   Map<String, dynamic> toJson() {
@@ -296,6 +300,8 @@ class Garage {
       name: json['name'],
       siret: json['siret'],
       siren: json['siren'],
+      distance: json['distance'],
+      totalTarif: json['totalTarif'],
       nif: json['nif'],
       bio: json['bio'],
       stat: json['stat'],

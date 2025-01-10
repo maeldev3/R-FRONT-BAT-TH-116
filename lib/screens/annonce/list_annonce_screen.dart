@@ -2,19 +2,16 @@ import 'dart:convert';
 
 import 'package:automoto/models/annonce.dart';
 import 'package:automoto/models/filter_item.dart';
-import 'package:automoto/screens/annonce/add_annonce.dart';
 import 'package:automoto/screens/annonce/filtre/filters_page.dart';
-import 'package:automoto/screens/annonce/search_annonce.dart';
 import 'package:automoto/screens/annonce/step_create_annonce.dart';
 import 'package:automoto/themes/code_couleur.dart';
 import 'package:automoto/widgets/annonce/filtre/ma_recherche/ma_recherche.dart';
 import 'package:automoto/widgets/annonce/filtre/request/filter_helper.dart';
 import 'package:automoto/widgets/annonce/filtre/request/filter_state.dart';
-import 'package:automoto/widgets/annonce/filtre/request/filters.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import '../../repositories/annonce_repository.dart';
 import '../../api/api_annonce.dart';
-import '../../widgets/annonce/add_annonce.dart';
 import '../../widgets/annonce/list_annonce.dart';
 
 class AnnonceListScreen extends StatefulWidget {
@@ -250,48 +247,51 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
                 height: 50.0, // Hauteur souhaitée
                 width: 300.0, // Largeur souhaitée
                 child: FloatingActionButton.extended(
+                  // onPressed: () async {
+                  //   // Action pour "Sauvegarder la recherche"
+                  //   final Map<String, dynamic> data = {
+                  //     'name': 'search',
+                  //     'criteria': _filters,
+                  //   };
+                  //   await _apiAnnonce.saveSearche(data);
+                  //   Fluttertoast.showToast(
+                  //     msg: 'Recherche sauvegardée avec succès !',
+                  //     toastLength: Toast.LENGTH_LONG,
+                  //     gravity: ToastGravity.BOTTOM,
+                  //   );
+                  // },
                   onPressed: () async {
-                    // Action pour "Sauvegarder la recherche"
-                    print("Recherche sauvegardée");
                     final Map<String, dynamic> data = {
                       'name': 'search',
                       'criteria': _filters,
                     };
 
-                    // await _apiAnnonce.saveSearche(data);
+                    try {
+                      final response = await _apiAnnonce.saveSearche(data);
 
-                    // Appeler la méthode pour sauvegarder la recherche
-                    // final  res =   await _apiAnnonce.saveSearche(data);
-
-                    // try {
-                    // Attempt to save the search
-                    await _apiAnnonce.saveSearche(data);
-
-                    // If no exception was thrown, the request was successful
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          "Recherche sauvegardée avec succès !",
-                          style: TextStyle(fontSize: 16),
+                      // Si vous avez besoin d'accéder aux données JSON
+                      final Map<String, dynamic> jsonResponse =
+                          jsonDecode(response.body);
+                      Fluttertoast.showToast(
+                        msg: 'Recherche sauvegardée avec succès !',
+                        toastLength: Toast.LENGTH_LONG,
+                        gravity: ToastGravity.BOTTOM,
+                      );
+                    } catch (e) {
+                      // Si une exception a été lancée, afficher un message d'erreur
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            "Échec de la sauvegarde. Veuillez réessayer.",
+                            style: TextStyle(fontSize: 16),
+                          ),
+                          backgroundColor: Colors.red,
+                          duration: Duration(seconds: 3),
                         ),
-                        backgroundColor: Colors.green,
-                        duration: Duration(seconds: 3),
-                      ),
-                    );
-                    // } catch (e) {
-                    //   // If an exception was thrown, the save operation failed
-                    //   ScaffoldMessenger.of(context).showSnackBar(
-                    //     SnackBar(
-                    //       content: Text(
-                    //         "Échec de la sauvegarde. Veuillez réessayer.",
-                    //         style: TextStyle(fontSize: 16),
-                    //       ),
-                    //       backgroundColor: Colors.red,
-                    //       duration: Duration(seconds: 3),
-                    //     ),
-                    //   );
-                    // }
+                      );
+                    }
                   },
+
                   label: Text(
                     "Sauvegarder la recherche",
                     style: TextStyle(
@@ -412,40 +412,6 @@ class _AnnonceListScreenState extends State<AnnonceListScreen> {
     );
   }
 }
-
-// void _handleItemDeletion(item) {
-//   setState(() {
-//     print('Item supprimé : $item');
-
-//     // Supprimer l'élément de la liste _items
-//     _items.remove(item);
-
-//     // Supprimer l'élément dans chaque catégorie du filterState
-//     _removeItemFromFilter(filterState.selectedExteriorColors, item.key);
-//     _removeItemFromFilter(filterState.selectedInteriorColors, item.key);
-//     _removeItemFromFilter(filterState.selectedGarniture, item.key);
-//     _removeItemFromFilter(filterState.selectedEmissionc02, item.key);
-//     _removeItemFromFilter(filterState.selectedCritairs, item.key);
-//     _removeItemFromFilter(filterState.selectedType_vehicule, item.key);
-//     _removeItemFromFilter(filterState.selectedBoitedeVitesse, item.key);
-//     _removeItemFromFilter(filterState.selectedAnnee, item.key);
-//     _removeItemFromFilter(filterState.selectedtypecarburant, item.key);
-//     _removeItemFromFilter(filterState.selectedKilometrage, item.key);
-//     _removeItemFromFilter(filterState.selectedNombreDePorte, item.key);
-//     _removeItemFromFilter(filterState.selectedNombreDePlace, item.key);
-//     _removeItemFromFilter(filterState.selectedPuissanceDin, item.key);
-//     _removeItemFromFilter(filterState.selectedPuissanceFiscal, item.key);
-//     _removeItemFromFilter(filterState.selectedEtatVehicule, item.key);
-//     _removeItemFromFilter(filterState.selectedVender, item.key);
-//   });
-
-//   _fetchAnnonces();
-//   filterState.scrollController.animateTo(
-//     filterState.scrollController.position.maxScrollExtent,
-//     duration: const Duration(milliseconds: 300),
-//     curve: Curves.easeOut,
-//   );
-// }
 
 class AnnonceList extends StatelessWidget {
   final List<Annonce> annonces;
