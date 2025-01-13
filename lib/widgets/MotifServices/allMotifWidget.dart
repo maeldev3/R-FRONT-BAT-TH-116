@@ -23,48 +23,12 @@ class _AllMotifWidgetState extends State<AllMotifWidget> {
   void initState() {
     super.initState();
     futureMotifs = _motifsService.fetchAllMotifs();
-    _loadMotifs();
   }
-
-  //Load listes des motifs
-  // Future<void> _loadMotifs() async {
-  //   try {
-  //     List<Motifs> motifs = await _motifsService.fetchAllMotifs();
-  //     setState(() {
-  //       _motifsList = motifs;
-  //     });
-  //   } catch (e) {
-  //     Fluttertoast.showToast(
-  //         msg: 'Erreur lors de la récupération des Motifs: $e',
-  //         toastLength: Toast.LENGTH_LONG,
-  //         gravity: ToastGravity.BOTTOM);
-  //   }
-  // }
 
   @override
   void dispose() {
     // Cleanup resources if needed (e.g., canceling timers, stream subscriptions)
     super.dispose();
-  }
-
-//Load list of motifs
-  Future<void> _loadMotifs() async {
-    try {
-      List<Motifs> motifs = await _motifsService.fetchAllMotifs();
-      // Check if the widget is still mounted before calling setState
-      if (mounted) {
-        setState(() {
-          _motifsList = motifs;
-        });
-      }
-    } catch (e) {
-      // Handle error (optional)
-      Fluttertoast.showToast(
-        msg: 'Erreur lors de la récupération des Motifs: $e',
-        toastLength: Toast.LENGTH_LONG,
-        gravity: ToastGravity.BOTTOM,
-      );
-    }
   }
 
   Future<List<Services>> _loadServicesByMotif(int motifId) async {

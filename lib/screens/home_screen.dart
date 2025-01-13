@@ -12,6 +12,7 @@ import '../widgets/home/car_card.dart';
 import '../widgets/home/garage_action_card.dart';
 import '../widgets/home/brand_skeleton.dart';
 import '../screens/brand/list_brand.dart';
+import 'package:automoto/services/websocketService.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -27,6 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Annonce> annonces = [];
   bool isLoading = true;
 
+  late WebSocketService webSocketService;
   bool isLoadingViewRecent = true;
 
   @override
@@ -34,6 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     fetchBrands();
     fetchRecentView();
+    webSocketService = WebSocketService();
   }
 
   void fetchBrands() async {
