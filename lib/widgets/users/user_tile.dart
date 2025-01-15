@@ -72,8 +72,8 @@ class UserTile extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                    builder: (context) =>
-                        ChatScreenApp()), // Supprimer le const ici
+                    builder: (context) => ChatScreen(
+                        conversationId: "1")), // Supprimer le const ici
               );
             },
           ),

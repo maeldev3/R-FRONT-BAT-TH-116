@@ -36,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     fetchBrands();
     fetchRecentView();
-    webSocketService = WebSocketService();
+    // webSocketService = WebSocketService();
   }
 
   void fetchBrands() async {

@@ -103,3 +103,45 @@ class WebSocketService {
 //     pusher.disconnect();
 //   }
 // }
+
+
+// import 'package:pusher_client/pusher_client.dart';
+
+// class WebSocketService {
+//   late PusherClient pusher;
+//   late Channel channel;
+
+//   WebSocketService() {
+//     pusher = PusherClient(
+//       'your-app-key',
+//       PusherOptions(
+//         cluster: 'mt1',
+//         wsPort: 6001,
+//         encrypted: false,
+//         host: '127.0.0.1', // Utilisez '127.0.0.1' pour éviter des problèmes de CORS avec 'localhost'
+//       ),
+//       enableLogging: true,
+//     );
+
+//     pusher.connect();
+//     channel = pusher.subscribe('test-channel');
+
+//     channel.bind('App\\Events\\TestEvent', (PusherEvent? event) {
+//       print('Événement reçu : ${event?.data}');
+//     });
+
+//     pusher.onConnectionStateChange((state) {
+//       print("État de connexion : ${state?.currentState}");
+//     });
+
+//     pusher.onConnectionError((error) {
+//       print("Erreur de connexion : ${error?.message}");
+//     });
+//   }
+
+//   void disconnect() {
+//     channel.unbind('App\\Events\\TestEvent');
+//     pusher.unsubscribe('test-channel');
+//     pusher.disconnect();
+//   }
+// }
