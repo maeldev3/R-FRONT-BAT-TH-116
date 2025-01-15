@@ -449,7 +449,8 @@ class ChatItem extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => ChatScreen(conversationId: "1"),
+            builder: (context) => ChatScreen(),
+            // builder: (context) => ChatScreen(conversationId: "1"),
           ),
         );
       },
