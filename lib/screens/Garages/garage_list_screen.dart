@@ -447,11 +447,11 @@ class _GaragesListScreenState extends State<GaragesListScreen> {
                 ),
               ),
 
-              // Positioned(
-              //   bottom: 10,
-              //   right: 10,
-              //   child: MenuFloatingButton(),
-              // ),
+              Positioned(
+                bottom: 10,
+                right: 10,
+                child: MenuFloatingButton(),
+              ),
             ],
           ),
         ),

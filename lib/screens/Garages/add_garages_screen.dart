@@ -10,10 +10,12 @@ import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/images/images_model.dart';
 import 'package:automoto/models/pays/pays_model.dart';
 import 'package:automoto/models/region.dart';
+import 'package:automoto/models/typevehicule.dart';
 import 'package:automoto/repositories/garages_repository.dart';
 import 'package:automoto/repositories/localisation_repository.dart';
 import 'package:automoto/services/Garages/garages_service.dart';
 import 'package:automoto/services/Pays/pays_service.dart';
+import 'package:automoto/services/Vehicule/vehicule_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -33,6 +35,7 @@ class AddGarageScreen extends StatefulWidget {
 class _AddGaragePageState extends State<AddGarageScreen> {
   final _formKey = GlobalKey<FormState>();
   final GaragesService _garageService = GaragesService();
+  final VehiculeService vehiculeService = VehiculeService();
   final _garageRepository = GaragesRepository();
   final ImagePicker _picker = ImagePicker();
   final CountriesService _countriesService = CountriesService();
@@ -107,8 +110,12 @@ class _AddGaragePageState extends State<AddGarageScreen> {
     Pays(name: 'Madagascar', flag: 'https://flagcdn.com/mg.svg'),
   ];
 
+  List<TypeVehicule> _typesVehiclesList = [];
+
   String? _selectedLanguages;
   String? _selectedSpeciality;
+  // TypeVehicule? _selectedTypeVehicles;
+  List<TypeVehicule> _selectedTypeVehicles = [];
 
   final List<String> _languages = [
     'Français',
@@ -117,7 +124,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
     'Malgache'
   ];
 
-  final List<String> _speciality = ['Auto', 'Moto', 'Auto et Moto'];
+  final List<String> _speciality = ['Voitures', 'Motos', 'Auto et Moto'];
 
   @override
   void initState() {
@@ -125,17 +132,33 @@ class _AddGaragePageState extends State<AddGarageScreen> {
     _requestPermissions();
     _loadRegions();
     loadCommuneFkt("Fandriana", "Amoron'i Mania");
+    _loadTypesVehicles();
+  }
+
+  Future<void> _loadTypesVehicles() async {
+    try {
+      List<TypeVehicule> types = await vehiculeService.fetchAllTypesVehicles();
+
+      setState(() {
+        _typesVehiclesList = types;
+      });
+    } catch (e) {
+      print("ERRORA: $e");
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Erreur de chargement des types de véhicules: $e'),
+        ),
+      );
+    }
   }
 
   Future<void> loadCommuneFkt(String fkt, String commune) async {
     final quartierfonkontany =
         await apiLocalisation.fetchComuneQuartier(fkt, commune);
-    print('quartierfonkontany ${quartierfonkontany.body}');
 
     List<String>? tmpdata = quartierfonkontany.body.split(',');
 
     dataFeaturesmapMada = tmpdata;
-    print('dataFeaturesmapMada $dataFeaturesmapMada');
 
     // final jsonData = json.decode(quartierfonkontany.body);
     // print('jsonData $jsonData');
@@ -427,15 +450,62 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   ),
                 ],
               ),
+              SizedBox(
+                height: 10,
+              ),
+              _buildMultiSelectDropdown(
+                label: "Choisir type de véhicule",
+                items: _typesVehiclesList,
+                onSelectionChanged: (selectedItems) {
+                  setState(() {
+                    _selectedTypeVehicles = selectedItems;
+                  });
+                },
+              ),
+              SizedBox(
+                height: 20,
+              ),
+
+              DropdownButtonFormField(
+                decoration: InputDecoration(
+                  // hintText: hintText,
+                  labelText: 'Spécialité',
+                  filled: true,
+                  fillColor: const Color(0xFFF3F4F8),
+                  // prefixIcon: Icon(prefixIcon, color: Colors.grey),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+                value: _selectedSpeciality,
+                items: _speciality.map((String Speciality) {
+                  return DropdownMenuItem<String>(
+                    value: Speciality,
+                    child: Text(Speciality),
+                  );
+                }).toList(),
+                onChanged: (String? newValue) {
+                  setState(() {
+                    _selectedSpeciality = newValue;
+                  });
+                },
+                validator: (value) {
+                  if (value == null) {
+                    return 'Veuillez Sélectionner une spécialité';
+                  }
+                  return null;
+                },
+              ),
 
               Row(
                 children: [
-                  Expanded(
-                    child: _buildTextField(
-                      controller: _specialityController,
-                      label: 'Spécialité',
-                    ),
-                  ),
+                  // Expanded(
+                  //   child: _buildTextField(
+                  //     controller: _specialityController,
+                  //     label: 'Spécialité',
+                  //   ),
+                  // ),
                   const SizedBox(width: 10), // Espacement entre les champs
                   Expanded(
                     child: _buildTextField(
@@ -975,11 +1045,6 @@ class _AddGaragePageState extends State<AddGarageScreen> {
               ),
 
               const SizedBox(height: 20),
-
-              // _buildTextField(
-              //     controller: _bioController, label: 'Biographie', maxLines: 2),
-              // const SizedBox(height: 20),
-              // // Rendu des images sélectionnées
               SizedBox(
                 height: 20,
               ),
@@ -1048,6 +1113,126 @@ class _AddGaragePageState extends State<AddGarageScreen> {
     );
   }
 
+  Widget _buildMultiSelectDropdown({
+    required String label,
+    required List<TypeVehicule> items,
+    required Function(List<TypeVehicule>) onSelectionChanged,
+  }) {
+    return GestureDetector(
+      onTap: () async {
+        final selectedValues = await showDialog<List<TypeVehicule>>(
+          context: context,
+          builder: (BuildContext context) {
+            List<TypeVehicule> tempSelected = List.from(_selectedTypeVehicles);
+
+            return StatefulBuilder(
+              builder: (context, setDialogState) {
+                // Permet de rafraîchir la boîte de dialogue
+                return AlertDialog(
+                  title: Text(label),
+                  content: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: items.map((typeV) {
+                        return CheckboxListTile(
+                          title: Text(typeV.name),
+                          value: tempSelected.contains(typeV),
+                          onChanged: (bool? isChecked) {
+                            setDialogState(() {
+                              // Met à jour l'affichage des checkboxes
+                              if (isChecked == true) {
+                                tempSelected.add(typeV);
+                              } else {
+                                tempSelected.remove(typeV);
+                              }
+                            });
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                  actions: [
+                    TextButton(
+                      child: Text("Annuler"),
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                    ),
+                    TextButton(
+                      child: Text("OK"),
+                      onPressed: () {
+                        Navigator.pop(context, tempSelected);
+                      },
+                    ),
+                  ],
+                );
+              },
+            );
+          },
+        );
+
+        if (selectedValues != null) {
+          onSelectionChanged(selectedValues);
+        }
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
+        decoration: BoxDecoration(
+          color: Colors.grey[200],
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.grey),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                _selectedTypeVehicles.isNotEmpty
+                    ? _selectedTypeVehicles
+                        .map((e) => e.name)
+                        .join(", ") // Afficher les types sélectionnés
+                    : label,
+                style: TextStyle(fontSize: 16, color: Colors.black),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            Icon(Icons.arrow_drop_down, color: Colors.black),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDropdown<T>({
+    required String label,
+    required T? value,
+    required List<DropdownMenuItem<T>> items,
+    required ValueChanged<T?> onChanged,
+    FormFieldValidator<T>? validator,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 1.0),
+      child: DropdownButtonFormField<T>(
+        isExpanded: true,
+        decoration: InputDecoration(
+          labelText: label,
+          filled: true,
+          fillColor: Colors.grey[200],
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: BorderSide.none,
+          ),
+          contentPadding:
+              EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
+        ),
+        value: value,
+        items: items,
+        onChanged: onChanged,
+        validator: validator,
+      ),
+    );
+  }
+
   Widget _buildTextField(
       {required TextEditingController controller,
       required String label,
@@ -1085,6 +1270,19 @@ class _AddGaragePageState extends State<AddGarageScreen> {
       //   isLoading = true;
       // });
 
+      // final typeVehicleId = _selectedTypeVehicles != null
+      //     ? int.tryParse(_selectedTypeVehicles!.id.toString())
+      //     : null;
+
+      // final List<int> typeVehicleIds =
+      //     _selectedTypeVehicles != null ? [_selectedTypeVehicles!.id] : [];
+
+      final List<int> typeVehicleIds =
+          _selectedTypeVehicles.map((vehicle) => vehicle.id).toList();
+
+      if (typeVehicleIds == null) {
+        Fluttertoast.showToast(msg: "Certaines valeurs sont invalides");
+      }
       final garage = Garage(
           name: _garageNameController.text,
           siret: _sirenController.text,
@@ -1101,6 +1299,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
           technician: _technicianController.text,
           responsibleName: _responsibleNameController.text,
           speciality: _selectedSpeciality,
+          type_vehicule_id: typeVehicleIds,
           certifications: _certificationController.text,
           insurance: _insuranceController.text,
           is_active: true,
