@@ -11,6 +11,7 @@ class GaragesRepository {
   // }
   Future<void> createGarage(Garage garage, List<File> images) async {
     await garageService.createNewGarage(garage.toJson(), images);
+    print("Payload final envoyé: ${garage.toJson()}");
   }
 
   // Future<List<Vehicle>> myGarages() async {

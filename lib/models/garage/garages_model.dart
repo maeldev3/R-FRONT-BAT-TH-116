@@ -409,7 +409,8 @@ class Garage {
   final String? technician;
   final String? responsibleName;
   final String? speciality;
-  final List<int>? type_vehicule_id; // Mis à jour pour prendre une liste
+  final List<int>? type_vehicule_id;
+  final List<int>? brand_id;
   final String? pays;
   final String? establishment_date;
   final String? certifications;
@@ -460,6 +461,7 @@ class Garage {
     this.responsibleName,
     this.speciality,
     this.type_vehicule_id,
+    this.brand_id,
     this.pays,
     this.establishment_date,
     this.certifications,
@@ -526,13 +528,19 @@ class Garage {
       'regionMada': regionMada,
       'departementMada': departementMada,
       'communeMada': communeMada,
-      'quartierMada': quartierMada
+      'quartierMada': quartierMada,
     };
 
-    // Conversion spéciale pour envoyer `type_vehicule_id` sous forme indexée
+    // Vérification et conversion des listes `type_vehicule_id` et `brand_id`
     if (type_vehicule_id != null) {
       for (int i = 0; i < type_vehicule_id!.length; i++) {
         data['type_vehicule_id[$i]'] = type_vehicule_id![i];
+      }
+    }
+
+    if (brand_id != null) {
+      for (int i = 0; i < brand_id!.length; i++) {
+        data['brand_id[$i]'] = brand_id![i];
       }
     }
 
@@ -570,6 +578,8 @@ class Garage {
       type_vehicule_id: json['type_vehicule_id'] != null
           ? List<int>.from(json['type_vehicule_id'])
           : null,
+      brand_id:
+          json['brand_id'] != null ? List<int>.from(json['brand_id']) : null,
       pays: json['pays'],
       establishment_date: json['establishment_date'],
       certifications: json['certifications'],
