@@ -3,7 +3,7 @@ import '../../models/vehicle.dart';
 import '../../config.dart';
 
 class VehicleDetailScreen extends StatefulWidget {
-  final Vehicle vehicle;
+  final Vehicule vehicle;
 
   const VehicleDetailScreen({Key? key, required this.vehicle})
       : super(key: key);

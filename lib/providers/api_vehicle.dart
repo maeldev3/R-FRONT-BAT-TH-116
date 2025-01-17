@@ -338,14 +338,14 @@ class ApiVehicle {
   //   }
   // }
 
-  Future<Vehicle> getVehicleById(int vehicleId) async {
+  Future<Vehicule> getVehicleById(int vehicleId) async {
     final uri = Uri.parse('$apiUrl/vehicules/$vehicleId');
 
     final headers = await authService.getHeaders();
     final response = await http.get(uri, headers: headers);
 
     if (response.statusCode == 200) {
-      return Vehicle.fromJson(json.decode(response.body));
+      return Vehicule.fromJson(json.decode(response.body));
     } else {
       throw Exception('Failed to load client');
     }

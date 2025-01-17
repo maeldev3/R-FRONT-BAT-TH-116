@@ -43,6 +43,20 @@ app.*.map.json
 /android/app/release
 
 
+<<<<<<< HEAD
+# Ignorer les fichiers de construction Flutter
+.dart_tool/chrome-device/
+
+build/
+.dart_tool/
+.dart_tool/chrome-device/
+.dar_tool/chrome-device/Default/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+flutter_assets/
+=======
+>>>>>>> fb2c6e149b2a621718826674cc86668307b2ab03
 
 # Ignorer les fichiers de construction Android
 android/.gradle/
@@ -68,6 +82,10 @@ flutter_assets/
 build/
 
 rsync --exclude '.dart_tool/chrome-device/Default/Cache/**/*' . /mounted/drive
+
+.dart_tool/package_config.json
+
+
 
 
 

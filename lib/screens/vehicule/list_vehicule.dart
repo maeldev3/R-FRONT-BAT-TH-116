@@ -16,8 +16,8 @@ class ListVehicleScreen extends StatefulWidget {
 
 class _ListVehicleScreenState extends State<ListVehicleScreen> {
   final VehicleRepository vehicleRepository = VehicleRepository();
-  List<Vehicle> vehicles = [];
-  List<Vehicle> filteredVehicles = [];
+  List<Vehicule> vehicles = [];
+  List<Vehicule> filteredVehicles = [];
   bool isLoading = true;
   String searchQuery = '';
   String? selecteEnergie;
@@ -46,7 +46,7 @@ class _ListVehicleScreenState extends State<ListVehicleScreen> {
       isLoading = true;
     });
     try {
-      List<Vehicle> fetchedVehicles =
+      List<Vehicule> fetchedVehicles =
           await vehicleRepository.fetchallVehiclesStatus(widget.item);
       setState(() {
         vehicles = fetchedVehicles;

@@ -1,3 +1,7 @@
+import 'package:automoto/models/annonce.dart';
+import 'package:automoto/repositories/recentview_repository.dart';
+import 'package:automoto/screens/annonce/search_annonce.dart';
+import 'package:automoto/themes/code_couleur.dart';
 import 'package:automoto/widgets/MotifServices/allMotifWidget.dart';
 import 'package:automoto/widgets/SpecialOffertCar/special_offert_car.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +12,7 @@ import '../widgets/home/car_card.dart';
 import '../widgets/home/garage_action_card.dart';
 import '../widgets/home/brand_skeleton.dart';
 import '../screens/brand/list_brand.dart';
+import 'package:automoto/services/websocketService.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -18,13 +23,20 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final _brandRepository = BrandRepository();
+  final _recentVeiwRepository = RecentviewRepository();
   List<Brand> listbrands = [];
+  List<Annonce> annonces = [];
   bool isLoading = true;
+
+  late WebSocketService webSocketService;
+  bool isLoadingViewRecent = true;
 
   @override
   void initState() {
     super.initState();
     fetchBrands();
+    fetchRecentView();
+    // webSocketService = WebSocketService();
   }
 
   void fetchBrands() async {
@@ -57,6 +69,37 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  void fetchRecentView() async {
+    setState(() {
+      isLoadingViewRecent = true;
+    });
+
+    try {
+      List<Annonce> fetchedRecent =
+          await _recentVeiwRepository.fetchRecentView();
+
+      // Check if the widget is still mounted before calling setState
+      if (mounted) {
+        setState(() {
+          annonces = fetchedRecent;
+          isLoadingViewRecent = false;
+        });
+      }
+    } catch (error) {
+      // Check if the widget is still mounted before calling setState
+      if (mounted) {
+        setState(() {
+          isLoadingViewRecent = false;
+        });
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Erreur lors du chargement des marques : $error'),
+        ),
+      );
+    }
+  }
+
   @override
   void dispose() {
     // Cleanup resources if needed (e.g., canceling timers, stream subscriptions)
@@ -75,62 +118,84 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Barre de recherche
+              Center(
+                child: Container(
+                  width: double.infinity, // Prend toute la largeur de l'écran
+                  margin: const EdgeInsets.symmetric(
+                      horizontal: 5.0), // Marges latérales
+                  decoration: BoxDecoration(
+                    color: CodeCouleur
+                        .lightTheme.primaryColor, // Couleur d'arrière-plan
+                    borderRadius: BorderRadius.circular(5.0), // Coins arrondis
+                  ),
+                  child: ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: CodeCouleur.lightTheme
+                          .primaryColor, // Correspond à la couleur du container
+                      elevation: 0, // Retirer l'ombre
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 10.0), // Ajustement de la hauteur
+                      shape: RoundedRectangleBorder(
+                        borderRadius:
+                            BorderRadius.circular(8.0), // Coins arrondis
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        PageRouteBuilder(
+                          pageBuilder:
+                              (context, animation, secondaryAnimation) =>
+                                  SearchAnnonce(),
+                          transitionsBuilder:
+                              (context, animation, secondaryAnimation, child) {
+                            var fadeAnimation =
+                                Tween(begin: 0.0, end: 1.0).animate(animation);
+                            var slideAnimation =
+                                Tween(begin: Offset(1.0, 0.0), end: Offset.zero)
+                                    .chain(CurveTween(curve: Curves.easeInOut))
+                                    .animate(animation);
+
+                            return FadeTransition(
+                              opacity: fadeAnimation,
+                              child: SlideTransition(
+                                  position: slideAnimation, child: child),
+                            );
+                          },
+                        ),
+                      );
+                    },
+                    icon: const Icon(
+                      Icons.search,
+                      color: Colors.white, // Couleur de l'icône
+                    ),
+                    label: const Text(
+                      'Lancer la recherche',
+                      style: TextStyle(
+                        color: Colors.white, // Couleur du texte
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+              SizedBox(height: 24),
               // Row(
               //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
               //   children: [
-              //     Expanded(
-              //       child: TextField(
-              //         decoration: InputDecoration(
-              //           hintText: 'Recherche',
-              //           prefixIcon: Icon(Icons.search),
-              //           filled: true,
-              //           fillColor: Colors.grey[200],
-              //           border: OutlineInputBorder(
-              //             borderRadius: BorderRadius.circular(12),
-              //             borderSide: BorderSide.none,
-              //           ),
-              //           contentPadding:
-              //               EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-              //         ),
-              //         style: TextStyle(
-              //           fontSize:
-              //               14, // Diminuez cette valeur pour réduire la taille de la police
-              //         ),
-              //       ),
-              //     ),
-              //     SizedBox(width: 10),
-
-              //     Container(
-              //       decoration: BoxDecoration(
-              //         color: Colors
-              //             .grey[300], // Couleur de fond grise pour l'icône
-              //         borderRadius:
-              //             BorderRadius.circular(12), // Arrondir les coins
-              //       ),
-              //       child: IconButton(
-              //         icon: Icon(Icons.tune,
-              //             color: Colors.blue), // Couleur de l'icône
-              //         onPressed: () {},
+              //     Text(
+              //       'Les services du garages',
+              //       style: TextStyle(
+              //         fontSize: 16,
+              //         fontWeight: FontWeight.bold,
+              //         color: Colors.blueGrey[800],
               //       ),
               //     ),
               //   ],
               // ),
-              SizedBox(height: 24),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Les services du garages',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.blueGrey[800],
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 10),
+              // SizedBox(height: 10),
 
               const AllMotifWidget(),
               Row(
@@ -144,23 +209,44 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: Colors.blueGrey[800],
                     ),
                   ),
-                  TextButton(
-                      onPressed: () {},
-                      child: Text('Voir Tout',
-                          style: TextStyle(color: Colors.blue))),
+                  // TextButton(
+                  //     onPressed: () {},
+                  //     child: Text('Voir Tout',
+                  //         style: TextStyle(color: Colors.blue))),
                 ],
               ),
               SizedBox(height: 10),
               // Section Voiture Populaire
+              // SizedBox(
+              //   height: 250,
+              //   child: ListView(
+              //     scrollDirection: Axis.horizontal,
+              //     children: [
+              //       SpecialOfferCard(),
+              //     ],
+              //   ),
+              // ),
+
               SizedBox(
                 height: 250,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
-                  children: [
-                    SpecialOfferCard(),
-                  ],
+                  children: annonces.map((annonce) {
+                    // Sécuriser l'accès aux propriétés en utilisant des opérateurs null-aware (?. et ??)
+                    return SpecialOfferCard(
+                      title: annonce.title ??
+                          'Titre indisponible', // Titre par défaut si null
+                      description:
+                          annonce.description ?? 'Description non fournie',
+                      indicateurDePrix: annonce.indicateur_de_prix ??
+                          'Offre équitable', // Offre équitable par défaut si null
+                      imageUrl:
+                          _getImageUrl(annonce), // Gestion de l'URL d'image
+                    );
+                  }).toList(),
                 ),
               ),
+
               SizedBox(height: 15),
 
               // Section Marque
@@ -256,6 +342,17 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  // Fonction pour gérer l'URL d'image de façon sûre
+  String _getImageUrl(Annonce annonce) {
+    // Vérifier si l'annonce a un véhicule et si le véhicule a une image URL
+    if (annonce.vehicule?.imageUrl?.isNotEmpty ?? false) {
+      return annonce
+          .vehicule!.imageUrl!; // Retourne l'URL de l'image du véhicule
+    } else {
+      return 'http://192.168.88.23:8000/storage/images/vehicles/default/default.jpg'; // URL d'image par défaut
+    }
   }
 
   Widget serviceCard(String title, String mechanic, double price, double rating,

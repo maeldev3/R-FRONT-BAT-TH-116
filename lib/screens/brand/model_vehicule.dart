@@ -142,7 +142,7 @@ class _BrandModelVehiculScreenState extends State<BrandModelVehiculScreen> {
     if (vehicle['vehicles'] != null && vehicle['vehicles'] is List) {
       List<Widget> vehicleCards =
           (vehicle['vehicles'] as List).map<Widget>((item) {
-        return _buildVehicleCard(Vehicle.fromJson(item));
+        return _buildVehicleCard(Vehicule.fromJson(item));
       }).toList();
 
       return Wrap(
@@ -156,7 +156,7 @@ class _BrandModelVehiculScreenState extends State<BrandModelVehiculScreen> {
   }
 
   // Carte de véhicule individuelle avec navigation vers le détail
-  Widget _buildVehicleCard(Vehicle vehicle) {
+  Widget _buildVehicleCard(Vehicule vehicle) {
     return GestureDetector(
       onTap: () {
         Navigator.push(

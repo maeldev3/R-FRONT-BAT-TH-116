@@ -45,7 +45,7 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
   String? _TypeModel = 'Vehicule';
   String? _vehicleType; // Vehicle type (e.g., Voiture, Moto)
   String? _GarageType;
-  List<Vehicle> vehicles = [];
+  List<Vehicule> vehicles = [];
   List<Garage> mygarages = [];
 
   Map<String, dynamic>? currentUser;
@@ -63,7 +63,7 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
       isLoading = true;
     });
     try {
-      List<Vehicle> fetchedVehicles =
+      List<Vehicule> fetchedVehicles =
           await vehicleRepository.fetchVehiclesunchecked();
       setState(() {
         vehicles = fetchedVehicles;
@@ -294,9 +294,9 @@ class _AddAnnonceFormState extends State<AddAnnonceForme> {
 
         // Réinitialiser le formulaire après la soumission
         _formKey.currentState!.reset();
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (context) => AnnonceListScreen()),
-        );
+        // Navigator.of(context).pushReplacement(
+        //   MaterialPageRoute(builder: (context) => AnnonceListScreen()),
+        // );
       } catch (error) {
         // Gérer les erreurs pendant la soumission
         ScaffoldMessenger.of(context).showSnackBar(

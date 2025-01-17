@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 
 class ChatScreenApp extends StatelessWidget {
   @override
@@ -212,3 +213,122 @@ class ChatBubble extends StatelessWidget {
     );
   }
 }
+
+// import 'package:automoto/services/pusher_service.dart';
+// import 'package:flutter/material.dart';
+// import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
+
+// class ChatScreen extends StatefulWidget {
+//   final String conversationId;
+
+//   ChatScreen({required this.conversationId});
+
+//   @override
+//   _ChatScreenState createState() => _ChatScreenState();
+// }
+
+// class _ChatScreenState extends State<ChatScreen> {
+//   final PusherService _pusherService = PusherService();
+//   List<String> _messages = []; // Liste des messages affichés
+//   bool _isPusherInitialized = false; // Flag pour vérifier l'initialisation
+
+//   @override
+//   void initState() {
+//     super.initState();
+//     _initializePusher();
+//   }
+
+//   // Initialisation de Pusher
+//   Future<void> _initializePusher() async {
+//     await _pusherService.initialize(
+//       apiKey: 'e4e4cd36b32cce6a4949',
+//       cluster: 'mt1',
+//       onEvent: _onPusherEvent,
+//     );
+//     setState(() {
+//       _isPusherInitialized = true; // Mise à jour du flag
+//     });
+
+//     if (_isPusherInitialized) {
+//       await _pusherService.subscribeToChannel('conversation.1');
+//     }
+//   }
+
+//   // Callback pour écouter les événements Pusher
+//   void _onPusherEvent(PusherEvent event) {
+//     if (event.eventName == 'message.sent') {
+//       // Extraction du message depuis l'événement
+//       print('data ${event.data}');
+//       final message = event.data;
+//       setState(() {
+//         _messages.add(message['content']); // Ajout du message à la liste
+//       });
+//     }
+//   }
+
+//   @override
+//   void dispose() {
+//     _pusherService.disconnect(); // Déconnexion de Pusher
+//     super.dispose();
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(
+//         title: Text('Conversation'),
+//       ),
+//       body: Column(
+//         children: [
+//           Expanded(
+//             child: ListView.builder(
+//               itemCount: _messages.length,
+//               itemBuilder: (context, index) {
+//                 return ListTile(
+//                   title: Text(_messages[index]),
+//                 );
+//               },
+//             ),
+//           ),
+//           _buildMessageInput(),
+//         ],
+//       ),
+//     );
+//   }
+
+//   // Construction du champ de saisie de message
+//   Widget _buildMessageInput() {
+//     return Padding(
+//       padding: const EdgeInsets.all(8.0),
+//       child: Row(
+//         children: [
+//           Expanded(
+//             child: TextField(
+//               decoration: InputDecoration(
+//                 hintText: "Tapez un message...",
+//                 border: OutlineInputBorder(
+//                   borderRadius: BorderRadius.circular(30),
+//                   borderSide: BorderSide.none,
+//                 ),
+//                 filled: true,
+//                 fillColor: Colors.grey[200],
+//                 contentPadding:
+//                     EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+//               ),
+//               onSubmitted: (text) {
+//                 // Envoyer le message ici si nécessaire
+//               },
+//             ),
+//           ),
+//           SizedBox(width: 8),
+//           IconButton(
+//             icon: Icon(Icons.send, color: Colors.blue),
+//             onPressed: () {
+//               // Envoyer le message ici si nécessaire
+//             },
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }

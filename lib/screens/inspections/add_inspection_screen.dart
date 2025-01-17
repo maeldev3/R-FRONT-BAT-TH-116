@@ -259,10 +259,10 @@ class _AddInspectionScreenState extends State<AddInspectionScreen> {
 
   List<Client> clients = [];
   Client? selectedClient;
-  List<Vehicle> vehicles = [];
+  List<Vehicule> vehicles = [];
 
   List<Garage> garages = [];
-  Vehicle? selectedVehicle;
+  Vehicule? selectedVehicle;
   bool isLoading = true;
   Garage? selectedGarage;
 
@@ -301,7 +301,7 @@ class _AddInspectionScreenState extends State<AddInspectionScreen> {
       isLoading = true;
     });
     try {
-      List<Vehicle> fetchedVehicles =
+      List<Vehicule> fetchedVehicles =
           await vehicleRepository.fetchallVehiclesinpection();
       setState(() {
         vehicles = fetchedVehicles;
@@ -636,17 +636,17 @@ class _AddInspectionScreenState extends State<AddInspectionScreen> {
             ),
             SizedBox(height: 20),
             // Dropdown pour choisir un véhicule
-            _buildDropdownField<Vehicle>(
+            _buildDropdownField<Vehicule>(
               label: 'Choisir un véhicule',
               icon: Icons.directions_car,
               value: selectedVehicle,
-              onChanged: (Vehicle? newValue) {
+              onChanged: (Vehicule? newValue) {
                 setState(() {
                   selectedVehicle = newValue;
                 });
               },
-              items: vehicles.map((Vehicle item) {
-                return DropdownMenuItem<Vehicle>(
+              items: vehicles.map((Vehicule item) {
+                return DropdownMenuItem<Vehicule>(
                   value: item,
                   child: Text(
                     item.modele ??

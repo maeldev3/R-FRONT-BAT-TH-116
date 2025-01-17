@@ -9,10 +9,7 @@ class Motifs {
 
   factory Motifs.fromJson(Map<String, dynamic> json) {
     return Motifs(
-      id: json['id'] is int
-          ? json['id']
-          : int.tryParse(json['id']
-              .toString()), // Vérifier si c'est un int ou convertir depuis une chaîne
+      id: json['id'] is int ? json['id'] : int.tryParse(json['id'].toString()),
       name: json['name'],
     );
   }

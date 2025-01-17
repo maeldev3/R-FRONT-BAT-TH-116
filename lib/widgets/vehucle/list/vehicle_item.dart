@@ -4,7 +4,7 @@ import '../../../screens/vehicule/VehicleDetailScreen.dart';
 import '../../../config.dart';
 
 class VehicleItem extends StatelessWidget {
-  final Vehicle vehicle;
+  final Vehicule vehicle;
 
   const VehicleItem({Key? key, required this.vehicle}) : super(key: key);
 

@@ -134,6 +134,8 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
                 FormControllers.getController('etat_vehicule'),
             emissionC02Controller:
                 FormControllers.getController('emission_c02'),
+            valeurNeuveController:
+                FormControllers.getController('valeur_neuve'),
             formKey: _formKeyStep6),
         isActive: _currentStep >= 5,
       ),
@@ -400,11 +402,6 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
           ),
           const SizedBox(height: 15),
           Infogeneralvehicul(
-            // immatriculationController:
-            //     FormControllers.getController('immatriculation'),
-            // brandController: selectedMarque ?? "",
-            // modelController: selectedModele ?? "",
-            // brandIdController: selectedBrandId ?? "",
             yearController: FormControllers.getController('year'),
             boiteVitessController:
                 FormControllers.getController('boiteVitesse'),
@@ -466,6 +463,9 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
       'model_id': selectedBrandId,
       'crit_airs': FormControllers.getController('crit_airs')?.text ?? "",
       'annonces': annonces,
+      'valeur_neuve': FormControllers.getController('valeur_neuve')?.text ?? "",
+      'etat_vehicule':
+          FormControllers.getController('etat_vehicule')?.text ?? "",
     };
 
     try {
@@ -528,6 +528,7 @@ class _CreateAnnonceScreenState extends State<CreateAnnonceScreen> {
       'type_vehicule',
       'niveu_equipement',
       'crit_airs',
+      'valeur_neuve'
     ];
 
     for (final key in controllerKeys) {

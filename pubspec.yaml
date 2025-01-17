@@ -71,6 +71,12 @@ dependencies:
   shared_preferences: ^2.0.9
   curved_navigation_bar: ^1.0.3 # Ajoutez cette ligne (assurez-vous d'utiliser la dernière version disponible)
   animated_radial_menu: ^0.0.1 # Remplacez par la dernière version trouvée
+  socket_io_client: ^2.0.0
+  pusher_channels_flutter: ^2.4.0
+  pusher_client: 2.0.0
+  # pusher_channels_flutter: '^2.0.0'
+
+
 
 
 

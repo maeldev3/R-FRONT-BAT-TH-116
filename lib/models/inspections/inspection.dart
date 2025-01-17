@@ -15,7 +15,7 @@ class Inspections {
 
   Client? client; // Nouveau champ pour le client
   Garage? garage;
-  Vehicle? automoto; // Nouveau champ pour le Vehicule
+  Vehicule? automoto; // Nouveau champ pour le Vehicule
   String? status;
   Inspections(
       {this.id,
@@ -51,7 +51,7 @@ class Inspections {
           ? Garage.fromJson(json['garage'])
           : null,
       automoto:
-          json['automoto'] != null ? Vehicle.fromJson(json['automoto']) : null,
+          json['automoto'] != null ? Vehicule.fromJson(json['automoto']) : null,
     );
   }
 
