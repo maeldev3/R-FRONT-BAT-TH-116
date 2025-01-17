@@ -411,6 +411,7 @@ class Garage {
   final String? speciality;
   final List<int>? type_vehicule_id;
   final List<int>? brand_id;
+  final List<int>? model_id;
   final List<int>? motif_id;
   final String? pays;
   final String? establishment_date;
@@ -463,6 +464,7 @@ class Garage {
     this.speciality,
     this.type_vehicule_id,
     this.brand_id,
+    this.model_id,
     this.motif_id,
     this.pays,
     this.establishment_date,
@@ -546,6 +548,12 @@ class Garage {
       }
     }
 
+    if (model_id != null) {
+      for (int i = 0; i < model_id!.length; i++) {
+        data['model_id[$i]'] = model_id![i];
+      }
+    }
+
     if (motif_id != null) {
       for (int i = 0; i < motif_id!.length; i++) {
         data['motif_id[$i]'] = motif_id![i];
@@ -588,6 +596,8 @@ class Garage {
           : null,
       brand_id:
           json['brand_id'] != null ? List<int>.from(json['brand_id']) : null,
+      model_id:
+          json['model_id'] != null ? List<int>.from(json['model_id']) : null,
       motif_id:
           json['motif_id'] != null ? List<int>.from(json['motif_id']) : null,
       pays: json['pays'],
