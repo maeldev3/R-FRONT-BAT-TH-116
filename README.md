@@ -3,9 +3,21 @@
 
 
 
+<!-- PUSHER_APP_ID=1924857
+PUSHER_APP_KEY=e4e4cd36b32cce6a4949
+PUSHER_APP_SECRET=748cc3676f4c7c54fcf6
+PUSHER_HOST=127.0.0.1
+PUSHER_PORT=6001
+PUSHER_SCHEME=http
+PUSHER_APP_CLUSTER=mt1
+PUSHER_APP_URL=http://127.0.0.1:6001 -->
+
+
+
 ```
 cd existing_repo
 git remote add origin https://gitlab.com/maelDev3/flutterautomo.git
 git branch -M main
 git push -uf origin main
 ```
+

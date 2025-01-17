@@ -1,0 +1,76 @@
+import 'package:automoto/models/message.dart';
+import 'package:automoto/services/auth_service.dart';
+
+import '../../config.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+class ApiConversations {
+  final String apiUrl = AppConfig.baseUrl;
+  final AuthService authService = AuthService();
+
+  // Méthode pour gérer la réponse et les erreurs
+  dynamic _handleResponse(http.Response response) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return json.decode(response.body);
+    } else {
+      throw Exception(
+          'Erreur API: ${response.statusCode}, Message: ${response.reasonPhrase}');
+    }
+  }
+
+  Future<List<dynamic>> fetchConversations() async {
+    try {
+      final uri = Uri.parse('$apiUrl/chat/conversations');
+
+      // Récupérer les en-têtes avec le token
+      final headers = await authService.getHeaders();
+
+      // Envoyer la requête GET avec les en-têtes
+      final response = await http.get(uri, headers: headers);
+
+      // Traiter la réponse
+      return _handleResponse(response);
+    } catch (error) {
+      throw Exception('Erreur lors de la récupération des brands : $error');
+    }
+  }
+
+  Future<List<dynamic>> fetchMessage(conversationId) async {
+    try {
+      final uri = Uri.parse('$apiUrl/chat/conversations/${conversationId}');
+
+      // Récupérer les en-têtes avec le token
+      final headers = await authService.getHeaders();
+
+      // Envoyer la requête GET avec les en-têtes
+      final response = await http.get(uri, headers: headers);
+
+      // Traiter la réponse
+      return _handleResponse(response);
+    } catch (error) {
+      throw Exception('Erreur lors de la récupération des brands : $error');
+    }
+  }
+
+  Future<Message> sendMessage(Message message) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$apiUrl/chat/send-message'),
+        headers: await authService.getHeaders(),
+        body: jsonEncode(message), // Sérialise le message en JSON
+      );
+
+      if (response.statusCode == 201) {
+        final responseData = json.decode(response.body); // Décode la réponse
+        return Message.fromJson(
+            responseData); // Retourne le message sauvegardé avec l'ID mis à jour
+      } else {
+        throw Exception('Failed to send message');
+      }
+    } catch (e) {
+      throw Exception(
+          'Error sending message: $e'); // Lance une exception en cas d'erreur
+    }
+  }
+}

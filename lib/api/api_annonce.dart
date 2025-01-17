@@ -12,26 +12,6 @@ class AnnonceApiService {
   final String apiUrl = AppConfig.baseUrl;
   final AuthService authService = AuthService();
 
-  // Future<http.Response> saveSearche(Map<String, dynamic> data) async {
-  //   final uri = Uri.parse('$apiUrl/saved-searches');
-
-  //   // Récupérer les en-têtes d'authentification
-  //   final headers = await authService.getHeaders();
-
-  //   // Envoyer les données à l'API en utilisant la méthode POST
-  //   final response = await http.post(
-  //     uri,
-  //     headers: headers,
-  //     body: jsonEncode(data),
-  //   );
-
-  //   if (response.statusCode == 201) {
-  //     return jsonDecode(response.body);
-  //   } else {
-  //     throw Exception('Failed to create save searche');
-  //   }
-  // }
-
   Future<http.Response> saveSearche(Map<String, dynamic> data) async {
     final uri = Uri.parse('$apiUrl/saved-searches');
 

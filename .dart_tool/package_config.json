@@ -2,6 +2,12 @@
   "configVersion": 2,
   "packages": [
     {
+      "name": "agora_rtc_engine",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/agora_rtc_engine-6.5.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.17"
+    },
+    {
       "name": "animated_radial_menu",
       "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/animated_radial_menu-0.0.1",
       "packageUri": "lib/",
@@ -314,10 +320,22 @@
       "languageVersion": "3.0"
     },
     {
-      "name": "js",
-      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/js-0.6.7",
+      "name": "iris_method_channel",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/iris_method_channel-2.2.2",
       "packageUri": "lib/",
-      "languageVersion": "2.19"
+      "languageVersion": "2.14"
+    },
+    {
+      "name": "js",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/js-0.7.1",
+      "packageUri": "lib/",
+      "languageVersion": "3.1"
+    },
+    {
+      "name": "json_annotation",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/json_annotation-4.9.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.0"
     },
     {
       "name": "latlong2",
@@ -531,15 +549,9 @@
     },
     {
       "name": "pusher_channels_flutter",
-      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/pusher_channels_flutter-2.4.0",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/pusher_channels_flutter-2.5.0",
       "packageUri": "lib/",
       "languageVersion": "3.5"
-    },
-    {
-      "name": "pusher_client",
-      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/pusher_client-2.0.0",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
     },
     {
       "name": "readmore",
@@ -615,15 +627,15 @@
     },
     {
       "name": "socket_io_client",
-      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/socket_io_client-2.0.3+1",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/socket_io_client-3.0.2",
       "packageUri": "lib/",
-      "languageVersion": "2.12"
+      "languageVersion": "3.0"
     },
     {
       "name": "socket_io_common",
-      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/socket_io_common-2.0.3",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/socket_io_common-3.0.1",
       "packageUri": "lib/",
-      "languageVersion": "2.12"
+      "languageVersion": "3.0"
     },
     {
       "name": "source_span",
@@ -824,7 +836,7 @@
       "languageVersion": "3.5"
     }
   ],
-  "generated": "2025-01-13T13:28:56.460235Z",
+  "generated": "2025-01-17T11:15:25.813793Z",
   "generator": "pub",
   "generatorVersion": "3.5.3",
   "flutterRoot": "file:///C:/flutter",

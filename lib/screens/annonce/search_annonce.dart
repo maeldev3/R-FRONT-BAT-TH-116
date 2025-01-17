@@ -1,14 +1,11 @@
 import 'package:automoto/api/api_annonce.dart';
-import 'package:automoto/models/annonce.dart';
-import 'package:automoto/models/annonces_response.dart';
+
 import 'package:automoto/repositories/annonce_repository.dart';
 import 'package:automoto/screens/annonce/list_annonce_screen.dart';
 import 'package:automoto/themes/code_couleur.dart';
-import 'package:automoto/widgets/annonce/filtre/color/color_and_furnishing_filter.dart';
 import 'package:automoto/widgets/annonce/filtre/color/modal_color_exterieur.dart';
 import 'package:automoto/widgets/annonce/filtre/ConsommationEuro.dart';
 import 'package:automoto/widgets/annonce/filtre/color/modal_color_interieur.dart';
-import 'package:automoto/widgets/annonce/filtre/color/section_coleur.dart';
 import 'package:automoto/models/filter_item.dart';
 import 'package:automoto/widgets/annonce/filtre/ma_recherche/ma_recherche.dart';
 import 'package:automoto/widgets/annonce/filtre/request/filter_state.dart';

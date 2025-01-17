@@ -28,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Annonce> annonces = [];
   bool isLoading = true;
 
-  late WebSocketService webSocketService;
+  // late WebSocketService webSocketService;
   bool isLoadingViewRecent = true;
 
   @override
