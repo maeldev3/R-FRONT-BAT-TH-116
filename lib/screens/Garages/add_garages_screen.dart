@@ -214,68 +214,6 @@ class _AddGaragePageState extends State<AddGarageScreen> {
 
     // Si vous avez besoin d'utiliser ces IDs pour autre chose, ajoutez la logique ici
   }
-  // void fetchModelsBySelectedBrands() async {
-  //   setState(() {
-  //     isLoading = true;
-  //   });
-
-  //   try {
-  //     List<int> selectedBrandIds =
-  //         _selectedBrandVehicles.map((brand) => brand.id!).toList();
-
-  //     List<ModelBrand> fetchedModels =
-  //         await _modelbrandRepository.fetchModelsByBrandId(selectedBrandIds);
-
-  //     setState(() {
-  //       _modeleVehiclesList = fetchedModels;
-  //       isLoading = false;
-  //     });
-  //   } catch (error) {
-  //     setState(() {
-  //       isLoading = false;
-  //     });
-  //     ScaffoldMessenger.of(context).showSnackBar(
-  //       SnackBar(
-  //         content: Text('Erreur lors du chargement des modèles : $error'),
-  //       ),
-  //     );
-  //   }
-  // }
-
-  // void fetchModelsBySelectedBrands() async {
-  //   setState(() {
-  //     isLoading = true;
-  //   });
-
-  //   try {
-  //     List<int> selectedBrandIds =
-  //         _selectedBrandVehicles.map((brand) => brand.id!).toList();
-
-  //     print("Marques sélectionnées : $selectedBrandIds");
-  //     List<ModelBrand> fetchedModels =
-  //         await _modelbrandRepository.fetchModelsByBrandId(selectedBrandIds);
-
-  //     final a = selectedBrandIds.map((m) => m);
-  //     print("Marques : $a");
-
-  //     setState(() {
-  //       _modeleVehiclesList = fetchedModels;
-  //       isLoading = false;
-  //     });
-
-  //     print(
-  //         "Modèles récupérés : ${_modeleVehiclesList.map((m) => m.name).toList()}");
-  //   } catch (error) {
-  //     setState(() {
-  //       isLoading = false;
-  //     });
-  //     ScaffoldMessenger.of(context).showSnackBar(
-  //       SnackBar(
-  //         content: Text('Erreur lors du chargement des modèles : $error'),
-  //       ),
-  //     );
-  //   }
-  // }
 
   void fetchModelsBySelectedBrands() async {
     setState(() {
@@ -642,7 +580,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                 height: 10,
               ),
               _buildMultiSelectDropdownBrand(
-                label: "Choisissez votre specialite par marque",
+                label: "Choisissez votre spécialité par marque",
                 items: _brandVehiclesList,
                 onSelectionChanged: (selectedItems) {
                   setState(() {
@@ -703,7 +641,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   // hintText: hintText,
                   labelText: 'Spécialité de votre garage',
                   filled: true,
-                  fillColor: const Color(0xFFF3F4F8),
+                  fillColor: Colors.grey.shade200,
                   // prefixIcon: Icon(prefixIcon, color: Colors.grey),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -738,7 +676,6 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   //     label: 'Spécialité',
                   //   ),
                   // ),
-                  const SizedBox(width: 10), // Espacement entre les champs
                   Expanded(
                     child: _buildTextField(
                       controller: _bioController,
@@ -816,7 +753,6 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                       label: 'Email',
                     ),
                   ),
-                  const SizedBox(width: 10), // Espacement entre les champs
                   // Expanded(
                   //   child: _buildTextField(
                   //     controller: _insuranceController,
@@ -832,7 +768,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                 decoration: InputDecoration(
                   labelText: 'Pays',
                   filled: true,
-                  fillColor: const Color(0xFFF3F4F8),
+                  fillColor: Colors.grey.shade200,
                   prefixIcon: const Icon(Icons.flag, color: Colors.grey),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -901,7 +837,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                     decoration: InputDecoration(
                       labelText: 'Régions',
                       filled: true,
-                      fillColor: const Color(0xFFF3F4F8),
+                      fillColor: Colors.grey.shade200,
                       prefixIcon: const Icon(Icons.map, color: Colors.grey),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -949,7 +885,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                     decoration: InputDecoration(
                       labelText: 'Départements',
                       filled: true,
-                      fillColor: const Color(0xFFF3F4F8),
+                      fillColor: Colors.grey.shade200,
                       prefixIcon:
                           const Icon(Icons.location_on, color: Colors.grey),
                       border: OutlineInputBorder(
@@ -995,7 +931,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                     decoration: InputDecoration(
                       labelText: 'Commune',
                       filled: true,
-                      fillColor: const Color(0xFFF3F4F8),
+                      fillColor: Colors.grey.shade200,
                       prefixIcon: const Icon(Icons.place, color: Colors.grey),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -1043,7 +979,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                     decoration: InputDecoration(
                       labelText: 'Address',
                       filled: true,
-                      fillColor: const Color(0xFFF3F4F8),
+                      fillColor: Colors.grey.shade200,
                       prefixIcon:
                           const Icon(Icons.pin_drop, color: Colors.grey),
                       border: OutlineInputBorder(
@@ -1108,7 +1044,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   decoration: InputDecoration(
                     labelText: 'Régions',
                     filled: true,
-                    fillColor: const Color(0xFFF3F4F8),
+                    fillColor: Colors.grey.shade200,
                     prefixIcon: const Icon(Icons.map, color: Colors.grey),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -1143,7 +1079,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   decoration: InputDecoration(
                     labelText: 'Départements',
                     filled: true,
-                    fillColor: const Color(0xFFF3F4F8),
+                    fillColor: Colors.grey.shade200,
                     prefixIcon:
                         const Icon(Icons.location_on, color: Colors.grey),
                     border: OutlineInputBorder(
@@ -1179,7 +1115,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   decoration: InputDecoration(
                     labelText: 'Commune',
                     filled: true,
-                    fillColor: const Color(0xFFF3F4F8),
+                    fillColor: Colors.grey.shade200,
                     prefixIcon: const Icon(Icons.place, color: Colors.grey),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -1213,7 +1149,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   decoration: InputDecoration(
                     labelText: 'Quartier',
                     filled: true,
-                    fillColor: const Color(0xFFF3F4F8),
+                    fillColor: Colors.grey.shade200,
                     prefixIcon: const Icon(Icons.pin_drop, color: Colors.grey),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -1249,7 +1185,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   // hintText: hintText,
                   labelText: 'Langue',
                   filled: true,
-                  fillColor: const Color(0xFFF3F4F8),
+                  fillColor: Colors.grey.shade200,
                   // prefixIcon: Icon(prefixIcon, color: Colors.grey),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -1782,7 +1718,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
         decoration: InputDecoration(
           labelText: label,
           filled: true,
-          fillColor: const Color(0xFFF3F4F8),
+          fillColor: Colors.grey.shade200,
           // prefixIcon: Icon(prefixIcon, color: Colors.grey),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),

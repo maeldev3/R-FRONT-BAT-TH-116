@@ -1,8 +1,14 @@
+import 'package:automoto/models/BrandVehicle/BrandVehicle.dart';
 import 'package:automoto/models/City.dart';
 import 'package:automoto/models/garage/garages_model.dart';
+import 'package:automoto/models/model_marque.dart';
+import 'package:automoto/repositories/brand_repository.dart';
+import 'package:automoto/repositories/model_repository.dart';
+import 'package:automoto/screens/Garages/brand_model_selection_screen.dart';
 import 'package:automoto/screens/Garages/list_filtre_garage_screen.dart';
 import 'package:automoto/services/Garages/garages_service.dart';
 import 'package:automoto/themes/code_couleur.dart';
+import 'package:automoto/widgets/Garages/filter/filter_brand_vehicle.dart';
 import 'package:automoto/widgets/Garages/filter/filter_type_vehicule.dart';
 import 'package:automoto/widgets/Garages/filter/localisation_city.dart';
 import 'package:automoto/widgets/Garages/filter/prestation_service.dart';
@@ -26,8 +32,19 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
   int countprestationservice = 0;
   String selectedSpecialite = '';
 
+  final _brandRepository = BrandRepository();
+  final _modelbrandRepository = ModelBrandRepository();
+
   List<int> selectedVehicleIds = [];
   List<int> modelIds = [];
+
+  List<BrandVehicle> _brandVehiclesList = [];
+  List<BrandVehicle> _selectedBrandVehicles = [];
+  List<ModelBrand> _modeleVehiclesList = [];
+  List<ModelBrand> _selectedModeleVehicles = [];
+
+  bool isLoading = false;
+
   late Future<List<Garage>> futureGarages;
   List<Garage> garages = [];
   List<int> selectedMotifIndices = [];
@@ -85,6 +102,8 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
     //   debugPrint('Erreur lors de la récupération des garages : $error');
     // });
     resetFilters();
+    fetchBrands();
+    fetchModelsBySelectedBrands;
   }
 
   void handleSelectedData(
@@ -92,6 +111,71 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
     setState(() {
       countprestationservice = selectedServicesId.length;
     });
+  }
+
+  void fetchBrands() async {
+    setState(() {
+      isLoading = true;
+    });
+    try {
+      List<BrandVehicle> fetchedBrand =
+          await _brandRepository.fetchAllBrandVehicle();
+      setState(() {
+        _brandVehiclesList = fetchedBrand;
+        isLoading = false;
+      });
+    } catch (error) {
+      setState(() {
+        isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Erreur lors du chargement des marques : $error'),
+        ),
+      );
+    }
+  }
+
+  void fetchModelsBySelectedBrands() async {
+    setState(() {
+      isLoading = true;
+    });
+
+    try {
+      List<int> selectedBrandIds =
+          _selectedBrandVehicles.map((brand) => brand.id!).toList();
+
+      List<ModelBrand> fetchedModels =
+          await _modelbrandRepository.fetchModelsByBrandId(selectedBrandIds);
+
+      setState(() {
+        _modeleVehiclesList = fetchedModels;
+        isLoading = false;
+      });
+
+      // Afficher les modèles récupérés groupés par marque
+      Map<int, List<String>> modelsByBrand = {};
+      for (var brandId in selectedBrandIds) {
+        modelsByBrand[brandId] = fetchedModels
+            .where((model) => model.brandId == brandId)
+            .map((m) => m.name ?? "Nom inconnu")
+            .toList();
+      }
+
+      modelsByBrand.forEach((brandId, models) {
+        print(
+            "Marque ID $brandId : ${models.isNotEmpty ? models : "Aucun modèle trouvé"}");
+      });
+    } catch (error) {
+      setState(() {
+        isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('❌ Erreur lors du chargement des modèles : $error'),
+        ),
+      );
+    }
   }
 
   @override
@@ -127,6 +211,68 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    const SizedBox(height: 16),
+
+                    // buildFilterBrand(
+                    //     title: "Marque et Modèle",
+                    //     icon: Icons.directions_car,
+                    //     context: context),
+                    Card(
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8.0)),
+                      elevation: 2,
+                      margin: EdgeInsets.symmetric(vertical: 8.0),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(
+                                  Icons.directions_car,
+                                  color: Colors.black,
+                                ),
+                                SizedBox(
+                                  width: 8.0,
+                                ),
+                                Text(
+                                  "Marque & Modèle",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13.0),
+                                )
+                              ],
+                            ),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            ElevatedButton(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        BrandModelSelectionScreen(
+                                      brandVehiclesList: _brandVehiclesList,
+                                      onSelectBrand: (selectedBrand) {
+                                        setState(() {
+                                          _selectedBrandVehicles
+                                              .add(selectedBrand);
+                                        });
+                                      },
+                                    ),
+                                  ),
+                                );
+                              },
+                              child: Text("Seléctionnez marque et modèles"),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
                     PrestationService(
                       selectedMotifIndices: selectedMotifIndices,
                       selectedServicesId: selectedServicesId,
