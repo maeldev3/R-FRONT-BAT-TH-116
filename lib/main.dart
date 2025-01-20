@@ -9,7 +9,6 @@ import './screens/auth/login_screen.dart'; // Assurez-vous d'importer votre écr
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-
   runApp(const MyApp());
 }
 

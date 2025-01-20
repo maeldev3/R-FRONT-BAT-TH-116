@@ -81,51 +81,6 @@ class ApiCheckings {
     }
   }
 
-  // Future<void> createCheckingSansMedia(data) async {
-  //   try {
-  //     print('data $data');
-  //     final response = await http.post(
-  //       Uri.parse('$apiUrl/checking'),
-  //       headers: {'Content-Type': 'application/json'},
-  //       body: json.encode(data),
-  //     );
-
-  //     _handleResponse(response);
-  //   } catch (error) {
-  //     throw Exception('Erreur lors de la création : $error');
-  //   }
-  // }
-
-  // Future<void> createCheckingSansMedia(List<Checking> checkings) async {
-  //   try {
-  //     // Créez une liste pour stocker les données à envoyer
-  //     List<Map<String, dynamic>> dataToSend = [];
-
-  //     for (var checking in checkings) {
-  //       // Assurez-vous que checking n'est pas null
-  //       if (checking != null) {
-  //         dataToSend
-  //             .add(checking.toJson()); // Ajoutez le JSON de chaque checking
-  //       } else {
-  //         print('Un des objets Checking est null');
-  //       }
-  //     }
-
-  //     // Envoyer chaque objet sous forme de JSON
-  //     for (var item in dataToSend) {
-  //       final response = await http.post(
-  //         Uri.parse('$apiUrl/checking'),
-  //         headers: {'Content-Type': 'application/json'},
-  //         body: json.encode(item),
-  //       );
-
-  //       _handleResponse(response);
-  //     }
-  //   } catch (error) {
-  //     throw Exception('Erreur lors de la création : $error');
-  //   }
-  // }
-
   /// Créer un nouveau "Checking" avec les données et les fichiers associés.
   Future<void> createCheckings(
       Map<String, dynamic> checkingData, List<File> selectedFiles) async {

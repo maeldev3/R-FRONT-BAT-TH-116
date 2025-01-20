@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 class Message {
   final int? id;
   final int? conversationId;
@@ -59,5 +61,17 @@ class Message {
   @override
   String toString() {
     return 'Message{id: $id, conversationId: $conversationId, senderId: $senderId, receiverId: $receiverId, content: $content, attachment: $attachment, type: $type, isRead: $isRead, createdAt: $createdAt, updatedAt: $updatedAt}';
+  }
+
+  // Méthode pour formater la date
+  String get formattedTimestamp {
+    try {
+      final dateTime = DateTime.parse(createdAt!);
+      final formattedDate =
+          DateFormat('HH:mm').format(dateTime); // Format d'affichage
+      return formattedDate;
+    } catch (e) {
+      return 'Invalid date';
+    }
   }
 }
