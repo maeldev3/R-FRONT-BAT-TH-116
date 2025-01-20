@@ -14,6 +14,7 @@ import 'package:automoto/widgets/Garages/filter/localisation_city.dart';
 import 'package:automoto/widgets/Garages/filter/prestation_service.dart';
 import 'package:automoto/widgets/data/liste_type_vechicule.dart';
 import 'package:flutter/material.dart';
+import 'package:image/image.dart';
 
 class GarageFiltreListScreen extends StatefulWidget {
   @override
@@ -247,6 +248,37 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
                             SizedBox(
                               height: 20,
                             ),
+                            _selectedBrandVehicles.isEmpty &&
+                             _selectedModeleVehicles.isEmpty ?
+                             Text("Pas des marques ", style: TextStyle(color: Colors.red,fontSize: 15, fontWeight: FontWeight.bold),) 
+                             : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                for (var brand in _selectedBrandVehicles) ...[
+                                  Text(
+                                    "Marque : ${brand.name}",
+                                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                                  ),
+                                  if (_selectedModeleVehicles
+                                      .where((model) => model.brandId == brand.id)
+                                      .isNotEmpty) 
+                                    Padding(
+                                      padding: EdgeInsets.only(left: 16.0),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: _selectedModeleVehicles
+                                            .where((model) => model.brandId == brand.id)
+                                            .map((model) => Text("- ${model.name ?? "Modèle inconnu"}"))
+                                            .toList(),
+                                      ),
+                                    ),
+                                  SizedBox(height: 8),
+                                ],
+                              ],
+                             ),
+                            SizedBox(
+                              height: 20,
+                            ),
                             ElevatedButton(
                               onPressed: () {
                                 Navigator.push(
@@ -265,7 +297,14 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
                                   ),
                                 );
                               },
-                              child: Text("Seléctionnez marque et modèles"),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.black,
+                                foregroundColor: Colors.white,
+                                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                                textStyle: TextStyle(fontSize: 16,fontWeight: FontWeight.bold),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15))
+                              ),
+                              child: Text("Seléctionnez marques et modèles"),
                             ),
                           ],
                         ),
