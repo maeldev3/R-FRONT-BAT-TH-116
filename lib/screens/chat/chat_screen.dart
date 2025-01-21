@@ -375,6 +375,7 @@
 
 import 'package:automoto/pusher_config.dart';
 import 'package:automoto/screens/chat/audiocall.dart';
+import 'package:automoto/screens/chat/call/incomingcall.dart';
 import 'package:automoto/screens/chat/calls.dart';
 import 'package:automoto/screens/chat/videocall.dart';
 import 'package:automoto/services/auth_service.dart';
@@ -644,7 +645,8 @@ class _ChatScreenState extends State<ChatScreen> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => InitiateCallScreen()),
+                // MaterialPageRoute(builder: (context) => InitiateCallScreen()),
+                MaterialPageRoute(builder: (context) => IncomingCallScreen()),
               );
             },
             splashRadius: 24,
