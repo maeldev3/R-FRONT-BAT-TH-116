@@ -3,7 +3,22 @@ import 'package:automoto/screens/chat/call/audiocallapp_screen.dart';
 import 'package:automoto/screens/chat/call/videocall_screen.dart';
 import 'package:flutter/material.dart';
 
-class IncomingCallScreen extends StatelessWidget {
+class IncomingCallScreen extends StatefulWidget {
+  final String? imatReceiver;
+
+  const IncomingCallScreen({
+    Key? key,
+    required this.imatReceiver,
+  }) : super(key: key);
+
+  @override
+  State<IncomingCallScreen> createState() => _IncomingCallScreen();
+}
+
+class _IncomingCallScreen extends State<IncomingCallScreen> {
+// class IncomingCallScreen extends StatelessWidget {
+  final String imat = "";
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -76,9 +91,9 @@ class IncomingCallScreen extends StatelessWidget {
                       print('Audio Call');
                       Navigator.push(
                         context,
-                        // AudioCallScreen()
-                        // MaterialPageRoute(builder: (context) => InitiateCallScreen()),
-                        MaterialPageRoute(builder: (context) => AudioCallApp()),
+                        MaterialPageRoute(
+                            builder: (context) => AudioCallApp(
+                                receiverImat: widget.imatReceiver!)),
                       );
                     },
                   ),
@@ -150,10 +165,4 @@ class IncomingCallScreen extends StatelessWidget {
       ],
     );
   }
-}
-
-void main() {
-  runApp(MaterialApp(
-    home: IncomingCallScreen(),
-  ));
 }

@@ -645,8 +645,8 @@ class _ChatScreenState extends State<ChatScreen> {
             onPressed: () {
               Navigator.push(
                 context,
-                // MaterialPageRoute(builder: (context) => InitiateCallScreen()),
-                MaterialPageRoute(builder: (context) => IncomingCallScreen()),
+                MaterialPageRoute(builder: (context) => InitiateCallScreen()),
+                // MaterialPageRoute(builder: (context) => IncomingCallScreen()),
               );
             },
             splashRadius: 24,

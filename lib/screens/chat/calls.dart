@@ -26,11 +26,11 @@ class _InitiateCallScreenState extends State<InitiateCallScreen> {
 
       try {
         final call = Call(
-          type: _type,
-          vehicleRegistration: _vehicleRegistration!,
-          receiverId: int.tryParse(_receiverId ?? '') ?? 0,
-          groupId: int.tryParse(_groupId ?? '') ?? 0,
-        );
+            type: _type,
+            vehicleRegistration: _vehicleRegistration!,
+            receiverId: int.tryParse(_receiverId ?? '') ?? 0,
+            groupId: int.tryParse(_groupId ?? '') ?? 0,
+            receiverVehicleRegistration: _vehicleRegistration);
 
         // Appel API
         await callRepository.createCall(call);

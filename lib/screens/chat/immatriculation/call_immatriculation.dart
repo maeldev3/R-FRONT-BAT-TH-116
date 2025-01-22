@@ -22,6 +22,7 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
   String _infoMessage =
       "Sélectionnez un pays et saisissez le numéro d'immatriculation.";
   bool checked = false;
+  bool validatedImat = false;
 
   Future<void> _checkedImmatriculation(String immatriculation) async {
     try {
@@ -41,7 +42,7 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
           print('Plaque existante : $immatriculation');
         } else {
           // Plaque n'existe pas
-          _errorMessage = "Veuillez créer un véhicule. Voici le lien :";
+          _errorMessage = "Veuillez créer un véhicule.";
 
           // Plaque n'existe pas, afficher un Snackbar avec un lien
           ScaffoldMessenger.of(context).showSnackBar(
@@ -117,6 +118,7 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
       if (_selectedPays != null) {
         final pattern = immatriculationPatterns[_selectedPays!.name];
         if (pattern != null && !immatriculation.contains(RegExp(pattern))) {
+          validatedImat = true;
           _errorMessage =
               "Format d'immatriculation invalide pour le pays sélectionné.";
           return;
@@ -133,6 +135,16 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
   Future<void> _sendMessage() async {
     _validateImmatriculation();
 
+    // final pattern = immatriculationPatterns[_selectedPays?.name];
+    // final String immatriculation = _immatriculationController.text.trim();
+
+    // if (pattern != null &&
+    //     immatriculation.isNotEmpty &&
+    //     !RegExp(pattern).hasMatch(immatriculation)) {
+    //   await _checkedImmatriculation(immatriculation);
+    // }
+
+    print('validatedImat $validatedImat');
     if (_immatriculationController.text.trim() != "") {
       await _checkedImmatriculation(_immatriculationController.text.trim());
     }
@@ -250,6 +262,7 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
   Future<void> _makeCall() async {
     await _validateImmatriculation();
 
+    print('validatedImat $validatedImat');
     if (_immatriculationController.text.trim() != "") {
       await _checkedImmatriculation(_immatriculationController.text.trim());
     }
@@ -264,7 +277,9 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
 
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => IncomingCallScreen()),
+      MaterialPageRoute(
+          builder: (context) => IncomingCallScreen(
+              imatReceiver: _immatriculationController.text.trim())),
     );
   }
 
@@ -277,6 +292,19 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Ajout du texte explicatif
+            Text(
+              'Veuillez sélectionner votre pays et entrer votre numéro de plaque d\'immatriculation. '
+              'Une fois validé, vous pouvez effectuer un appel ou envoyer un message.',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                color: Colors.black87,
+              ),
+              textAlign: TextAlign.justify,
+            ),
+            const SizedBox(height: 20), // Espacement après le texte explicatif
+
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -298,7 +326,7 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
                       prefixIcon:
                           _selectedPays == null // Condition for the icon
                               ? Icon(
-                                  Icons.public, // Default icon
+                                  Icons.place_sharp, // Default icon
                                   color: Colors.blueAccent,
                                 )
                               : null, // Remove icon if a country is selected
@@ -389,7 +417,7 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
                       ),
                       prefixIcon: Icon(
                         Icons
-                            .card_travel, // Add an icon to the left of the input field
+                            .car_repair, // Add an icon to the left of the input field
                         color: Colors.blueAccent,
                       ),
                       border: OutlineInputBorder(
@@ -420,17 +448,30 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
                   ),
                 ),
                 const SizedBox(width: 10),
-                MouseRegion(
-                  onEnter: (_) {
-                    setState(() {
-                      _infoMessage = countryInfo[_selectedPays?.name] ??
-                          "Sélectionnez un pays et saisissez le numéro d'immatriculation.";
-                    });
-                  },
-                  child: const Icon(
-                    Icons.info_outline,
-                    size: 30,
-                    color: Colors.blueAccent,
+                Tooltip(
+                  message: _selectedPays != null
+                      ? "Pays sélectionné: ${_selectedPays?.name}. Cliquez ici pour plus d'informations."
+                      : "Cliquez ici pour voir plus d'informations sur le pays sélectionné.",
+                  child: MouseRegion(
+                    onEnter: (_) {
+                      setState(() {
+                        if (_selectedPays != null &&
+                            _immatriculationController.text.isNotEmpty) {
+                          // Afficher des informations combinées sur le pays et l'immatriculation
+                          _infoMessage =
+                              "Pays: ${_selectedPays?.name}\nImmatriculation: ${_immatriculationController.text}";
+                        } else {
+                          // Si aucune information n'est entrée
+                          _infoMessage = countryInfo[_selectedPays?.name] ??
+                              "Sélectionnez un pays et saisissez le numéro d'immatriculation.";
+                        }
+                      });
+                    },
+                    child: const Icon(
+                      Icons.info_outline,
+                      size: 30,
+                      color: Colors.blueAccent,
+                    ),
                   ),
                 ),
               ],

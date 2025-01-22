@@ -8,18 +8,19 @@ class Call {
   final String? status; // 'ongoing', 'missed', 'completed'
   final DateTime? startedAt;
   final DateTime? endedAt;
+  final String? receiverVehicleRegistration;
 
-  Call({
-    this.id,
-    this.initiatorId,
-    this.receiverId,
-    this.groupId,
-    this.type,
-    this.vehicleRegistration,
-    this.status,
-    this.startedAt,
-    this.endedAt,
-  });
+  Call(
+      {this.id,
+      this.initiatorId,
+      this.receiverId,
+      this.groupId,
+      this.type,
+      this.vehicleRegistration,
+      this.status,
+      this.startedAt,
+      this.endedAt,
+      this.receiverVehicleRegistration});
 
   /// Convertit un JSON en objet `Call`
   factory Call.fromJson(Map<String, dynamic> json) {
@@ -30,6 +31,7 @@ class Call {
       groupId: json['group_id'],
       type: json['type'],
       vehicleRegistration: json['vehicle_registration'],
+      receiverVehicleRegistration: json['receiver_vehicle_registration'],
       status: json['status'],
       startedAt: json['started_at'] != null
           ? DateTime.parse(json['started_at'])
@@ -48,6 +50,7 @@ class Call {
       'group_id': groupId,
       'type': type,
       'vehicle_registration': vehicleRegistration,
+      'receiver_vehicle_registration': receiverVehicleRegistration,
       'status': status,
       'started_at': startedAt?.toIso8601String(),
       'ended_at': endedAt?.toIso8601String(),
