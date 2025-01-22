@@ -1,126 +1,6 @@
-// import 'package:automoto/screens/chat/immatriculation/call_immatriculation.dart';
-// import 'package:flutter/material.dart';
-// import 'package:http/http.dart' as http;
-
-// class LoginImmatriculation extends StatefulWidget {
-//   @override
-//   _LoginImmatriculationState createState() => _LoginImmatriculationState();
-// }
-
-// class _LoginImmatriculationState extends State<LoginImmatriculation> {
-//   bool _isLoading = false;
-//   String? _selectedImmatriculation;
-//   List<String> _immatriculationList = []; // List of registration numbers
-//   String? _errorMessage;
-
-//   @override
-//   void initState() {
-//     super.initState();
-//     _fetchVehicleList();
-//   }
-
-//   // Fetch the vehicle list from the API
-//   Future<void> _fetchVehicleList() async {
-//     setState(() {
-//       _isLoading = true;
-//     });
-
-//     try {
-//       final response =
-//           await http.get(Uri.parse('https://your-api-endpoint/vehicles'));
-
-//       if (response.statusCode == 200) {
-//         // Assuming the response contains a list of registration numbers
-//         // Replace this with the actual data from your API response
-//         setState(() {
-//           _immatriculationList = [
-//             'ABC1234',
-//             'XYZ5678',
-//             'LMN9012', // Sample data, replace with actual
-//           ];
-//           _isLoading = false;
-//         });
-//       } else {
-//         setState(() {
-//           _isLoading = false;
-//           _errorMessage = 'Failed to fetch vehicle data.';
-//         });
-//       }
-//     } catch (error) {
-//       setState(() {
-//         _isLoading = false;
-//         _errorMessage = 'Error: $error';
-//       });
-//     }
-//   }
-
-//   // Proceed to the next screen based on the selected vehicle
-//   void _proceed() {
-//     if (_selectedImmatriculation != null) {
-//       // Proceed to next screen with the selected immatriculation
-//       Navigator.push(
-//         context,
-//         MaterialPageRoute(
-//           builder: (context) => CallImmatriculationPage(),
-//         ),
-//       );
-//     } else {
-//       setState(() {
-//         _errorMessage = 'Please select a vehicle.';
-//       });
-//     }
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(title: Text('Choose Vehicle Immatriculation')),
-//       body: Padding(
-//         padding: EdgeInsets.all(16),
-//         child: Column(
-//           mainAxisAlignment: MainAxisAlignment.center,
-//           children: [
-//             if (_isLoading)
-//               Center(child: CircularProgressIndicator())
-//             else ...[
-//               DropdownButton<String>(
-//                 hint: Text('Select Vehicle Immatriculation'),
-//                 value: _selectedImmatriculation,
-//                 onChanged: (String? newValue) {
-//                   setState(() {
-//                     _selectedImmatriculation = newValue;
-//                   });
-//                 },
-//                 items: _immatriculationList
-//                     .map<DropdownMenuItem<String>>((String value) {
-//                   return DropdownMenuItem<String>(
-//                     value: value,
-//                     child: Text(value),
-//                   );
-//                 }).toList(),
-//               ),
-//               SizedBox(height: 20),
-//               ElevatedButton(
-//                 onPressed: _proceed,
-//                 child: Text('Se connecter'),
-//               ),
-//             ],
-//             if (_errorMessage != null) ...[
-//               SizedBox(height: 20),
-//               Text(
-//                 _errorMessage!,
-//                 style: TextStyle(color: Colors.red),
-//               ),
-//             ],
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
-
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
+import 'package:automoto/models/immatriculation.dart';
+import 'package:automoto/repositories/vehicle_repository.dart';
 import 'package:automoto/screens/chat/immatriculation/call_immatriculation.dart';
 
 class LoginImmatriculation extends StatefulWidget {
@@ -131,8 +11,10 @@ class LoginImmatriculation extends StatefulWidget {
 class _LoginImmatriculationState extends State<LoginImmatriculation> {
   bool _isLoading = false;
   String? _selectedImmatriculation;
-  List<String> _immatriculationList = []; // List of registration numbers
+  List<Immatriculation> _immatriculationList = [];
   String? _errorMessage;
+
+  final VehicleRepository _vehicleRepository = VehicleRepository();
 
   @override
   void initState() {
@@ -140,53 +22,70 @@ class _LoginImmatriculationState extends State<LoginImmatriculation> {
     _fetchVehicleList();
   }
 
-  // Fetch the vehicle list from the API
   Future<void> _fetchVehicleList() async {
-    setState(() {
-      _isLoading = true;
-    });
+    setState(() => _isLoading = true);
 
     try {
-      // final response =
-      //     await http.get(Uri.parse('https://your-api-endpoint/vehicles'));
-
-      // if (response.statusCode == 200) {
+      final List<Immatriculation> response =
+          await _vehicleRepository.fetchImmatriculation();
       setState(() {
-        _immatriculationList = [
-          'ABC1234',
-          'XYZ5678',
-          'LMN9012', // Sample data, replace with actual
-        ];
+        _immatriculationList = response;
         _isLoading = false;
       });
-      // } else {
-      //   setState(() {
-      //     _isLoading = false;
-      //     _errorMessage = 'Failed to fetch vehicle data.';
-      //   });
-      // }
     } catch (error) {
       setState(() {
         _isLoading = false;
-        _errorMessage = 'Error: $error';
+        _errorMessage =
+            'Erreur lors de la récupération des immatriculations : $error';
       });
+      _showErrorDialog();
     }
   }
 
-  // Proceed to the next screen based on the selected vehicle
-  void _proceed() {
-    if (_selectedImmatriculation != null) {
-      // Proceed to next screen with the selected immatriculation
+  Future<void> _proceed() async {
+    if (_selectedImmatriculation == null) {
+      setState(() {
+        _errorMessage = 'Veuillez sélectionner une immatriculation.';
+      });
+      _showErrorDialog();
+      return;
+    }
+
+    setState(() => _isLoading = true);
+
+    try {
+      await _vehicleRepository.loginImmatriculation(_selectedImmatriculation!);
       Navigator.push(
         context,
         MaterialPageRoute(
           builder: (context) => CallImmatriculationPage(),
         ),
       );
-    } else {
+    } catch (error) {
       setState(() {
-        _errorMessage = 'Please select a vehicle.';
+        _errorMessage = 'Erreur lors de la connexion : $error';
       });
+      _showErrorDialog();
+    } finally {
+      setState(() => _isLoading = false);
+    }
+  }
+
+  void _showErrorDialog() {
+    if (_errorMessage != null) {
+      showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Erreur', style: TextStyle(color: Colors.red)),
+          content: Text(_errorMessage!),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Fermer'),
+            ),
+          ],
+        ),
+      );
     }
   }
 
@@ -194,76 +93,119 @@ class _LoginImmatriculationState extends State<LoginImmatriculation> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Choose Vehicle Immatriculation'),
-        backgroundColor: Colors.blueGrey, // Auto-related color
-        elevation: 4.0,
-      ),
-      body: Padding(
-        padding: EdgeInsets.all(16),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            if (_isLoading)
-              Center(child: CircularProgressIndicator())
-            else ...[
-              // Dropdown to select vehicle immatriculation
-              Container(
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: Colors.blueGrey.shade50,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                padding: EdgeInsets.symmetric(horizontal: 12),
-                child: DropdownButton<String>(
-                  hint: Text(
-                    'Select Vehicle Immatriculation',
-                    style: TextStyle(color: Colors.black54),
-                  ),
-                  value: _selectedImmatriculation,
-                  onChanged: (String? newValue) {
-                    setState(() {
-                      _selectedImmatriculation = newValue;
-                    });
-                  },
-                  isExpanded: true,
-                  items: _immatriculationList
-                      .map<DropdownMenuItem<String>>((String value) {
-                    return DropdownMenuItem<String>(
-                      value: value,
-                      child: Text(value),
-                    );
-                  }).toList(),
-                ),
-              ),
-              SizedBox(height: 20),
-              // Connect button styled
-              ElevatedButton(
-                onPressed: _proceed,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 14),
-                  child: Text(
-                    'Connect',
-                    style: TextStyle(fontSize: 18),
-                  ),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blueAccent, // Match with theme
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  padding: EdgeInsets.symmetric(horizontal: 30),
-                ),
-              ),
-            ],
-            if (_errorMessage != null) ...[
-              SizedBox(height: 20),
-              Text(
-                _errorMessage!,
-                style: TextStyle(color: Colors.red, fontSize: 16),
-              ),
-            ],
-          ],
+        title: const Text(
+          'Choisir votre plaque immatriculation',
+          // style: TextStyle(fontWeight: FontWeight.bold),
         ),
+        // backgroundColor: Colors.black87,
+        // centerTitle: true,
+      ),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (_isLoading) const Center(child: CircularProgressIndicator()),
+              if (!_isLoading) ...[
+                _buildDropdown(),
+                const SizedBox(height: 20),
+                _buildConnectButton(),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDropdown() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade100,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.redAccent, width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.shade300,
+            blurRadius: 6,
+            offset: const Offset(2, 2),
+          ),
+        ],
+      ),
+      child: DropdownButton<String>(
+        dropdownColor: Colors.grey.shade100,
+        hint: const Text(
+          'Sélectionnez une immatriculation',
+          style: TextStyle(color: Colors.black54, fontStyle: FontStyle.italic),
+        ),
+        value: _selectedImmatriculation,
+        onChanged: (String? newValue) {
+          setState(() {
+            _selectedImmatriculation = newValue;
+          });
+        },
+        isExpanded: true,
+        underline: Container(
+          height: 2,
+          color: Colors.redAccent,
+        ),
+        icon: const Icon(
+          Icons.arrow_drop_down_circle,
+          color: Colors.redAccent,
+        ),
+        items: _immatriculationList.map((Immatriculation item) {
+          return DropdownMenuItem<String>(
+            value: item.immatriculation,
+            child: Row(
+              children: [
+                Icon(Icons.directions_car, color: Colors.black87),
+                const SizedBox(width: 10),
+                Text(
+                  item.immatriculation,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black87,
+                  ),
+                ),
+              ],
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  Widget _buildConnectButton() {
+    return ElevatedButton(
+      onPressed: _isLoading ? null : _proceed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.black87,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: Colors.redAccent, width: 2),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        elevation: 6,
+        shadowColor: Colors.grey.shade800,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.directions_car, color: Colors.redAccent),
+          const SizedBox(width: 10),
+          const Text(
+            'Connexion',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -1,3 +1,5 @@
+import 'package:automoto/models/immatriculation.dart';
+
 import '../models/vehicle.dart';
 import '../api/api_vehicle.dart';
 import 'dart:io';
@@ -9,6 +11,21 @@ class VehicleRepository {
   Future<List<Vehicule>> fetchVehicles() async {
     List<dynamic> vehicleList = await apiService.fetchVehicles();
     return vehicleList.map((vehicle) => Vehicule.fromJson(vehicle)).toList();
+  }
+
+  Future<void> loginImmatriculation(String imat) async {
+    await apiService.loginImmatriculation(imat);
+  }
+
+  Future<void> checkImmatriculationExist(String imat) async {
+    await apiService.checkImmatriculationExist(imat);
+  }
+
+  Future<List<Immatriculation>> fetchImmatriculation() async {
+    List<dynamic> vehicleList = await apiService.fetchImmatriculation();
+    return vehicleList
+        .map((vehicle) => Immatriculation.fromJson(vehicle))
+        .toList();
   }
 
   Future<List<Vehicule>> fetchVehiclesunchecked() async {
@@ -26,30 +43,10 @@ class VehicleRepository {
     return vehicleList.map((vehicle) => Vehicule.fromJson(vehicle)).toList();
   }
 
-  // Future<List<Vehicle>> fetchallVehicleschecked() async {
-  //   List<dynamic> vehicleList = await apiService.fetchallVehicleschecked();
-  //   return vehicleList.map((vehicle) => Vehicle.fromJson(vehicle)).toList();
-  // }
-
-  // Future<List<Vehicle>> fetchallVehiclesRepared() async {
-  //   List<dynamic> vehicleList = await apiService.fetchallVehiclesRepared();
-  //   return vehicleList.map((vehicle) => Vehicle.fromJson(vehicle)).toList();
-  // }
-
-  // Future<List<Vehicle>> fetchallVehiclesVente() async {
-  //   List<dynamic> vehicleList = await apiService.fetchallVehiclesVente();
-  //   return vehicleList.map((vehicle) => Vehicle.fromJson(vehicle)).toList();
-  // }
-
   Future<List<Vehicule>> fetchallVehiclesStatus(item) async {
     List<dynamic> vehicleList = await apiService.fetchallVehiclesStatus(item);
     return vehicleList.map((vehicle) => Vehicule.fromJson(vehicle)).toList();
   }
-
-  //Créer un nouveau véhicule
-  // Future<void> createVehicle(Vehicle vehicle) async {
-  //   await apiService.createVehicle(vehicle.toJson());
-  // }
 
   Future<void> createVehicle(Vehicule vehicle, List<File> images) async {
     await apiService.createVehicle(vehicle.toJson(), images);

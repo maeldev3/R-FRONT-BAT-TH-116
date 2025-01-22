@@ -1,5 +1,10 @@
+import 'package:automoto/api/api_vehicle.dart';
+import 'package:automoto/models/pays/pays_model.dart';
 import 'package:automoto/screens/chat/call/incomingcall.dart';
-import 'package:automoto/widgets/data/country_data.dart';
+import 'package:automoto/screens/vehicule/add_vehicule_screen.dart';
+import 'package:automoto/utils/constants.dart';
+import 'package:automoto/utils/immatriculation_patterns.dart';
+import 'package:automoto/widgets/pays/pays.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -10,271 +15,477 @@ class CallImmatriculationPage extends StatefulWidget {
 }
 
 class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
-  TextEditingController _immatriculationController = TextEditingController();
-  String? _immatriculation;
+  final TextEditingController _immatriculationController =
+      TextEditingController();
   String? _errorMessage;
-  CountryData? _selectedCountry;
+  Pays? _selectedPays;
   String _infoMessage =
-      "Select a country and enter the immatriculation number.";
+      "Sélectionnez un pays et saisissez le numéro d'immatriculation.";
+  bool checked = false;
 
-  // Info messages based on countries
-  final Map<String, String> countryInfo = {
-    'France':
-        'A French immatriculation plate is 7 characters long (2 letters, 3 digits, 2 letters).',
-    'Germany':
-        'A German immatriculation plate typically consists of 1-3 letters followed by 1-4 digits.',
-    'Italy':
-        'An Italian immatriculation plate is a 2-letter code followed by 6 digits.',
-    'Madagascar':
-        'A Madagascan immatriculation plate follows a format of 2 letters followed by 4 digits and 2 letters.',
-  };
+  Future<void> _checkedImmatriculation(String immatriculation) async {
+    try {
+      setState(() {
+        checked = false; // Réinitialiser l'état de vérification
+      });
 
-  void _makeCall() {
+      // Appeler l'API pour vérifier l'immatriculation
+      bool exists =
+          await ApiVehicle().checkImmatriculationExist(immatriculation);
+
+      // Mettre à jour l'état avec la réponse de l'API
+      print('exists $exists');
+      setState(() {
+        checked = exists;
+        if (exists) {
+          print('Plaque existante : $immatriculation');
+        } else {
+          // Plaque n'existe pas
+          _errorMessage = "Veuillez créer un véhicule. Voici le lien :";
+
+          // Plaque n'existe pas, afficher un Snackbar avec un lien
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: GestureDetector(
+                onTap: () {
+                  // Navigator.pushNamed(context, '/create-vehicle');
+                  Navigator.push(
+                    context,
+                    PageRouteBuilder(
+                      pageBuilder: (context, animation, secondaryAnimation) =>
+                          AddVehicleScreen(),
+                      transitionsBuilder:
+                          (context, animation, secondaryAnimation, child) {
+                        var fadeAnimation =
+                            Tween(begin: 0.0, end: 1.0).animate(animation);
+                        var slideAnimation =
+                            Tween(begin: Offset(1.0, 0.0), end: Offset.zero)
+                                .chain(CurveTween(curve: Curves.easeInOut))
+                                .animate(animation);
+
+                        return FadeTransition(
+                          opacity: fadeAnimation,
+                          child: SlideTransition(
+                              position: slideAnimation, child: child),
+                        );
+                      },
+                    ),
+                  );
+                },
+                child: Text(
+                  'Veuiller créer le véhicule. Cliquez ici.',
+                  style: TextStyle(
+                    color: Colors.blue,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
+              ),
+              backgroundColor: Colors.orangeAccent,
+            ),
+          );
+        }
+      });
+    } catch (e) {
+      // Gestion des erreurs de connexion ou autres exceptions
+      setState(() {
+        _errorMessage = "Erreur de connexion à l'API. Veuillez réessayer.";
+        print('Erreur : $e');
+      });
+    }
+  }
+
+  Future<void> _validateImmatriculation() async {
     setState(() {
-      _errorMessage = null; // Reset any error message
+      _errorMessage = null;
 
-      // Validate immatriculation input based on selected country
+      // Vérifier que le pays est sélectionné
+      if (_selectedPays == null) {
+        _errorMessage = "Veuillez sélectionner un pays.";
+        return;
+      }
+
+      // Vérifier que le champ d'immatriculation est rempli
       if (_immatriculationController.text.isEmpty) {
-        _errorMessage = 'Please enter a valid immatriculation number.';
+        _errorMessage = "Veuillez saisir un numéro d'immatriculation.";
         return;
       }
 
-      if (_selectedCountry?.name == 'France' &&
-          !_immatriculationController.text
-              .contains(RegExp(r'^[A-Z]{2}\d{3}[A-Z]{2}$'))) {
-        _errorMessage = 'Invalid French immatriculation format.';
+      final String immatriculation = _immatriculationController.text.trim();
+      final String? countryName = _selectedPays?.name;
+
+      // Vérification dynamique en fonction du pays sélectionné
+      if (_selectedPays != null) {
+        final pattern = immatriculationPatterns[_selectedPays!.name];
+        if (pattern != null && !immatriculation.contains(RegExp(pattern))) {
+          _errorMessage =
+              "Format d'immatriculation invalide pour le pays sélectionné.";
+          return;
+        }
+      } else {
+        _errorMessage = "Veuillez sélectionner un pays.";
         return;
       }
 
-      _immatriculation = _immatriculationController.text;
+      print('Immatriculation validée : $immatriculation (Pays : $countryName)');
     });
+  }
 
-    // Call your API or trigger the action with the immatriculation here
-    print('Making call with immatriculation: $_immatriculation');
+  Future<void> _sendMessage() async {
+    _validateImmatriculation();
 
-    // Navigate to the next screen with the immatriculation
+    if (_immatriculationController.text.trim() != "") {
+      await _checkedImmatriculation(_immatriculationController.text.trim());
+    }
+
+    if (_errorMessage != null || !checked) {
+      return;
+    }
+
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        final TextEditingController _messageController =
+            TextEditingController();
+
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(15),
+          ),
+          title: Text(
+            'Envoyer un Message',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: Theme.of(context).primaryColor,
+            ),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Envoyer un message concernant le numéro d\'immatriculation : ${_immatriculationController.text.trim()}',
+                style: TextStyle(fontSize: 14, color: Colors.black87),
+              ),
+              const SizedBox(height: 15),
+              TextField(
+                controller: _messageController,
+                maxLines: 4,
+                decoration: InputDecoration(
+                  labelText: 'Message',
+                  hintText: 'Rédigez votre message ici...',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: Theme.of(context).primaryColor,
+                      width: 2,
+                    ),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                ),
+                style: TextStyle(color: Colors.black87),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // Close the dialog
+              },
+              child: Text(
+                'Annuler',
+                style: TextStyle(
+                  color: Colors.redAccent,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Theme.of(context).primaryColor,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              onPressed: () {
+                final String message = _messageController.text.trim();
+
+                if (message.isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content:
+                          Text('Veuillez rédiger un message avant d\'envoyer.'),
+                      backgroundColor: Colors.redAccent,
+                    ),
+                  );
+                  return;
+                }
+
+                print(
+                    'Message envoyé pour immatriculation: ${_immatriculationController.text}, Message: $message');
+
+                Navigator.of(context).pop(); // Close the dialog
+
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Message envoyé avec succès!'),
+                    backgroundColor: Colors.green,
+                  ),
+                );
+              },
+              child: const Text(
+                'Envoyer',
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> _makeCall() async {
+    await _validateImmatriculation();
+
+    if (_immatriculationController.text.trim() != "") {
+      await _checkedImmatriculation(_immatriculationController.text.trim());
+    }
+
+    if (_errorMessage != null) {
+      return;
+    }
+
+    print('pass');
+
+    // Si aucune erreur n'a été trouvée, lancez l'appel
+
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => IncomingCallScreen(),
-      ),
+      MaterialPageRoute(builder: (context) => IncomingCallScreen()),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Enter Vehicle Immatriculation')),
+      appBar: AppBar(title: const Text('Entrer Plaque Immatriculation')),
       body: Padding(
-        padding: EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(16.0),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Dropdown for country selection
-            DropdownButton<CountryData>(
-              value: _selectedCountry,
-              hint: Text("Select Country"),
-              onChanged: (CountryData? newValue) {
-                setState(() {
-                  _selectedCountry = newValue;
-                  // Update the info message based on the selected country
-                  _infoMessage = countryInfo[newValue?.name] ??
-                      'Select a country and enter the immatriculation number.';
-                });
-              },
-              items: countries
-                  .map<DropdownMenuItem<CountryData>>((CountryData country) {
-                return DropdownMenuItem<CountryData>(
-                  value: country,
-                  child: Text(country.name),
-                );
-              }).toList(),
-            ),
-            SizedBox(height: 10),
-            // Row with country flag and information icon
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // Country Flag SVG based on the selected country
-                _selectedCountry != null
-                    ? SvgPicture.network(
-                        _selectedCountry!.flagUrl,
-                        width: 40,
-                        height: 40,
-                      )
-                    : Container(),
-                // Information Icon on the Right
+                Expanded(
+                  flex: 3,
+                  child: DropdownButtonFormField<Pays>(
+                    isExpanded: true,
+                    decoration: InputDecoration(
+                      labelText: 'Pays',
+                      labelStyle: TextStyle(
+                        color: Colors.black, // Customize label color
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      hintStyle: TextStyle(
+                        color: Colors.grey[500], // Customize hint text color
+                        fontSize: 14,
+                      ),
+                      prefixIcon:
+                          _selectedPays == null // Condition for the icon
+                              ? Icon(
+                                  Icons.public, // Default icon
+                                  color: Colors.blueAccent,
+                                )
+                              : null, // Remove icon if a country is selected
+                      border: OutlineInputBorder(
+                        borderRadius:
+                            BorderRadius.circular(12), // Rounded corners
+                        borderSide: BorderSide(
+                          color: Colors.blueAccent, // Border color when active
+                          width: 1.5,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius:
+                            BorderRadius.circular(12), // Rounded corners
+                        borderSide: BorderSide(
+                          color: Colors.blueAccent, // Focused border color
+                          width: 2,
+                        ),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius:
+                            BorderRadius.circular(12), // Rounded corners
+                        borderSide: BorderSide(
+                          color: Colors.grey, // Border color when not focused
+                          width: 1.5,
+                        ),
+                      ),
+                    ),
+                    value: _selectedPays,
+                    items: data_pays.map((Pays pays) {
+                      return DropdownMenuItem<Pays>(
+                        value: pays,
+                        child: Row(
+                          children: [
+                            if (pays.flag != null && pays.flag!.isNotEmpty)
+                              SizedBox(
+                                width: 20,
+                                height: 15,
+                                child: SvgPicture.network(
+                                  pays.flag!,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                pays.name ?? '',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Colors
+                                      .black, // Text color for the dropdown item
+                                ),
+                                overflow: TextOverflow
+                                    .ellipsis, // Truncate with ellipsis
+                                maxLines: 1, // Ensure single-line display
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }).toList(),
+                    onChanged: (Pays? value) {
+                      setState(() {
+                        _infoMessage = countryInfo[value?.name] ??
+                            "Sélectionnez un pays et saisissez le numéro d'immatriculation.";
+                        _selectedPays = value;
+                      });
+                    },
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  flex: 4,
+                  child: TextField(
+                    controller: _immatriculationController,
+                    keyboardType: TextInputType.text, // Adjust the input type
+                    decoration: InputDecoration(
+                      labelText: 'Immatriculation',
+                      hintText: 'Saisissez le numéro d\'immatriculation',
+                      labelStyle: TextStyle(
+                        color: Colors.black, // Customize label color
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      hintStyle: TextStyle(
+                        color: Colors.grey[500], // Customize hint text color
+                        fontSize: 14,
+                      ),
+                      prefixIcon: Icon(
+                        Icons
+                            .card_travel, // Add an icon to the left of the input field
+                        color: Colors.blueAccent,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius:
+                            BorderRadius.circular(12), // Rounded corners
+                        borderSide: BorderSide(
+                          color: Colors.blueAccent, // Border color when active
+                          width: 1.5,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius:
+                            BorderRadius.circular(12), // Rounded corners
+                        borderSide: BorderSide(
+                          color: Colors.blueAccent, // Focused border color
+                          width: 2,
+                        ),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius:
+                            BorderRadius.circular(12), // Rounded corners
+                        borderSide: BorderSide(
+                          color: Colors.grey, // Border color when not focused
+                          width: 1.5,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
                 MouseRegion(
                   onEnter: (_) {
                     setState(() {
-                      _infoMessage = countryInfo[_selectedCountry?.name] ??
-                          "Select a country and enter the immatriculation number.";
+                      _infoMessage = countryInfo[_selectedPays?.name] ??
+                          "Sélectionnez un pays et saisissez le numéro d'immatriculation.";
                     });
                   },
-                  onExit: (_) {
-                    setState(() {
-                      _infoMessage = countryInfo[_selectedCountry?.name] ??
-                          "Select a country and enter the immatriculation number.";
-                    });
-                  },
-                  child: Icon(
+                  child: const Icon(
                     Icons.info_outline,
-                    size: 40,
+                    size: 30,
                     color: Colors.blueAccent,
                   ),
                 ),
               ],
             ),
-            SizedBox(height: 20),
-            Text(
-              'Enter Immatriculation:',
-              style: TextStyle(fontSize: 18),
-            ),
-            SizedBox(height: 10),
-            TextField(
-              controller: _immatriculationController,
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: 'Immatriculation',
-                hintText: 'Enter vehicle immatriculation',
-              ),
-            ),
-            SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: _makeCall,
-              child: Text('Lancer appel'),
-            ),
-            SizedBox(height: 20),
-            // Display info message
+            const SizedBox(height: 20),
             Text(
               _infoMessage,
-              style: TextStyle(color: Colors.grey, fontSize: 16),
+              style: const TextStyle(color: Colors.grey, fontSize: 16),
             ),
             if (_errorMessage != null) ...[
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
               Text(
                 _errorMessage!,
-                style: TextStyle(color: Colors.red),
+                style: const TextStyle(color: Colors.red),
               ),
             ],
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                ElevatedButton.icon(
+                  onPressed: _makeCall,
+                  icon: const Icon(
+                    Icons.call,
+                    color: Colors.white, // Set the icon color to white
+                  ),
+                  label: const Text(
+                    'Appeler',
+                    style: TextStyle(
+                        color: Colors.white), // Set the text color to white
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                  ),
+                ),
+                ElevatedButton.icon(
+                  onPressed: _sendMessage,
+                  icon: const Icon(
+                    Icons.message,
+                    color: Colors.white, // Set the icon color to white
+                  ),
+                  label: const Text(
+                    'Message',
+                    style: TextStyle(
+                        color: Colors.white), // Set the text color to white
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue, // Button background color
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),
     );
   }
 }
-
-// import 'package:automoto/screens/chat/call/incomingcall.dart';
-// import 'package:automoto/utils/validation/country_immatriculation_validation.dart';
-// import 'package:flutter/material.dart';
-
-// class CallImmatriculationPage extends StatefulWidget {
-//   @override
-//   _CallImmatriculationPageState createState() =>
-//       _CallImmatriculationPageState();
-// }
-
-// class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
-//   TextEditingController _immatriculationController = TextEditingController();
-//   String? _immatriculation;
-//   String? _errorMessage;
-//   String? _selectedCountry;
-//   String _infoMessage =
-//       "Select a country and enter the immatriculation number.";
-
-//   void _makeCall() {
-//     setState(() {
-//       _errorMessage = null; // Reset any error message
-
-//       // Validate immatriculation input based on selected country
-//       _errorMessage = CountryImmatriculationValidator.validateImmatriculation(
-//           _selectedCountry ?? '', _immatriculationController.text);
-
-//       if (_errorMessage != null) {
-//         return; // Stop if validation fails
-//       }
-
-//       _immatriculation = _immatriculationController.text;
-//     });
-
-//     // Call your API or trigger the action with the immatriculation here
-//     print('Making call with immatriculation: $_immatriculation');
-
-//     // Navigate to the next screen with the immatriculation
-//     Navigator.push(
-//       context,
-//       MaterialPageRoute(
-//         builder: (context) => IncomingCallScreen(),
-//       ),
-//     );
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(title: Text('Enter Vehicle Immatriculation')),
-//       body: Padding(
-//         padding: EdgeInsets.all(16.0),
-//         child: Column(
-//           mainAxisAlignment: MainAxisAlignment.center,
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             // Dropdown for country selection
-//             DropdownButton<String>(
-//               value: _selectedCountry,
-//               hint: Text("Select Country"),
-//               onChanged: (String? newValue) {
-//                 setState(() {
-//                   _selectedCountry = newValue;
-//                   // Update the info message based on the selected country
-//                   _infoMessage = CountryImmatriculationValidator.getCountryInfo(
-//                       newValue ?? '');
-//                 });
-//               },
-//               items: <String>['France', 'Germany', 'Italy', 'Madagascar']
-//                   .map<DropdownMenuItem<String>>((String value) {
-//                 return DropdownMenuItem<String>(
-//                   value: value,
-//                   child: Text(value),
-//                 );
-//               }).toList(),
-//             ),
-//             SizedBox(height: 10),
-//             Text(
-//               'Enter Immatriculation:',
-//               style: TextStyle(fontSize: 18),
-//             ),
-//             SizedBox(height: 10),
-//             TextField(
-//               controller: _immatriculationController,
-//               decoration: InputDecoration(
-//                 border: OutlineInputBorder(),
-//                 labelText: 'Immatriculation',
-//                 hintText: 'Enter vehicle immatriculation',
-//               ),
-//             ),
-//             SizedBox(height: 20),
-//             ElevatedButton(
-//               onPressed: _makeCall,
-//               child: Text('Lancer appel'),
-//             ),
-//             SizedBox(height: 20),
-//             // Display info message
-//             Text(
-//               _infoMessage,
-//               style: TextStyle(color: Colors.grey, fontSize: 16),
-//             ),
-//             if (_errorMessage != null) ...[
-//               SizedBox(height: 10),
-//               Text(
-//                 _errorMessage!,
-//                 style: TextStyle(color: Colors.red),
-//               ),
-//             ],
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
