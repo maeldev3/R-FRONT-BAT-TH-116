@@ -359,7 +359,7 @@ class _AudioCallScreenState extends State<AudioCallScreen> {
   Future<void> _initiateCall() async {
     try {
       final call = Call(
-        type: 'Audio',
+        type: 'audio',
         vehicleRegistration: '',
         receiverId: 1,
         groupId: 1,
