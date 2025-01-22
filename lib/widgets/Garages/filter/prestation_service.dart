@@ -354,13 +354,15 @@ class PrestationService extends StatefulWidget {
   final List<int> selectedMotifIndices;
   final List<int> selectedServicesId;
   final List<String> specialiteOptions;
-  final Function(List<int>, List<int>) onDataSelected;
+  final List<String> selectedServicesName;
+  final Function(List<int>, List<int>, List<String>) onDataSelected;
   final Function(String) onspecialiteOptionsChanged;
 
   PrestationService({
     required this.selectedMotifIndices,
     required this.selectedServicesId,
     required this.onDataSelected,
+    required this.selectedServicesName,
     required this.specialiteOptions,
     required this.onspecialiteOptionsChanged,
     Key? key,
@@ -738,9 +740,13 @@ class _PrestationServiceState extends State<PrestationService> {
                                     if (selected == true) {
                                       widget.selectedServicesId
                                           .add(int.parse(service.id!));
+                                      widget.selectedServicesName
+                                          .add(service.name!);
                                     } else {
                                       widget.selectedServicesId
                                           .remove(int.parse(service.id!));
+                                      widget.selectedServicesName
+                                          .remove(service.name!);
                                     }
                                   });
                                 },
@@ -784,8 +790,10 @@ class _PrestationServiceState extends State<PrestationService> {
                         Expanded(
                           child: ElevatedButton(
                             onPressed: () {
-                              widget.onDataSelected(widget.selectedMotifIndices,
-                                  widget.selectedServicesId);
+                              widget.onDataSelected(
+                                  widget.selectedMotifIndices,
+                                  widget.selectedServicesId,
+                                  widget.selectedServicesName);
 
                               // Ferme le modal
                               Navigator.of(context).pop();
