@@ -219,21 +219,6 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
       }
 
       // Ajout des prestations sélectionnées
-      // if (selectedServicesId.isNotEmpty) {
-      //   chips.addAll(selectedServicesId.map((serviceId) {
-      //     print("IDDDDD: $serviceId");
-      //     return Chip(
-      //       label: Text("Prestation ID: $serviceId"),
-      //       onDeleted: () {
-      //         setState(() {
-      //           selectedServicesId.remove(serviceId);
-      //         });
-      //       },
-      //     );
-      //   }).toList());
-      // }
-
-      // Ajout des prestations sélectionnées
       if (selectedServicesName.isNotEmpty) {
         chips.addAll(selectedServicesName.map((serviceName) {
           return Chip(
@@ -290,6 +275,27 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
       }
 
       // Ajout des types de véhicules sélectionnés
+      // List<String> selectedVehicleNames = listeTypesVechicules
+      //     .where((vehicule) => selectedVehicleIds.contains(vehicule["id"]))
+      //     .map((vehicule) => vehicule["name"] as String)
+      //     .toList();
+
+      // if (selectedVehicleNames.isNotEmpty) {
+      //   chips.addAll(selectedVehicleNames.map((vehicleName) {
+      //     return Chip(
+      //       label: Text("Type: $vehicleName"),
+      //       onDeleted: () {
+      //         setState(() {
+      //           selectedVehicleIds.removeWhere((id) =>
+      //               listeTypesVechicules
+      //                   .firstWhere((v) => v["name"] == vehicleName)["id"] ==
+      //               id);
+      //         });
+      //       },
+      //     );
+      //   }).toList());
+      // }
+
       List<String> selectedVehicleNames = listeTypesVechicules
           .where((vehicule) => selectedVehicleIds.contains(vehicule["id"]))
           .map((vehicule) => vehicule["name"] as String)
@@ -301,10 +307,15 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
             label: Text("Type: $vehicleName"),
             onDeleted: () {
               setState(() {
-                selectedVehicleIds.removeWhere((id) =>
-                    listeTypesVechicules
-                        .firstWhere((v) => v["name"] == vehicleName)["id"] ==
-                    id);
+                // Supprimer l'ID correspondant de la liste sélectionnée
+                var vehicleToRemove = listeTypesVechicules.firstWhere(
+                    (v) => v["name"] == vehicleName,
+                    orElse: () => <String, dynamic>{});
+                if (vehicleToRemove != null) {
+                  selectedVehicleIds.remove(vehicleToRemove["id"]);
+                  vehicleToRemove["isSelected"] =
+                      false; // Décocher la case associée
+                }
               });
             },
           );
@@ -668,19 +679,16 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
                           }).toList(),
 
                           ElevatedButton(
-                            onPressed: showAllEquipmentDialog,
-                            style: ElevatedButton.styleFrom(
-                              elevation: 0,
-                              // backgroundColor: Colors
-                              //     .blue, // Button background color (optional)
-                            ),
+                            onPressed: () {
+                              showAllEquipmentDialog(context, () {
+                                setState(
+                                    () {}); // Met à jour l'UI principale après la modal
+                              });
+                            },
                             child: Text(
-                              "Afficher Tout",
-                              style: TextStyle(
-                                color: Colors.blue, // Text color set to blue
-                              ),
+                              "Afficher tous",
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -763,130 +771,73 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
     );
   }
 
-  void showAllEquipmentDialog() {
-    // Initialiser les cases à cocher en fonction des équipements sélectionnés.
-    for (var equipment in listeTypesVechicules) {
-      equipment["isSelected"] = selectedVehicleIds.contains(equipment["id"]);
-    }
-
+  void showAllEquipmentDialog(
+      BuildContext context, Function() onSelectionChanged) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12), // Coins arrondis
-          ),
-          elevation: 5,
-          child: Padding(
-            padding: const EdgeInsets.all(16.0), // Padding général
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // En-tête avec un titre et une icône de fermeture
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Liste des types véhicules",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
-                      ),
-                    ),
-                    IconButton(
-                      icon: Icon(Icons.close),
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10),
+        return StatefulBuilder(
+          builder: (context, setStateModal) {
+            return AlertDialog(
+              title: Text("Sélectionner un type de véhicule"),
+              content: SizedBox(
+                width:
+                    double.maxFinite, // Permet d'éviter les erreurs de largeur
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Ajout d'un conteneur avec une hauteur limitée
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height *
+                            0.5, // 50% de l'écran
+                        child: ListView(
+                          shrinkWrap: true,
+                          children: listeTypesVechicules.map((equipment) {
+                            return CheckboxListTile(
+                              value: equipment["isSelected"],
+                              onChanged: (bool? value) {
+                                setStateModal(() {
+                                  equipment["isSelected"] = value ?? false;
 
-                // Liste des équipements avec des cases à cocher
-                Expanded(
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: listeTypesVechicules.length,
-                    itemBuilder: (context, index) {
-                      var equipment = listeTypesVechicules[index];
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4.0),
-                        child: CheckboxListTile(
-                          value: equipment["isSelected"],
-                          onChanged: (bool? value) {
-                            setState(() {
-                              equipment["isSelected"] = value ?? false;
+                                  if (equipment["isSelected"]) {
+                                    if (!selectedVehicleIds
+                                        .contains(equipment["id"])) {
+                                      selectedVehicleIds.add(equipment["id"]);
+                                    }
+                                  } else {
+                                    selectedVehicleIds.remove(equipment["id"]);
+                                  }
 
-                              if (equipment["isSelected"]) {
-                                // Ajouter l'ID si sélectionné
-                                if (!selectedVehicleIds
-                                    .contains(equipment["id"])) {
-                                  selectedVehicleIds.add(equipment["id"]);
-                                }
-                              } else {
-                                // Retirer l'ID si désélectionné
-                                selectedVehicleIds.remove(equipment["id"]);
-                              }
+                                  print(
+                                      "IDs sélectionnés : $selectedVehicleIds");
 
-                              // Débogage : Afficher les IDs sélectionnés
-                              print("IDs sélectionnés : $selectedVehicleIds");
-                            });
-                          },
-                          title: Text(
-                            equipment["name"],
-                            style: TextStyle(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 16,
-                            ),
-                          ),
-                          controlAffinity: ListTileControlAffinity.trailing,
-                          activeColor: Colors.blue,
-                          dense: false,
+                                  // Appeler le callback pour mettre à jour l'UI principale
+                                  onSelectionChanged();
+                                });
+                              },
+                              title: Text(equipment["name"]),
+                              controlAffinity: ListTileControlAffinity.trailing,
+                              activeColor: Colors.blue,
+                            );
+                          }).toList(),
                         ),
-                      );
-                    },
+                      ),
+                    ],
                   ),
                 ),
-
-                // Boutons d'action
-                SizedBox(height: 10),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    ElevatedButton(
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.red,
-                        foregroundColor: Colors.white,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 10,
-                        ),
-                        textStyle: TextStyle(fontSize: 16),
-                      ),
-                      child: Text("Annuler"),
-                    ),
-                    ElevatedButton(
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
-                        foregroundColor: Colors.white,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 10,
-                        ),
-                        textStyle: TextStyle(fontSize: 16),
-                      ),
-                      child: Text("Fermer"),
-                    ),
-                  ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    onSelectionChanged(); // Mettre à jour l'UI principale
+                    Navigator.pop(context);
+                  },
+                  child: Text("Fermer"),
                 ),
               ],
-            ),
-          ),
+            );
+          },
         );
       },
     );
