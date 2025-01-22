@@ -1,13 +1,20 @@
+import 'package:automoto/models/BrandVehicle/BrandVehicle.dart';
 import 'package:automoto/models/City.dart';
 import 'package:automoto/models/garage/garages_model.dart';
+import 'package:automoto/models/model_marque.dart';
+import 'package:automoto/repositories/brand_repository.dart';
+import 'package:automoto/repositories/model_repository.dart';
+import 'package:automoto/screens/Garages/brand_model_selection_screen.dart';
 import 'package:automoto/screens/Garages/list_filtre_garage_screen.dart';
 import 'package:automoto/services/Garages/garages_service.dart';
 import 'package:automoto/themes/code_couleur.dart';
+import 'package:automoto/widgets/Garages/filter/filter_brand_vehicle.dart';
 import 'package:automoto/widgets/Garages/filter/filter_type_vehicule.dart';
 import 'package:automoto/widgets/Garages/filter/localisation_city.dart';
 import 'package:automoto/widgets/Garages/filter/prestation_service.dart';
 import 'package:automoto/widgets/data/liste_type_vechicule.dart';
 import 'package:flutter/material.dart';
+import 'package:image/image.dart';
 
 class GarageFiltreListScreen extends StatefulWidget {
   @override
@@ -26,12 +33,25 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
   int countprestationservice = 0;
   String selectedSpecialite = '';
 
+  final _brandRepository = BrandRepository();
+  final _modelbrandRepository = ModelBrandRepository();
+
   List<int> selectedVehicleIds = [];
+  List<int> brandIds = [];
   List<int> modelIds = [];
+
+  List<BrandVehicle> _brandVehiclesList = [];
+  List<BrandVehicle> _selectedBrandVehicles = [];
+  List<ModelBrand> _modeleVehiclesList = [];
+  List<ModelBrand> _selectedModeleVehicles = [];
+
+  bool isLoading = false;
+
   late Future<List<Garage>> futureGarages;
   List<Garage> garages = [];
   List<int> selectedMotifIndices = [];
   List<int> selectedServicesId = [];
+  List<String> selectedServicesName = [];
   bool isSectionVisible = true;
   bool isVisibleEquipement = true;
   double lat = 0.0;
@@ -58,6 +78,8 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
   void resetFilters() {
     setState(() {
       selectedVehicleIds.clear();
+      brandIds.clear();
+      modelIds.clear();
       modelIds.clear();
       selectedMotifIndices.clear();
       selectedServicesId.clear();
@@ -69,7 +91,7 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
       long = 0.0;
       distance = 400000;
       countprestationservice = 0; // Réinitialiser le compteur à 0
-      selectedRadius = 0;
+      // selectedRadius = 0;
     });
   }
 
@@ -85,18 +107,227 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
     //   debugPrint('Erreur lors de la récupération des garages : $error');
     // });
     resetFilters();
+    fetchBrands();
+    fetchModelsBySelectedBrands;
   }
 
-  void handleSelectedData(
-      List<int> selectedMotifIndices, List<int> selectedServicesId) {
+  void handleSelectedData(List<int> selectedMotifIndices,
+      List<int> selectedServicesId, List<String> selectedServicesName) {
     setState(() {
+      print("object:$selectedServicesName");
       countprestationservice = selectedServicesId.length;
     });
   }
 
+  void fetchBrands() async {
+    setState(() {
+      isLoading = true;
+    });
+    try {
+      List<BrandVehicle> fetchedBrand =
+          await _brandRepository.fetchAllBrandVehicle();
+      setState(() {
+        _brandVehiclesList = fetchedBrand;
+        isLoading = false;
+      });
+    } catch (error) {
+      setState(() {
+        isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Erreur lors du chargement des marques : $error'),
+        ),
+      );
+    }
+  }
+
+  void fetchModelsBySelectedBrands() async {
+    setState(() {
+      isLoading = true;
+    });
+
+    try {
+      List<int> selectedBrandIds =
+          _selectedBrandVehicles.map((brand) => brand.id!).toList();
+
+      List<ModelBrand> fetchedModels =
+          await _modelbrandRepository.fetchModelsByBrandId(selectedBrandIds);
+
+      setState(() {
+        _modeleVehiclesList = fetchedModels;
+        isLoading = false;
+      });
+
+      // Afficher les modèles récupérés groupés par marque
+      Map<int, List<String>> modelsByBrand = {};
+      for (var brandId in selectedBrandIds) {
+        modelsByBrand[brandId] = fetchedModels
+            .where((model) => model.brandId == brandId)
+            .map((m) => m.name ?? "Nom inconnu")
+            .toList();
+      }
+
+      modelsByBrand.forEach((brandId, models) {
+        print(
+            "Marque ID $brandId : ${models.isNotEmpty ? models : "Aucun modèle trouvé"}");
+      });
+    } catch (error) {
+      setState(() {
+        isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('❌ Erreur lors du chargement des modèles : $error'),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    // List<Garage> filteredGarages = _filterGarages();
+    Widget buildSelectedFiltersChips() {
+      List<Widget> chips = [];
+
+      // Ajout des marques sélectionnées
+      if (_selectedBrandVehicles.isNotEmpty) {
+        chips.addAll(_selectedBrandVehicles.map((brand) {
+          return Chip(
+            label: Text("Marque: ${brand.name}"),
+            onDeleted: () {
+              setState(() {
+                _selectedBrandVehicles.remove(brand);
+              });
+            },
+          );
+        }).toList());
+      }
+
+      // Ajout des modèles sélectionnés
+      if (_selectedModeleVehicles.isNotEmpty) {
+        chips.addAll(_selectedModeleVehicles.map((model) {
+          print("MODEL:$model");
+          return Chip(
+            label: Text("Modèle: ${model.name}"),
+            onDeleted: () {
+              setState(() {
+                _selectedModeleVehicles.remove(model);
+              });
+            },
+          );
+        }).toList());
+      }
+
+      // Ajout des prestations sélectionnées
+      if (selectedServicesName.isNotEmpty) {
+        chips.addAll(selectedServicesName.map((serviceName) {
+          return Chip(
+            label: Text("Prestation: $serviceName"),
+            onDeleted: () {
+              setState(() {
+                selectedServicesName.remove(serviceName);
+              });
+            },
+          );
+        }).toList());
+      }
+
+      // Ajout de la spécialité sélectionnée
+      if (selectedSpecialite.isNotEmpty) {
+        chips.add(
+          Chip(
+            label: Text("Spécialité: $selectedSpecialite"),
+            onDeleted: () {
+              setState(() {
+                selectedSpecialite = '';
+              });
+            },
+          ),
+        );
+      }
+
+      // Ajout de la ville sélectionnée
+      if (selectedVille != null && selectedVille!.isNotEmpty) {
+        chips.add(
+          Chip(
+            label: Text("Ville: $selectedVille"),
+            onDeleted: () {
+              setState(() {
+                selectedVille = null;
+              });
+            },
+          ),
+        );
+      }
+
+      // Ajout du rayon sélectionné
+      if (selectedRadius != null) {
+        chips.add(
+          Chip(
+            label: Text("Rayon: ${selectedRadius} km"),
+            onDeleted: () {
+              setState(() {
+                selectedRadius = 50; // Réinitialise à la valeur par défaut
+              });
+            },
+          ),
+        );
+      }
+
+      // Ajout des types de véhicules sélectionnés
+      // List<String> selectedVehicleNames = listeTypesVechicules
+      //     .where((vehicule) => selectedVehicleIds.contains(vehicule["id"]))
+      //     .map((vehicule) => vehicule["name"] as String)
+      //     .toList();
+
+      // if (selectedVehicleNames.isNotEmpty) {
+      //   chips.addAll(selectedVehicleNames.map((vehicleName) {
+      //     return Chip(
+      //       label: Text("Type: $vehicleName"),
+      //       onDeleted: () {
+      //         setState(() {
+      //           selectedVehicleIds.removeWhere((id) =>
+      //               listeTypesVechicules
+      //                   .firstWhere((v) => v["name"] == vehicleName)["id"] ==
+      //               id);
+      //         });
+      //       },
+      //     );
+      //   }).toList());
+      // }
+
+      List<String> selectedVehicleNames = listeTypesVechicules
+          .where((vehicule) => selectedVehicleIds.contains(vehicule["id"]))
+          .map((vehicule) => vehicule["name"] as String)
+          .toList();
+
+      if (selectedVehicleNames.isNotEmpty) {
+        chips.addAll(selectedVehicleNames.map((vehicleName) {
+          return Chip(
+            label: Text("Type: $vehicleName"),
+            onDeleted: () {
+              setState(() {
+                // Supprimer l'ID correspondant de la liste sélectionnée
+                var vehicleToRemove = listeTypesVechicules.firstWhere(
+                    (v) => v["name"] == vehicleName,
+                    orElse: () => <String, dynamic>{});
+                if (vehicleToRemove != null) {
+                  selectedVehicleIds.remove(vehicleToRemove["id"]);
+                  vehicleToRemove["isSelected"] =
+                      false; // Décocher la case associée
+                }
+              });
+            },
+          );
+        }).toList());
+      }
+
+      return Wrap(
+        spacing: 8.0,
+        runSpacing: 4.0,
+        children: chips,
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -119,6 +350,16 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
       ),
       body: Column(
         children: [
+          Container(
+            margin: EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
+            color: Colors.white, // Couleur de fond pour différencier
+            child: SingleChildScrollView(
+              scrollDirection:
+                  Axis.horizontal, // Défilement horizontal des chips
+              child: buildSelectedFiltersChips(),
+            ),
+          ),
+          const Divider(height: 1), // Séparateur visuel
           Expanded(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
@@ -127,9 +368,221 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // SingleChildScrollView(
+                    //   scrollDirection: Axis.horizontal,
+                    //   child: buildSelectedFiltersChips(),
+                    // ),
+
+                    Card(
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8.0)),
+                      elevation: 2,
+                      margin: EdgeInsets.symmetric(vertical: 8.0),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(
+                                  Icons.directions_car,
+                                  color: Colors.black,
+                                ),
+                                SizedBox(
+                                  width: 8.0,
+                                ),
+                                Text(
+                                  "Marque & Modèle",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13.0),
+                                )
+                              ],
+                            ),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            _selectedBrandVehicles.isEmpty
+                                ? Text("Aucune marque ou modèle sélectionné",
+                                    style: TextStyle(color: Colors.grey))
+                                : Container(
+                                    height:
+                                        200, // Limite la hauteur et active le scroll
+                                    child: SingleChildScrollView(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children:
+                                            _selectedBrandVehicles.map((brand) {
+                                          List<ModelBrand> modelsForBrand =
+                                              _selectedModeleVehicles
+                                                  .where((model) =>
+                                                      model.brandId == brand.id)
+                                                  .toList();
+                                          return Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text("Marque : ${brand.name}",
+                                                      style: TextStyle(
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          fontSize: 14)),
+                                                  IconButton(
+                                                    icon: Icon(Icons.close,
+                                                        color: Colors.red),
+                                                    onPressed: () {
+                                                      setState(() {
+                                                        _selectedBrandVehicles
+                                                            .remove(brand);
+                                                        _selectedModeleVehicles
+                                                            .removeWhere((model) =>
+                                                                model.brandId ==
+                                                                brand.id);
+                                                        brandIds
+                                                            .remove(brand.id);
+                                                        modelIds.removeWhere(
+                                                            (id) => modelsForBrand
+                                                                .any((m) =>
+                                                                    int.parse(m
+                                                                        .id!) ==
+                                                                    id));
+                                                      });
+                                                    },
+                                                  )
+                                                ],
+                                              ),
+                                              if (modelsForBrand.isNotEmpty)
+                                                Padding(
+                                                  padding: EdgeInsets.only(
+                                                      left: 16.0),
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: modelsForBrand
+                                                        .map((model) {
+                                                      return Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        children: [
+                                                          Text(
+                                                              "- ${model.name ?? "Modèle inconnu"}"),
+                                                          IconButton(
+                                                            icon: Icon(
+                                                                Icons.close,
+                                                                color: Colors
+                                                                    .grey),
+                                                            onPressed: () {
+                                                              setState(() {
+                                                                _selectedModeleVehicles
+                                                                    .remove(
+                                                                        model);
+                                                                modelIds.remove(
+                                                                    int.parse(model
+                                                                        .id!));
+
+                                                                // Vérifier si la marque doit être supprimée
+                                                                if (!_selectedModeleVehicles
+                                                                    .any((m) =>
+                                                                        m.brandId ==
+                                                                        brand
+                                                                            .id)) {
+                                                                  _selectedBrandVehicles
+                                                                      .remove(
+                                                                          brand);
+                                                                  brandIds.remove(
+                                                                      brand.id);
+                                                                }
+                                                              });
+                                                            },
+                                                          )
+                                                        ],
+                                                      );
+                                                    }).toList(),
+                                                  ),
+                                                ),
+                                              SizedBox(height: 8),
+                                            ],
+                                          );
+                                        }).toList(),
+                                      ),
+                                    ),
+                                  ),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            ElevatedButton(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        BrandModelSelectionScreen(
+                                      brandVehiclesList: _brandVehiclesList,
+                                      onSelectBrand:
+                                          (selectedBrand, selectedModels) {
+                                        setState(() {
+                                          if (!_selectedBrandVehicles.any(
+                                              (brand) =>
+                                                  brand.id ==
+                                                  selectedBrand.id)) {
+                                            _selectedBrandVehicles
+                                                .add(selectedBrand);
+                                            brandIds.add(selectedBrand.id!);
+                                          }
+
+                                          // Ajout des modèles sans supprimer les anciens
+                                          for (var model in selectedModels) {
+                                            if (!_selectedModeleVehicles
+                                                .any((m) => m.id == model.id)) {
+                                              _selectedModeleVehicles
+                                                  .add(model);
+                                            }
+                                          }
+
+                                          // Mise à jour des modelIds
+                                          for (var model in selectedModels) {
+                                            if (!modelIds.contains(
+                                                int.parse(model.id!))) {
+                                              modelIds
+                                                  .add(int.parse(model.id!));
+                                            }
+                                          }
+                                        });
+                                      },
+                                    ),
+                                  ),
+                                );
+                              },
+                              style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.black,
+                                  foregroundColor: Colors.white,
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 20, vertical: 15),
+                                  textStyle: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold),
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(15))),
+                              child: Text("Seléctionnez marques et modèles"),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
                     PrestationService(
                       selectedMotifIndices: selectedMotifIndices,
                       selectedServicesId: selectedServicesId,
+                      selectedServicesName: selectedServicesName,
                       onDataSelected: handleSelectedData,
                       specialiteOptions: listeSpecialite,
                       onspecialiteOptionsChanged: (value) {
@@ -158,8 +611,15 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
                         setState(() {
                           lat = latitude;
                           long = longitude;
+                          selectedVille = villes
+                              .firstWhere((city) =>
+                                  city.latitude == latitude &&
+                                  city.longitude == longitude)
+                              .nom;
+                          print(
+                              "Ville sélectionnée (onVilleChanged): $selectedVille");
                           // Utilisez la latitude et la longitude comme nécessaire
-                          print('Latitude: $latitude, Longitude: $longitude');
+                          // print('Latitude: $latitude, Longitude: $longitude');
                           // Vous pouvez stocker ces valeurs dans des variables d'état si nécessaire
                         });
                       },
@@ -219,19 +679,16 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
                           }).toList(),
 
                           ElevatedButton(
-                            onPressed: showAllEquipmentDialog,
-                            style: ElevatedButton.styleFrom(
-                              elevation: 0,
-                              // backgroundColor: Colors
-                              //     .blue, // Button background color (optional)
-                            ),
+                            onPressed: () {
+                              showAllEquipmentDialog(context, () {
+                                setState(
+                                    () {}); // Met à jour l'UI principale après la modal
+                              });
+                            },
                             child: Text(
-                              "Afficher Tout",
-                              style: TextStyle(
-                                color: Colors.blue, // Text color set to blue
-                              ),
+                              "Afficher tous",
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -258,6 +715,7 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
                             filterMotif: selectedMotifIndices,
                             filterServiceIds: selectedServicesId,
                             selectedVehicleIds: selectedVehicleIds,
+                            brandIds: brandIds,
                             modelIds: modelIds,
                             lat: lat!,
                             long: long!,
@@ -313,133 +771,73 @@ class _GarageFiltreListScreenState extends State<GarageFiltreListScreen> {
     );
   }
 
-  void showAllEquipmentDialog() {
-    // Initialiser les cases à cocher en fonction des équipements sélectionnés.
-    for (var equipment in listeTypesVechicules) {
-      equipment["isSelected"] = selectedVehicleIds.contains(equipment["id"]);
-    }
-
+  void showAllEquipmentDialog(
+      BuildContext context, Function() onSelectionChanged) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12), // Coins arrondis
-          ),
-          elevation: 5,
-          child: Padding(
-            padding: const EdgeInsets.all(16.0), // Padding général
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // En-tête avec un titre et une icône de fermeture
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Liste des types véhicules",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
-                      ),
-                    ),
-                    IconButton(
-                      icon: Icon(Icons.close),
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10),
+        return StatefulBuilder(
+          builder: (context, setStateModal) {
+            return AlertDialog(
+              title: Text("Sélectionner un type de véhicule"),
+              content: SizedBox(
+                width:
+                    double.maxFinite, // Permet d'éviter les erreurs de largeur
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Ajout d'un conteneur avec une hauteur limitée
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height *
+                            0.5, // 50% de l'écran
+                        child: ListView(
+                          shrinkWrap: true,
+                          children: listeTypesVechicules.map((equipment) {
+                            return CheckboxListTile(
+                              value: equipment["isSelected"],
+                              onChanged: (bool? value) {
+                                setStateModal(() {
+                                  equipment["isSelected"] = value ?? false;
 
-                // Liste des équipements avec des cases à cocher
-                Expanded(
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: listeTypesVechicules.length,
-                    itemBuilder: (context, index) {
-                      var equipment = listeTypesVechicules[index];
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4.0),
-                        child: CheckboxListTile(
-                          value: equipment["isSelected"],
-                          onChanged: (bool? value) {
-                            setState(() {
-                              equipment["isSelected"] = value ?? false;
+                                  if (equipment["isSelected"]) {
+                                    if (!selectedVehicleIds
+                                        .contains(equipment["id"])) {
+                                      selectedVehicleIds.add(equipment["id"]);
+                                    }
+                                  } else {
+                                    selectedVehicleIds.remove(equipment["id"]);
+                                  }
 
-                              if (equipment["isSelected"]) {
-                                // Ajouter l'ID si sélectionné
-                                if (!selectedVehicleIds
-                                    .contains(equipment["id"])) {
-                                  selectedVehicleIds.add(equipment["id"]);
-                                }
-                              } else {
-                                // Retirer l'ID si désélectionné
-                                selectedVehicleIds.remove(equipment["id"]);
-                              }
+                                  print(
+                                      "IDs sélectionnés : $selectedVehicleIds");
 
-                              // Débogage : Afficher les IDs sélectionnés
-                              print("IDs sélectionnés : $selectedVehicleIds");
-                            });
-                          },
-                          title: Text(
-                            equipment["name"],
-                            style: TextStyle(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 16,
-                            ),
-                          ),
-                          controlAffinity: ListTileControlAffinity.trailing,
-                          activeColor: Colors.blue,
-                          dense: false,
+                                  // Appeler le callback pour mettre à jour l'UI principale
+                                  onSelectionChanged();
+                                });
+                              },
+                              title: Text(equipment["name"]),
+                              controlAffinity: ListTileControlAffinity.trailing,
+                              activeColor: Colors.blue,
+                            );
+                          }).toList(),
                         ),
-                      );
-                    },
+                      ),
+                    ],
                   ),
                 ),
-
-                // Boutons d'action
-                SizedBox(height: 10),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    ElevatedButton(
-                      onPressed: () {
-                        Navigator.of(context).pop(); // Fermer sans enregistrer
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.red,
-                        foregroundColor: Colors.white, // Couleur du texte
-
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 10,
-                        ),
-                        textStyle: TextStyle(fontSize: 16),
-                      ),
-                      child: Text("Annuler"),
-                    ),
-                    ElevatedButton(
-                      onPressed: () {
-                        Navigator.of(context).pop(); // Fermer après action
-                        // Logique de sauvegarde si nécessaire
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
-                        foregroundColor: Colors.white, // Couleur du texte
-
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 10,
-                        ),
-                        textStyle: TextStyle(fontSize: 16),
-                      ),
-                      child: Text("Fermer"),
-                    ),
-                  ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    onSelectionChanged(); // Mettre à jour l'UI principale
+                    Navigator.pop(context);
+                  },
+                  child: Text("Fermer"),
                 ),
               ],
-            ),
-          ),
+            );
+          },
         );
       },
     );

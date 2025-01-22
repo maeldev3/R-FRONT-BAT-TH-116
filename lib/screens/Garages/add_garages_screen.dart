@@ -1,19 +1,28 @@
 import 'dart:io';
 import 'package:automoto/api/api_localisation.dart';
 import 'package:automoto/main.dart';
+import 'package:automoto/models/BrandVehicle/BrandVehicle.dart';
 import 'package:automoto/models/address.dart';
+import 'package:automoto/models/brand.dart';
 import 'package:automoto/models/commune.dart';
 import 'package:automoto/models/departement.dart';
 import 'package:automoto/models/feature.dart';
 import 'package:automoto/models/fueaturemada.dart';
 import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/images/images_model.dart';
+import 'package:automoto/models/model_marque.dart';
+import 'package:automoto/models/motifs/motif_model.dart';
 import 'package:automoto/models/pays/pays_model.dart';
 import 'package:automoto/models/region.dart';
+import 'package:automoto/models/typevehicule.dart';
+import 'package:automoto/repositories/brand_repository.dart';
 import 'package:automoto/repositories/garages_repository.dart';
 import 'package:automoto/repositories/localisation_repository.dart';
+import 'package:automoto/repositories/model_repository.dart';
 import 'package:automoto/services/Garages/garages_service.dart';
+import 'package:automoto/services/Motifs/motifs_service.dart';
 import 'package:automoto/services/Pays/pays_service.dart';
+import 'package:automoto/services/Vehicule/vehicule_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -33,6 +42,7 @@ class AddGarageScreen extends StatefulWidget {
 class _AddGaragePageState extends State<AddGarageScreen> {
   final _formKey = GlobalKey<FormState>();
   final GaragesService _garageService = GaragesService();
+  final VehiculeService vehiculeService = VehiculeService();
   final _garageRepository = GaragesRepository();
   final ImagePicker _picker = ImagePicker();
   final CountriesService _countriesService = CountriesService();
@@ -100,6 +110,9 @@ class _AddGaragePageState extends State<AddGarageScreen> {
   final TextEditingController _establishmentDateController =
       TextEditingController();
   final ApiLocalisation apiLocalisation = ApiLocalisation();
+  final _brandRepository = BrandRepository();
+  final _modelbrandRepository = ModelBrandRepository();
+  final MotifsService _motifsService = MotifsService();
 
   List<Pays> _paysList = [
     Pays(name: 'France', flag: 'https://flagcdn.com/fr.svg'),
@@ -107,8 +120,18 @@ class _AddGaragePageState extends State<AddGarageScreen> {
     Pays(name: 'Madagascar', flag: 'https://flagcdn.com/mg.svg'),
   ];
 
+  List<TypeVehicule> _typesVehiclesList = [];
+  List<BrandVehicle> _brandVehiclesList = [];
+  List<ModelBrand> _modeleVehiclesList = [];
+  List<Motifs> _motifsList = [];
+
   String? _selectedLanguages;
   String? _selectedSpeciality;
+
+  List<TypeVehicule> _selectedTypeVehicles = [];
+  List<Motifs> _selectedMotifs = [];
+  List<BrandVehicle> _selectedBrandVehicles = [];
+  List<ModelBrand> _selectedModeleVehicles = [];
 
   final List<String> _languages = [
     'Français',
@@ -117,7 +140,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
     'Malgache'
   ];
 
-  final List<String> _speciality = ['Auto', 'Moto', 'Auto et Moto'];
+  final List<String> _speciality = ['Voitures', 'Motos', 'Auto et Moto'];
 
   @override
   void initState() {
@@ -125,17 +148,143 @@ class _AddGaragePageState extends State<AddGarageScreen> {
     _requestPermissions();
     _loadRegions();
     loadCommuneFkt("Fandriana", "Amoron'i Mania");
+    _loadTypesVehicles();
+    _loadMotifs();
+    fetchBrands();
+    fetchModelsBySelectedBrands();
+  }
+
+  Future<void> _loadTypesVehicles() async {
+    try {
+      List<TypeVehicule> types = await vehiculeService.fetchAllTypesVehicles();
+
+      setState(() {
+        _typesVehiclesList = types;
+      });
+    } catch (e) {
+      print("ERRORA: $e");
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Erreur de chargement des types de véhicules: $e'),
+        ),
+      );
+    }
+  }
+
+  void fetchBrands() async {
+    setState(() {
+      isLoading = true;
+    });
+    try {
+      List<BrandVehicle> fetchedBrand =
+          await _brandRepository.fetchAllBrandVehicle();
+      setState(() {
+        _brandVehiclesList = fetchedBrand;
+        isLoading = false;
+      });
+    } catch (error) {
+      setState(() {
+        isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Erreur lors du chargement des marques : $error'),
+        ),
+      );
+    }
+  }
+
+  Future<void> _loadMotifs() async {
+    try {
+      List<Motifs> motifs = await _motifsService.fetchAllMotifs();
+      setState(() {
+        _motifsList = motifs;
+      });
+    } catch (e) {
+      Fluttertoast.showToast(
+          msg: 'Erreur lors de la récupération des Motifs: $e',
+          toastLength: Toast.LENGTH_LONG,
+          gravity: ToastGravity.BOTTOM);
+    }
+  }
+
+  void _handleSelectedModels(List<int> modelIds) {
+    // Exemple : vous pouvez enregistrer les IDs, les envoyer à une API, etc.
+    print("Traitement des IDs des modèles : $modelIds");
+
+    // Si vous avez besoin d'utiliser ces IDs pour autre chose, ajoutez la logique ici
+  }
+
+  void fetchModelsBySelectedBrands() async {
+    setState(() {
+      isLoading = true;
+    });
+
+    try {
+      List<int> selectedBrandIds =
+          _selectedBrandVehicles.map((brand) => brand.id!).toList();
+
+      List<ModelBrand> fetchedModels =
+          await _modelbrandRepository.fetchModelsByBrandId(selectedBrandIds);
+
+      setState(() {
+        _modeleVehiclesList = fetchedModels;
+        isLoading = false;
+      });
+
+      // Afficher les modèles récupérés groupés par marque
+      Map<int, List<String>> modelsByBrand = {};
+      for (var brandId in selectedBrandIds) {
+        modelsByBrand[brandId] = fetchedModels
+            .where((model) => model.brandId == brandId)
+            .map((m) => m.name ?? "Nom inconnu")
+            .toList();
+      }
+
+      modelsByBrand.forEach((brandId, models) {
+        print(
+            "Marque ID $brandId : ${models.isNotEmpty ? models : "Aucun modèle trouvé"}");
+      });
+    } catch (error) {
+      setState(() {
+        isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('❌ Erreur lors du chargement des modèles : $error'),
+        ),
+      );
+    }
+  }
+
+  Map<String, List<ModelBrand>> _groupModelsByBrand() {
+    Map<String, List<ModelBrand>> groupedModels = {};
+
+    for (var model in _modeleVehiclesList) {
+      // Trouver la marque correspondante à partir de son ID
+      var brand = _selectedBrandVehicles.firstWhere(
+        (b) => b.id == model.brandId,
+        orElse: () => BrandVehicle(id: model.brandId, name: "Marque inconnue"),
+      );
+
+      String brandName = brand.name ?? "Marque inconnue";
+
+      if (!groupedModels.containsKey(brandName)) {
+        groupedModels[brandName] = [];
+      }
+      groupedModels[brandName]!.add(model);
+    }
+
+    return groupedModels;
   }
 
   Future<void> loadCommuneFkt(String fkt, String commune) async {
     final quartierfonkontany =
         await apiLocalisation.fetchComuneQuartier(fkt, commune);
-    print('quartierfonkontany ${quartierfonkontany.body}');
 
     List<String>? tmpdata = quartierfonkontany.body.split(',');
 
     dataFeaturesmapMada = tmpdata;
-    print('dataFeaturesmapMada $dataFeaturesmapMada');
 
     // final jsonData = json.decode(quartierfonkontany.body);
     // print('jsonData $jsonData');
@@ -427,16 +576,106 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   ),
                 ],
               ),
+              SizedBox(
+                height: 10,
+              ),
+              _buildMultiSelectDropdownBrand(
+                label: "Choisissez votre spécialité par marque",
+                items: _brandVehiclesList,
+                onSelectionChanged: (selectedItems) {
+                  setState(() {
+                    _selectedBrandVehicles = selectedItems;
+                  });
+                  // fetchModelsBySelectedBrands();
+                },
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              _buildMultiSelectDropdownModel(
+                label: "Choisissez vos modèles",
+                items: _modeleVehiclesList,
+                onSelectionChanged: (selectedModels) {
+                  setState(() {
+                    _selectedModeleVehicles = selectedModels;
+
+                    final selectedModelIds =
+                        selectedModels.map((model) => model.id).toList();
+                  });
+                },
+                isEnabled: _selectedBrandVehicles.isNotEmpty,
+              ),
+
+              SizedBox(
+                height: 15,
+              ),
+              _buildMultiSelectDropdownMotif(
+                label: "Spécialité du garage pour la préstation",
+                items: _motifsList,
+                onSelectionChanged: (selectedItems) {
+                  setState(() {
+                    _selectedMotifs = selectedItems;
+                  });
+                },
+              ),
+
+              SizedBox(
+                height: 20,
+              ),
+
+              _buildMultiSelectDropdown(
+                label: "Choisir type de véhicule",
+                items: _typesVehiclesList,
+                onSelectionChanged: (selectedItems) {
+                  setState(() {
+                    _selectedTypeVehicles = selectedItems;
+                  });
+                },
+              ),
+              SizedBox(
+                height: 20,
+              ),
+
+              DropdownButtonFormField(
+                decoration: InputDecoration(
+                  // hintText: hintText,
+                  labelText: 'Spécialité de votre garage',
+                  filled: true,
+                  fillColor: Colors.grey.shade200,
+                  // prefixIcon: Icon(prefixIcon, color: Colors.grey),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+                value: _selectedSpeciality,
+                items: _speciality.map((String Speciality) {
+                  return DropdownMenuItem<String>(
+                    value: Speciality,
+                    child: Text(Speciality),
+                  );
+                }).toList(),
+                onChanged: (String? newValue) {
+                  setState(() {
+                    _selectedSpeciality = newValue;
+                  });
+                },
+                validator: (value) {
+                  if (value == null) {
+                    return 'Veuillez Sélectionner une spécialité';
+                  }
+                  return null;
+                },
+              ),
 
               Row(
                 children: [
-                  Expanded(
-                    child: _buildTextField(
-                      controller: _specialityController,
-                      label: 'Spécialité',
-                    ),
-                  ),
-                  const SizedBox(width: 10), // Espacement entre les champs
+                  // Expanded(
+                  //   child: _buildTextField(
+                  //     controller: _specialityController,
+                  //     label: 'Spécialité',
+                  //   ),
+                  // ),
                   Expanded(
                     child: _buildTextField(
                       controller: _bioController,
@@ -514,7 +753,6 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                       label: 'Email',
                     ),
                   ),
-                  const SizedBox(width: 10), // Espacement entre les champs
                   // Expanded(
                   //   child: _buildTextField(
                   //     controller: _insuranceController,
@@ -530,7 +768,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                 decoration: InputDecoration(
                   labelText: 'Pays',
                   filled: true,
-                  fillColor: const Color(0xFFF3F4F8),
+                  fillColor: Colors.grey.shade200,
                   prefixIcon: const Icon(Icons.flag, color: Colors.grey),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -599,7 +837,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                     decoration: InputDecoration(
                       labelText: 'Régions',
                       filled: true,
-                      fillColor: const Color(0xFFF3F4F8),
+                      fillColor: Colors.grey.shade200,
                       prefixIcon: const Icon(Icons.map, color: Colors.grey),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -647,7 +885,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                     decoration: InputDecoration(
                       labelText: 'Départements',
                       filled: true,
-                      fillColor: const Color(0xFFF3F4F8),
+                      fillColor: Colors.grey.shade200,
                       prefixIcon:
                           const Icon(Icons.location_on, color: Colors.grey),
                       border: OutlineInputBorder(
@@ -693,7 +931,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                     decoration: InputDecoration(
                       labelText: 'Commune',
                       filled: true,
-                      fillColor: const Color(0xFFF3F4F8),
+                      fillColor: Colors.grey.shade200,
                       prefixIcon: const Icon(Icons.place, color: Colors.grey),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -741,7 +979,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                     decoration: InputDecoration(
                       labelText: 'Address',
                       filled: true,
-                      fillColor: const Color(0xFFF3F4F8),
+                      fillColor: Colors.grey.shade200,
                       prefixIcon:
                           const Icon(Icons.pin_drop, color: Colors.grey),
                       border: OutlineInputBorder(
@@ -806,7 +1044,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   decoration: InputDecoration(
                     labelText: 'Régions',
                     filled: true,
-                    fillColor: const Color(0xFFF3F4F8),
+                    fillColor: Colors.grey.shade200,
                     prefixIcon: const Icon(Icons.map, color: Colors.grey),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -841,7 +1079,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   decoration: InputDecoration(
                     labelText: 'Départements',
                     filled: true,
-                    fillColor: const Color(0xFFF3F4F8),
+                    fillColor: Colors.grey.shade200,
                     prefixIcon:
                         const Icon(Icons.location_on, color: Colors.grey),
                     border: OutlineInputBorder(
@@ -877,7 +1115,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   decoration: InputDecoration(
                     labelText: 'Commune',
                     filled: true,
-                    fillColor: const Color(0xFFF3F4F8),
+                    fillColor: Colors.grey.shade200,
                     prefixIcon: const Icon(Icons.place, color: Colors.grey),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -911,7 +1149,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   decoration: InputDecoration(
                     labelText: 'Quartier',
                     filled: true,
-                    fillColor: const Color(0xFFF3F4F8),
+                    fillColor: Colors.grey.shade200,
                     prefixIcon: const Icon(Icons.pin_drop, color: Colors.grey),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -947,7 +1185,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
                   // hintText: hintText,
                   labelText: 'Langue',
                   filled: true,
-                  fillColor: const Color(0xFFF3F4F8),
+                  fillColor: Colors.grey.shade200,
                   // prefixIcon: Icon(prefixIcon, color: Colors.grey),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -975,11 +1213,6 @@ class _AddGaragePageState extends State<AddGarageScreen> {
               ),
 
               const SizedBox(height: 20),
-
-              // _buildTextField(
-              //     controller: _bioController, label: 'Biographie', maxLines: 2),
-              // const SizedBox(height: 20),
-              // // Rendu des images sélectionnées
               SizedBox(
                 height: 20,
               ),
@@ -1048,6 +1281,429 @@ class _AddGaragePageState extends State<AddGarageScreen> {
     );
   }
 
+  Widget _buildMultiSelectDropdown({
+    required String label,
+    required List<TypeVehicule> items,
+    required Function(List<TypeVehicule>) onSelectionChanged,
+  }) {
+    return GestureDetector(
+      onTap: () async {
+        final selectedValues = await showDialog<List<TypeVehicule>>(
+          context: context,
+          builder: (BuildContext context) {
+            List<TypeVehicule> tempSelected = List.from(_selectedTypeVehicles);
+
+            return StatefulBuilder(
+              builder: (context, setDialogState) {
+                // Permet de rafraîchir la boîte de dialogue
+                return AlertDialog(
+                  title: Text(label),
+                  content: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: items.map((typeV) {
+                        return CheckboxListTile(
+                          title: Text(typeV.name),
+                          value: tempSelected.contains(typeV),
+                          onChanged: (bool? isChecked) {
+                            setDialogState(() {
+                              // Met à jour l'affichage des checkboxes
+                              if (isChecked == true) {
+                                tempSelected.add(typeV);
+                              } else {
+                                tempSelected.remove(typeV);
+                              }
+                            });
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                  actions: [
+                    TextButton(
+                      child: Text("Annuler"),
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                    ),
+                    TextButton(
+                      child: Text("OK"),
+                      onPressed: () {
+                        Navigator.pop(context, tempSelected);
+                      },
+                    ),
+                  ],
+                );
+              },
+            );
+          },
+        );
+
+        if (selectedValues != null) {
+          onSelectionChanged(selectedValues);
+        }
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
+        decoration: BoxDecoration(
+          color: Colors.grey[200],
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.grey),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                _selectedTypeVehicles.isNotEmpty
+                    ? _selectedTypeVehicles
+                        .map((e) => e.name)
+                        .join(", ") // Afficher les types sélectionnés
+                    : label,
+                style: TextStyle(fontSize: 16, color: Colors.black),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            Icon(Icons.arrow_drop_down, color: Colors.black),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMultiSelectDropdownBrand({
+    required String label,
+    required List<BrandVehicle> items,
+    required Function(List<BrandVehicle>) onSelectionChanged,
+  }) {
+    return GestureDetector(
+      onTap: () async {
+        final selectedValues = await showDialog<List<BrandVehicle>>(
+          context: context,
+          builder: (BuildContext context) {
+            List<BrandVehicle> tempSelected = List.from(_selectedBrandVehicles);
+
+            return StatefulBuilder(
+              builder: (context, setDialogState) {
+                // Permet de rafraîchir la boîte de dialogue
+                return AlertDialog(
+                  title: Text(label),
+                  content: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: items.map((brandV) {
+                        return CheckboxListTile(
+                          title: Text(brandV.name ?? "Non Inconnu"),
+                          value: tempSelected.contains(brandV),
+                          onChanged: (bool? isChecked) {
+                            setDialogState(() {
+                              // Met à jour l'affichage des checkboxes
+                              if (isChecked == true) {
+                                tempSelected.add(brandV);
+                              } else {
+                                tempSelected.remove(brandV);
+                              }
+                            });
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                  actions: [
+                    TextButton(
+                      child: Text("Annuler"),
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                    ),
+                    TextButton(
+                      child: Text("OK"),
+                      onPressed: () {
+                        Navigator.pop(context, tempSelected);
+                      },
+                    ),
+                  ],
+                );
+              },
+            );
+          },
+        );
+
+        // if (selectedValues != null) {
+        //   onSelectionChanged(selectedValues);
+        // }
+        if (selectedValues != null) {
+          setState(() {
+            _selectedBrandVehicles = selectedValues;
+          });
+          fetchModelsBySelectedBrands();
+        }
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
+        decoration: BoxDecoration(
+          color: Colors.grey[200],
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.grey),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                _selectedBrandVehicles.isNotEmpty
+                    ? _selectedBrandVehicles
+                        .map((e) => e.name)
+                        .join(", ") // Afficher les types sélectionnés
+                    : label,
+                style: TextStyle(fontSize: 16, color: Colors.black),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            Icon(Icons.arrow_drop_down, color: Colors.black),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMultiSelectDropdownModel({
+    required String label,
+    required List<ModelBrand> items,
+    required Function(List<ModelBrand>) onSelectionChanged,
+    required bool isEnabled,
+  }) {
+    return GestureDetector(
+      onTap: isEnabled
+          ? () async {
+              final groupedModels = _groupModelsByBrand();
+              final selectedValues = await showDialog<List<ModelBrand>>(
+                context: context,
+                builder: (BuildContext context) {
+                  List<ModelBrand> tempSelected =
+                      List.from(_selectedModeleVehicles);
+
+                  return StatefulBuilder(
+                    builder: (context, setDialogState) {
+                      return AlertDialog(
+                        title: Text(label),
+                        content: SingleChildScrollView(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: groupedModels.entries.expand((entry) {
+                              String brandName = entry.key;
+                              List<ModelBrand> models = entry.value;
+
+                              return [
+                                Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 8.0),
+                                  child: Text(
+                                    brandName,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                      color: Colors.blueAccent,
+                                    ),
+                                  ),
+                                ),
+                                ...models.map((model) {
+                                  return CheckboxListTile(
+                                    title: Text(model.name ?? "Modèle inconnu"),
+                                    value: tempSelected.contains(model),
+                                    onChanged: (bool? isChecked) {
+                                      setDialogState(() {
+                                        if (isChecked == true) {
+                                          tempSelected.add(model);
+                                        } else {
+                                          tempSelected.remove(model);
+                                        }
+                                      });
+                                    },
+                                  );
+                                }).toList(),
+                              ];
+                            }).toList(),
+                          ),
+                        ),
+                        actions: [
+                          TextButton(
+                            child: Text("Annuler"),
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                          ),
+                          TextButton(
+                            child: Text("OK"),
+                            onPressed: () {
+                              Navigator.pop(context, tempSelected);
+                            },
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                },
+              );
+
+              if (selectedValues != null) {
+                setState(() {
+                  _selectedModeleVehicles = selectedValues;
+                });
+                onSelectionChanged(selectedValues);
+              }
+            }
+          : null,
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
+        decoration: BoxDecoration(
+          color: isEnabled ? Colors.grey[200] : Colors.grey[300],
+          borderRadius: BorderRadius.circular(8),
+          border:
+              Border.all(color: isEnabled ? Colors.grey : Colors.grey[400]!),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                _selectedModeleVehicles.isNotEmpty
+                    ? _selectedModeleVehicles.map((e) => e.name).join(", ")
+                    : label,
+                style: TextStyle(
+                    fontSize: 16,
+                    color: isEnabled ? Colors.black : Colors.grey),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            Icon(Icons.arrow_drop_down,
+                color: isEnabled ? Colors.black : Colors.grey),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMultiSelectDropdownMotif({
+    required String label,
+    required List<Motifs> items,
+    required Function(List<Motifs>) onSelectionChanged,
+  }) {
+    return GestureDetector(
+      onTap: () async {
+        final selectedValues = await showDialog<List<Motifs>>(
+          context: context,
+          builder: (BuildContext context) {
+            List<Motifs> tempSelected = List.from(_selectedMotifs);
+
+            return StatefulBuilder(
+              builder: (context, setDialogState) {
+                // Permet de rafraîchir la boîte de dialogue
+                return AlertDialog(
+                  title: Text(label),
+                  content: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: items.map((motifPre) {
+                        return CheckboxListTile(
+                          title: Text(motifPre.name ?? "Non Inconnu"),
+                          value: tempSelected.contains(motifPre),
+                          onChanged: (bool? isChecked) {
+                            setDialogState(() {
+                              // Met à jour l'affichage des checkboxes
+                              if (isChecked == true) {
+                                tempSelected.add(motifPre);
+                              } else {
+                                tempSelected.remove(motifPre);
+                              }
+                            });
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                  actions: [
+                    TextButton(
+                      child: Text("Annuler"),
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                    ),
+                    TextButton(
+                      child: Text("OK"),
+                      onPressed: () {
+                        Navigator.pop(context, tempSelected);
+                      },
+                    ),
+                  ],
+                );
+              },
+            );
+          },
+        );
+
+        if (selectedValues != null) {
+          onSelectionChanged(selectedValues);
+        }
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
+        decoration: BoxDecoration(
+          color: Colors.grey[200],
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.grey),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                _selectedMotifs.isNotEmpty
+                    ? _selectedMotifs
+                        .map((e) => e.name)
+                        .join(", ") // Afficher les types sélectionnés
+                    : label,
+                style: TextStyle(fontSize: 16, color: Colors.black),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            Icon(Icons.arrow_drop_down, color: Colors.black),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDropdown<T>({
+    required String label,
+    required T? value,
+    required List<DropdownMenuItem<T>> items,
+    required ValueChanged<T?> onChanged,
+    FormFieldValidator<T>? validator,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 1.0),
+      child: DropdownButtonFormField<T>(
+        isExpanded: true,
+        decoration: InputDecoration(
+          labelText: label,
+          filled: true,
+          fillColor: Colors.grey[200],
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: BorderSide.none,
+          ),
+          contentPadding:
+              EdgeInsets.symmetric(vertical: 18.0, horizontal: 20.0),
+        ),
+        value: value,
+        items: items,
+        onChanged: onChanged,
+        validator: validator,
+      ),
+    );
+  }
+
   Widget _buildTextField(
       {required TextEditingController controller,
       required String label,
@@ -1062,7 +1718,7 @@ class _AddGaragePageState extends State<AddGarageScreen> {
         decoration: InputDecoration(
           labelText: label,
           filled: true,
-          fillColor: const Color(0xFFF3F4F8),
+          fillColor: Colors.grey.shade200,
           // prefixIcon: Icon(prefixIcon, color: Colors.grey),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
@@ -1085,6 +1741,34 @@ class _AddGaragePageState extends State<AddGarageScreen> {
       //   isLoading = true;
       // });
 
+      final List<int> typeVehicleIds =
+          _selectedTypeVehicles.map((vehicle) => vehicle.id).toList();
+
+      final List<int> motifsPrestationIds =
+          _selectedMotifs.map((vehicle) => vehicle.id!).toList();
+
+      final List<int> brandVehicleIds = _selectedBrandVehicles
+          .map((brand) => brand.id)
+          .whereType<int>()
+          .toList();
+
+      // final List<int> modelsVehicleIds = _selectedModeleVehicles
+      //     .map((model) => model.id)
+      //     .whereType<int>()
+      //     .toList();
+
+      final List<int> modelsVehicleIds = _selectedModeleVehicles
+          .map((model) => int.tryParse(model.id ?? '0'))
+          .whereType<int>()
+          .toList();
+
+      print("Models sélectionnés: $_selectedModeleVehicles");
+      print("Models IDs sélectionnés: $modelsVehicleIds");
+
+      if (typeVehicleIds == null) {
+        Fluttertoast.showToast(msg: "Certaines valeurs sont invalides");
+      }
+
       final garage = Garage(
           name: _garageNameController.text,
           siret: _sirenController.text,
@@ -1101,6 +1785,10 @@ class _AddGaragePageState extends State<AddGarageScreen> {
           technician: _technicianController.text,
           responsibleName: _responsibleNameController.text,
           speciality: _selectedSpeciality,
+          type_vehicule_id: typeVehicleIds,
+          brand_id: brandVehicleIds,
+          model_id: modelsVehicleIds,
+          motif_id: motifsPrestationIds,
           certifications: _certificationController.text,
           insurance: _insuranceController.text,
           is_active: true,
@@ -1125,7 +1813,6 @@ class _AddGaragePageState extends State<AddGarageScreen> {
           featuresmapMada: dataFeaturesmapMada);
 
       try {
-        print('garages $garage');
         await _garageRepository.createGarage(garage, _selectedImages);
         // Fluttertoast.showToast(
         //     msg: "Garage ajouté avec succès",

@@ -12,6 +12,7 @@ class ListFiltreGarageScreen extends StatefulWidget {
   final List<int> filterMotif;
   final List<int> filterServiceIds;
   final List<int> selectedVehicleIds;
+  final List<int> brandIds;
   final List<int> modelIds;
   final double lat;
   final double long;
@@ -23,6 +24,7 @@ class ListFiltreGarageScreen extends StatefulWidget {
     required this.filterMotif,
     required this.filterServiceIds,
     required this.selectedVehicleIds,
+    required this.brandIds,
     required this.modelIds,
     required this.lat,
     required this.long,
@@ -51,6 +53,7 @@ class _GaragesListScreenState extends State<ListFiltreGarageScreen> {
         widget.filterMotif,
         widget.filterServiceIds,
         widget.selectedVehicleIds,
+        widget.brandIds,
         widget.modelIds,
         widget.lat,
         widget.long,

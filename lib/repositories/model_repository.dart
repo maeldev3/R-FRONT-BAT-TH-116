@@ -13,4 +13,26 @@ class ModelBrandRepository {
     List<dynamic> brandList = await apiService.fetchModelsByBrand(id);
     return brandList.map((item) => ModelBrand.fromJson(item)).toList();
   }
+
+  // Future<List<ModelBrand>> fetchModelsByBrandId(id) async {
+  //   List<dynamic> modelList = await apiService.fetchAllModelsByBrandId(id);
+  //   print("ETOOOOO::${modelList}");
+  //   return modelList.map((item) => ModelBrand.fromJson(item)).toList();
+  // }
+
+  Future<List<ModelBrand>> fetchModelsByBrandId(List<int> ids) async {
+    List<ModelBrand> allModels = [];
+
+    for (int id in ids) {
+      print("🔎 Fetch models for brand ID: $id");
+      List<dynamic> modelList = await apiService.fetchAllModelsByBrandId(id);
+
+      print(
+          "📩 Réponse API pour $id : ${modelList}"); // Vérifie ce que ça renvoie
+
+      allModels.addAll(modelList.map((item) => ModelBrand.fromJson(item)));
+    }
+
+    return allModels;
+  }
 }
