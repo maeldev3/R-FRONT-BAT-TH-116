@@ -288,6 +288,7 @@
 import 'dart:async';
 import 'package:automoto/models/call.dart';
 import 'package:automoto/repositories/call_repository.dart';
+import 'package:automoto/screens/chat/immatriculation/call_immatriculation.dart';
 import 'package:flutter/material.dart';
 
 class AudioCallApp extends StatefulWidget {
@@ -394,25 +395,54 @@ class _AudioCallScreenState extends State<AudioCallScreen> {
   void _toggleMic() => setState(() => isMicMuted = !isMicMuted);
   void _toggleSpeaker() => setState(() => isSpeakerOn = !isSpeakerOn);
 
-  // End the call
   Future<void> _endCall() async {
+    // Annuler le timer
     callTimer?.cancel();
-    Navigator.pop(context);
 
-     if (widget.receiverImat != null) {
+    // Vérifier si le widget est toujours monté avant de mettre à jour l'état
+    if (!mounted) return;
+
+    if (widget.receiverImat != null) {
       try {
         await _callRepository.endCall(widget.receiverImat!); // Terminer l'appel
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Appel terminé avec succès.')),
-        );
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Appel terminé avec succès.')),
+          );
+        }
       } catch (e) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-              content: Text('Erreur lors de la terminaison de l\'appel: $e')),
-        );
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Erreur lors de la terminaison de l\'appel: $e'),
+            ),
+          );
+        }
       }
     }
 
+    // Assurez-vous que le widget est toujours monté avant de naviguer
+    if (mounted) {
+      Navigator.pushReplacement(
+        context,
+        PageRouteBuilder(
+          pageBuilder: (context, animation, secondaryAnimation) =>
+              CallImmatriculationPage(),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            var fadeAnimation = Tween(begin: 0.0, end: 1.0).animate(animation);
+            var slideAnimation =
+                Tween(begin: Offset(1.0, 0.0), end: Offset.zero)
+                    .chain(CurveTween(curve: Curves.easeInOut))
+                    .animate(animation);
+
+            return FadeTransition(
+              opacity: fadeAnimation,
+              child: SlideTransition(position: slideAnimation, child: child),
+            );
+          },
+        ),
+      );
+    }
   }
 
   @override
