@@ -52,6 +52,11 @@ class _SignUpPageState extends State<SignUpPage> {
     Pays(name: 'France', flag: 'https://flagcdn.com/fr.svg'),
     // Pays(name: 'USA', flag: 'https://flagcdn.com/us.svg'),
     Pays(name: 'Madagascar', flag: 'https://flagcdn.com/mg.svg'),
+    Pays(
+      code: 'DE',
+      name: 'Germany',
+      flag: 'https://flagcdn.com/de.svg',
+    )
   ];
   List<Region> listregions = [];
   List<Departement> listdepartement = [];

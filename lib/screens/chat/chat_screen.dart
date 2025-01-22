@@ -1,57 +1,639 @@
-import 'package:flutter/material.dart';
-import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
+// import 'package:automoto/pusher_config.dart';
+// import 'package:automoto/screens/chat/audiocall.dart';
+// import 'package:automoto/screens/chat/videocall.dart';
+// import 'package:automoto/services/auth_service.dart';
+// import 'package:flutter/material.dart';
+// import 'dart:async';
+// import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
+// import 'package:automoto/models/message.dart';
+// import 'package:automoto/repositories/conversations_repository.dart';
 
-class ChatScreenApp extends StatelessWidget {
+// class ChatScreen extends StatefulWidget {
+//   final int conversationId;
+//   final int receiverId;
+//   final String fullName;
+
+//   const ChatScreen(
+//       {Key? key,
+//       required this.conversationId,
+//       required this.receiverId,
+//       required this.fullName})
+//       : super(key: key);
+
+//   @override
+//   State<ChatScreen> createState() => _ChatScreenState();
+// }
+
+// class _ChatScreenState extends State<ChatScreen> {
+//   late PusherChannelsFlutter pusher;
+//   final TextEditingController _messageController = TextEditingController();
+//   final ScrollController _listViewController = ScrollController();
+//   final ConversationsRepository repository = ConversationsRepository();
+//   PusherConfig _pusherConfig = PusherConfig();
+
+//   List<Message> _messages = [];
+//   late String _channelName;
+//   final AuthService authService = AuthService();
+//   int? _currentUser;
+//   String userProfileImageUrl =
+//       'https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0';
+
+//   @override
+//   void initState() {
+//     super.initState();
+//     _channelName = 'conversation.${widget.conversationId}';
+//     _initializePusher();
+//     _loadInitialMessages();
+//     _initializeCurrentUser();
+//     print('receiverId ${widget.receiverId}');
+//   }
+
+// // Récupérer l'ID de l'utilisateur connecté
+//   Future<void> _initializeCurrentUser() async {
+//     _currentUser = await authService.getUserId();
+//     setState(() {});
+//   }
+
+//   Future<void> _initializePusher() async {
+//     try {
+//       pusher = PusherChannelsFlutter.getInstance();
+
+//       await pusher.init(
+//         apiKey: PusherConfig.apiKey,
+//         cluster: PusherConfig.cluster,
+//         useTLS: PusherConfig.useTLS,
+//         proxy: PusherConfig.proxyUrl,
+//         onEvent: _onEvent,
+//       );
+
+//       await pusher.subscribe(channelName: _channelName);
+
+//       await pusher.connect();
+
+//       debugPrint('Connected to Pusher on $_channelName');
+//     } catch (e) {
+//       debugPrint("Error initializing Pusher: $e");
+//     }
+//   }
+
+//   Future<void> _loadInitialMessages() async {
+//     try {
+//       final messages = await repository.fetchMessage(widget.conversationId);
+//       setState(() {
+//         _messages = messages;
+//       });
+//     } catch (e) {
+//       debugPrint("Error loading initial messages: $e");
+//     }
+//   }
+
+//   void _onEvent(PusherEvent event) {
+//     // Vérifie si l'événement est de type 'message.sent'
+//     print('event ${event}');
+//     if (event.eventName == 'message.sent') {
+//       try {
+//         // Si event.data est un LinkedMap, le convertir en Map<String, dynamic>
+//         final Map<String, dynamic> data = Map<String, dynamic>.from(event.data);
+
+//         // Décode les données en un objet Message
+//         final newMessage = Message.fromJson(data);
+
+//         // Vérifie si le message existe déjà dans la liste
+//         final isMessageExists =
+//             _messages.any((message) => message.id == newMessage.id);
+
+//         if (!isMessageExists) {
+//           // Si le message n'existe pas, on l'ajoute
+//           setState(() {
+//             _messages.add(newMessage);
+//           });
+
+//           // Fait défiler l'écran vers le bas pour afficher le message reçu
+//           _scrollToBottom();
+//         }
+//       } catch (e) {
+//         // Si une erreur se produit lors de la décodification des données
+//         print('Error decoding event data: $e');
+//       }
+//     }
+//   }
+
+//   void _scrollToBottom() {
+//     Timer(
+//       const Duration(milliseconds: 100),
+//       () => _listViewController.jumpTo(
+//         _listViewController.position.maxScrollExtent,
+//       ),
+//     );
+//   }
+
+//   void _sendMessage() async {
+//     // Vérifie si le champ de texte est vide
+//     if (_messageController.text.trim().isEmpty) return;
+
+//     // Crée un nouveau message à partir du contenu du champ de texte
+//     final content = _messageController.text.trim();
+//     final newMessage = Message(
+//       content: content,
+//       senderId: _currentUser,
+//       receiverId: widget.receiverId,
+//       conversationId: widget.conversationId,
+//       // id: 159,
+//       isRead: false,
+//     );
+
+//     // Ajoute le message temporairement à la liste avant envoi
+//     setState(() {
+//       _messages.add(newMessage);
+//       _messageController.clear(); // Vide le champ de texte
+//     });
+
+//     try {
+//       // Envoi du message via le repository
+//       final savedMessage = await repository.sendMessage(newMessage);
+//       // Si l'envoi réussit, mets à jour le message dans la liste avec l'ID généré et autres données
+//       setState(() {
+//         final index = _messages.indexOf(newMessage);
+//         print('index ${index}');
+//         if (index != -1) {
+//           _messages[index] = savedMessage; // Remplace le message temporaire
+//         }
+
+//         print('_messages ${_messages}');
+//       });
+//     } catch (e) {
+//       // Si une erreur se produit, retire le message temporaire de la liste
+//       debugPrint("Error sending message: $e");
+//       setState(() {
+//         _messages.remove(
+//             newMessage); // Retirer le message temporaire si l'envoi échoue
+//       });
+//     }
+
+//     // Fait défiler l'écran vers le bas pour afficher le message envoyé
+//     _scrollToBottom();
+//   }
+
+//   @override
+//   void dispose() {
+//     pusher.disconnect();
+//     pusher.unsubscribe(channelName: _channelName);
+
+//     _messageController.dispose();
+//     super.dispose();
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(
+//         elevation: 1,
+//         backgroundColor: Colors.white,
+//         leadingWidth: 60, // Augmente la largeur pour inclure l'icône et l'image
+
+//         leading: IconButton(
+//           icon: Icon(Icons.arrow_back, color: Colors.black),
+//           onPressed: () => Navigator.pop(context),
+//           // splashRadius: 24,
+//         ),
+
+//         title: Row(
+//           children: [
+//             CircleAvatar(
+//               radius: 20,
+//               backgroundImage: NetworkImage(userProfileImageUrl),
+//             ),
+//             SizedBox(width: 10),
+//             Column(
+//               crossAxisAlignment: CrossAxisAlignment.start,
+//               children: [
+//                 Text(
+//                   widget.fullName,
+//                   style: TextStyle(
+//                     color: Colors.black,
+//                     fontWeight: FontWeight.bold,
+//                     fontSize: 16,
+//                   ),
+//                 ),
+//                 Row(
+//                   children: [
+//                     Icon(
+//                       Icons.circle, // Icône en forme de cercle
+//                       color: Colors.green, // Couleur pour indiquer "en ligne"
+//                       size: 12, // Taille de l'icône
+//                     ),
+//                     SizedBox(width: 4), // Espacement entre l'icône et le texte
+//                     Text(
+//                       "En ligne",
+//                       style: TextStyle(
+//                         color: Colors.black,
+//                         fontSize: 12,
+//                       ),
+//                     ),
+//                   ],
+//                 ),
+//               ],
+//             ),
+//           ],
+//         ),
+//         actions: [
+//           IconButton(
+//             icon: Icon(Icons.phone, color: Colors.black),
+//             onPressed: () {},
+//             splashRadius: 24,
+//           ),
+//           IconButton(
+//             icon: Icon(Icons.videocam, color: Colors.black),
+//             onPressed: () {},
+//             splashRadius: 24,
+//           ),
+//         ],
+//       ),
+//       body: Column(
+//         children: [
+//           Expanded(
+//             child: ListView.builder(
+//               controller: _listViewController,
+//               itemCount: _messages.length,
+//               itemBuilder: (context, index) {
+//                 final message = _messages[index];
+//                 final isSentByUser = message.senderId == _currentUser;
+
+//                 return Padding(
+//                   padding:
+//                       const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+//                   child: Align(
+//                     alignment: isSentByUser
+//                         ? Alignment.centerRight
+//                         : Alignment.centerLeft,
+//                     child: Container(
+//                       constraints: BoxConstraints(
+//                         maxWidth: MediaQuery.of(context).size.width * 0.7,
+//                       ),
+//                       padding: const EdgeInsets.all(12),
+//                       decoration: BoxDecoration(
+//                         color: isSentByUser
+//                             ? const Color(0xFF1E88E5) // Bleu métallique
+//                             : const Color(0xFFCFD8DC), // Gris acier
+//                         borderRadius: BorderRadius.only(
+//                           topLeft: const Radius.circular(12),
+//                           topRight: const Radius.circular(12),
+//                           bottomLeft: isSentByUser
+//                               ? const Radius.circular(12)
+//                               : const Radius.circular(0),
+//                           bottomRight: isSentByUser
+//                               ? const Radius.circular(0)
+//                               : const Radius.circular(12),
+//                         ),
+//                         boxShadow: [
+//                           BoxShadow(
+//                             color: Colors.black.withOpacity(0.1),
+//                             offset: Offset(0, 1),
+//                             blurRadius: 3,
+//                           ),
+//                         ],
+//                       ),
+//                       child: Text(
+//                         message.content!,
+//                         style: TextStyle(
+//                           color: isSentByUser ? Colors.white : Colors.black,
+//                           fontSize: 14,
+//                         ),
+//                       ),
+//                     ),
+//                   ),
+//                 );
+//               },
+//             ),
+//           ),
+//           Padding(
+//             padding: const EdgeInsets.all(8.0),
+//             child: Row(
+//               children: [
+//                 Expanded(
+//                   child: TextField(
+//                     controller: _messageController,
+//                     decoration: InputDecoration(
+//                       hintText: 'Type a message',
+//                       border: OutlineInputBorder(
+//                         borderRadius: BorderRadius.circular(25.0),
+//                       ),
+//                       enabledBorder: OutlineInputBorder(
+//                         borderRadius: BorderRadius.circular(25.0),
+//                         borderSide: const BorderSide(
+//                           color: Colors.grey,
+//                         ),
+//                       ),
+//                       focusedBorder: OutlineInputBorder(
+//                         borderRadius: BorderRadius.circular(25.0),
+//                         borderSide: const BorderSide(
+//                           color: Colors.blue,
+//                         ),
+//                       ),
+//                       prefixIcon: Row(
+//                         mainAxisSize: MainAxisSize.min,
+//                         children: [
+//                           IconButton(
+//                             icon: const Icon(Icons.image, color: Colors.grey),
+//                             onPressed: _pickFile,
+//                           ),
+//                           IconButton(
+//                             icon: const Icon(Icons.attach_file,
+//                                 color: Colors.grey),
+//                             onPressed: _pickFile,
+//                           ),
+//                         ],
+//                       ),
+//                       contentPadding:
+//                           const EdgeInsets.symmetric(vertical: 10.0),
+//                     ),
+//                   ),
+//                 ),
+//                 const SizedBox(width: 8),
+//                 CircleAvatar(
+//                   radius: 22,
+//                   backgroundColor: Colors.blueAccent,
+//                   child: IconButton(
+//                     icon: const Icon(Icons.send, color: Colors.white),
+//                     onPressed: _sendMessage,
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+
+//   // Fonction pour sélectionner un fichier
+//   Future<void> _pickFile() async {
+//     // Ajoutez ici votre code pour sélectionner un fichier
+//     // (Par exemple, utilisez un package comme `file_picker` ou `flutter_document_picker` pour sélectionner des fichiers)
+//   }
+// }
+
+import 'package:automoto/pusher_config.dart';
+import 'package:automoto/screens/chat/audiocall.dart';
+import 'package:automoto/screens/chat/call/incomingcall.dart';
+import 'package:automoto/screens/chat/calls.dart';
+import 'package:automoto/screens/chat/videocall.dart';
+import 'package:automoto/services/auth_service.dart';
+import 'package:flutter/material.dart';
+import 'dart:async';
+import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
+import 'package:automoto/models/message.dart';
+import 'package:automoto/repositories/conversations_repository.dart';
+
+class ChatScreen extends StatefulWidget {
+  final int conversationId;
+  final int receiverId;
+  final String fullName;
+
+  const ChatScreen(
+      {Key? key,
+      required this.conversationId,
+      required this.receiverId,
+      required this.fullName})
+      : super(key: key);
+
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        visualDensity: VisualDensity.adaptivePlatformDensity,
-      ),
-      home: ChatScreen(),
-    );
-  }
+  State<ChatScreen> createState() => _ChatScreenState();
 }
 
-class ChatScreen extends StatelessWidget {
+class _ChatScreenState extends State<ChatScreen> {
+  late PusherChannelsFlutter pusher;
+  final TextEditingController _messageController = TextEditingController();
+  final ScrollController _listViewController = ScrollController();
+  final ConversationsRepository repository = ConversationsRepository();
+  PusherConfig _pusherConfig = PusherConfig();
+
+  List<Message> _messages = [];
+  late String _channelName;
+  final AuthService authService = AuthService();
+  int? _currentUser;
+  String userProfileImageUrl =
+      'https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0';
+  Set<String> onlineUsers = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _channelName = 'conversation.${widget.conversationId}';
+    _initializePusher();
+    _loadInitialMessages();
+    _initializeCurrentUser();
+    print('receiverId ${widget.receiverId}');
+  }
+
+// Récupérer l'ID de l'utilisateur connecté
+  Future<void> _initializeCurrentUser() async {
+    _currentUser = await authService.getUserId();
+    setState(() {});
+  }
+
+  Future<void> _initializePusher() async {
+    try {
+      pusher = PusherChannelsFlutter.getInstance();
+
+      await pusher.init(
+        apiKey: PusherConfig.apiKey,
+        cluster: PusherConfig.cluster,
+        useTLS: PusherConfig.useTLS,
+        proxy: PusherConfig.proxyUrl,
+        onEvent: _onEvent,
+      );
+
+      await pusher.subscribe(channelName: _channelName);
+
+      await pusher.subscribe(
+        channelName: 'presence-online-users',
+        onMemberAdded: (member) {
+          setState(() {
+            // Handle member added (user is online)
+            print('User online: ${member.userInfo['name']}');
+            onlineUsers.add(member.userInfo['name']);
+
+            // Optionally store the online users in a list to display them in your UI
+          });
+        },
+        onMemberRemoved: (member) {
+          setState(() {
+            // Handle member removed (user is offline)
+            print('User offline: ${member.userInfo['name']}');
+            onlineUsers.remove(member.userInfo['name']);
+
+            // Optionally update the UI when the user goes offline
+          });
+        },
+      );
+
+      await pusher.connect();
+
+      debugPrint('Connected to Pusher on $_channelName');
+    } catch (e) {
+      debugPrint("Error initializing Pusher: $e");
+    }
+  }
+
+  Future<void> _loadInitialMessages() async {
+    try {
+      final messages = await repository.fetchMessage(widget.conversationId);
+      setState(() {
+        _messages = messages;
+      });
+    } catch (e) {
+      debugPrint("Error loading initial messages: $e");
+    }
+  }
+
+  void _onEvent(PusherEvent event) {
+    // Vérifie si l'événement est de type 'message.sent'
+    if (event.eventName == 'message.sent') {
+      try {
+        // Si event.data est un LinkedMap, le convertir en Map<String, dynamic>
+        final Map<String, dynamic> data = Map<String, dynamic>.from(event.data);
+
+        // Décode les données en un objet Message
+        final newMessage = Message.fromJson(data);
+
+        // Vérifie si le message existe déjà dans la liste
+        final isMessageExists =
+            _messages.any((message) => message.id == newMessage.id);
+
+        if (!isMessageExists) {
+          // Si le message n'existe pas, on l'ajoute
+          setState(() {
+            _messages.add(newMessage);
+          });
+
+          // Fait défiler l'écran vers le bas pour afficher le message reçu
+          _scrollToBottom();
+        }
+      } catch (e) {
+        // Si une erreur se produit lors de la décodification des données
+        print('Error decoding event data: $e');
+      }
+    }
+  }
+
+  void _scrollToBottom() {
+    Timer(
+      const Duration(milliseconds: 100),
+      () => _listViewController.jumpTo(
+        _listViewController.position.maxScrollExtent,
+      ),
+    );
+  }
+
+  void _sendMessage() async {
+    // Vérifie si le champ de texte est vide
+    if (_messageController.text.trim().isEmpty) return;
+
+    // Crée un nouveau message à partir du contenu du champ de texte
+    final content = _messageController.text.trim();
+    final newMessage = Message(
+      content: content,
+      senderId: _currentUser,
+      receiverId: widget.receiverId,
+      conversationId: widget.conversationId,
+      // id: 159,
+      isRead: false,
+    );
+
+    // Ajoute le message temporairement à la liste avant envoi
+    setState(() {
+      _messages.add(newMessage);
+      _messageController.clear(); // Vide le champ de texte
+    });
+
+    try {
+      // Envoi du message via le repository
+      final savedMessage = await repository.sendMessage(newMessage);
+      // Si l'envoi réussit, mets à jour le message dans la liste avec l'ID généré et autres données
+      setState(() {
+        final index = _messages.indexOf(newMessage);
+        print('index ${index}');
+        if (index != -1) {
+          _messages[index] = savedMessage; // Remplace le message temporaire
+        }
+
+        print('_messages ${_messages}');
+      });
+    } catch (e) {
+      // Si une erreur se produit, retire le message temporaire de la liste
+      debugPrint("Error sending message: $e");
+      setState(() {
+        _messages.remove(
+            newMessage); // Retirer le message temporaire si l'envoi échoue
+      });
+    }
+
+    // Fait défiler l'écran vers le bas pour afficher le message envoyé
+    _scrollToBottom();
+  }
+
+  @override
+  void dispose() {
+    pusher.disconnect();
+    pusher.unsubscribe(channelName: _channelName);
+
+    _messageController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.blueAccent,
         elevation: 1,
+        backgroundColor: Colors.white,
+        leadingWidth: 60, // Augmente la largeur pour inclure l'icône et l'image
+
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Colors.white),
+          icon: Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => Navigator.pop(context),
-          splashRadius: 24,
+          // splashRadius: 24,
         ),
+
         title: Row(
           children: [
             CircleAvatar(
               radius: 20,
-              backgroundImage: NetworkImage(
-                  'http://192.168.88.16:8000/storage/images/vehicles/default/default.jpg'),
+              backgroundImage: NetworkImage(userProfileImageUrl),
             ),
             SizedBox(width: 10),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Zuhayr Rayyan",
+                  widget.fullName,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: Colors.black,
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
                   ),
                 ),
-                Text(
-                  "En ligne",
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: 12,
-                  ),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.circle,
+                      color: onlineUsers.contains(widget.fullName)
+                          ? Colors.green
+                          : Colors.grey,
+                      size: 12,
+                    ),
+                    SizedBox(width: 4),
+                    Text(
+                      onlineUsers.contains(widget.fullName)
+                          ? "En ligne"
+                          : "Hors ligne",
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -59,12 +641,18 @@ class ChatScreen extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.phone, color: Colors.white),
-            onPressed: () {},
+            icon: Icon(Icons.phone, color: Colors.black),
+            onPressed: () {
+              Navigator.push(
+                context,
+                // MaterialPageRoute(builder: (context) => InitiateCallScreen()),
+                MaterialPageRoute(builder: (context) => IncomingCallScreen()),
+              );
+            },
             splashRadius: 24,
           ),
           IconButton(
-            icon: Icon(Icons.videocam, color: Colors.white),
+            icon: Icon(Icons.videocam, color: Colors.black),
             onPressed: () {},
             splashRadius: 24,
           ),
@@ -73,262 +661,123 @@ class ChatScreen extends StatelessWidget {
       body: Column(
         children: [
           Expanded(
-            child: ListView(
-              padding: EdgeInsets.symmetric(horizontal: 10),
+            child: ListView.builder(
+              controller: _listViewController,
+              itemCount: _messages.length,
+              itemBuilder: (context, index) {
+                final message = _messages[index];
+                final isSentByUser = message.senderId == _currentUser;
+
+                return Padding(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                  child: Align(
+                    alignment: isSentByUser
+                        ? Alignment.centerRight
+                        : Alignment.centerLeft,
+                    child: Container(
+                      constraints: BoxConstraints(
+                        maxWidth: MediaQuery.of(context).size.width * 0.7,
+                      ),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: isSentByUser
+                            ? const Color(0xFF1E88E5) // Bleu métallique
+                            : const Color(0xFFCFD8DC), // Gris acier
+                        borderRadius: BorderRadius.only(
+                          topLeft: const Radius.circular(12),
+                          topRight: const Radius.circular(12),
+                          bottomLeft: isSentByUser
+                              ? const Radius.circular(12)
+                              : const Radius.circular(0),
+                          bottomRight: isSentByUser
+                              ? const Radius.circular(0)
+                              : const Radius.circular(12),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1),
+                            offset: Offset(0, 1),
+                            blurRadius: 3,
+                          ),
+                        ],
+                      ),
+                      child: Text(
+                        message.content!,
+                        style: TextStyle(
+                          color: isSentByUser ? Colors.white : Colors.black,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Row(
               children: [
-                ChatBubble(
-                  text: "Bonjour, comment puis-je vous aider aujourd'hui ?",
-                  isSender: false,
-                  time: "08:04 PM",
+                Expanded(
+                  child: TextField(
+                    controller: _messageController,
+                    decoration: InputDecoration(
+                      hintText: 'Type a message',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(25.0),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(25.0),
+                        borderSide: const BorderSide(
+                          color: Colors.grey,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(25.0),
+                        borderSide: const BorderSide(
+                          color: Colors.blue,
+                        ),
+                      ),
+                      prefixIcon: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            icon: const Icon(Icons.image, color: Colors.grey),
+                            onPressed: _pickFile,
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.attach_file,
+                                color: Colors.grey),
+                            onPressed: _pickFile,
+                          ),
+                        ],
+                      ),
+                      contentPadding:
+                          const EdgeInsets.symmetric(vertical: 10.0),
+                    ),
+                  ),
                 ),
-                ChatBubble(
-                  text: "Bonjour, j'aimerais avoir plus d'informations.",
-                  isSender: true,
-                  time: "08:05 PM",
-                ),
-                ChatBubble(
-                  text: "Bien sûr, voici les détails que vous avez demandés.",
-                  isSender: false,
-                  time: "08:06 PM",
-                ),
-                ChatBubble(
-                  text: "Merci beaucoup, c'est très clair.",
-                  isSender: true,
-                  time: "08:07 PM",
+                const SizedBox(width: 8),
+                CircleAvatar(
+                  radius: 22,
+                  backgroundColor: Colors.blueAccent,
+                  child: IconButton(
+                    icon: const Icon(Icons.send, color: Colors.white),
+                    onPressed: _sendMessage,
+                  ),
                 ),
               ],
             ),
           ),
-          _buildMessageInput(),
         ],
       ),
     );
   }
 
-  Widget _buildMessageInput() {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Row(
-        children: [
-          Expanded(
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: "Tapez un message...",
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(30),
-                  borderSide: BorderSide.none,
-                ),
-                filled: true,
-                fillColor: Colors.grey[200],
-                contentPadding:
-                    EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-              ),
-            ),
-          ),
-          SizedBox(width: 8),
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.blueAccent,
-              shape: BoxShape.circle,
-            ),
-            child: IconButton(
-              icon: Icon(Icons.attach_file, color: Colors.white),
-              onPressed: () {},
-              splashRadius: 24,
-            ),
-          ),
-          SizedBox(width: 8),
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.blueAccent,
-              shape: BoxShape.circle,
-            ),
-            child: IconButton(
-              icon: Icon(Icons.camera_alt, color: Colors.white),
-              onPressed: () {},
-              splashRadius: 24,
-            ),
-          ),
-        ],
-      ),
-    );
+  // Fonction pour sélectionner un fichier
+  Future<void> _pickFile() async {
+    // Ajoutez ici votre code pour sélectionner un fichier
+    // (Par exemple, utilisez un package comme `file_picker` ou `flutter_document_picker` pour sélectionner des fichiers)
   }
 }
-
-class ChatBubble extends StatelessWidget {
-  final String text;
-  final bool isSender;
-  final String time;
-
-  const ChatBubble({
-    required this.text,
-    required this.isSender,
-    required this.time,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Align(
-      alignment: isSender ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        margin: EdgeInsets.symmetric(vertical: 8),
-        padding: EdgeInsets.symmetric(vertical: 12, horizontal: 15),
-        decoration: BoxDecoration(
-          color: isSender ? Colors.blueAccent : Colors.grey[300],
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(15),
-            topRight: Radius.circular(15),
-            bottomLeft: isSender ? Radius.circular(15) : Radius.zero,
-            bottomRight: isSender ? Radius.zero : Radius.circular(15),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black12,
-              offset: Offset(0, 2),
-              blurRadius: 5,
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Text(
-              text,
-              style: TextStyle(
-                color: isSender ? Colors.white : Colors.black87,
-                fontSize: 15,
-              ),
-            ),
-            SizedBox(height: 5),
-            Text(
-              time,
-              style: TextStyle(
-                color: isSender ? Colors.white70 : Colors.black54,
-                fontSize: 12,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// import 'package:automoto/services/pusher_service.dart';
-// import 'package:flutter/material.dart';
-// import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
-
-// class ChatScreen extends StatefulWidget {
-//   final String conversationId;
-
-//   ChatScreen({required this.conversationId});
-
-//   @override
-//   _ChatScreenState createState() => _ChatScreenState();
-// }
-
-// class _ChatScreenState extends State<ChatScreen> {
-//   final PusherService _pusherService = PusherService();
-//   List<String> _messages = []; // Liste des messages affichés
-//   bool _isPusherInitialized = false; // Flag pour vérifier l'initialisation
-
-//   @override
-//   void initState() {
-//     super.initState();
-//     _initializePusher();
-//   }
-
-//   // Initialisation de Pusher
-//   Future<void> _initializePusher() async {
-//     await _pusherService.initialize(
-//       apiKey: 'e4e4cd36b32cce6a4949',
-//       cluster: 'mt1',
-//       onEvent: _onPusherEvent,
-//     );
-//     setState(() {
-//       _isPusherInitialized = true; // Mise à jour du flag
-//     });
-
-//     if (_isPusherInitialized) {
-//       await _pusherService.subscribeToChannel('conversation.1');
-//     }
-//   }
-
-//   // Callback pour écouter les événements Pusher
-//   void _onPusherEvent(PusherEvent event) {
-//     if (event.eventName == 'message.sent') {
-//       // Extraction du message depuis l'événement
-//       print('data ${event.data}');
-//       final message = event.data;
-//       setState(() {
-//         _messages.add(message['content']); // Ajout du message à la liste
-//       });
-//     }
-//   }
-
-//   @override
-//   void dispose() {
-//     _pusherService.disconnect(); // Déconnexion de Pusher
-//     super.dispose();
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(
-//         title: Text('Conversation'),
-//       ),
-//       body: Column(
-//         children: [
-//           Expanded(
-//             child: ListView.builder(
-//               itemCount: _messages.length,
-//               itemBuilder: (context, index) {
-//                 return ListTile(
-//                   title: Text(_messages[index]),
-//                 );
-//               },
-//             ),
-//           ),
-//           _buildMessageInput(),
-//         ],
-//       ),
-//     );
-//   }
-
-//   // Construction du champ de saisie de message
-//   Widget _buildMessageInput() {
-//     return Padding(
-//       padding: const EdgeInsets.all(8.0),
-//       child: Row(
-//         children: [
-//           Expanded(
-//             child: TextField(
-//               decoration: InputDecoration(
-//                 hintText: "Tapez un message...",
-//                 border: OutlineInputBorder(
-//                   borderRadius: BorderRadius.circular(30),
-//                   borderSide: BorderSide.none,
-//                 ),
-//                 filled: true,
-//                 fillColor: Colors.grey[200],
-//                 contentPadding:
-//                     EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-//               ),
-//               onSubmitted: (text) {
-//                 // Envoyer le message ici si nécessaire
-//               },
-//             ),
-//           ),
-//           SizedBox(width: 8),
-//           IconButton(
-//             icon: Icon(Icons.send, color: Colors.blue),
-//             onPressed: () {
-//               // Envoyer le message ici si nécessaire
-//             },
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }

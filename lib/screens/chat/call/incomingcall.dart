@@ -1,0 +1,159 @@
+import 'package:automoto/screens/chat/call/audiocall_screen.dart';
+import 'package:automoto/screens/chat/call/audiocallapp_screen.dart';
+import 'package:automoto/screens/chat/call/videocall_screen.dart';
+import 'package:flutter/material.dart';
+
+class IncomingCallScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Stack(
+        children: [
+          // Background Image
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/car.jpg', // Remplacez avec le chemin de votre image
+              fit: BoxFit.cover,
+            ),
+          ),
+          // Background Blur
+          Positioned.fill(
+            child: Container(
+              color: Colors.black.withOpacity(0.3),
+            ),
+          ),
+          // Content
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // Profile Picture
+              CircleAvatar(
+                radius: 80,
+                backgroundColor: Colors.white,
+                child: CircleAvatar(
+                  radius: 75,
+                  backgroundImage: AssetImage(
+                      'assets/images/logo.png'), // Remplacez par votre image
+                ),
+              ),
+              SizedBox(height: 20),
+              // Caller Name
+              Text(
+                'Mael dev ',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.blue[900],
+                ),
+              ),
+              SizedBox(height: 5),
+              // Incoming Call Text
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.videocam, color: Colors.grey),
+                  SizedBox(width: 5),
+                  Text(
+                    'appel vidéo entrant',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.grey[700],
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 50),
+              // Action Buttons
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  // Audio Button
+                  _buildActionButton(
+                    icon: Icons.phone,
+                    label: 'AUDIO',
+                    color: Colors.green,
+                    onPressed: () {
+                      print('Audio Call');
+                      Navigator.push(
+                        context,
+                        // AudioCallScreen()
+                        // MaterialPageRoute(builder: (context) => InitiateCallScreen()),
+                        MaterialPageRoute(builder: (context) => AudioCallApp()),
+                      );
+                    },
+                  ),
+                  // Refuse Button
+                  _buildActionButton(
+                    icon: Icons.phone_disabled,
+                    label: 'REFUSER',
+                    color: Colors.red,
+                    onPressed: () {
+                      print('Call Refused');
+
+                      Future.delayed(Duration(seconds: 1), () {
+                        Navigator.pop(context); // Retour à l'écran précédent
+                      });
+                    },
+                  ),
+                  // Video Button
+                  _buildActionButton(
+                    icon: Icons.videocam,
+                    label: 'VIDEO',
+                    color: Colors.blue,
+                    onPressed: () {
+                      print('Video Call');
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => VideoCallScreen()),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildActionButton({
+    required IconData icon,
+    required String label,
+    required Color color,
+    required VoidCallback onPressed,
+  }) {
+    return Column(
+      children: [
+        GestureDetector(
+          onTap: onPressed,
+          child: Container(
+            width: 70,
+            height: 70,
+            decoration: BoxDecoration(
+              color: color,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: Colors.white, size: 30),
+          ),
+        ),
+        SizedBox(height: 10),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+            color: color,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+void main() {
+  runApp(MaterialApp(
+    home: IncomingCallScreen(),
+  ));
+}

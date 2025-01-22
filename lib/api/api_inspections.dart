@@ -7,33 +7,6 @@ class ApiInspections {
   final String apiUrl = AppConfig.baseUrl;
   final AuthService authService = AuthService();
 
-  // Future<void> createInspections(Map<String, dynamic> data) async {
-  //   try {
-  //     // final headers = await authService.getHeaders(); // Appel à AuthService
-  //     final response = await http.post(
-  //       Uri.parse('$apiUrl/inspections'),
-  //       headers: {'Content-Type': 'application/json'},
-  //       body: json.encode(data),
-  //     );
-
-  //     _handleResponse(response);
-  //   } catch (error) {
-  //     throw Exception('Erreur lors de la création du véhicule : $error');
-  //   }
-  // }
-
-  // Future<void> createInspections(Map<String, dynamic> data) async {
-  //   try {
-  //     print('data $data');
-  //     final uri = Uri.parse('$apiUrl/inspections');
-  //     final headers = await authService.getHeaders();
-  //     final response = await http.get(uri, headers: headers);
-  //     _handleResponse(response);
-  //   } catch (error) {
-  //     throw Exception('Erreur lors de la création du véhicule : $error');
-  //   }
-  // }
-
   Future<void> createInspections(Map<String, dynamic> data) async {
     try {
       print('Données envoyées : $data');

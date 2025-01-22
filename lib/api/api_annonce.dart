@@ -12,26 +12,6 @@ class AnnonceApiService {
   final String apiUrl = AppConfig.baseUrl;
   final AuthService authService = AuthService();
 
-  // Future<http.Response> saveSearche(Map<String, dynamic> data) async {
-  //   final uri = Uri.parse('$apiUrl/saved-searches');
-
-  //   // Récupérer les en-têtes d'authentification
-  //   final headers = await authService.getHeaders();
-
-  //   // Envoyer les données à l'API en utilisant la méthode POST
-  //   final response = await http.post(
-  //     uri,
-  //     headers: headers,
-  //     body: jsonEncode(data),
-  //   );
-
-  //   if (response.statusCode == 201) {
-  //     return jsonDecode(response.body);
-  //   } else {
-  //     throw Exception('Failed to create save searche');
-  //   }
-  // }
-
   Future<http.Response> saveSearche(Map<String, dynamic> data) async {
     final uri = Uri.parse('$apiUrl/saved-searches');
 
@@ -161,36 +141,6 @@ class AnnonceApiService {
       throw Exception('Erreur lors de la récupération des annonces: $e');
     }
   }
-
-  // Future<AnnoncesResponse> fetchfilterAnnonces() async {
-  //   try {
-  //     final uri = Uri.parse('$apiUrl/annonces/filter');
-
-  //     // Récupérer les en-têtes avec le token
-  //     final headers = await authService.getHeaders();
-
-  //     // Envoyer la requête GET avec les en-têtes
-  //     final response = await http.get(uri, headers: headers);
-  //     print('response ${response.body}');
-
-  //     if (response.statusCode == 200) {
-  //       // Décoder la réponse JSON
-  //       final Map<String, dynamic> jsonResponse = json.decode(response.body);
-
-  //       // Vérifier si la clé 'annonces' est présente
-  //       if (jsonResponse.containsKey('annonces')) {
-  //         // Créer et retourner un objet AnnoncesResponse
-  //         return AnnoncesResponse.fromJson(jsonResponse);
-  //       } else {
-  //         throw Exception('La clé "annonces" n\'existe pas dans la réponse.');
-  //       }
-  //     } else {
-  //       throw Exception('Erreur lors du chargement des annonces.');
-  //     }
-  //   } catch (e) {
-  //     throw Exception('Erreur lors de la récupération des annonces: $e');
-  //   }
-  // }
 
   dynamic _handleResponse(http.Response response) {
     if (response.statusCode >= 200 && response.statusCode < 300) {

@@ -8,6 +8,7 @@ import './widgets/drawer_widget.dart';
 import './screens/auth/login_screen.dart'; // Assurez-vous d'importer votre écran de connexion
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 
@@ -74,27 +75,6 @@ class SplashScreen extends StatelessWidget {
       },
     );
   }
-
-  //  Future<Map<String, dynamic>> _checkLoginStatus() async {
-  //   SharedPreferences prefs = await SharedPreferences.getInstance();
-  //   bool isLoggedIn = prefs.getBool('isLoggedIn') ?? false;  // Par défaut, false si la clé n'existe pas
-  //   String? client = prefs.getString('client');
-  //   String? email = prefs.getString('email');
-
-  //   return {
-  //     'isLoggedIn': isLoggedIn,
-  //     'client': client,
-  //     'email': email,
-  //   };
-  // }
-
-  // Future<bool> _checkLoginStatus() async {
-  //   SharedPreferences prefs = await SharedPreferences.getInstance();
-  //   String? token = prefs.getString('token');
-  //   String? client = prefs.getString('client');
-  //   String? email = prefs.getString('email');
-  //   return token != null;
-  // }
 
   Future<Map<String, String?>> _checkLoginStatus() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();

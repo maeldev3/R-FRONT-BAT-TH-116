@@ -57,34 +57,4 @@ class ApiMysearch {
       throw Exception('Erreur lors de la récupération des données : $error');
     }
   }
-
-  // Future<AnnonceSearchResponse> fetchMysearch() async {
-  //   try {
-  //     // Construire l'URL avec les filtres
-  //     final uri = Uri.parse('$apiUrl/recent-view/search');
-
-  //     // Récupérer les en-têtes avec le token
-  //     final headers = await authService.getHeaders();
-
-  //     // Envoyer la requête GET avec les en-têtes
-  //     final response = await http.get(uri, headers: headers);
-
-  //     if (response.statusCode == 200) {
-  //       // Décoder la réponse JSON
-  //       final Map<String, dynamic> jsonResponse = json.decode(response.body);
-  //       print('jsonResponse $jsonResponse');
-  //       // Vérifier si la clé 'annonces' est présente
-  //       if (jsonResponse.containsKey('annonce')) {
-  //         // Créer et retourner un objet AnnoncesResponse
-  //         return AnnonceSearchResponse.fromJson(jsonResponse);
-  //       } else {
-  //         throw Exception('La clé "annonces" n\'existe pas dans la réponse.');
-  //       }
-  //     } else {
-  //       throw Exception('Erreur lors du chargement des annonces.');
-  //     }
-  //   } catch (e) {
-  //     throw Exception('Erreur lors de la récupération des annonces: $e');
-  //   }
-  // }
 }
