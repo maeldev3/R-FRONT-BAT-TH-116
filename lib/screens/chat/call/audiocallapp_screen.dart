@@ -395,9 +395,24 @@ class _AudioCallScreenState extends State<AudioCallScreen> {
   void _toggleSpeaker() => setState(() => isSpeakerOn = !isSpeakerOn);
 
   // End the call
-  void _endCall() {
+  Future<void> _endCall() async {
     callTimer?.cancel();
     Navigator.pop(context);
+
+     if (widget.receiverImat != null) {
+      try {
+        await _callRepository.endCall(widget.receiverImat!); // Terminer l'appel
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Appel terminé avec succès.')),
+        );
+      } catch (e) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+              content: Text('Erreur lors de la terminaison de l\'appel: $e')),
+        );
+      }
+    }
+
   }
 
   @override
