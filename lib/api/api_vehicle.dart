@@ -36,7 +36,7 @@ class ApiVehicle {
   // }
 
   Future<bool> checkImmatriculationExist(String immatriculation) async {
-    final uri = Uri.parse('$apiUrl/vehicules/check-immatriculation');
+    final uri = Uri.parse('$apiUrl/chat/conversation-messages-registration');
 
     // Récupérer les en-têtes d'authentification
     final headers = await authService.getHeaders();

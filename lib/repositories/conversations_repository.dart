@@ -27,13 +27,29 @@ class ConversationsRepository {
     }
   }
 
-  Future<List<ConversationImmatriculation>> fetchConversationsPalte(
-      plate) async {
-    List<dynamic> data = await api.fetchConversationsPlate(plate);
+  Future<Message> sendMessagePlate(Message data) async {
+    try {
+      // Appel de l'API pour envoyer le message
+      final savedMessage = await api.sendMessagePlate(data);
+      return savedMessage; // Retourne le message sauvegardé
+    } catch (e) {
+      // Gère les erreurs si l'envoi échoue
+      throw Exception('Error sending message: $e');
+    }
+  }
+
+  // Future<List<ConversationImmatriculation>> fetchConversationsPalte(
+  //     plate) async {
+  //   List<dynamic> data = await api.fetchConversationsPlate(plate);
+  //   return data
+  //       .map((item) => ConversationImmatriculation.fromJson(item))
+  //       .toList();
+  // }
+  Future<List<ConversationImmatriculation>> fetchConversationsByPlate(
+      String plate) async {
+    List<dynamic> data = await api.fetchConversationsByPlate(plate);
     return data
         .map((item) => ConversationImmatriculation.fromJson(item))
         .toList();
   }
-
-  // fetchConversationsPalte(String plate) {}
 }

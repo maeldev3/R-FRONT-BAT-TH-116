@@ -201,7 +201,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                 ),
 
                 _buildListTile(
-                  title: 'conversation d\'immatriculation',
+                  title: 'Conversation d\'immatriculation',
                   icon: Icons.message,
                   trailing: '1',
                   context: context,
