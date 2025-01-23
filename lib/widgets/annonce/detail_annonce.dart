@@ -3,11 +3,15 @@ import 'package:automoto/models/automoto.dart';
 import 'package:automoto/models/client/client_model.dart';
 import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/vehicle.dart';
+import 'package:automoto/widgets/annonce/info_annonceSection.dart';
 import 'package:automoto/widgets/skeleton/flutter_skeleton_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper_view/flutter_swiper_view.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../models/annonce.dart';
 
@@ -224,56 +228,442 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                           ],
                         ),
                         SizedBox(height: 20),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10.0),
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
+                        // Padding(
+                        //   padding: const EdgeInsets.symmetric(vertical: 10.0),
+                        //   child: SingleChildScrollView(
+                        //     scrollDirection: Axis.horizontal,
+                        //     child: Row(
+                        //       mainAxisAlignment: MainAxisAlignment.start,
+                        //       children: [
+                        //         _infoTile(
+                        //           Icons.local_gas_station,
+                        //           "Type de Carburant",
+                        //           widget.vehicle?.typeCarburant ?? "Aucun Type",
+                        //         ),
+                        //         SizedBox(
+                        //             width: 16), // Espacement entre les tuiles
+                        //         _infoTile(
+                        //           Icons.settings,
+                        //           "Boite de vitesse",
+                        //           widget.vehicle?.boite_de_vitesse ?? "Aucune",
+                        //         ),
+                        //         SizedBox(
+                        //             width: 16), // Espacement entre les tuiles
+                        //         _infoTile(
+                        //           Icons.event_seat,
+                        //           "Nb de places",
+                        //           widget.vehicle?.nombreDePlace.toString() ??
+                        //               "Pas de places",
+                        //         ),
+                        //         // Ajoutez d'autres tuiles si nécessaire
+                        //       ],
+                        //     ),
+                        //   ),
+                        // ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Divider(height: 30, thickness: 1),
+                            // Row(
+                            //   children: [
+                            //     Icon(Icons.history, color: Colors.black),
+                            //     SizedBox(width: 5),
+                            //     Text(
+                            //       "Historique du véhicule",
+                            //       style: GoogleFonts.nunito(
+                            //         fontSize: 16,
+                            //         fontWeight: FontWeight.w600,
+                            //       ),
+                            //     ),
+                            //     Spacer(),
+                            //   ],
+                            // ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                _infoTile(
-                                  Icons.local_gas_station,
-                                  "Type de Carburant",
-                                  widget.vehicle?.typeCarburant ?? "Aucun Type",
+                                Expanded(
+                                  child: _additionalInfoTile(
+                                      Icons.add_road,
+                                      "Kilométrage",
+                                      '${widget.vehicle?.kilometrage ?? "0 Km"} Km'),
                                 ),
-                                SizedBox(
-                                    width: 16), // Espacement entre les tuiles
-                                _infoTile(
-                                  Icons.settings,
-                                  "Boite de vitesse",
-                                  widget.vehicle?.boite_de_vitesse ?? "Aucune",
+                                Expanded(
+                                  child: _additionalInfoTile(
+                                      Icons.color_lens,
+                                      "Couleur",
+                                      widget.vehicle?.couleur_exterieur ??
+                                          "Aucun"),
                                 ),
-                                SizedBox(
-                                    width: 16), // Espacement entre les tuiles
-                                _infoTile(
-                                  Icons.event_seat,
-                                  "Nb de places",
-                                  widget.vehicle?.nombreDePlace.toString() ??
-                                      "Pas de places",
-                                ),
-                                // Ajoutez d'autres tuiles si nécessaire
                               ],
                             ),
-                          ),
+                            SizedBox(height: 10),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: _additionalInfoTile(
+                                      Icons.electric_bolt,
+                                      "Puissance",
+                                      '${widget.vehicle?.puissance ?? "0 CH"} CH'),
+                                ),
+                                Expanded(
+                                  child: _additionalInfoTile(
+                                      Icons.settings,
+                                      "Boite vitesse",
+                                      widget.vehicle?.boite_de_vitesse ??
+                                          "Aucun"),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 10),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: _additionalInfoTile(
+                                      Icons.event_seat,
+                                      "Nombre de place",
+                                      '${widget.vehicle?.nombreDePlace ?? "0 Km"}'),
+                                ),
+                                Expanded(
+                                  child: _additionalInfoTile(
+                                      Icons.meeting_room,
+                                      "Nombre de porte",
+                                      widget.vehicle?.nombre_de_porte ??
+                                          "Aucun"),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
-                        Divider(height: 30, thickness: 1),
-                        _additionalInfoTile("Consommation",
-                            '${widget.vehicle?.consommation ?? 0} L/100 Km'),
-                        _additionalInfoTile(
-                            "Année", '${widget.vehicle?.annee ?? "0000"}'),
-                        _additionalInfoTile("Kilométrage",
-                            '${widget.vehicle?.kilometrage ?? "0 Km"} Km '),
-                        _additionalInfoTile(
-                            "Couleur", widget.vehicle?.couleur ?? "Aucun"),
-                        _additionalInfoTile("Puissance",
-                            '${widget.vehicle?.puissance ?? "0 Ch"} Ch'),
-                        _additionalInfoTile("Nombres de portes",
-                            '${widget.vehicle?.nombreDePlace} Places'),
-                        _additionalInfoTile("Assurance", "ARO"),
-                        _additionalInfoTile("Garantie",
-                            '${widget.vehicle?.garantie ?? "Aucun"} mois'),
-                        _additionalInfoTile("Capacité batterie",
-                            '${widget.vehicle?.capacite_batterie ?? "1"} A'),
+
+                        // _additionalInfoTile(Icons.settings, "Consommation",
+                        //     '${widget.vehicle?.consommation ?? 0} L/100 Km'),
+                        // _additionalInfoTile(Icons.settings, "Année",
+                        //     '${widget.vehicle?.annee ?? "0000"}'),
+                        // _additionalInfoTile(Icons.settings, "Kilométrage",
+                        //     '${widget.vehicle?.kilometrage ?? "0 Km"} Km '),
+                        // _additionalInfoTile(Icons.settings, "Couleur",
+                        //     widget.vehicle?.couleur ?? "Aucun"),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Divider(height: 30, thickness: 1),
+                            Row(
+                              children: [
+                                Icon(Icons.car_rental, color: Colors.black),
+                                SizedBox(width: 5),
+                                Text(
+                                  "Données élémentaires",
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                Spacer(),
+                              ],
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            _additionalInformationVehicle("Carrosserie",
+                                '${widget.vehicle?.carrosserie ?? ''}'),
+                            _additionalInformationVehicle("État",
+                                '${widget.vehicle?.etat_vehicule ?? ''}'),
+                            _additionalInformationVehicle("Couleur",
+                                '${widget.vehicle?.couleur_exterieur ?? ''} '),
+                          ],
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Divider(height: 30, thickness: 1),
+                            Row(
+                              children: [
+                                Icon(Icons.data_usage, color: Colors.black),
+                                SizedBox(width: 5),
+                                Text(
+                                  "Historique du véhicule",
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                Spacer(),
+                              ],
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            _additionalInformationVehicle("Consommation",
+                                '${widget.vehicle?.consommation ?? 0}'),
+                            _additionalInformationVehicle("Année du sortie",
+                                '${widget.vehicle?.annee ?? ''}'),
+                            _additionalInformationVehicle("Kilométrage",
+                                '${widget.vehicle?.kilometrage ?? ''} Km'),
+                          ],
+                        ),
+                        Column(
+                          children: [
+                            InfoAnnoncesection(
+                              icon: Icons.data_array,
+                              title: "Données techniques",
+                              modalTitle: "Détails des données techniques",
+                              modalContent: [
+                                {
+                                  "title": "Puissance",
+                                  "value":
+                                      '${widget.vehicle?.puissance ?? 0} CH (${widget.vehicle?.puissanceFiscale ?? 0} KW)'
+                                },
+                                {
+                                  "title": "Transmission",
+                                  "value":
+                                      '${widget.vehicle?.transmission ?? ''}'
+                                },
+                                {
+                                  "title": "Boite de vitesse",
+                                  "value":
+                                      '${widget.vehicle?.boite_de_vitesse ?? ''}'
+                                },
+                              ],
+                            ),
+                            InfoAnnoncesection(
+                              icon: Icons.local_gas_station,
+                              title: "Consommation en énérgies",
+                              modalTitle: "Détails de consommation en énergies",
+                              modalContent: [
+                                {
+                                  "title": "Carburant",
+                                  "value":
+                                      '${widget.vehicle?.typeCarburant ?? 0}'
+                                },
+                                {
+                                  "title": "Émissions de CO₂",
+                                  "value":
+                                      '${widget.vehicle?.emissionCO2 ?? ''}'
+                                },
+                                {
+                                  "title": "Crit'air",
+                                  "value": '${widget.vehicle?.crit_airs ?? ''}'
+                                },
+                              ],
+                            ),
+                            InfoAnnoncesection(
+                              icon: Icons.color_lens_rounded,
+                              title: "Couleur et Garniture",
+                              modalTitle: "Couleur et Garniture",
+                              modalContent: [
+                                {
+                                  "title": "Couleur intérieur",
+                                  "value": '${widget.vehicle?.couleur ?? 0}'
+                                },
+                                {
+                                  "title": "Couleur éxterieur",
+                                  "value":
+                                      '${widget.vehicle?.couleur_exterieur ?? ''}'
+                                },
+                                {
+                                  "title": "Type de peinture",
+                                  "value":
+                                      '${widget.vehicle?.type_peinture ?? ''}'
+                                },
+                                {
+                                  "title": "Garniture",
+                                  "value": '${widget.vehicle?.sellerie ?? ''}'
+                                },
+                              ],
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                showModalBottomSheet(
+                                  context: context,
+                                  isScrollControlled: true,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.vertical(
+                                        top: Radius.circular(0)),
+                                  ),
+                                  builder: (BuildContext context) {
+                                    return Container(
+                                      padding: EdgeInsets.all(20),
+                                      child: SingleChildScrollView(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          mainAxisSize: MainAxisSize
+                                              .min, // Ajuste la hauteur au contenu
+                                          children: [
+                                            // Header
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  "Déscription du véhicule",
+                                                  style: GoogleFonts.nunito(
+                                                    fontSize: 18,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    Navigator.pop(context);
+                                                  },
+                                                  child: Icon(Icons.close,
+                                                      color: Colors.black),
+                                                ),
+                                              ],
+                                            ),
+                                            Divider(height: 20, thickness: 1),
+
+                                            _additionalDescriptionVehicle(
+                                                '${widget.vehicle?.description ?? "Pas de description"}'),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                );
+                              },
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Divider(height: 30, thickness: 1),
+                                  Row(
+                                    children: [
+                                      Icon(Icons.description,
+                                          color: Colors.black),
+                                      SizedBox(width: 5),
+                                      Text(
+                                        "Déscription du véhicule",
+                                        style: GoogleFonts.nunito(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      Spacer(),
+                                      Icon(Icons.keyboard_arrow_right,
+                                          color: Colors.black),
+                                    ],
+                                  ),
+                                  SizedBox(height: 10),
+                                ],
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                showModalBottomSheet(
+                                  context: context,
+                                  isScrollControlled: true,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.vertical(
+                                        top: Radius.circular(0)),
+                                  ),
+                                  builder: (BuildContext context) {
+                                    return Container(
+                                      padding: EdgeInsets.all(20),
+                                      child: SingleChildScrollView(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          mainAxisSize: MainAxisSize
+                                              .min, // Ajuste la hauteur au contenu
+                                          children: [
+                                            // Header
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Text(
+                                                  "Vendeur",
+                                                  style: GoogleFonts.nunito(
+                                                    fontSize: 18,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    Navigator.pop(context);
+                                                  },
+                                                  child: Icon(Icons.close,
+                                                      color: Colors.black),
+                                                ),
+                                              ],
+                                            ),
+                                            Divider(height: 20, thickness: 1),
+
+                                            _additionalSellerVehicle(
+                                              '${widget.client?.name ?? "Aucun nom"}',
+                                              '${widget.client?.address ?? "Aucun addresse"}',
+                                              widget.client?.longitude ?? 0.0,
+                                              widget.client?.latitude ?? 0.0,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                );
+                              },
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Divider(height: 30, thickness: 1),
+                                  Row(
+                                    children: [
+                                      Icon(Icons.sell, color: Colors.black),
+                                      SizedBox(width: 5),
+                                      Text(
+                                        "Vendeur",
+                                        style: GoogleFonts.nunito(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      SizedBox(
+                                          width:
+                                              10), // Espacement entre le titre et le badge
+                                      Container(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 10, vertical: 5),
+                                        decoration: BoxDecoration(
+                                          color: Colors.blue
+                                              .shade100, // Couleur de fond du badge
+                                          borderRadius: BorderRadius.circular(
+                                              15), // Coins arrondis
+                                          border: Border.all(
+                                              color: Colors.blue,
+                                              width: 1), // Bordure du badge
+                                        ),
+                                        child: Text(
+                                          '${widget.annonce.vendeur ?? 'Inconnu'}', // Nom du vendeur
+                                          style: GoogleFonts.nunito(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w600,
+                                            color: Colors.blue
+                                                .shade800, // Couleur du texte
+                                          ),
+                                        ),
+                                      ),
+                                      Spacer(),
+                                      Icon(Icons.keyboard_arrow_right,
+                                          color: Colors.black),
+                                    ],
+                                  ),
+                                  SizedBox(height: 10),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        SizedBox(
+                          height: 10,
+                        ),
                         SizedBox(height: 20),
                         Center(
                           child: Column(
@@ -303,25 +693,6 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
             ),
     );
   }
-
-  // Widget _infoTile(IconData icon, String title, String subtitle) {
-  //   return Column(
-  //     children: [
-  //       Icon(icon, size: 30),
-  //       SizedBox(height: 5),
-  //       Text(title,
-  //           style: GoogleFonts.nunito(
-  //               fontSize: 14,
-  //               color: Colors.black,
-  //               fontWeight: FontWeight.bold)),
-  //       SizedBox(height: 2),
-  //       Text(
-  //         subtitle,
-  //         style: GoogleFonts.nunito(fontSize: 14, color: Colors.grey[700]),
-  //       ),
-  //     ],
-  //   );
-  // }
 
   Widget _infoTile(IconData icon, String title, String subtitle) {
     return Container(
@@ -358,7 +729,7 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
     );
   }
 
-  Widget _additionalInfoTile(String title, String value) {
+  Widget _additionalInformationVehicle(String title, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Row(
@@ -366,10 +737,175 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
         children: [
           Text(title,
               style: GoogleFonts.nunito(
-                  fontSize: 16, fontWeight: FontWeight.w600)),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.grey.shade700)),
           Text(value,
               style: GoogleFonts.nunito(
-                  fontSize: 16, fontWeight: FontWeight.w300)),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.black87)),
+        ],
+      ),
+    );
+  }
+
+  Widget _additionalDescriptionVehicle(String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Text(
+        value,
+        style: GoogleFonts.nunito(
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          color: Colors.grey.shade700,
+          height: 1.5, // Ajout d'espacement entre les lignes
+        ),
+        textAlign: TextAlign
+            .justify, // Alignement propre pour les longues descriptions
+        overflow: TextOverflow.visible, // Le texte s'affichera entièrement
+      ),
+    );
+  }
+
+  Widget _additionalSellerVehicle(
+      String name, String address, double latitude, double longitude) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Column(
+        crossAxisAlignment:
+            CrossAxisAlignment.start, // Aligner les textes à gauche
+        children: [
+          Text(
+            name,
+            style: GoogleFonts.nunito(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: Colors.black87),
+          ),
+          Text(
+            "Vendeur sur AutoMoto depuis 20-12-2024",
+            style: GoogleFonts.nunito(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: Colors.grey.shade700,
+              height: 1.5,
+            ),
+          ),
+          const Divider(height: 30, thickness: 1),
+          Text(
+            "Adresse",
+            style: GoogleFonts.nunito(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: Colors.black87),
+          ),
+          Text(
+            address,
+            style: GoogleFonts.nunito(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: Colors.grey.shade700,
+              height: 1.5,
+            ),
+          ),
+          const SizedBox(height: 20),
+          SizedBox(
+            width: double.maxFinite,
+            height: 300, // Hauteur de la carte
+            child: FlutterMap(
+              options: MapOptions(
+                initialCenter: LatLng(latitude, longitude),
+                initialZoom: 15,
+              ),
+              children: [
+                // Utilisation de tuiles avec un style coloré
+                TileLayer(
+                  urlTemplate:
+                      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                  subdomains: ['a', 'b', 'c'],
+                ),
+
+                MarkerLayer(
+                  markers: [
+                    Marker(
+                      width: 30,
+                      height: 30,
+                      point: LatLng(latitude, longitude),
+                      child: Container(
+                        // decoration: const BoxDecoration(
+                        //   color: Colors.white,
+                        //   shape: BoxShape.circle,
+                        // ),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.1),
+                              blurRadius: 6,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
+                        ),
+                        padding: const EdgeInsets.all(8),
+                        child: SvgPicture.network(
+                          'https://fonts.gstatic.com/s/i/materialiconsoutlined/location_on/v10/24px.svg',
+                          fit: BoxFit.cover,
+                          width: 34,
+                          height: 34,
+                          color: Colors.redAccent,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _additionalInfoTile(IconData icon, String title, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Icône avec un fond circulaire
+          CircleAvatar(
+            radius: 15,
+            backgroundColor: Colors.blue.shade100,
+            child: Icon(icon, size: 15, color: Colors.blue),
+          ),
+          const SizedBox(width: 10), // Espacement entre l'icône et le texte
+          // Texte principal
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: GoogleFonts.nunito(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.grey.shade700,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  value,
+                  style: GoogleFonts.nunito(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.black87,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
