@@ -3,7 +3,9 @@ import 'package:automoto/models/automoto.dart';
 import 'package:automoto/models/client/client_model.dart';
 import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/vehicle.dart';
+import 'package:automoto/themes/code_couleur.dart';
 import 'package:automoto/widgets/annonce/info_annonceSection.dart';
+import 'package:automoto/widgets/annonce/map_user_annonce.dart';
 import 'package:automoto/widgets/skeleton/flutter_skeleton_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper_view/flutter_swiper_view.dart';
@@ -180,25 +182,25 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                           ],
                         ),
                         SizedBox(height: 10),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                widget.garage != null
-                                    ? 'Labelisé par: ${widget.garage!.name}'
-                                    : "Aucun Garage",
-                                style: GoogleFonts.nunito(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.red,
-                                ),
-                                overflow: TextOverflow
-                                    .ellipsis, // Ajout pour éviter le débordement du texte
-                              ),
-                            ),
-                            SizedBox(width: 10),
-                          ],
-                        ),
+                        // Row(
+                        //   children: [
+                        //     Expanded(
+                        //       child: Text(
+                        //         widget.garage != null
+                        //             ? 'Labelisé par: ${widget.garage!.name}'
+                        //             : "Aucun Garage",
+                        //         style: GoogleFonts.nunito(
+                        //           fontSize: 16,
+                        //           fontWeight: FontWeight.bold,
+                        //           color: Colors.red,
+                        //         ),
+                        //         overflow: TextOverflow
+                        //             .ellipsis, // Ajout pour éviter le débordement du texte
+                        //       ),
+                        //     ),
+                        //     SizedBox(width: 10),
+                        //   ],
+                        // ),
                         SizedBox(height: 10),
                         Row(
                           children: [
@@ -654,36 +656,11 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                                           color: Colors.black),
                                     ],
                                   ),
-                                  SizedBox(height: 10),
+                                  SizedBox(height: 100),
                                 ],
                               ),
                             ),
                           ],
-                        ),
-
-                        SizedBox(
-                          height: 10,
-                        ),
-                        SizedBox(height: 20),
-                        Center(
-                          child: Column(
-                            children: [
-                              Text('${widget.annonce.price ?? 0.0} €',
-                                  style: TextStyle(
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.bold)),
-                              SizedBox(height: 10),
-                              ElevatedButton(
-                                onPressed: () {},
-                                child: Text("Réserver maintenant"),
-                                style: ElevatedButton.styleFrom(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 40, vertical: 15),
-                                  textStyle: TextStyle(fontSize: 16),
-                                ),
-                              ),
-                            ],
-                          ),
                         ),
                       ],
                     ),
@@ -691,6 +668,102 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                 ],
               ),
             ),
+      floatingActionButton: Stack(
+        children: [
+          // Positionnement du premier bouton (gauche)
+          Align(
+            alignment: Alignment.bottomLeft,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 10.0, left: 30.0),
+              child: SizedBox(
+                height: 50.0,
+                width: 175.0,
+                child: FloatingActionButton.extended(
+                  onPressed: () {},
+                  label: Text(
+                    "Appeler",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
+                  ),
+                  icon: const Icon(Icons.phone, size: 24),
+                  backgroundColor: CodeCouleur.lightTheme.primaryColor,
+                  foregroundColor: Colors.white,
+                  elevation: 8,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // Positionnement du deuxième bouton (droit)
+          Align(
+            alignment: Alignment.bottomRight,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 10.0, right: 0.0),
+              child: SizedBox(
+                height: 50.0,
+                width: 175.0,
+                child: FloatingActionButton.extended(
+                  onPressed: () {
+                    showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.vertical(top: Radius.circular(0)),
+                        ),
+                        builder: (BuildContext context) {
+                          return Container(
+                            padding: EdgeInsets.all(20),
+                            child: SingleChildScrollView(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "Envoyer un message a ce vendeur",
+                                        style: GoogleFonts.nunito(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ],
+                                  )
+                                ],
+                              ),
+                            ),
+                          );
+                        });
+                  },
+                  label: Text(
+                    "Message", // Changez le texte du bouton
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
+                  ),
+                  icon: const Icon(Icons.message, size: 24), // Adaptez l'icône
+                  backgroundColor: CodeCouleur.lightTheme
+                      .primaryColor, // Couleur différente pour distinction
+                  foregroundColor: Colors.white,
+                  elevation: 8,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -779,7 +852,7 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
           Text(
             name,
             style: GoogleFonts.nunito(
-                fontSize: 15,
+                fontSize: 20,
                 fontWeight: FontWeight.w700,
                 color: Colors.black87),
           ),
@@ -813,56 +886,13 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
           SizedBox(
             width: double.maxFinite,
             height: 300, // Hauteur de la carte
-            child: FlutterMap(
-              options: MapOptions(
-                initialCenter: LatLng(latitude, longitude),
-                initialZoom: 15,
-              ),
-              children: [
-                // Utilisation de tuiles avec un style coloré
-                TileLayer(
-                  urlTemplate:
-                      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-                  subdomains: ['a', 'b', 'c'],
-                ),
-
-                MarkerLayer(
-                  markers: [
-                    Marker(
-                      width: 30,
-                      height: 30,
-                      point: LatLng(latitude, longitude),
-                      child: Container(
-                        // decoration: const BoxDecoration(
-                        //   color: Colors.white,
-                        //   shape: BoxShape.circle,
-                        // ),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.1),
-                              blurRadius: 6,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        padding: const EdgeInsets.all(8),
-                        child: SvgPicture.network(
-                          'https://fonts.gstatic.com/s/i/materialiconsoutlined/location_on/v10/24px.svg',
-                          fit: BoxFit.cover,
-                          width: 34,
-                          height: 34,
-                          color: Colors.redAccent,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+            child: MapUserAnnonce(
+              latitude: latitude,
+              longitude: longitude,
             ),
           ),
+          const SizedBox(height: 20),
+          Text("data")
         ],
       ),
     );
