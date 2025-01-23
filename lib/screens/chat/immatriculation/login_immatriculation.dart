@@ -104,7 +104,7 @@ class _LoginImmatriculationState extends State<LoginImmatriculation> {
         child: Padding(
           padding: const EdgeInsets.all(20.0),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (_isLoading) const Center(child: CircularProgressIndicator()),

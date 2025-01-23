@@ -1,6 +1,5 @@
 import 'package:automoto/models/chat/conversation_immatriculation.dart';
 import 'package:automoto/screens/chat/conversation%20immatriculation/conversation_immatriculation.dart';
-// import 'package:automoto/screens/chat/conversation%20immatriculation/conversation_immatriculation.dart';
 import 'package:flutter/material.dart';
 import 'package:automoto/models/immatriculation.dart';
 import 'package:automoto/repositories/vehicle_repository.dart';
@@ -60,9 +59,8 @@ class _StartConversation extends State<StartConversation> {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => ConversationImmatriculation(
-            plate: _selectedImmatriculation!,
-          ),
+          builder: (context) => ConversationPlateScreen(
+              immatriculation: _selectedImmatriculation!),
         ),
       );
     } catch (error) {

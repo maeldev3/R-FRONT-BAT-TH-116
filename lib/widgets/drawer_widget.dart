@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:automoto/screens/Appointement/appointement_list_screen.dart';
 import 'package:automoto/screens/annonce/list_annonce_screen.dart';
 import 'package:automoto/screens/chat/contact.dart';
+import 'package:automoto/screens/chat/conversation%20immatriculation/stater_conversation.dart';
 import 'package:automoto/screens/chat/conversation.dart';
 import 'package:automoto/screens/chat/immatriculation/login_immatriculation.dart';
 import 'package:automoto/screens/inspections/inspection_list_screen.dart';
@@ -200,8 +201,39 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                 ),
 
                 _buildListTile(
-                  title: 'Immatriculation',
-                  icon: Icons.call,
+                  title: 'conversation d\'immatriculation',
+                  icon: Icons.message,
+                  trailing: '1',
+                  context: context,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                        pageBuilder: (context, animation, secondaryAnimation) =>
+                            StartConversation(),
+                        transitionsBuilder:
+                            (context, animation, secondaryAnimation, child) {
+                          var fadeAnimation =
+                              Tween(begin: 0.0, end: 1.0).animate(animation);
+                          var slideAnimation =
+                              Tween(begin: Offset(1.0, 0.0), end: Offset.zero)
+                                  .chain(CurveTween(curve: Curves.easeInOut))
+                                  .animate(animation);
+
+                          return FadeTransition(
+                            opacity: fadeAnimation,
+                            child: SlideTransition(
+                                position: slideAnimation, child: child),
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
+
+                _buildListTile(
+                  title: 'Appel d\'immatriculation',
+                  icon: Icons.phone,
                   trailing: '1',
                   context: context,
                   onTap: () {

@@ -34,19 +34,19 @@
 //   }
 // }
 
-class Conversation {
+class ConversationImmatriculation {
   final int id;
   final List<ParticipantPlate> participantsPlate;
   final LastMessagePlate? lastMessagePlate;
 
-  Conversation({
+  ConversationImmatriculation({
     required this.id,
     required this.participantsPlate,
     this.lastMessagePlate,
   });
 
-  factory Conversation.fromJson(Map<String, dynamic> json) {
-    return Conversation(
+  factory ConversationImmatriculation.fromJson(Map<String, dynamic> json) {
+    return ConversationImmatriculation(
       id: json['id'],
       participantsPlate: (json['participants_plate'] as List)
           .map((item) => ParticipantPlate.fromJson(item))

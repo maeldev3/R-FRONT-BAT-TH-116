@@ -36,6 +36,23 @@ class ApiConversations {
     }
   }
 
+  Future<List<dynamic>> fetchConversationsPlate(plate) async {
+    try {
+      final uri = Uri.parse('$apiUrl/chat/conversations-by-plate?plate=$plate');
+
+      // Récupérer les en-têtes avec le token
+      final headers = await authService.getHeaders();
+
+      // Envoyer la requête GET avec les en-têtes
+      final response = await http.get(uri, headers: headers);
+
+      // Traiter la réponse
+      return _handleResponse(response);
+    } catch (error) {
+      throw Exception('Erreur lors de la récupération des brands : $error');
+    }
+  }
+
   Future<List<dynamic>> fetchMessage(conversationId) async {
     try {
       final uri = Uri.parse('$apiUrl/chat/conversations/${conversationId}');

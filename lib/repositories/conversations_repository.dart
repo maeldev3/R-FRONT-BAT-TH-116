@@ -1,4 +1,5 @@
 import 'package:automoto/api/api_conversations.dart';
+import 'package:automoto/models/chat/conversation_immatriculation.dart';
 import 'package:automoto/models/conversation.dart';
 import 'package:automoto/models/message.dart';
 
@@ -25,4 +26,14 @@ class ConversationsRepository {
       throw Exception('Error sending message: $e');
     }
   }
+
+  Future<List<ConversationImmatriculation>> fetchConversationsPalte(
+      plate) async {
+    List<dynamic> data = await api.fetchConversationsPlate(plate);
+    return data
+        .map((item) => ConversationImmatriculation.fromJson(item))
+        .toList();
+  }
+
+  // fetchConversationsPalte(String plate) {}
 }
