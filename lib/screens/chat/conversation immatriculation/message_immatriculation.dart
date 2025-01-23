@@ -53,6 +53,8 @@ class _MessageImmatriculation extends State<MessageImmatriculation> {
     _loadInitialMessages();
     _initializeCurrentUser();
     print('receiverId ${widget.receiverId}');
+    print('senderVehiculeId ${widget.senderVehiculeId}');
+    print('conversationId ${widget.conversationId}');
   }
 
 // Récupérer l'ID de l'utilisateur connecté
@@ -107,7 +109,9 @@ class _MessageImmatriculation extends State<MessageImmatriculation> {
 
   Future<void> _loadInitialMessages() async {
     try {
-      final messages = await repository.fetchMessage(widget.conversationId);
+      final messages = await repository.fetchMessagePlate(
+          widget.conversationId, widget.receiverId);
+
       setState(() {
         _messages = messages;
       });
@@ -295,7 +299,7 @@ class _MessageImmatriculation extends State<MessageImmatriculation> {
               itemCount: _messages.length,
               itemBuilder: (context, index) {
                 final message = _messages[index];
-                final isSentByUser = message.senderId == _currentUser;
+                final isSentByUser = message.userId == _currentUser;
 
                 return Padding(
                   padding:
@@ -352,7 +356,7 @@ class _MessageImmatriculation extends State<MessageImmatriculation> {
                   child: TextField(
                     controller: _messageController,
                     decoration: InputDecoration(
-                      hintText: 'Type a message',
+                      hintText: 'Type a message ',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(25.0),
                       ),

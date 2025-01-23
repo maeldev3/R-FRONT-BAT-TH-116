@@ -81,20 +81,59 @@ class ApiConversations {
     }
   }
 
-  Future<List<dynamic>> fetchMessagePlate(conversationId) async {
-    try {
-      final uri = Uri.parse('$apiUrl/chat/conversations/${conversationId}');
+  // final uri = Uri.parse(
+  //     '$apiUrl/chat/conversations?conversationId=$conversationId&vehiculeId=$vehiculeId');
+  // Future<List<dynamic>> fetchMessagePlate(
+  //   int conversationId,
+  //   int vehiculeId,
+  // ) async {
+  //   try {
+  //     final uri = Uri.parse(
+  //         'http: //localhost:8000/api/chat/conversation-messages-registration?conversationId=1&vehiculeId=1');
 
-      // Récupérer les en-têtes avec le token
+  //     // Récupérer les en-têtes avec le token
+  //     final headers = await authService.getHeaders();
+
+  //     final response = await http.get(uri, headers: headers);
+
+  //     // Traiter la réponse
+  //     return _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la récupération des messages : $error');
+  //   }
+  // }
+
+  Future<List<dynamic>> fetchMessagePlate(
+    int conversationId,
+    int vehiculeId,
+  ) async {
+    try {
+      final uri = Uri.parse(
+          'http://localhost:8000/api/chat/conversation-messages-registration?conversationId=$conversationId&vehiculeId=$vehiculeId');
+
       final headers = await authService.getHeaders();
 
-      // Envoyer la requête GET avec les en-têtes
       final response = await http.get(uri, headers: headers);
 
-      // Traiter la réponse
-      return _handleResponse(response);
+      if (response.statusCode == 200) {
+        if (response.body.contains('<') || response.body.contains('>')) {
+          throw Exception('Invalid response: Expected JSON, received HTML/XML');
+        }
+
+        try {
+          return jsonDecode(response.body);
+        } catch (e) {
+          throw Exception('Error decoding JSON: $e');
+        }
+      } else if (response.statusCode == 404) {
+        throw Exception('Resource not found');
+      } else if (response.statusCode == 500) {
+        throw Exception('Server error');
+      } else {
+        throw Exception('HTTP Error: ${response.statusCode}');
+      }
     } catch (error) {
-      throw Exception('Erreur lors de la récupération des brands : $error');
+      throw Exception('Erreur lors de la récupération des messages : $error');
     }
   }
 

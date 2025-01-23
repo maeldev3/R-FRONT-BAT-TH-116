@@ -16,6 +16,11 @@ class ConversationsRepository {
     return data.map((item) => Message.fromJson(item)).toList();
   }
 
+  Future<List<Message>> fetchMessagePlate(c, v) async {
+    List<dynamic> data = await api.fetchMessagePlate(c, v);
+    return data.map((item) => Message.fromJson(item)).toList();
+  }
+
   Future<Message> sendMessage(Message data) async {
     try {
       // Appel de l'API pour envoyer le message
