@@ -11,6 +11,7 @@ class Annonce {
   final String? transactionType;
   final String? status;
   final String? indicateur_de_prix;
+  final String? vendeur;
   final double? price;
   final bool? isSold;
   int? client_id;
@@ -43,6 +44,7 @@ class Annonce {
     this.garage_id,
     this.isSold = false,
     this.exchangeItem,
+    this.vendeur,
     this.isExchanged = false,
     this.isDeposited = false,
     this.datePublication,
@@ -69,6 +71,7 @@ class Annonce {
       transactionType: json['transaction_type'] as String? ?? 'Non spécifié',
       status: json['status'] as String? ?? 'Non spécifié',
       indicateur_de_prix: json['status'] as String? ?? '',
+      vendeur: json['vendeur'] as String? ?? '',
       client_id: json['client_id'] as int?,
       automoto_id: json['automoto_id'] as int?,
       garage_id: json['garage_id'] as int?,
@@ -117,6 +120,7 @@ class Annonce {
       'garage_id': garage_id,
       'transaction_type': transactionType,
       'price': price,
+      'vendeur': vendeur,
       'is_sold': isSold,
       'exchange_item': exchangeItem ?? "",
       'is_exchanged': isExchanged,
@@ -131,6 +135,6 @@ class Annonce {
 
   @override
   String toString() {
-    return 'Annonce(title: $title, description: $description, price: $price, Garages: ${garage.toString()}, vehicule: ${vehicule.toString()}, client: ${client?.toString()}, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'Annonce(title: $title, description: $description,vendeur:$vendeur, price: $price, Garages: ${garage.toString()}, vehicule: ${vehicule.toString()}, client: ${client?.toString()}, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 }
