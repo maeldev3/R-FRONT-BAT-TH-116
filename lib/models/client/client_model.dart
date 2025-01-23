@@ -72,6 +72,8 @@ class Client {
   final String? codePostal;
   final String? ville;
   final String? phone;
+  final double? longitude;
+  final double? latitude;
   // final String? pays;
   final String? email;
   final String? password;
@@ -98,6 +100,8 @@ class Client {
     this.email,
     this.password,
     this.pseudo,
+    this.longitude,
+    this.latitude,
     // required this.images,
     this.user,
     this.type_compte,
@@ -118,6 +122,12 @@ class Client {
       ville: json['ville'],
       phone: json['phone'],
       pays: json['pays'],
+      latitude: json['latitude'] != null
+          ? double.parse(json['latitude'].toString())
+          : null,
+      longitude: json['longitude'] != null
+          ? double.parse(json['longitude'].toString())
+          : null,
       department: json['department'],
       region: json['region'],
       email: json['email'],
@@ -144,6 +154,8 @@ class Client {
       'address': address,
       'code_postal': codePostal,
       'ville': ville,
+      'longitude': longitude,
+      'latitude': latitude,
       'phone': phone,
       'pays': pays,
       'region': region,
@@ -162,6 +174,6 @@ class Client {
 //  ${images.isNotEmpty ? images.map((e) => e.toString()).join(", ") : "No images"})
   @override
   String toString() {
-    return 'Client(features: $features,municipality $municipality,department: $department,name: $name, firstName: $firstName, address: $address, codePostal: $codePostal, ville: $ville, phone: $phone, pays: $pays, region: $region, email: $email, user: ${user?.username ?? "N/A"}, images:';
+    return 'Client(features: $features,municipality $municipality, longitude:$longitude, latitude:$latitude, department: $department,name: $name, firstName: $firstName, address: $address, codePostal: $codePostal, ville: $ville, phone: $phone, pays: $pays, region: $region, email: $email, user: ${user?.username ?? "N/A"}, images:';
   }
 }
