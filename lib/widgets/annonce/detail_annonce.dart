@@ -5,6 +5,8 @@ import 'package:automoto/models/garage/garages_model.dart';
 import 'package:automoto/models/vehicle.dart';
 import 'package:automoto/themes/code_couleur.dart';
 import 'package:automoto/widgets/annonce/info_annonceSection.dart';
+import 'package:automoto/widgets/annonce/info_description_annonce.dart';
+import 'package:automoto/widgets/annonce/info_vendeur_annonce.dart';
 import 'package:automoto/widgets/annonce/map_user_annonce.dart';
 import 'package:automoto/widgets/skeleton/flutter_skeleton_loader.dart';
 import 'package:flutter/material.dart';
@@ -162,10 +164,9 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                           ),
                         ),
                       ),
-                      SizedBox(height: 16),
                     ],
                   ),
-                  SizedBox(height: 10),
+                  SizedBox(height: 5),
                   Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: Column(
@@ -179,6 +180,9 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                                   fontSize: 24, fontWeight: FontWeight.bold),
                             ),
                             Spacer(),
+                            Text('${widget.annonce?.price ?? '0'} €',
+                                style: GoogleFonts.nunito(
+                                    fontSize: 20, fontWeight: FontWeight.bold))
                           ],
                         ),
                         SizedBox(height: 10),
@@ -216,52 +220,21 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                             Spacer(),
                             Icon(Icons.location_on, color: Colors.blue),
                             SizedBox(width: 5),
-                            Expanded(
-                              child: Text(
-                                widget.client?.address ?? "Aucune adresse",
-                                style: GoogleFonts.nunito(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.black87,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
+                            // Expanded(
+                            //   child: Text(
+                            //     widget.client?.address ?? "Aucune adresse",
+                            //     style: GoogleFonts.nunito(
+                            //       fontSize: 16,
+                            //       fontWeight: FontWeight.w500,
+                            //       color: Colors.black87,
+                            //     ),
+                            //     overflow: TextOverflow.ellipsis,
+                            //   ),
+                            // ),
                           ],
                         ),
                         SizedBox(height: 20),
-                        // Padding(
-                        //   padding: const EdgeInsets.symmetric(vertical: 10.0),
-                        //   child: SingleChildScrollView(
-                        //     scrollDirection: Axis.horizontal,
-                        //     child: Row(
-                        //       mainAxisAlignment: MainAxisAlignment.start,
-                        //       children: [
-                        //         _infoTile(
-                        //           Icons.local_gas_station,
-                        //           "Type de Carburant",
-                        //           widget.vehicle?.typeCarburant ?? "Aucun Type",
-                        //         ),
-                        //         SizedBox(
-                        //             width: 16), // Espacement entre les tuiles
-                        //         _infoTile(
-                        //           Icons.settings,
-                        //           "Boite de vitesse",
-                        //           widget.vehicle?.boite_de_vitesse ?? "Aucune",
-                        //         ),
-                        //         SizedBox(
-                        //             width: 16), // Espacement entre les tuiles
-                        //         _infoTile(
-                        //           Icons.event_seat,
-                        //           "Nb de places",
-                        //           widget.vehicle?.nombreDePlace.toString() ??
-                        //               "Pas de places",
-                        //         ),
-                        //         // Ajoutez d'autres tuiles si nécessaire
-                        //       ],
-                        //     ),
-                        //   ),
-                        // ),
+
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -341,15 +314,6 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                             ),
                           ],
                         ),
-
-                        // _additionalInfoTile(Icons.settings, "Consommation",
-                        //     '${widget.vehicle?.consommation ?? 0} L/100 Km'),
-                        // _additionalInfoTile(Icons.settings, "Année",
-                        //     '${widget.vehicle?.annee ?? "0000"}'),
-                        // _additionalInfoTile(Icons.settings, "Kilométrage",
-                        //     '${widget.vehicle?.kilometrage ?? "0 Km"} Km '),
-                        // _additionalInfoTile(Icons.settings, "Couleur",
-                        //     widget.vehicle?.couleur ?? "Aucun"),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -433,7 +397,7 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                               ],
                             ),
                             InfoAnnoncesection(
-                              icon: Icons.local_gas_station,
+                              icon: Icons.local_gas_station_outlined,
                               title: "Consommation en énérgies",
                               modalTitle: "Détails de consommation en énergies",
                               modalContent: [
@@ -454,7 +418,7 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                               ],
                             ),
                             InfoAnnoncesection(
-                              icon: Icons.color_lens_rounded,
+                              icon: Icons.color_lens_outlined,
                               title: "Couleur et Garniture",
                               modalTitle: "Couleur et Garniture",
                               modalContent: [
@@ -478,187 +442,22 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                                 },
                               ],
                             ),
-                            GestureDetector(
-                              onTap: () {
-                                showModalBottomSheet(
-                                  context: context,
-                                  isScrollControlled: true,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.vertical(
-                                        top: Radius.circular(0)),
-                                  ),
-                                  builder: (BuildContext context) {
-                                    return Container(
-                                      padding: EdgeInsets.all(20),
-                                      child: SingleChildScrollView(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          mainAxisSize: MainAxisSize
-                                              .min, // Ajuste la hauteur au contenu
-                                          children: [
-                                            // Header
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  "Déscription du véhicule",
-                                                  style: GoogleFonts.nunito(
-                                                    fontSize: 18,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                                ),
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    Navigator.pop(context);
-                                                  },
-                                                  child: Icon(Icons.close,
-                                                      color: Colors.black),
-                                                ),
-                                              ],
-                                            ),
-                                            Divider(height: 20, thickness: 1),
-
-                                            _additionalDescriptionVehicle(
-                                                '${widget.vehicle?.description ?? "Pas de description"}'),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                );
-                              },
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Divider(height: 30, thickness: 1),
-                                  Row(
-                                    children: [
-                                      Icon(Icons.description,
-                                          color: Colors.black),
-                                      SizedBox(width: 5),
-                                      Text(
-                                        "Déscription du véhicule",
-                                        style: GoogleFonts.nunito(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                      Spacer(),
-                                      Icon(Icons.keyboard_arrow_right,
-                                          color: Colors.black),
-                                    ],
-                                  ),
-                                  SizedBox(height: 10),
-                                ],
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: () {
-                                showModalBottomSheet(
-                                  context: context,
-                                  isScrollControlled: true,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.vertical(
-                                        top: Radius.circular(0)),
-                                  ),
-                                  builder: (BuildContext context) {
-                                    return Container(
-                                      padding: EdgeInsets.all(20),
-                                      child: SingleChildScrollView(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          mainAxisSize: MainAxisSize
-                                              .min, // Ajuste la hauteur au contenu
-                                          children: [
-                                            // Header
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  "Vendeur",
-                                                  style: GoogleFonts.nunito(
-                                                    fontSize: 18,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                                ),
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    Navigator.pop(context);
-                                                  },
-                                                  child: Icon(Icons.close,
-                                                      color: Colors.black),
-                                                ),
-                                              ],
-                                            ),
-                                            Divider(height: 20, thickness: 1),
-
-                                            _additionalSellerVehicle(
-                                              '${widget.client?.name ?? "Aucun nom"}',
-                                              '${widget.client?.address ?? "Aucun addresse"}',
-                                              widget.client?.longitude ?? 0.0,
-                                              widget.client?.latitude ?? 0.0,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                );
-                              },
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Divider(height: 30, thickness: 1),
-                                  Row(
-                                    children: [
-                                      Icon(Icons.sell, color: Colors.black),
-                                      SizedBox(width: 5),
-                                      Text(
-                                        "Vendeur",
-                                        style: GoogleFonts.nunito(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                      SizedBox(
-                                          width:
-                                              10), // Espacement entre le titre et le badge
-                                      Container(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 10, vertical: 5),
-                                        decoration: BoxDecoration(
-                                          color: Colors.blue
-                                              .shade100, // Couleur de fond du badge
-                                          borderRadius: BorderRadius.circular(
-                                              15), // Coins arrondis
-                                          border: Border.all(
-                                              color: Colors.blue,
-                                              width: 1), // Bordure du badge
-                                        ),
-                                        child: Text(
-                                          '${widget.annonce.vendeur ?? 'Inconnu'}', // Nom du vendeur
-                                          style: GoogleFonts.nunito(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w600,
-                                            color: Colors.blue
-                                                .shade800, // Couleur du texte
-                                          ),
-                                        ),
-                                      ),
-                                      Spacer(),
-                                      Icon(Icons.keyboard_arrow_right,
-                                          color: Colors.black),
-                                    ],
-                                  ),
-                                  SizedBox(height: 100),
-                                ],
-                              ),
+                            InfoDescriptionAnnonce(
+                                icon: Icons.description_outlined,
+                                title: "Déscription du véhicule",
+                                modalTitle: "Déscription du véhicule",
+                                modalContent:
+                                    widget.vehicle?.description ?? ''),
+                            InfoVendeurAnnonce(
+                              icon: Icons.sell_outlined,
+                              title: "Vendeur",
+                              adresse: widget.client?.address ?? 'Aucun',
+                              vendeur:
+                                  widget.annonce?.vendeur ?? 'Aucun vendeur',
+                              name: widget.client?.name ?? "Aucun nom",
+                              modalTitle: "Vendeur",
+                              longitude: widget.client?.longitude ?? 0.0,
+                              latitude: widget.client?.latitude ?? 0.0,
                             ),
                           ],
                         ),
@@ -767,41 +566,6 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
     );
   }
 
-  Widget _infoTile(IconData icon, String title, String subtitle) {
-    return Container(
-      margin: EdgeInsets.all(8.0),
-      padding: EdgeInsets.all(12.0),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8.0),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.2),
-            spreadRadius: 2,
-            blurRadius: 5,
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Icon(icon, size: 30, color: Colors.blue),
-          SizedBox(height: 5),
-          Text(
-            title,
-            style: GoogleFonts.nunito(
-                fontSize: 14, color: Colors.black, fontWeight: FontWeight.bold),
-          ),
-          SizedBox(height: 2),
-          Text(
-            subtitle,
-            style: GoogleFonts.nunito(fontSize: 14, color: Colors.grey[700]),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _additionalInformationVehicle(String title, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -818,81 +582,6 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                   color: Colors.black87)),
-        ],
-      ),
-    );
-  }
-
-  Widget _additionalDescriptionVehicle(String value) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: Text(
-        value,
-        style: GoogleFonts.nunito(
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-          color: Colors.grey.shade700,
-          height: 1.5, // Ajout d'espacement entre les lignes
-        ),
-        textAlign: TextAlign
-            .justify, // Alignement propre pour les longues descriptions
-        overflow: TextOverflow.visible, // Le texte s'affichera entièrement
-      ),
-    );
-  }
-
-  Widget _additionalSellerVehicle(
-      String name, String address, double latitude, double longitude) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: Column(
-        crossAxisAlignment:
-            CrossAxisAlignment.start, // Aligner les textes à gauche
-        children: [
-          Text(
-            name,
-            style: GoogleFonts.nunito(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-                color: Colors.black87),
-          ),
-          Text(
-            "Vendeur sur AutoMoto depuis 20-12-2024",
-            style: GoogleFonts.nunito(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: Colors.grey.shade700,
-              height: 1.5,
-            ),
-          ),
-          const Divider(height: 30, thickness: 1),
-          Text(
-            "Adresse",
-            style: GoogleFonts.nunito(
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-                color: Colors.black87),
-          ),
-          Text(
-            address,
-            style: GoogleFonts.nunito(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: Colors.grey.shade700,
-              height: 1.5,
-            ),
-          ),
-          const SizedBox(height: 20),
-          SizedBox(
-            width: double.maxFinite,
-            height: 300, // Hauteur de la carte
-            child: MapUserAnnonce(
-              latitude: latitude,
-              longitude: longitude,
-            ),
-          ),
-          const SizedBox(height: 20),
-          Text("data")
         ],
       ),
     );
