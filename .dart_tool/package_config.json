@@ -87,9 +87,9 @@
     },
     {
       "name": "dart_webrtc",
-      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/dart_webrtc-1.0.8",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/dart_webrtc-1.4.10",
       "packageUri": "lib/",
-      "languageVersion": "2.13"
+      "languageVersion": "3.3"
     },
     {
       "name": "dio",
@@ -225,9 +225,9 @@
     },
     {
       "name": "flutter_webrtc",
-      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_webrtc-0.9.7",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_webrtc-0.12.7",
       "packageUri": "lib/",
-      "languageVersion": "2.12"
+      "languageVersion": "3.3"
     },
     {
       "name": "fluttertoast",
@@ -536,6 +536,12 @@
       "languageVersion": "3.2"
     },
     {
+      "name": "platform_detect",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/platform_detect-2.1.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "plugin_platform_interface",
       "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/plugin_platform_interface-2.1.8",
       "packageUri": "lib/",
@@ -558,6 +564,12 @@
       "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/provider-6.1.2",
       "packageUri": "lib/",
       "languageVersion": "2.12"
+    },
+    {
+      "name": "pub_semver",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/pub_semver-2.1.5",
+      "packageUri": "lib/",
+      "languageVersion": "3.4"
     },
     {
       "name": "pusher_channels_flutter",
@@ -684,6 +696,12 @@
       "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/string_scanner-1.2.0",
       "packageUri": "lib/",
       "languageVersion": "2.18"
+    },
+    {
+      "name": "synchronized",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/synchronized-3.3.0+3",
+      "packageUri": "lib/",
+      "languageVersion": "3.5"
     },
     {
       "name": "term_glyph",
@@ -825,7 +843,7 @@
     },
     {
       "name": "webrtc_interface",
-      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/webrtc_interface-1.0.8",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/webrtc_interface-1.2.0",
       "packageUri": "lib/",
       "languageVersion": "2.12"
     },
@@ -854,7 +872,7 @@
       "languageVersion": "3.5"
     }
   ],
-  "generated": "2025-01-24T11:14:28.132662Z",
+  "generated": "2025-01-27T06:19:27.309103Z",
   "generator": "pub",
   "generatorVersion": "3.5.3",
   "flutterRoot": "file:///C:/flutter",

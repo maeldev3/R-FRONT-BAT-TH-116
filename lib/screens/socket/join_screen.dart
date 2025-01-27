@@ -19,31 +19,47 @@
 //   void initState() {
 //     super.initState();
 
-//     // listen for incoming video call
-//     //   SignallingService.instance.socket!.on("newCall", (data) {
-//     //     if (mounted) {
-//     //       // set SDP Offer of incoming call
-//     //       setState(() => incomingSDPOffer = data);
-//     //     }
-//     //   });
-//   }
+//     @override
+//     void initState() {
+//       super.initState();
 
-//   // join Call
-//   _joinCall({
-//     required String callerId,
-//     required String calleeId,
-//     dynamic offer,
-//   }) {
-//     Navigator.push(
-//       context,
-//       MaterialPageRoute(
-//         builder: (_) => CallScreen(
-//           callerId: callerId,
-//           calleeId: calleeId,
-//           offer: offer,
+//       // Initialisation de Pusher
+//       SignallingService.instance.initPusher(
+//         apiKey: 'VOTRE_API_KEY',
+//         cluster: 'VOTRE_CLUSTER',
+//         callerId: widget.selfCallerId,
+//         onCallEvent: (eventName, eventData) {
+//           if (eventName == 'client-newCall') {
+//             setState(() => incomingSDPOffer = eventData);
+//           }
+//         },
+//       );
+//     }
+
+// // Rejoindre un appel
+//     _joinCall({
+//       required String callerId,
+//       required String calleeId,
+//       dynamic offer,
+//     }) {
+//       Navigator.push(
+//         context,
+//         MaterialPageRoute(
+//           builder: (_) => CallScreen(
+//             callerId: callerId,
+//             calleeId: calleeId,
+//             offer: offer,
+//           ),
 //         ),
-//       ),
-//     );
+//       );
+
+//       // Envoyer l'invitation via Pusher
+//       SignallingService.instance.sendEvent(
+//         channelName: "private-video-call-$calleeId",
+//         eventName: "newCall",
+//         data: {"callerId": callerId, "sdpOffer": offer},
+//       );
+//     }
 //   }
 
 //   @override
@@ -146,6 +162,31 @@
 //           ],
 //         ),
 //       ),
+//     );
+//   }
+
+//   // Rejoindre un appel
+//   _joinCall({
+//     required String callerId,
+//     required String calleeId,
+//     dynamic offer,
+//   }) {
+//     Navigator.push(
+//       context,
+//       MaterialPageRoute(
+//         builder: (_) => CallScreen(
+//           callerId: callerId,
+//           calleeId: calleeId,
+//           offer: offer,
+//         ),
+//       ),
+//     );
+
+//     // Envoyer l'invitation via Pusher
+//     SignallingService.instance.sendEvent(
+//       channelName: "private-video-call-$calleeId",
+//       eventName: "newCall",
+//       data: {"callerId": callerId, "sdpOffer": offer},
 //     );
 //   }
 // }

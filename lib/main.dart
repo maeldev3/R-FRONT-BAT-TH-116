@@ -1,6 +1,8 @@
 import 'package:automoto/screens/auth/verify_code_screen.dart';
 import 'package:automoto/screens/vehicle_screen.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import './widgets/bottom_navigation_bar.dart';
 import './widgets/app_bar_widget.dart';
@@ -9,6 +11,13 @@ import './screens/auth/login_screen.dart'; // Assurez-vous d'importer votre écr
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+
+  if (WebRTC.platformIsDesktop) {
+    debugDefaultTargetPlatformOverride = TargetPlatform.fuchsia;
+  } else if (WebRTC.platformIsAndroid) {
+    //startForegroundService();
+  }
+
   runApp(const MyApp());
 }
 

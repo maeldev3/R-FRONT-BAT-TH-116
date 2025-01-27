@@ -288,6 +288,7 @@
 import 'dart:async';
 import 'package:automoto/models/call.dart';
 import 'package:automoto/repositories/call_repository.dart';
+import 'package:automoto/screens/chat/audio/audio.dart';
 import 'package:automoto/screens/chat/immatriculation/call_immatriculation.dart';
 import 'package:flutter/material.dart';
 
@@ -427,7 +428,8 @@ class _AudioCallScreenState extends State<AudioCallScreen> {
         context,
         PageRouteBuilder(
           pageBuilder: (context, animation, secondaryAnimation) =>
-              CallImmatriculationPage(),
+              // CallImmatriculationPage(),
+              CallVideoAudioPage(),
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
             var fadeAnimation = Tween(begin: 0.0, end: 1.0).animate(animation);
             var slideAnimation =

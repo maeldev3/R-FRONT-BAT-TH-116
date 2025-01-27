@@ -2,8 +2,10 @@ import 'package:automoto/api/api_vehicle.dart';
 import 'package:automoto/models/pays/pays_model.dart';
 import 'package:automoto/screens/chat/call/incomingcall.dart';
 import 'package:automoto/screens/vehicule/add_vehicule_screen.dart';
+import 'package:automoto/src/get_user_media_sample.dart';
 import 'package:automoto/utils/constants.dart';
 import 'package:automoto/utils/immatriculation_patterns.dart';
+import 'package:automoto/widgets/data/predefinedMessages.dart';
 import 'package:automoto/widgets/pays/pays.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -275,12 +277,12 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
 
     // Si aucune erreur n'a été trouvée, lancez l'appel
 
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-          builder: (context) => IncomingCallScreen(
-              imatReceiver: _immatriculationController.text.trim())),
-    );
+    // Navigator.push(
+    //   context,
+    //   MaterialPageRoute(
+    //       builder: (context) => IncomingCallScreen(
+    //           imatReceiver: _immatriculationController.text.trim())),
+    // );
   }
 
   @override
@@ -489,44 +491,155 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
               ),
             ],
             const SizedBox(height: 20),
+
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                ElevatedButton.icon(
-                  onPressed: _makeCall,
-                  icon: const Icon(
-                    Icons.call,
-                    color: Colors.white, // Set the icon color to white
-                  ),
-                  label: const Text(
-                    'Appeler',
-                    style: TextStyle(
-                        color: Colors.white), // Set the text color to white
-                  ),
+                ElevatedButton(
+                  // onPressed: _makeCall,
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => GetUserMediaSample(
+                          onCall: _makeCall, // Callback pour gestion d'appel
+                        ),
+                      ),
+                    );
+                  },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green,
+                    backgroundColor: Colors.green, // Couleur du bouton
+                    shape: const CircleBorder(), // Optionnel : bouton rond
+                    padding: const EdgeInsets.all(12),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize
+                        .min, // Empile les éléments sans prendre plus de place
+                    children: const [
+                      Icon(
+                        Icons.call,
+                        color: Colors.white, // Couleur de l'icône
+                      ),
+                      Text(
+                        'Appeler', // Texte sous l'icône
+                        style: TextStyle(
+                          color: Colors.white, // Couleur du texte
+                          fontSize: 12, // Taille du texte
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                ElevatedButton.icon(
+                ElevatedButton(
                   onPressed: _sendMessage,
-                  icon: const Icon(
-                    Icons.message,
-                    color: Colors.white, // Set the icon color to white
-                  ),
-                  label: const Text(
-                    'Message',
-                    style: TextStyle(
-                        color: Colors.white), // Set the text color to white
-                  ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue, // Button background color
+                    backgroundColor: Colors.blue, // Couleur du bouton
+                    shape: const CircleBorder(), // Optionnel : bouton rond
+                    padding: const EdgeInsets.all(12),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize
+                        .min, // Empile les éléments sans prendre plus de place
+                    children: const [
+                      Icon(
+                        Icons.message,
+                        color: Colors.white, // Couleur de l'icône
+                      ),
+                      Text(
+                        'Message', // Texte sous l'icône
+                        style: TextStyle(
+                          color: Colors.white, // Couleur du texte
+                          fontSize: 12, // Taille du texte
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                ElevatedButton(
+                  onPressed: () => _sendDefaultMessage(context),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red, // Couleur du bouton
+                    shape: const CircleBorder(), // Optionnel : bouton rond
+                    padding: const EdgeInsets.all(12),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize
+                        .min, // Empile les éléments sans prendre plus de place
+                    children: const [
+                      Icon(
+                        Icons.warning,
+                        color: Colors.white, // Couleur de l'icône
+                      ),
+                      Text(
+                        'Alerter', // Texte sous l'icône
+                        style: TextStyle(
+                          color: Colors.white, // Couleur du texte
+                          fontSize: 12, // Taille du texte
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
-            ),
+            )
           ],
         ),
       ),
+    );
+  }
+
+  void _sendDefaultMessage(BuildContext context) {
+    // Afficher le modal bottom sheet
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext context) {
+        return Container(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                "Choisissez un message prédéfini",
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 10),
+              // Utilisation de SingleChildScrollView pour permettre un défilement vertical
+              Expanded(
+                child: SingleChildScrollView(
+                  child: ListView.builder(
+                    shrinkWrap:
+                        true, // Cela permet d'ajuster la taille du ListView
+                    itemCount: predefinedMessages.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return Card(
+                        margin: const EdgeInsets.symmetric(vertical: 5),
+                        child: ListTile(
+                          leading: Icon(
+                            predefinedMessages[index]["icon"],
+                            color: predefinedMessages[index]["iconColor"],
+                          ),
+                          title: Text(predefinedMessages[index]["title"]),
+                          subtitle: Text(predefinedMessages[index]["message"]),
+                          onTap: () {
+                            Navigator.pop(context); // Fermer le modal
+                            // Logique pour envoyer le message
+                            print(
+                                "Message envoyé : ${predefinedMessages[index]["message"]}");
+                            // Implémenter ici l'envoi réel si nécessaire
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
