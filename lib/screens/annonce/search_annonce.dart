@@ -1,6 +1,11 @@
 import 'package:automoto/api/api_annonce.dart';
+import 'package:automoto/models/BrandVehicle/BrandVehicle.dart';
+import 'package:automoto/models/model_marque.dart';
 
 import 'package:automoto/repositories/annonce_repository.dart';
+import 'package:automoto/repositories/brand_repository.dart';
+import 'package:automoto/repositories/model_repository.dart';
+import 'package:automoto/screens/Garages/brand_model_selection_screen.dart';
 import 'package:automoto/screens/annonce/list_annonce_screen.dart';
 import 'package:automoto/themes/code_couleur.dart';
 import 'package:automoto/widgets/annonce/filtre/color/modal_color_exterieur.dart';
@@ -24,6 +29,20 @@ class SearchAnnonce extends StatefulWidget {
 class _SearchAnnonceState extends State<SearchAnnonce> {
   final FilterState filterState = FilterState();
   // final FilterItem _filterItem = FilterItem();
+
+  List<BrandVehicle> _brandVehiclesList = [];
+  List<BrandVehicle> _selectedBrandVehicles = [];
+  List<ModelBrand> _modeleVehiclesList = [];
+  List<ModelBrand> _selectedModeleVehicles = [];
+
+  bool isLoading = false;
+
+  final _brandRepository = BrandRepository();
+  final _modelbrandRepository = ModelBrandRepository();
+
+  List<int> selectedVehicleIds = [];
+  List<int> brandIds = [];
+  List<int> modelIds = [];
 
   final Map<String, bool> equipmentList = {
     "4x4": false,
@@ -55,6 +74,73 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
     filterState.annonceRepository =
         AnnonceRepository(apiService: AnnonceApiService());
     _fetchAnnonces();
+    fetchBrands();
+    fetchModelsBySelectedBrands;
+  }
+
+  void fetchBrands() async {
+    setState(() {
+      isLoading = true;
+    });
+    try {
+      List<BrandVehicle> fetchedBrand =
+          await _brandRepository.fetchAllBrandVehicle();
+      setState(() {
+        _brandVehiclesList = fetchedBrand;
+        isLoading = false;
+      });
+    } catch (error) {
+      setState(() {
+        isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Erreur lors du chargement des marques : $error'),
+        ),
+      );
+    }
+  }
+
+  void fetchModelsBySelectedBrands() async {
+    setState(() {
+      isLoading = true;
+    });
+
+    try {
+      List<int> selectedBrandIds =
+          _selectedBrandVehicles.map((brand) => brand.id!).toList();
+
+      List<ModelBrand> fetchedModels =
+          await _modelbrandRepository.fetchModelsByBrandId(selectedBrandIds);
+
+      setState(() {
+        _modeleVehiclesList = fetchedModels;
+        isLoading = false;
+      });
+
+      // Afficher les modèles récupérés groupés par marque
+      Map<int, List<String>> modelsByBrand = {};
+      for (var brandId in selectedBrandIds) {
+        modelsByBrand[brandId] = fetchedModels
+            .where((model) => model.brandId == brandId)
+            .map((m) => m.name ?? "Nom inconnu")
+            .toList();
+      }
+
+      modelsByBrand.forEach((brandId, models) {
+        print(
+            "Marque ID $brandId : ${models.isNotEmpty ? models : "Aucun modèle trouvé"}");
+      });
+    } catch (error) {
+      setState(() {
+        isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('❌ Erreur lors du chargement des modèles : $error'),
+        ),
+      );
+    }
   }
 
 // Fonction pour gérer l'ajout des éléments sans doublon
@@ -119,6 +205,8 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       filterState.selectedPuissanceFiscal.remove(item.key);
       filterState.selectedEtatVehicule.remove(item.key);
       filterState.selectedVender.remove(item.key);
+      filterState.brandId.remove(item.key);
+      filterState.modelId.remove(item.key);
     });
 
     _fetchAnnonces();
@@ -152,6 +240,8 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
 
       filterState.selectedEtatVehicule = [];
       filterState.selectedVender = [];
+      filterState.brandId = [];
+      filterState.modelId = [];
 
       filterState.items.clear();
     });
@@ -177,6 +267,8 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
       filterState.selectedPuissanceFiscal,
       filterState.selectedEtatVehicule,
       filterState.selectedVender,
+      filterState.brandId,
+      filterState.modelId,
     );
 
     try {
@@ -286,15 +378,59 @@ class _SearchAnnonceState extends State<SearchAnnonce> {
             onItemDeleted: _handleItemDeletion,
           ),
           SizedBox(height: 4.0),
-          buildModelMarqueFilter(
-            label: 'Modèle & marque',
-            value: filterState.selectedModel,
-            items: filterState.models,
-            icon: Icons.directions_car,
-            onChanged: (value) => setState(() {
-              filterState.selectedModel = value;
-            }),
-            context: context,
+          // buildModelMarqueFilter(
+          //   label: 'Modèle & marque',
+          //   value: filterState.selectedModel,
+          //   items: filterState.models,
+          //   icon: Icons.directions_car,
+          //   onChanged: (value) => setState(() {
+          //     filterState.selectedModel = value;
+          //   }),
+          //   context: context,
+          // ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => BrandModelSelectionScreen(
+                    brandVehiclesList: _brandVehiclesList,
+                    onSelectBrand: (selectedBrand, selectedModels) {
+                      setState(() {
+                        if (!_selectedBrandVehicles
+                            .any((brand) => brand.name == selectedBrand.name)) {
+                          _selectedBrandVehicles.add(selectedBrand);
+                          brandIds.add(selectedBrand.id!);
+                        }
+
+                        // Ajout des modèles sans supprimer les anciens
+                        for (var model in selectedModels) {
+                          if (!_selectedModeleVehicles
+                              .any((m) => m.id == model.id)) {
+                            _selectedModeleVehicles.add(model);
+                          }
+                        }
+
+                        // Mise à jour des modelIds
+                        for (var model in selectedModels) {
+                          if (!modelIds.contains(int.parse(model.id!))) {
+                            modelIds.add(int.parse(model.id!));
+                          }
+                        }
+                      });
+                    },
+                  ),
+                ),
+              );
+            },
+            style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.black,
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                textStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(15))),
+            child: Text("Seléctionnez marques et modèles"),
           ),
           SizedBox(height: 4.0),
           buildFilterSection(

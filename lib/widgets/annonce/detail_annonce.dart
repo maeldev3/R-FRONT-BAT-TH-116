@@ -2,10 +2,12 @@ import 'package:automoto/config.dart';
 import 'package:automoto/models/automoto.dart';
 import 'package:automoto/models/client/client_model.dart';
 import 'package:automoto/models/garage/garages_model.dart';
+import 'package:automoto/models/inspections/inspection.dart';
 import 'package:automoto/models/vehicle.dart';
 import 'package:automoto/themes/code_couleur.dart';
 import 'package:automoto/widgets/annonce/info_annonceSection.dart';
 import 'package:automoto/widgets/annonce/info_description_annonce.dart';
+import 'package:automoto/widgets/annonce/info_inspection_vehicule_annonce.dart';
 import 'package:automoto/widgets/annonce/info_vendeur_annonce.dart';
 import 'package:automoto/widgets/annonce/map_user_annonce.dart';
 import 'package:automoto/widgets/skeleton/flutter_skeleton_loader.dart';
@@ -24,12 +26,14 @@ class AnnonceDetailPage extends StatefulWidget {
   final Client? client;
   final Vehicule? vehicle;
   final Garage? garage;
+  // final Inspections inspections;
 
   AnnonceDetailPage({
     required this.annonce,
     required this.client,
     required this.vehicle,
     required this.garage,
+    // required this.inspections,
   });
 
   @override
@@ -395,6 +399,12 @@ class _AnnonceDetailPageState extends State<AnnonceDetailPage> {
                                       '${widget.vehicle?.boite_de_vitesse ?? ''}'
                                 },
                               ],
+                            ),
+                            InfoInspectionVehiculeAnnonce(
+                              icon: Icons.insert_page_break_outlined,
+                              title: "Information sur l'inspection",
+                              modalTitle: 'Rapport inspéction',
+                              modalContent: 'modalContent',
                             ),
                             InfoAnnoncesection(
                               icon: Icons.local_gas_station_outlined,

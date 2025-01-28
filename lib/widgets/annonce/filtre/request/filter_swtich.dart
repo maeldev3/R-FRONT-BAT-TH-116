@@ -46,6 +46,10 @@ class FilterSwtich {
 
       case 'vendeur':
         return filterState.selectedVender;
+      case 'brand_id':
+        return filterState.brandId;
+      case 'model_id':
+        return filterState.modelId;
 
       // case 'garanties':
       //   return filterState.selectedGaranties;
@@ -90,6 +94,10 @@ class FilterSwtich {
         return 'Etat vehicule : $item';
       case 'vendeur':
         return 'type de vender : $item';
+      case 'brand_id':
+        return 'Marque : $item';
+      case 'model_id':
+        return 'Model : $item';
 
       case 'garanties':
         return 'garanties';
