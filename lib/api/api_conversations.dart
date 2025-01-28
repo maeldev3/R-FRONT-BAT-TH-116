@@ -47,22 +47,6 @@ class ApiConversations {
       throw Exception('Error fetching conversations: $error');
     }
   }
-  // Future<List<dynamic>> fetchConversationsPlate(plate) async {
-  //   try {
-  //     final uri = Uri.parse('$apiUrl/chat/conversations-by-plate?plate=$plate');
-
-  //     // Récupérer les en-têtes avec le token
-  //     final headers = await authService.getHeaders();
-
-  //     // Envoyer la requête GET avec les en-têtes
-  //     final response = await http.get(uri, headers: headers);
-
-  //     // Traiter la réponse
-  //     return _handleResponse(response);
-  //   } catch (error) {
-  //     throw Exception('Erreur lors de la récupération des brands : $error');
-  //   }
-  // }
 
   Future<List<dynamic>> fetchMessage(conversationId) async {
     try {
@@ -81,35 +65,13 @@ class ApiConversations {
     }
   }
 
-  // final uri = Uri.parse(
-  //     '$apiUrl/chat/conversations?conversationId=$conversationId&vehiculeId=$vehiculeId');
-  // Future<List<dynamic>> fetchMessagePlate(
-  //   int conversationId,
-  //   int vehiculeId,
-  // ) async {
-  //   try {
-  //     final uri = Uri.parse(
-  //         'http: //localhost:8000/api/chat/conversation-messages-registration?conversationId=1&vehiculeId=1');
-
-  //     // Récupérer les en-têtes avec le token
-  //     final headers = await authService.getHeaders();
-
-  //     final response = await http.get(uri, headers: headers);
-
-  //     // Traiter la réponse
-  //     return _handleResponse(response);
-  //   } catch (error) {
-  //     throw Exception('Erreur lors de la récupération des messages : $error');
-  //   }
-  // }
-
   Future<List<dynamic>> fetchMessagePlate(
     int conversationId,
     int vehiculeId,
   ) async {
     try {
       final uri = Uri.parse(
-          'http://localhost:8000/api/chat/conversation-messages-registration?conversationId=$conversationId&vehiculeId=$vehiculeId');
+          '$apiUrl/chat/conversation-messages-registration?conversationId=$conversationId&vehiculeId=$vehiculeId');
 
       final headers = await authService.getHeaders();
 
@@ -158,6 +120,7 @@ class ApiConversations {
     }
   }
 
+// validate-immatriculation
   Future<Message> sendMessage(Message message) async {
     try {
       final response = await http.post(
@@ -170,6 +133,46 @@ class ApiConversations {
         final responseData = json.decode(response.body); // Décode la réponse
         return Message.fromJson(
             responseData); // Retourne le message sauvegardé avec l'ID mis à jour
+      } else {
+        throw Exception('Failed to send message');
+      }
+    } catch (e) {
+      throw Exception(
+          'Error sending message: $e'); // Lance une exception en cas d'erreur
+    }
+  }
+
+  Future<dynamic> validateImmatriculation(data) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$apiUrl/chat/validate-immatriculation'),
+        headers: await authService.getHeaders(),
+        body: jsonEncode(data), // Sérialise le message en JSON
+      );
+
+      if (response.statusCode == 200) {
+        final responseData = json.decode(response.body); // Décode la réponse
+        return responseData; // Retourne le message sauvegardé avec l'ID mis à jour
+      } else {
+        throw Exception('Failed to send message');
+      }
+    } catch (e) {
+      throw Exception(
+          'Error sending message: $e'); // Lance une exception en cas d'erreur
+    }
+  }
+
+  Future<dynamic> callrefused(data) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$apiUrl/chat/call-refused'),
+        headers: await authService.getHeaders(),
+        body: jsonEncode(data), // Sérialise le message en JSON
+      );
+
+      if (response.statusCode == 200) {
+        final responseData = json.decode(response.body); // Décode la réponse
+        return responseData; // Retourne le message sauvegardé avec l'ID mis à jour
       } else {
         throw Exception('Failed to send message');
       }

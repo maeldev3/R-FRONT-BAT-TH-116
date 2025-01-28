@@ -1,12 +1,17 @@
+import 'package:automoto/api/api_conversations.dart';
 import 'package:automoto/api/api_vehicle.dart';
 import 'package:automoto/models/pays/pays_model.dart';
+import 'package:automoto/pusher_config.dart';
 import 'package:automoto/screens/chat/call/incomingcall.dart';
 import 'package:automoto/screens/vehicule/add_vehicule_screen.dart';
+import 'package:automoto/services/auth_service.dart';
 import 'package:automoto/utils/constants.dart';
 import 'package:automoto/utils/immatriculation_patterns.dart';
+import 'package:automoto/widgets/data/predefinedMessages.dart';
 import 'package:automoto/widgets/pays/pays.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 
 class CallImmatriculationPage extends StatefulWidget {
   @override
@@ -15,14 +20,69 @@ class CallImmatriculationPage extends StatefulWidget {
 }
 
 class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
+  late final PusherChannelsFlutter pusher;
   final TextEditingController _immatriculationController =
       TextEditingController();
+  final AuthService authService = AuthService();
+
+  int? _currentUser;
+
   String? _errorMessage;
   Pays? _selectedPays;
   String _infoMessage =
       "Sélectionnez un pays et saisissez le numéro d'immatriculation.";
   bool checked = false;
   bool validatedImat = false;
+  final ApiConversations _apiConversations = ApiConversations();
+
+  @override
+  void initState() {
+    super.initState();
+    // initPusher();
+    // _initializeCurrentUser();
+  }
+
+  // // Récupérer l'ID de l'utilisateur connecté
+  // Future<void> _initializeCurrentUser() async {
+  //   _currentUser = await authService.getUserId();
+  //   setState(() {});
+  // }
+
+  // Future<void> initPusher() async {
+  //   try {
+  //     pusher = PusherChannelsFlutter.getInstance();
+
+  //     await pusher.init(
+  //       apiKey: PusherConfig.apiKey,
+  //       cluster: PusherConfig.cluster,
+  //       useTLS: PusherConfig.useTLS,
+  //       proxy: PusherConfig.proxyUrl,
+  //       onEvent: _onEvent,
+  //     );
+
+  //     await pusher.subscribe(channelName: "channel-call-refused");
+  //     await pusher.connect();
+  //     debugPrint('Connected to Pusher on channel-call-refuse');
+  //   } catch (e) {
+  //     debugPrint("Erreur d'initialisation Pusher : $e");
+  //   }
+  // }
+
+  // void _onEvent(PusherEvent event) {
+  //   debugPrint('Event reçu : ${event.eventName}');
+  //   debugPrint('Données de l\'événement : ${event.data}');
+
+  //   // Vérifiez si l'événement est `call.refused`
+  //   if (event.eventName == 'call.refused') {
+  //     try {
+  //       final Map<String, dynamic> eventData =
+  //           Map<String, dynamic>.from(event.data);
+  //       debugPrint('Appel refusé : $eventData');
+  //     } catch (e) {
+  //       debugPrint("Erreur lors du traitement de l'événement : $e");
+  //     }
+  //   }
+  // }
 
   Future<void> _checkedImmatriculation(String immatriculation) async {
     try {
@@ -134,15 +194,6 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
 
   Future<void> _sendMessage() async {
     _validateImmatriculation();
-
-    // final pattern = immatriculationPatterns[_selectedPays?.name];
-    // final String immatriculation = _immatriculationController.text.trim();
-
-    // if (pattern != null &&
-    //     immatriculation.isNotEmpty &&
-    //     !RegExp(pattern).hasMatch(immatriculation)) {
-    //   await _checkedImmatriculation(immatriculation);
-    // }
 
     print('validatedImat $validatedImat');
     if (_immatriculationController.text.trim() != "") {
@@ -262,7 +313,6 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
   Future<void> _makeCall() async {
     await _validateImmatriculation();
 
-    print('validatedImat $validatedImat');
     if (_immatriculationController.text.trim() != "") {
       await _checkedImmatriculation(_immatriculationController.text.trim());
     }
@@ -271,16 +321,37 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
       return;
     }
 
-    print('pass');
+    final data = {
+      'immat': _immatriculationController.text.trim(),
+      'receiver': 'Target Receiver',
+      'sender_id': _currentUser.toString(),
+    };
 
-    // Si aucune erreur n'a été trouvée, lancez l'appel
+    try {
+      // Appelez le service pour valider l'immatriculation
+      final response = await _apiConversations.validateImmatriculation(data);
 
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-          builder: (context) => IncomingCallScreen(
-              imatReceiver: _immatriculationController.text.trim())),
-    );
+      if (response != null && response['success'] == true) {
+        // print('Immatriculation validée: ${response['data']}');
+
+        // Naviguez vers l'écran d'appel
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => IncomingCallScreen(
+                imatReceiver: _immatriculationController.text.trim()),
+          ),
+        );
+      } else {
+        setState(() {
+          _errorMessage = response['message'] ?? "Erreur inconnue.";
+        });
+      }
+    } catch (e) {
+      setState(() {
+        _errorMessage = e.toString();
+      });
+    }
   }
 
   @override
@@ -489,44 +560,155 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
               ),
             ],
             const SizedBox(height: 20),
+
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                ElevatedButton.icon(
+                ElevatedButton(
                   onPressed: _makeCall,
-                  icon: const Icon(
-                    Icons.call,
-                    color: Colors.white, // Set the icon color to white
-                  ),
-                  label: const Text(
-                    'Appeler',
-                    style: TextStyle(
-                        color: Colors.white), // Set the text color to white
-                  ),
+                  // onPressed: () {
+                  //   Navigator.push(
+                  //     context,
+                  //     MaterialPageRoute(
+                  //       builder: (context) => GetUserMediaSample(
+                  //         onCall: _makeCall, // Callback pour gestion d'appel
+                  //       ),
+                  //     ),
+                  //   );
+                  // },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green,
+                    backgroundColor: Colors.green, // Couleur du bouton
+                    shape: const CircleBorder(), // Optionnel : bouton rond
+                    padding: const EdgeInsets.all(12),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize
+                        .min, // Empile les éléments sans prendre plus de place
+                    children: const [
+                      Icon(
+                        Icons.call,
+                        color: Colors.white, // Couleur de l'icône
+                      ),
+                      Text(
+                        'Appeler', // Texte sous l'icône
+                        style: TextStyle(
+                          color: Colors.white, // Couleur du texte
+                          fontSize: 12, // Taille du texte
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                ElevatedButton.icon(
+                ElevatedButton(
                   onPressed: _sendMessage,
-                  icon: const Icon(
-                    Icons.message,
-                    color: Colors.white, // Set the icon color to white
-                  ),
-                  label: const Text(
-                    'Message',
-                    style: TextStyle(
-                        color: Colors.white), // Set the text color to white
-                  ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue, // Button background color
+                    backgroundColor: Colors.blue, // Couleur du bouton
+                    shape: const CircleBorder(), // Optionnel : bouton rond
+                    padding: const EdgeInsets.all(12),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize
+                        .min, // Empile les éléments sans prendre plus de place
+                    children: const [
+                      Icon(
+                        Icons.message,
+                        color: Colors.white, // Couleur de l'icône
+                      ),
+                      Text(
+                        'Message', // Texte sous l'icône
+                        style: TextStyle(
+                          color: Colors.white, // Couleur du texte
+                          fontSize: 12, // Taille du texte
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                ElevatedButton(
+                  onPressed: () => _sendDefaultMessage(context),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red, // Couleur du bouton
+                    shape: const CircleBorder(), // Optionnel : bouton rond
+                    padding: const EdgeInsets.all(12),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize
+                        .min, // Empile les éléments sans prendre plus de place
+                    children: const [
+                      Icon(
+                        Icons.warning,
+                        color: Colors.white, // Couleur de l'icône
+                      ),
+                      Text(
+                        'Alerter', // Texte sous l'icône
+                        style: TextStyle(
+                          color: Colors.white, // Couleur du texte
+                          fontSize: 12, // Taille du texte
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
-            ),
+            )
           ],
         ),
       ),
+    );
+  }
+
+  void _sendDefaultMessage(BuildContext context) {
+    // Afficher le modal bottom sheet
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext context) {
+        return Container(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                "Choisissez un message prédéfini",
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 10),
+              // Utilisation de SingleChildScrollView pour permettre un défilement vertical
+              Expanded(
+                child: SingleChildScrollView(
+                  child: ListView.builder(
+                    shrinkWrap:
+                        true, // Cela permet d'ajuster la taille du ListView
+                    itemCount: predefinedMessages.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return Card(
+                        margin: const EdgeInsets.symmetric(vertical: 5),
+                        child: ListTile(
+                          leading: Icon(
+                            predefinedMessages[index]["icon"],
+                            color: predefinedMessages[index]["iconColor"],
+                          ),
+                          title: Text(predefinedMessages[index]["title"]),
+                          subtitle: Text(predefinedMessages[index]["message"]),
+                          onTap: () {
+                            Navigator.pop(context); // Fermer le modal
+                            // Logique pour envoyer le message
+                            print(
+                                "Message envoyé : ${predefinedMessages[index]["message"]}");
+                            // Implémenter ici l'envoi réel si nécessaire
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

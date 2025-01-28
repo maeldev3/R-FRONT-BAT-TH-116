@@ -172,9 +172,3 @@ class AudioCallScreen extends StatelessWidget {
     );
   }
 }
-
-void main() {
-  runApp(MaterialApp(
-    home: AudioCallScreen(),
-  ));
-}
