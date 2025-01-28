@@ -161,7 +161,7 @@ class _RapportCheckingByInspectionState
         onChanged: (value) {
           // Logique pour mettre à jour l'état si nécessaire
           setState(() {
-            // Ici, vous pouvez ajouter la logique pour mettre à jour les états
+            // Ici,la logique pour mettre à jour les états
           });
         },
         checkColor: Colors.black,

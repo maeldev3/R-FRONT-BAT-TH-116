@@ -41,6 +41,8 @@ class FilterState {
   List<String> selectedGarniture = [];
   List<String> selectedEmissionc02 = [];
   List<String> selectedCritairs = [];
+  List<String> brandId = [];
+  List<String> modelId = [];
 
   List<String> selectedType_vehicule = [];
   List<String> selectedBoitedeVitesse = [];
