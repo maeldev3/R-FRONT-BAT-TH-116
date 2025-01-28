@@ -428,8 +428,8 @@ class _AudioCallScreenState extends State<AudioCallScreen> {
         context,
         PageRouteBuilder(
           pageBuilder: (context, animation, secondaryAnimation) =>
-              // CallImmatriculationPage(),
-              CallVideoAudioPage(),
+              CallImmatriculationPage(),
+          // CallVideoAudioPage(),
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
             var fadeAnimation = Tween(begin: 0.0, end: 1.0).animate(animation);
             var slideAnimation =

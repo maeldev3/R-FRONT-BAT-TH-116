@@ -8,7 +8,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       title: const Text(
-        'Auto Moto',
+        'Daddy Moto',
         style: _appBarTextStyle,
       ),
       backgroundColor: Colors.blueGrey[700],

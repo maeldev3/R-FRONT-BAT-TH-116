@@ -1,8 +1,10 @@
-import 'package:automoto/screens/chat/call/audiocall_screen.dart';
-import 'package:automoto/screens/chat/call/audiocallapp_screen.dart';
+import 'package:automoto/pusher_config.dart';
 import 'package:automoto/screens/chat/call/videocall_screen.dart';
+import 'package:automoto/services/auth_service.dart';
 import 'package:automoto/src/get_user_media_sample.dart';
 import 'package:flutter/material.dart';
+import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
+import 'package:automoto/api/api_conversations.dart';
 
 class IncomingCallScreen extends StatefulWidget {
   final String? imatReceiver;
@@ -19,6 +21,78 @@ class IncomingCallScreen extends StatefulWidget {
 class _IncomingCallScreen extends State<IncomingCallScreen> {
 // class IncomingCallScreen extends StatelessWidget {
   final String imat = "";
+  late final PusherChannelsFlutter pusher;
+  final ApiConversations _apiConversations = ApiConversations();
+  final AuthService authService = AuthService();
+  int? _currentUser;
+
+  @override
+  void initState() {
+    super.initState();
+    initPusher();
+    _initializeCurrentUser();
+  }
+
+  // Récupérer l'ID de l'utilisateur connecté
+  Future<void> _initializeCurrentUser() async {
+    _currentUser = await authService.getUserId();
+    setState(() {});
+  }
+
+  Future<void> initPusher() async {
+    try {
+      pusher = PusherChannelsFlutter.getInstance();
+
+      await pusher.init(
+        apiKey: PusherConfig.apiKey,
+        cluster: PusherConfig.cluster,
+        useTLS: PusherConfig.useTLS,
+        proxy: PusherConfig.proxyUrl,
+        onEvent: _onEvent,
+      );
+
+      await pusher.subscribe(channelName: "channel-call-refused");
+      await pusher.connect();
+      debugPrint('Connected to Pusher on channel-call-refuse');
+    } catch (e) {
+      debugPrint("Erreur d'initialisation Pusher : $e");
+    }
+  }
+
+  Future<void> callrefused(
+      String callId, String callerId, String receiverId) async {
+    final data = {
+      'call_id': callId,
+      'caller_id': callerId,
+      'receiver_id': receiverId,
+    };
+
+    try {
+      await _apiConversations.callrefused(data); // Requête au backend
+      debugPrint("Appel refusé envoyé avec succès");
+    } catch (e) {
+      debugPrint("Erreur lors de l'envoi de l'appel refusé : $e");
+    }
+  }
+
+  void _onEvent(PusherEvent event) {
+    debugPrint('Event reçu : ${event.eventName}');
+    debugPrint('Données de l\'événement : ${event.data}');
+
+    // Vérifiez si l'événement est `call.refused`
+    if (event.eventName == 'call.refused') {
+      try {
+        Future.delayed(Duration(seconds: 1), () {
+          Navigator.pop(context); // Retour à l'écran précédent
+        });
+        final Map<String, dynamic> eventData =
+            Map<String, dynamic>.from(event.data);
+        debugPrint('Appel refusé : $eventData');
+      } catch (e) {
+        debugPrint("Erreur lors du traitement de l'événement : $e");
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -92,13 +166,15 @@ class _IncomingCallScreen extends State<IncomingCallScreen> {
                       print('Audio Call');
                       Navigator.push(
                         context,
-                        //   MaterialPageRoute(
-                        //       builder: (context) => AudioCallApp(
-                        //           receiverImat: widget.imatReceiver!)),
-                        // );
+
+                        // MaterialPageRoute(
+                        //     builder: (context) => AudioCallApp(
+                        //         receiverImat: widget.imatReceiver!)),
+
                         MaterialPageRoute(
-                            builder: (context) => AudioCallApp(
-                                receiverImat: widget.imatReceiver!)),
+                            builder: (context) => GetUserMediaSample(
+                                  onCall: () => _makeCall,
+                                )),
                       );
                     },
                   ),
@@ -107,9 +183,9 @@ class _IncomingCallScreen extends State<IncomingCallScreen> {
                     icon: Icons.phone_disabled,
                     label: 'REFUSER',
                     color: Colors.red,
-                    onPressed: () {
+                    onPressed: () async {
                       print('Call Refused');
-
+                      await callrefused('1', _currentUser.toString(), "1");
                       Future.delayed(Duration(seconds: 1), () {
                         Navigator.pop(context); // Retour à l'écran précédent
                       });
