@@ -1,6 +1,8 @@
 import 'dart:convert';
 
+import 'package:automoto/config.dart';
 import 'package:automoto/pusher_config.dart';
+import 'package:automoto/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 
@@ -16,60 +18,76 @@ class _ImmatriculationListenerState extends State<ImmatriculationListener> {
   late PusherChannelsFlutter pusher;
   String? lastImmatReceiver;
   String? lastEventId;
-
+  bool _isConnected = false; // Suivre manuellement l'état de la connexion
+  final AuthService authService = AuthService();
+  int? currentUser;
   @override
   void initState() {
     super.initState();
+    _initializeCurrentUser();
     initPusher();
+  } // Récupérer l'ID de l'utilisateur connecté
+
+  Future<void> _initializeCurrentUser() async {
+    currentUser = await authService.getUserId();
+    setState(() {});
   }
 
   void initPusher() async {
     pusher = PusherChannelsFlutter.getInstance();
 
     try {
-      await pusher.init(
-        apiKey: PusherConfig.apiKey,
-        cluster: PusherConfig.cluster,
-        useTLS: PusherConfig.useTLS,
-        proxy: PusherConfig.proxyUrl,
-        onEvent: _onEvent,
-      );
+      if (!_isConnected) {
+        await pusher.init(
+          apiKey: PusherConfig.apiKey,
+          cluster: PusherConfig.cluster,
+          useTLS: PusherConfig.useTLS,
+          // proxy: PusherConfig.proxyUrl,
+          authEndpoint: '${AppConfig.baseUrl}/pusher/auth',
+          onEvent: _onEvent,
+        );
 
-      await pusher.subscribe(channelName: "immatriculations");
+        // await pusher.subscribe(channelName: "immatriculations");
 
-      await pusher.connect();
+        await pusher.subscribe(channelName: "immatriculations.${currentUser}");
+        await pusher.connect();
+        setState(() {
+          _isConnected = true; // Mettre à jour l'état de connexion
+        });
+        debugPrint('Connected to Pusher on immatriculations.${currentUser}');
+      } else {
+        debugPrint('Already connected to Pusher.');
+      }
     } catch (e) {
       print(e);
     }
   }
 
   void _onEvent(PusherEvent event) {
-    print('event $event');
-
     // Vérifiez les doublons en utilisant une propriété unique, comme `validated_at`
     if (event.eventName == 'immatriculation.validated') {
       try {
-        final eventData = jsonDecode(
-            event.data); // Assurez-vous que les données sont décodées
-        final validatedAt = eventData['validated_at'];
-        final user_id = eventData['user_id'];
+        // final eventData = jsonDecode(
+        //     event.data); // Assurez-vous que les données sont décodées
+        // final validatedAt = eventData['validated_at'];
+        // final user_id = eventData['user_id'];
 
-        print('user_id $user_id');
-        // Vérifiez si l'événement est un doublon
-        if (lastEventId == validatedAt) {
-          print("Événement déjà traité : $validatedAt");
-          return;
-        }
+        // print('user_id $user_id');
+        // // Vérifiez si l'événement est un doublon
+        // if (lastEventId == validatedAt) {
+        //   print("Événement déjà traité : $validatedAt");
+        //   return;
+        // }
 
-        // Mettez à jour le dernier événement traité
-        lastEventId = validatedAt;
+        // // Mettez à jour le dernier événement traité
+        // lastEventId = validatedAt;
 
-        setState(() {
-          lastImmatReceiver = eventData['immatData']['receiver'];
-        });
+        // setState(() {
+        //   lastImmatReceiver = eventData['immatData']['receiver'];
+        // });
 
-        print('Nouvelle immatriculation validée : $eventData');
-        showImmatModal(eventData['immatData']);
+        // print('Nouvelle immatriculation validée : $eventData');
+        // showImmatModal(eventData['immatData']);
       } catch (e) {
         print('Erreur lors du traitement des données de l\'événement : $e');
       }

@@ -29,17 +29,3 @@ class PusherConfig {
   static String get proxyUrl =>
       '${useTLS ? "https" : "http"}://$host:$port/laravel-websockets';
 }
-
-
-
-// final pusherOptions = PusherOptions(
-//   cluster: PusherConfig.cluster,
-//   host: PusherConfig.host,
-//   port: PusherConfig.port,
-//   encrypted: PusherConfig.encrypted,
-// );
-// final pusherClient = PusherClient(
-//   PusherConfig.key,
-//   pusherOptions,
-//   autoConnect: true,
-// );

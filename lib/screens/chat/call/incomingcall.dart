@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:automoto/config.dart';
 import 'package:automoto/pusher_config.dart';
 import 'package:automoto/screens/chat/call/videocall_screen.dart';
 import 'package:automoto/services/auth_service.dart';
@@ -25,12 +28,21 @@ class _IncomingCallScreen extends State<IncomingCallScreen> {
   final ApiConversations _apiConversations = ApiConversations();
   final AuthService authService = AuthService();
   int? _currentUser;
+  bool _isConnected = false; // Suivre manuellement l'état de la connexion
+  bool _isDisposed = false;
 
   @override
   void initState() {
     super.initState();
     initPusher();
     _initializeCurrentUser();
+  }
+
+  @override
+  void dispose() {
+    // Cancel any active streams or operations here
+    _isDisposed = true;
+    super.dispose();
   }
 
   // Récupérer l'ID de l'utilisateur connecté
@@ -42,18 +54,26 @@ class _IncomingCallScreen extends State<IncomingCallScreen> {
   Future<void> initPusher() async {
     try {
       pusher = PusherChannelsFlutter.getInstance();
+      if (!_isConnected) {
+        await pusher.init(
+          apiKey: PusherConfig.apiKey,
+          cluster: PusherConfig.cluster,
+          useTLS: PusherConfig.useTLS,
+          authEndpoint: '${AppConfig.baseUrl}/pusher/auth',
+          onEvent: _onEvent,
+        );
 
-      await pusher.init(
-        apiKey: PusherConfig.apiKey,
-        cluster: PusherConfig.cluster,
-        useTLS: PusherConfig.useTLS,
-        proxy: PusherConfig.proxyUrl,
-        onEvent: _onEvent,
-      );
+        // await pusher.subscribe(channelName: "immatriculations.1");
+        await pusher.subscribe(channelName: "channel-call-refused");
 
-      await pusher.subscribe(channelName: "channel-call-refused");
-      await pusher.connect();
-      debugPrint('Connected to Pusher on channel-call-refuse');
+        await pusher.connect();
+        setState(() {
+          _isConnected = true; // Mettre à jour l'état de connexion
+        });
+        // debugPrint('Connected to Pusher on channel-call-refuse');
+      } else {
+        debugPrint('Already connected to Pusher.');
+      }
     } catch (e) {
       debugPrint("Erreur d'initialisation Pusher : $e");
     }
@@ -75,21 +95,37 @@ class _IncomingCallScreen extends State<IncomingCallScreen> {
     }
   }
 
-  void _onEvent(PusherEvent event) {
-    debugPrint('Event reçu : ${event.eventName}');
-    debugPrint('Données de l\'événement : ${event.data}');
-
+  Future<void> _onEvent(PusherEvent event) async {
     // Vérifiez si l'événement est `call.refused`
     if (event.eventName == 'call.refused') {
       try {
+        debugPrint('Event recu incomming call refused: ${event.eventName}');
+
         Future.delayed(Duration(seconds: 1), () {
-          Navigator.pop(context); // Retour à l'écran précédent
+          if (mounted && Navigator.canPop(context)) {
+            Navigator.pop(context); // Retour à l'écran précédent
+          } else {
+            debugPrint(
+                "Ne peut pas revenir en arrière, la pile de navigation est vide.");
+          }
         });
-        final Map<String, dynamic> eventData =
-            Map<String, dynamic>.from(event.data);
-        debugPrint('Appel refusé : $eventData');
-      } catch (e) {
-        debugPrint("Erreur lors du traitement de l'événement : $e");
+
+        // Vérifiez et parsez le JSON si nécessaire
+        final dynamic rawData = event.data;
+        Map<String, dynamic> eventData;
+
+        if (rawData is String) {
+          eventData = json.decode(rawData) as Map<String, dynamic>;
+        } else if (rawData is Map) {
+          eventData = rawData.cast<String, dynamic>();
+        } else {
+          throw FormatException('Format de données inattendu : $rawData');
+        }
+
+        // debugPrint('Appel refusé : $eventData');
+      } catch (e, stackTrace) {
+        // debugPrint("Erreur lors du traitement de l'événement : $e");
+        debugPrint(stackTrace.toString());
       }
     }
   }

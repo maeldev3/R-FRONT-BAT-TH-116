@@ -1,8 +1,8 @@
+import 'dart:convert';
+
+import 'package:automoto/config.dart';
 import 'package:automoto/pusher_config.dart';
-import 'package:automoto/screens/chat/audiocall.dart';
-import 'package:automoto/screens/chat/call/incomingcall.dart';
 import 'package:automoto/screens/chat/calls.dart';
-import 'package:automoto/screens/chat/videocall.dart';
 import 'package:automoto/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
@@ -32,6 +32,7 @@ class _ChatScreenState extends State<ChatScreen> {
   final ScrollController _listViewController = ScrollController();
   final ConversationsRepository repository = ConversationsRepository();
   PusherConfig _pusherConfig = PusherConfig();
+  bool _isConnected = false; // Suivre manuellement l'état de la connexion
 
   List<Message> _messages = [];
   late String _channelName;
@@ -60,42 +61,42 @@ class _ChatScreenState extends State<ChatScreen> {
   Future<void> _initializePusher() async {
     try {
       pusher = PusherChannelsFlutter.getInstance();
+      ;
 
-      await pusher.init(
-        apiKey: PusherConfig.apiKey,
-        cluster: PusherConfig.cluster,
-        useTLS: PusherConfig.useTLS,
-        proxy: PusherConfig.proxyUrl,
-        onEvent: _onEvent,
-      );
+      if (!_isConnected) {
+        await pusher.init(
+          apiKey: PusherConfig.apiKey,
+          cluster: PusherConfig.cluster,
+          useTLS: PusherConfig.useTLS,
+          authEndpoint: '${AppConfig.baseUrl}/pusher/auth',
+          onEvent: _onEvent,
+        );
 
-      await pusher.subscribe(channelName: _channelName);
+        await pusher.subscribe(channelName: _channelName);
+        await pusher.subscribe(
+          channelName: 'presence-online-users',
+          onMemberAdded: (member) {
+            setState(() {
+              print('User online: ${member.userInfo['name']}');
+              onlineUsers.add(member.userInfo['name']);
+            });
+          },
+          onMemberRemoved: (member) {
+            setState(() {
+              print('User offline: ${member.userInfo['name']}');
+              onlineUsers.remove(member.userInfo['name']);
+            });
+          },
+        );
 
-      await pusher.subscribe(
-        channelName: 'presence-online-users',
-        onMemberAdded: (member) {
-          setState(() {
-            // Handle member added (user is online)
-            print('User online: ${member.userInfo['name']}');
-            onlineUsers.add(member.userInfo['name']);
-
-            // Optionally store the online users in a list to display them in your UI
-          });
-        },
-        onMemberRemoved: (member) {
-          setState(() {
-            // Handle member removed (user is offline)
-            print('User offline: ${member.userInfo['name']}');
-            onlineUsers.remove(member.userInfo['name']);
-
-            // Optionally update the UI when the user goes offline
-          });
-        },
-      );
-
-      await pusher.connect();
-
-      debugPrint('Connected to Pusher on $_channelName');
+        await pusher.connect();
+        setState(() {
+          _isConnected = true; // Mettre à jour l'état de connexion
+        });
+        debugPrint('Connected to Pusher on $_channelName');
+      } else {
+        debugPrint('Already connected to Pusher.');
+      }
     } catch (e) {
       debugPrint("Error initializing Pusher: $e");
     }
@@ -116,10 +117,22 @@ class _ChatScreenState extends State<ChatScreen> {
     // Vérifie si l'événement est de type 'message.sent'
     if (event.eventName == 'message.sent') {
       try {
-        // Si event.data est un LinkedMap, le convertir en Map<String, dynamic>
-        final Map<String, dynamic> data = Map<String, dynamic>.from(event.data);
+        // Déclaration de la variable pour les données décodées
+        Map<String, dynamic> data;
 
-        // Décode les données en un objet Message
+        // Vérifie si event.data est déjà un Map
+        if (event.data is Map) {
+          data = Map<String, dynamic>.from(event.data);
+        }
+        // Si event.data est une chaîne, tente de la décoder
+        else if (event.data is String) {
+          data = jsonDecode(event.data);
+        } else {
+          throw Exception(
+              'Unsupported event data type: ${event.data.runtimeType}');
+        }
+
+        // Décoder les données en un objet Message
         final newMessage = Message.fromJson(data);
 
         // Vérifie si le message existe déjà dans la liste
