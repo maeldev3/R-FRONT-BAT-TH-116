@@ -21,3 +21,19 @@ git branch -M main
 git push -uf origin main
 ```
 
+<!-- Étapes pour connecter deux appareils :
+Un appareil crée une offre SDP
+
+Appuie sur le bouton "Offer"
+Copie la sortie SDP générée
+L'autre appareil reçoit cette offre et répond avec une SDP
+
+Colle l’offre SDP dans la zone de texte et appuie sur "Set Remote SDP"
+Appuie sur "Answer"
+Copie la SDP de réponse
+Le premier appareil reçoit cette réponse
+
+Colle la SDP de réponse dans la zone de texte et appuie sur "Set Remote SDP"
+Échange des candidats ICE
+
+Chaque appareil copie-colle les candidats ICE et les applique avec "Set Candidat -->

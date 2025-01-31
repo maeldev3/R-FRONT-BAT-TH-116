@@ -194,8 +194,6 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
 
   Future<void> _sendMessage() async {
     _validateImmatriculation();
-
-    print('validatedImat $validatedImat');
     if (_immatriculationController.text.trim() != "") {
       await _checkedImmatriculation(_immatriculationController.text.trim());
     }
@@ -332,8 +330,6 @@ class _CallImmatriculationPageState extends State<CallImmatriculationPage> {
       final response = await _apiConversations.validateImmatriculation(data);
 
       if (response != null && response['success'] == true) {
-        // print('Immatriculation validée: ${response['data']}');
-
         // Naviguez vers l'écran d'appel
         Navigator.push(
           context,
