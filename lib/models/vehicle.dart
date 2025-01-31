@@ -1,7 +1,7 @@
 import 'package:automoto/models/client/client_model.dart';
 import 'dart:convert'; // Assurez-vous d'importer ceci
 
-class Vehicle {
+class Vehicule {
   final int? id;
   final int? clientId;
   final String? marque;
@@ -30,6 +30,12 @@ class Vehicle {
   final int? nombreDePlace; // Number of seats
   final String? carrosserie;
   final String? couleur;
+  final String? couleur_exterieur;
+  final String? type_peinture;
+  final String? type_vehicule;
+  final String? etat_vehicule;
+  final String? crit_airs;
+  final String? sellerie;
   final String? garantie; // Warranty details
   final String? emissionCO2; // CO2 emissions
   final String? dateAchat;
@@ -39,7 +45,7 @@ class Vehicle {
   final String? nombre_de_porte;
   final List<Map<String, dynamic>> equipements;
   final List<Map<String, dynamic>> security;
-  Vehicle(
+  Vehicule(
       {this.id,
       this.clientId,
       this.marque,
@@ -53,6 +59,10 @@ class Vehicle {
       this.boite_de_vitesse,
       this.historique_services,
       this.description,
+      this.etat_vehicule,
+      this.type_vehicule,
+      this.type_peinture,
+      this.crit_airs,
       this.imageUrl,
       required this.images,
       this.client,
@@ -67,7 +77,9 @@ class Vehicle {
       this.nombreDePlace,
       this.carrosserie,
       this.couleur,
+      this.couleur_exterieur,
       this.garantie,
+      this.sellerie,
       this.status,
       // this.equipements,
       this.emissionCO2,
@@ -95,7 +107,7 @@ class Vehicle {
       'boite_de_vitesse': boite_de_vitesse,
       'nombre_de_porte': nombre_de_porte,
       // 'historique_services': historique_services,
-      // 'description': description,
+      'description': description,
       'model_id': modelId,
       'assurance': assurance,
       // 'brand_id': brandId,
@@ -104,18 +116,23 @@ class Vehicle {
           .map((image) => image.toJson())
           .toList(), // Convertir en liste d'URL
       'type_carburant': typeCarburant,
-      'nombre_de_porte': typePort,
+      // 'nombre_de_porte': typePort,
       'puissance_fiscale': puissanceFiscale,
       'capacite_batterie': capacite_batterie,
       'intensite_batterie': intensite_batterie,
       'conso_batterie': conso_batterie,
       'transmission': transmission,
       'nombre_de_place': nombreDePlace,
+      'type_peinture': type_peinture,
       'carrosserie': carrosserie,
+      'etat_vehicule': etat_vehicule,
+      'type_vehicule': type_vehicule,
+      'crit_airs': crit_airs,
+      'sellerie': sellerie,
       'couleur': couleur,
+      'couleur_exterieur': couleur_exterieur,
       'garantie': garantie,
       'status': status,
-      'nombre_de_porte': nombre_de_porte,
       // 'emission_co2': emissionCO2,
       'date_achat': dateAchat,
       // 'notes': notes,
@@ -124,8 +141,8 @@ class Vehicle {
     };
   }
 
-  factory Vehicle.fromJson(Map<String, dynamic> json) {
-    return Vehicle(
+  factory Vehicule.fromJson(Map<String, dynamic> json) {
+    return Vehicule(
       id: json['id'], // Ajoutez cette ligne
       clientId: json['client_id'],
       marque: json['marque'],
@@ -138,8 +155,9 @@ class Vehicle {
       consommation: json['consommation'],
       boite_de_vitesse: json['boite_de_vitesse'],
       historique_services: json['historique_services'],
+      crit_airs: json['crit_airs'],
       status: json['status'],
-      // description: json['description'],
+      description: json['description'],
       imageUrl: json['image_url'], // Pour une image principale
       images: (json['images'] as List<dynamic>? ?? [])
           .map((imageJson) => VehicleImage.fromJson(imageJson))
@@ -147,6 +165,9 @@ class Vehicle {
       client: json['client'] != null ? Client.fromJson(json['client']) : null,
       modelId: json['model_id'],
       // brandId: json['brand_id']
+      etat_vehicule: json['etat_vehicule'],
+      type_vehicule: json['type_vehicule'],
+      type_peinture: json['type_peinture'],
       typeCarburant: json['type_carburant'],
       typePort: json['type_port'],
       puissanceFiscale: json['puissance_fiscale'],
@@ -157,6 +178,9 @@ class Vehicle {
       nombreDePlace: json['nombre_de_place'],
       carrosserie: json['carrosserie'],
       couleur: json['couleur'],
+      nombre_de_porte: json['nombre_de_porte'],
+      couleur_exterieur: json['couleur_exterieur'],
+      sellerie: json['sellerie'],
       garantie: json['garantie'],
       // equipements: json['equipements'],
       emissionCO2: json['emission_co2'],
@@ -197,7 +221,7 @@ class Vehicle {
   // Méthode toString
   @override
   String toString() {
-    return 'Vehicle(id: $id, clientId: $clientId, marque: $marque, modele: $modele, annee: $annee, immatriculation: $immatriculation, kilometrage: $kilometrage, moteur: $moteur, boite_de_vitesse: $boite_de_vitesse, puissance: $puissance, consommation: $consommation, historique_services: $historique_services, description: $description, imageUrl: $imageUrl, images: $images, client: $client, modelId: $modelId, typeCarburant: $typeCarburant, typePort: $typePort, puissanceFiscale: $puissanceFiscale, capacite_batterie: $capacite_batterie, intensite_batterie: $intensite_batterie, conso_batterie: $conso_batterie, transmission: $transmission, nombreDePlace: $nombreDePlace, carrosserie: $carrosserie, couleur: $couleur, garantie: $garantie, emissionCO2: $emissionCO2, dateAchat: $dateAchat, notes: $notes, assurance: $assurance, status: $status, equipements: $equipements, security: $security)';
+    return 'Vehicle(id: $id, clientId: $clientId, type_peinture:$type_peinture, sellerie:$sellerie,type_vehicule:$type_vehicule, crit_airs:$crit_airs, marque: $marque, etat_vehicule:$etat_vehicule, modele: $modele, annee: $annee, immatriculation: $immatriculation, kilometrage: $kilometrage, moteur: $moteur, boite_de_vitesse: $boite_de_vitesse, puissance: $puissance, consommation: $consommation, historique_services: $historique_services, nombre_de_porte:$nombre_de_porte,description: $description, imageUrl: $imageUrl, images: $images, client: $client, modelId: $modelId, typeCarburant: $typeCarburant, typePort: $typePort, puissanceFiscale: $puissanceFiscale, capacite_batterie: $capacite_batterie, intensite_batterie: $intensite_batterie, conso_batterie: $conso_batterie, transmission: $transmission, nombreDePlace: $nombreDePlace, carrosserie: $carrosserie, couleur: $couleur, couleur_exterieur:$couleur_exterieur, garantie: $garantie, emissionCO2: $emissionCO2, dateAchat: $dateAchat, notes: $notes, assurance: $assurance, status: $status, equipements: $equipements, security: $security)';
   }
 }
 

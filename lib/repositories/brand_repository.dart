@@ -1,3 +1,5 @@
+import 'package:automoto/models/BrandVehicle/BrandVehicle.dart';
+
 import '../models/brand.dart';
 import '../api/api_brand.dart';
 
@@ -13,5 +15,10 @@ class BrandRepository {
   Future<List<Brand>> fetchbrandAll() async {
     List<dynamic> brandList = await apiBrand.fetchbrandAll();
     return brandList.map((item) => Brand.fromJson(item)).toList();
+  }
+
+  Future<List<BrandVehicle>> fetchAllBrandVehicle() async {
+    List<dynamic> brandList = await apiBrand.fetchbrandAll();
+    return brandList.map((item) => BrandVehicle.fromJson(item)).toList();
   }
 }

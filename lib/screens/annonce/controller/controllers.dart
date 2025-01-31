@@ -89,6 +89,7 @@ class FormControllers {
     'etat_vehicule': TextEditingController(),
     'emission_c02': TextEditingController(),
     'contre_demande': TextEditingController(),
+    'valeur_neuve': TextEditingController()
   };
 
   /// Accéder à un contrôleur spécifique par clé.

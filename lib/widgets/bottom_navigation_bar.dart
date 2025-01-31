@@ -1,6 +1,7 @@
 import 'package:automoto/screens/brand/list_brand.dart';
 import 'package:automoto/screens/diagnostique/diagnostic_screen.dart';
 import 'package:automoto/screens/garages/garage_list_screen.dart';
+import 'package:automoto/screens/my%20search/my_serach_screen.dart';
 
 import 'package:automoto/widgets/Appoitment/all_appoitment.dart';
 import 'package:automoto/widgets/MotifServices/allMotifWidget.dart';
@@ -24,8 +25,13 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
 
   final List<Widget> _screens = const [
     HomeScreen(),
-    GaragesListScreen(),
+    GaragesListScreen(
+      filters: {'speciality': ''},
+      filterMotif: [],
+      filterServiceIds: [],
+    ),
     VehicleScreen(),
+    MySerachScreen(),
     ServiceScreen(),
   ];
 
@@ -43,7 +49,7 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
         items: [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
-            label: 'Accueil',
+            label: 'Découvrir',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.car_repair),
@@ -52,6 +58,10 @@ class _BottomNavigationBarWidgetState extends State<BottomNavigationBarWidget> {
           BottomNavigationBarItem(
             icon: Icon(Icons.directions_car),
             label: 'Véhicules',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.search), // Ajout de l'icône de recherche
+            label: 'Recherche', // Label pour l'icône de recherche
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.handyman),

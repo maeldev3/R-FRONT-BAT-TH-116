@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:automoto/models/vehicle.dart';
 
 class VehicleTypeModal extends StatefulWidget {
-  final List<Vehicle> vehicles;
+  final List<Vehicule> vehicles;
   final bool isLoading;
-  final Function(Vehicle) onSelectVehicle;
-  final Vehicle? selectedVehicle; // Track selected vehicle
+  final Function(Vehicule) onSelectVehicle;
+  final Vehicule? selectedVehicle; // Track selected vehicle
 
   const VehicleTypeModal({
     required this.vehicles,
@@ -19,7 +19,7 @@ class VehicleTypeModal extends StatefulWidget {
 }
 
 class _VehicleTypeModalState extends State<VehicleTypeModal> {
-  late List<Vehicle> filteredVehicles;
+  late List<Vehicule> filteredVehicles;
   late TextEditingController _searchController;
 
   @override

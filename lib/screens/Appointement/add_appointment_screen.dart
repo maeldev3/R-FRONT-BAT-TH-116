@@ -29,6 +29,7 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
   final MotifsService _motifsService = MotifsService();
 
   final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _codePostalController = TextEditingController();
   final TextEditingController _dateController = TextEditingController();
   final TextEditingController _heureController = TextEditingController();
   final TextEditingController _tarifController = TextEditingController();
@@ -121,7 +122,9 @@ class _AddAppointmentFromScreenState extends State<AddAppointmentFromScreen> {
           key: _formKey,
           child: ListView(
             children: [
-              _buildTextField(controller: _nameController, label: 'Votre Nom'),
+              _buildTextField(controller: _nameController, label: 'Nom'),
+              _buildTextField(
+                  controller: _codePostalController, label: 'Code Postal'),
               SizedBox(height: 10),
               _buildDropdown(
                 label: 'Choisir un Motif',

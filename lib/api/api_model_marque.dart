@@ -36,4 +36,28 @@ class ApiModelMarque {
       throw Exception('Erreur lors de la récupération des brands : $error');
     }
   }
+
+  // Future<List<dynamic>> fetchAllModelsByBrandId(id) async {
+  //   try {
+  //     // final response = await http.get(Uri.parse(apiUrl));
+  //     final response = await http.get(Uri.parse('$apiUrl/models/brand/${id}'));
+  //     print('response ${response.body}');
+  //     return _handleResponse(response);
+  //   } catch (error) {
+  //     throw Exception('Erreur lors de la récupération des brands : $error');
+  //   }
+  // }
+
+  Future<List<dynamic>> fetchAllModelsByBrandId(id) async {
+    try {
+      print('🔎 Appel API : $apiUrl/models/brand/$id'); // Vérifie l'URL
+      final response = await http.get(Uri.parse('$apiUrl/models/brand/$id'));
+
+      print('📩 Réponse brute : ${response.body}'); // Vérifie la réponse reçue
+
+      return _handleResponse(response);
+    } catch (error) {
+      throw Exception('❌ Erreur lors de la récupération des modèles : $error');
+    }
+  }
 }

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:automoto/models/vehicle.dart';
 
 class FilterDialog extends StatefulWidget {
-  final List<Vehicle> vehicles;
+  final List<Vehicule> vehicles;
   final Function(Map<String, dynamic>) onApplyFilters;
 
   FilterDialog({required this.vehicles, required this.onApplyFilters});

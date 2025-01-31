@@ -818,7 +818,7 @@ class _AddVehicleScreenState extends State<AddVehicleScreen> {
     }
 
     if (_formKey.currentState?.validate() ?? false) {
-      final vehicle = Vehicle(
+      final vehicle = Vehicule(
         marque: selectedMarque,
         // brandId: selectedBrandId,
         modelId: int.tryParse(selectedBrandId ?? '') ?? 0,

@@ -1,0 +1,16 @@
+final List<Map<String, dynamic>> listeTypesVechicules = [
+  {"name": "4x4, suv & crossover", "id": 1, "isSelected": false},
+  {"name": "Citadine", "id": 2, "isSelected": false},
+  {"name": "Berline", "id": 3, "isSelected": false},
+  {"name": "Break", "id": 4, "isSelected": false},
+  {"name": "Cabriolet", "id": 5, "isSelected": false},
+  {"name": "Coupé", "id": 6, "isSelected": false},
+  {"name": "Monospace", "id": 7, "isSelected": false},
+  {"name": "Bus et minibus", "id": 8, "isSelected": false},
+  {"name": "Fourgonnette", "id": 9, "isSelected": false},
+  {"name": "Fourgon (moins de 3,5 t)", "id": 10, "isSelected": false},
+  {"name": "Pick-up", "id": 11, "isSelected": false},
+  {"name": "Voiture société, commerciale", "id": 12, "isSelected": false},
+  {"name": "Sans permis", "id": 13, "isSelected": false},
+  {"name": "Camion (plus de 3,5 t)", "id": 14, "isSelected": false},
+];

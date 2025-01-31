@@ -8,7 +8,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       title: const Text(
-        'Auto Moto',
+        'Daddy Moto',
         style: _appBarTextStyle,
       ),
       backgroundColor: Colors.blueGrey[700],
@@ -41,35 +41,35 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   // Method to create action icons with refined animations
   List<Widget> _buildActions(context) {
     return [
-      _buildIconButton(Icons.chat, 'Chat', () {
-        Navigator.push(
-          context,
-          PageRouteBuilder(
-            pageBuilder: (context, animation, secondaryAnimation) =>
-                CallsPage(),
-            transitionsBuilder:
-                (context, animation, secondaryAnimation, child) {
-              var fadeAnimation =
-                  Tween(begin: 0.0, end: 1.0).animate(animation);
-              var slideAnimation =
-                  Tween(begin: Offset(1.0, 0.0), end: Offset.zero)
-                      .chain(CurveTween(curve: Curves.easeInOut))
-                      .animate(animation);
+      // _buildIconButton(Icons.chat, 'Chat', () {
+      //   Navigator.push(
+      //     context,
+      //     PageRouteBuilder(
+      //       pageBuilder: (context, animation, secondaryAnimation) =>
+      //           CallsPage(),
+      //       transitionsBuilder:
+      //           (context, animation, secondaryAnimation, child) {
+      //         var fadeAnimation =
+      //             Tween(begin: 0.0, end: 1.0).animate(animation);
+      //         var slideAnimation =
+      //             Tween(begin: Offset(1.0, 0.0), end: Offset.zero)
+      //                 .chain(CurveTween(curve: Curves.easeInOut))
+      //                 .animate(animation);
 
-              return FadeTransition(
-                opacity: fadeAnimation,
-                child: SlideTransition(position: slideAnimation, child: child),
-              );
-            },
-          ),
-        );
-      }, messageCount: 3), // Pass the message count
-      _buildIconButton(Icons.notifications, 'Notifications', () {
-        // You can add navigation to the Notifications screen here
-      }, notificationCount: 5), // Pass the notification count
-      _buildIconButton(Icons.more_vert, 'Filter', () {
-        // Add the filter button action
-      }),
+      //         return FadeTransition(
+      //           opacity: fadeAnimation,
+      //           child: SlideTransition(position: slideAnimation, child: child),
+      //         );
+      //       },
+      //     ),
+      //   );
+      // }, messageCount: 3), // Pass the message count
+      // _buildIconButton(Icons.notifications, 'Notifications', () {
+      //   // You can add navigation to the Notifications screen here
+      // }, notificationCount: 5), // Pass the notification count
+      // _buildIconButton(Icons.more_vert, 'Filter', () {
+      //   // Add the filter button action
+      // }),
     ];
   }
 
