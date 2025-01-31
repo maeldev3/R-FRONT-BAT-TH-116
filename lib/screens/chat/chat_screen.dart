@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:automoto/config.dart';
 import 'package:automoto/pusher_config.dart';
 import 'package:automoto/screens/chat/calls.dart';
+import 'package:automoto/screens/chat/media/receivecallaudio_screen.dart';
+import 'package:automoto/screens/chat/media/signalisation.dart';
 import 'package:automoto/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
@@ -283,7 +285,9 @@ class _ChatScreenState extends State<ChatScreen> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => InitiateCallScreen()),
+                MaterialPageRoute(
+                    builder: (context) =>
+                        CallScreen(callerId: "123", calleeId: "456")),
                 // MaterialPageRoute(builder: (context) => IncomingCallScreen()),
               );
             },
@@ -291,7 +295,13 @@ class _ChatScreenState extends State<ChatScreen> {
           ),
           IconButton(
             icon: Icon(Icons.videocam, color: Colors.black),
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => Signalisation()),
+                // MaterialPageRoute(builder: (context) => IncomingCallScreen()),
+              );
+            },
             splashRadius: 24,
           ),
         ],

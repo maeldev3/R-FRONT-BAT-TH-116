@@ -84,6 +84,9 @@ dependencies:
   pusher_channels_flutter: ^2.5.0
 
   agora_rtc_engine: ^6.0.0
+  sdp_transform: ^0.3.2  # Mise à jour vers la version compatible avec la null safety
+
+
 
 
 

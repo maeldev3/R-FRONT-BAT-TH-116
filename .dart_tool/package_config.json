@@ -590,6 +590,12 @@
       "languageVersion": "3.0"
     },
     {
+      "name": "sdp_transform",
+      "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/sdp_transform-0.3.2",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "search_choices",
       "rootUri": "file:///C:/Users/SBS/AppData/Local/Pub/Cache/hosted/pub.dev/search_choices-2.2.11",
       "packageUri": "lib/",
@@ -872,7 +878,7 @@
       "languageVersion": "3.5"
     }
   ],
-  "generated": "2025-01-29T10:48:08.278508Z",
+  "generated": "2025-01-30T14:36:48.437165Z",
   "generator": "pub",
   "generatorVersion": "3.5.3",
   "flutterRoot": "file:///C:/flutter",

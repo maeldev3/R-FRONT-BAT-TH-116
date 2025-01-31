@@ -423,8 +423,69 @@ class PusherService {
     try {
       await _apiConversations.callrefused(data); // Requête au backend
       debugPrint("Appel refusé envoyé avec succès");
+      await resetPusher(); // Réinitialisation après le refus
     } catch (e) {
       debugPrint("Erreur lors de l'envoi de l'appel refusé : $e");
+    }
+  }
+
+  Future<void> callaccepted(
+      String callId, String callerId, String receiverId) async {
+    final data = {
+      'call_id': callId,
+      'caller_id': callerId,
+      'receiver_id': receiverId,
+    };
+
+    try {
+      await _apiConversations.callaccepted(data); // Requête au backend
+      debugPrint("Appel accepted envoyé avec succès");
+      // await resetPusher(); // Réinitialisation après le refus
+    } catch (e) {
+      debugPrint("Erreur lors de l'envoi de l'appel refusé : $e");
+    }
+  }
+
+  /// **Réinitialisation de Pusher après un refus/acceptation**
+  Future<void> resetPusher() async {
+    try {
+      if (_isConnected) {
+        await pusher.unsubscribe(channelName: "immatriculations.$_currentUser");
+        await pusher.unsubscribe(channelName: "channel-call-refused");
+        await pusher.disconnect();
+        _isConnected = false;
+      }
+      await init(_currentUser);
+      debugPrint("Pusher réinitialisé.");
+    } catch (e) {
+      debugPrint("Erreur lors de la réinitialisation de Pusher : $e");
+    }
+  }
+
+  Future<void> webrtcSendSignale({
+    required String type, // "offer", "answer", "candidate"
+    required String receiverId,
+    String? sdp,
+    String? candidate,
+    String? sdpMid,
+    int? sdpMLineIndex,
+  }) async {
+    final data = {
+      'type': type,
+      'receiver_id': receiverId,
+      if (sdp != null) 'sdp': sdp,
+      if (candidate != null) 'candidate': candidate,
+      if (sdpMid != null) 'sdpMid': sdpMid,
+      if (sdpMLineIndex != null) 'sdpMLineIndex': sdpMLineIndex,
+    };
+
+    try {
+      await _apiConversations.webrtcSendSignale(data); // Envoi au backend
+      // await resetPusher(); // Réinitialisation après le refus
+
+      debugPrint("Signal WebRTC envoyé avec succès : $data");
+    } catch (e) {
+      debugPrint("Erreur lors de l'envoi du signal WebRTC : $e");
     }
   }
 
@@ -506,7 +567,7 @@ class PusherService {
         final context = MyApp.navigatorKey.currentContext;
         if (context != null) {
           // showSimpleDialog(context);
-          showCallDialog(context, "mael", "AA-123BB", _currentUser,
+          showCallDialog(context, "Dev M", "AA-123-BB", _currentUser,
               data['user_id'].toString());
         }
       } catch (e) {
@@ -527,6 +588,13 @@ class PusherService {
       _currentUser, user_id) {
     String imageUrl =
         "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0";
+
+    RTCIceCandidate staticIceCandidate = RTCIceCandidate(
+      "candidate:842163049 1 udp 1677729535 192.168.1.1 3478 typ srflx raddr 0.0.0.0 rport 0", // Exemple de candidate
+      "0", // sdpMid
+      0, // sdpMLineIndex
+    );
+
     showDialog(
       context: context,
       builder: (context) => Dialog(
@@ -616,23 +684,24 @@ class PusherService {
                         padding: EdgeInsets.symmetric(horizontal: 30),
                         minimumSize: Size(120, 60), // Taille plus grande
                       ),
-                      onPressed: () {
-                        // Navigator.pop(context);
-                        // print("Appel accepté");
+                      onPressed: () async {
+                        // await callaccepted(
+                        //     "1", _currentUser.toString(), user_id.toString());
+                        await webrtcSendSignale(
+                          type: "answer",
+                          receiverId: user_id.toString(),
+                          candidate: staticIceCandidate.candidate,
+                          sdpMid: staticIceCandidate.sdpMid,
+                          sdpMLineIndex: staticIceCandidate.sdpMLineIndex,
+                        );
 
-                        // Navigator.push(
-                        //   context,
-                        //   MaterialPageRoute(
-                        //     builder: (context) => ReceivecallaudioScreen(),
-                        //   ),
-                        // );
                         Navigator.push(
                           context,
                           MaterialPageRoute(
                             builder: (context) => ReceiveCallVideo(
                               isCaller: false,
                               userId: "1",
-                              peerId: "1",
+                              peerId: user_id.toString(),
                             ),
                           ),
                         );
@@ -648,119 +717,6 @@ class PusherService {
           ],
         ),
       ),
-    );
-  }
-
-  void _showImmatModal(
-      BuildContext context, Map<String, dynamic> eventData, _currentUser) {
-    final validatedAt = eventData['validated_at'];
-    final receiver = eventData['receiver'] ?? 'Inconnu';
-    final user_id = eventData['user_id'];
-    final clientName = eventData['client_name'] ?? "Nom inconnu";
-    final clientPhoto = eventData['client_photo'] ?? null;
-
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Dialog(
-          insetPadding: EdgeInsets.only(top: 50),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15),
-          ),
-          child: Container(
-            padding: EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Nom du client
-                Text(
-                  clientName,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                SizedBox(height: 5),
-
-                // Animation de l'appel
-                CircleAvatar(
-                  radius: 50,
-                  backgroundImage: clientPhoto != null
-                      ? NetworkImage(clientPhoto)
-                      : AssetImage('assets/default_avatar.png')
-                          as ImageProvider,
-                ),
-                SizedBox(height: 15),
-
-                // Statut de l'appel
-                Text(
-                  "Nouvelle immatriculation validée",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.grey[700],
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                SizedBox(height: 20),
-
-                // Date et réceptionnaire
-                Text(
-                  "Date : $validatedAt\nRécepteur : $receiver",
-                  style: TextStyle(fontSize: 14, color: Colors.black54),
-                  textAlign: TextAlign.center,
-                ),
-                SizedBox(height: 20),
-
-                // Boutons d'action
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    // Bouton Refuser
-                    ElevatedButton.icon(
-                      onPressed: () async {
-                        Navigator.pop(context);
-                        await callrefused(
-                            "1", _currentUser.toString(), user_id.toString());
-                      },
-                      icon: Icon(Icons.cancel, color: Colors.white),
-                      label: Text("Refuser"),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.red,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 25, vertical: 10),
-                      ),
-                    ),
-                    // Bouton Accepter
-                    ElevatedButton.icon(
-                      onPressed: () {
-                        Navigator.pop(context);
-                        debugPrint(
-                            "Action : Acceptée pour l'immatriculation : $receiver");
-                      },
-                      icon: Icon(Icons.check, color: Colors.white),
-                      label: Text("Accepter"),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.green,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 25, vertical: 10),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
     );
   }
 }

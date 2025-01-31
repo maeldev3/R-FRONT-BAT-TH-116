@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:automoto/config.dart';
 import 'package:automoto/pusher_config.dart';
 import 'package:automoto/screens/chat/call/videocall_screen.dart';
+import 'package:automoto/screens/chat/media/receivecallvideo.dart';
 import 'package:automoto/services/auth_service.dart';
 import 'package:automoto/src/get_user_media_sample.dart';
 import 'package:flutter/material.dart';
@@ -65,6 +66,9 @@ class _IncomingCallScreen extends State<IncomingCallScreen> {
 
         // await pusher.subscribe(channelName: "immatriculations.1");
         await pusher.subscribe(channelName: "channel-call-refused");
+        await pusher.subscribe(channelName: "webrtc-signaling.1");
+        // await pusher.subscribe(
+        //     channelName: "webrtc-signaling.${_currentUser.toString()}");
 
         await pusher.connect();
         setState(() {
@@ -90,12 +94,42 @@ class _IncomingCallScreen extends State<IncomingCallScreen> {
     try {
       await _apiConversations.callrefused(data); // Requête au backend
       debugPrint("Appel refusé envoyé avec succès");
+      resetPusher();
     } catch (e) {
       debugPrint("Erreur lors de l'envoi de l'appel refusé : $e");
     }
   }
 
   Future<void> _onEvent(PusherEvent event) async {
+    print('event incomming $event');
+    if (event.eventName == 'call.accepted') {
+      print('call accepted');
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => ReceiveCallVideo(
+            isCaller: true,
+            userId: _currentUser.toString(),
+            peerId: "1",
+          ),
+        ),
+      );
+    }
+
+    if (event.eventName == 'webrtc.signal') {
+      print('webrtc.signal');
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => ReceiveCallVideo(
+            isCaller: true,
+            userId: _currentUser.toString(),
+            peerId: "1",
+          ),
+        ),
+      );
+    }
+
     // Vérifiez si l'événement est `call.refused`
     if (event.eventName == 'call.refused') {
       try {
@@ -127,6 +161,22 @@ class _IncomingCallScreen extends State<IncomingCallScreen> {
         // debugPrint("Erreur lors du traitement de l'événement : $e");
         debugPrint(stackTrace.toString());
       }
+    }
+  }
+
+  /// **Réinitialisation de Pusher après un refus/acceptation**
+  Future<void> resetPusher() async {
+    try {
+      if (_isConnected) {
+        await pusher.unsubscribe(channelName: "immatriculations.$_currentUser");
+        await pusher.unsubscribe(channelName: "channel-call-refused");
+        await pusher.disconnect();
+        _isConnected = false;
+      }
+      // initPusher();
+      debugPrint("Pusher réinitialisé.");
+    } catch (e) {
+      debugPrint("Erreur lors de la réinitialisation de Pusher : $e");
     }
   }
 

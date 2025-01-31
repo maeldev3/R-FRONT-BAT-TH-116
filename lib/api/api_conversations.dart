@@ -181,4 +181,44 @@ class ApiConversations {
           'Error sending message: $e'); // Lance une exception en cas d'erreur
     }
   }
+
+  Future<dynamic> webrtcSendSignale(data) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$apiUrl/webrtc/send-signal'),
+        headers: await authService.getHeaders(),
+        body: jsonEncode(data), // Sérialise le message en JSON
+      );
+
+      if (response.statusCode == 200) {
+        final responseData = json.decode(response.body); // Décode la réponse
+        return responseData; // Retourne le message sauvegardé avec l'ID mis à jour
+      } else {
+        throw Exception('Failed to send message');
+      }
+    } catch (e) {
+      throw Exception(
+          'Error sending message: $e'); // Lance une exception en cas d'erreur
+    }
+  }
+
+  Future<dynamic> callaccepted(data) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$apiUrl/chat/call-accepted'),
+        headers: await authService.getHeaders(),
+        body: jsonEncode(data), // Sérialise le message en JSON
+      );
+
+      if (response.statusCode == 200) {
+        final responseData = json.decode(response.body); // Décode la réponse
+        return responseData; // Retourne le message sauvegardé avec l'ID mis à jour
+      } else {
+        throw Exception('Failed to send message');
+      }
+    } catch (e) {
+      throw Exception(
+          'Error sending message: $e'); // Lance une exception en cas d'erreur
+    }
+  }
 }

@@ -1,311 +1,267 @@
-import 'dart:core';
-import 'dart:io';
-import 'dart:math';
-
-import 'package:flutter/foundation.dart';
+import 'dart:convert';
+import 'package:automoto/api/api_conversations.dart';
+import 'package:automoto/config.dart';
+import 'package:automoto/pusher_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 
-/*
- * getUserMedia sample
- */
-class ReceivecallaudioScreen extends StatefulWidget {
-  static String tag = 'appel_audio_video';
+class CallScreen extends StatefulWidget {
+  final String callerId, calleeId;
+  final dynamic offer;
+
+  const CallScreen({
+    super.key,
+    this.offer,
+    required this.callerId,
+    required this.calleeId,
+  });
 
   @override
-  _GetUserMediaSampleState createState() => _GetUserMediaSampleState();
+  State<CallScreen> createState() => _CallScreenState();
 }
 
-class _GetUserMediaSampleState extends State<ReceivecallaudioScreen> {
+class _CallScreenState extends State<CallScreen> {
+  late PusherChannelsFlutter pusher;
+  final RTCVideoRenderer _localRTCVideoRenderer = RTCVideoRenderer();
+  final RTCVideoRenderer _remoteRTCVideoRenderer = RTCVideoRenderer();
   MediaStream? _localStream;
-  final _localRenderer = RTCVideoRenderer();
-  bool _inCalling = false;
-  bool _isTorchOn = false;
-  bool _isFrontCamera = true;
-  MediaRecorder? _mediaRecorder;
-  bool _isAudioMuted = false;
-  bool _isVideoMuted = false;
-  bool get _isRec => _mediaRecorder != null;
-
-  List<MediaDeviceInfo>? _mediaDevicesList;
-
+  RTCPeerConnection? _rtcPeerConnection;
+  bool isAudioOn = true, isVideoOn = true, isFrontCameraSelected = true;
+  final ApiConversations _apiConversations = ApiConversations();
   @override
   void initState() {
     super.initState();
-    initRenderers();
-    navigator.mediaDevices.ondevicechange = (event) async {
-      print('++++++ ondevicechange ++++++');
-      _mediaDevicesList = await navigator.mediaDevices.enumerateDevices();
-    };
-    _makeCall();
+    _localRTCVideoRenderer.initialize();
+    _remoteRTCVideoRenderer.initialize();
+    _setupPusher();
+    _setupPeerConnection();
+    _getUserMedia();
   }
 
-  @override
-  void deactivate() {
-    super.deactivate();
-    if (_inCalling) {
-      _hangUp();
-    }
-    _localRenderer.dispose();
-    navigator.mediaDevices.ondevicechange = null;
-  }
-
-  void initRenderers() async {
-    await _localRenderer.initialize();
-  }
-
-  // Platform messages are asynchronous, so we initialize in an async method.
-  void _makeCall() async {
-    final mediaConstraints = <String, dynamic>{
-      'audio': false,
-      'video': {
-        'mandatory': {
-          'minWidth':
-              '640', // Provide your own width, height and frame rate here
-          'minHeight': '480',
-          'minFrameRate': '30',
-        },
-        'facingMode': 'user',
-        'optional': [],
-      }
-    };
-
+  Future<void> _setupPusher() async {
     try {
-      var stream = await navigator.mediaDevices.getUserMedia(mediaConstraints);
-      _mediaDevicesList = await navigator.mediaDevices.enumerateDevices();
-      _localStream = stream;
-      _localRenderer.srcObject = _localStream;
+      pusher = PusherChannelsFlutter();
+      await pusher.init(
+        apiKey: PusherConfig.apiKey,
+        cluster: PusherConfig.cluster,
+        useTLS: PusherConfig.useTLS,
+        authEndpoint: '${AppConfig.baseUrl}/pusher/auth',
+        onEvent: _onEvent,
+      );
+      await pusher.subscribe(channelName: "webrtc-signaling.1");
+      debugPrint('Connecté à Pusher sur : webrtc-signaling.${widget.calleeId}');
     } catch (e) {
-      print(e.toString());
+      debugPrint("Erreur d'initialisation de Pusher: $e");
     }
-    if (!mounted) return;
+  }
 
-    setState(() {
-      _inCalling = true;
+  Future<void> _setupPeerConnection() async {
+    _rtcPeerConnection = await createPeerConnection({
+      'iceServers': [
+        {
+          'urls': [
+            'stun:stun1.l.google.com:19302',
+            'stun:stun2.l.google.com:19302'
+          ]
+        }
+      ]
     });
-  }
 
-  void _hangUp() async {
-    try {
-      if (kIsWeb) {
-        _localStream?.getTracks().forEach((track) => track.stop());
-      }
-      await _localStream?.dispose();
-      _localRenderer.srcObject = null;
-      setState(() {
-        _inCalling = false;
-      });
-    } catch (e) {
-      print(e.toString());
-    }
-  }
+    _localStream = await navigator.mediaDevices.getUserMedia({
+      'audio': isAudioOn,
+      'video': isVideoOn
+          ? {'facingMode': isFrontCameraSelected ? 'user' : 'environment'}
+          : false,
+    });
 
-  void _toggleAudio() {
-    if (_localStream != null) {
-      var audioTrack = _localStream!.getAudioTracks().first;
-      audioTrack.enabled = !audioTrack.enabled;
-      setState(() {
-        _isAudioMuted = !audioTrack.enabled;
-      });
-    }
-  }
+    _localStream?.getTracks().forEach((track) {
+      _rtcPeerConnection?.addTrack(track, _localStream!);
+    });
 
-  void _toggleVideo() {
-    if (_localStream != null) {
-      var videoTrack = _localStream!.getVideoTracks().first;
-      videoTrack.enabled = !videoTrack.enabled;
-      setState(() {
-        _isVideoMuted = !videoTrack.enabled;
-      });
-    }
-  }
-
-  void _startRecording() async {
-    if (_localStream == null) throw Exception('Stream is not initialized');
-    if (Platform.isIOS) {
-      print('Recording is not available on iOS');
-      return;
-    }
-    // TODO(rostopira): request write storage permission
-    final storagePath = await getExternalStorageDirectory();
-    if (storagePath == null) throw Exception('Can\'t find storagePath');
-
-    final filePath = storagePath.path + '/webrtc_sample/test.mp4';
-    _mediaRecorder = MediaRecorder();
+    _localRTCVideoRenderer.srcObject = _localStream;
     setState(() {});
 
-    final videoTrack = _localStream!
-        .getVideoTracks()
-        .firstWhere((track) => track.kind == 'video');
-    await _mediaRecorder!.start(
-      filePath,
-      videoTrack: videoTrack,
-    );
-  }
+    _rtcPeerConnection!.onIceCandidate = (RTCIceCandidate candidate) {
+      if (candidate.candidate != null) {
+        _sendSignal({
+          "type": "candidate",
+          "candidate": candidate.candidate,
+          "sdpMid": candidate.sdpMid,
+          "sdpMLineIndex": candidate.sdpMLineIndex,
+        });
+      }
+    };
 
-  void _stopRecording() async {
-    await _mediaRecorder?.stop();
-    setState(() {
-      _mediaRecorder = null;
-    });
-  }
+    if (widget.offer != null) {
+      await _rtcPeerConnection!.setRemoteDescription(
+        RTCSessionDescription(widget.offer["sdp"], widget.offer["type"]),
+      );
 
-  void onViewFinderTap(TapDownDetails details, BoxConstraints constraints) {
-    final point = Point<double>(
-      details.localPosition.dx / constraints.maxWidth,
-      details.localPosition.dy / constraints.maxHeight,
-    );
-    Helper.setFocusPoint(_localStream!.getVideoTracks().first, point);
-    Helper.setExposurePoint(_localStream!.getVideoTracks().first, point);
-  }
+      RTCSessionDescription answer = await _rtcPeerConnection!.createAnswer();
+      await _rtcPeerConnection!.setLocalDescription(answer);
 
-  void _toggleTorch() async {
-    if (_localStream == null) throw Exception('Stream is not initialized');
-
-    final videoTrack = _localStream!
-        .getVideoTracks()
-        .firstWhere((track) => track.kind == 'video');
-    final has = await videoTrack.hasTorch();
-    if (has) {
-      print('[TORCH] Current camera supports torch mode');
-      setState(() => _isTorchOn = !_isTorchOn);
-      await videoTrack.setTorch(_isTorchOn);
-      print('[TORCH] Torch state is now ${_isTorchOn ? 'on' : 'off'}');
-    } else {
-      print('[TORCH] Current camera does not support torch mode');
+      _sendSignal({
+        "type": "answer",
+        "sdp": answer.sdp,
+      });
     }
   }
 
-  void setZoom(double zoomLevel) async {
-    if (_localStream == null) throw Exception('Stream is not initialized');
-    // await videoTrack.setZoom(zoomLevel); //Use it after published webrtc_interface 1.1.1
+  Future<void> _onEvent(PusherEvent event) async {
+    debugPrint('Event reçu: ${event.eventName}');
+    try {
+      Map<String, dynamic> data = jsonDecode(event.data);
 
-    // before the release, use can just call native method directly.
-    final videoTrack = _localStream!
-        .getVideoTracks()
-        .firstWhere((track) => track.kind == 'video');
-    await Helper.setZoom(videoTrack, zoomLevel);
+      switch (data["type"]) {
+        case "offer":
+          await _rtcPeerConnection?.setRemoteDescription(
+              RTCSessionDescription(data["sdp"], "offer"));
+          await _makeAnswer();
+          break;
+        case "answer":
+          await _rtcPeerConnection?.setRemoteDescription(
+              RTCSessionDescription(data["sdp"], "answer"));
+          break;
+        case "candidate":
+          RTCIceCandidate candidate = RTCIceCandidate(
+              data["candidate"], data["sdpMid"], data["sdpMLineIndex"]);
+          await _rtcPeerConnection?.addCandidate(candidate);
+          break;
+      }
+    } catch (e) {
+      debugPrint("Erreur gestion événement Pusher: $e");
+    }
   }
 
-  void _switchCamera() async {
-    if (_localStream == null) throw Exception('Stream is not initialized');
+  Future<void> _sendSignal(Map<String, dynamic> signalData) async {
+    signalData["callerId"] = widget.callerId;
+    signalData["calleeId"] = widget.calleeId;
+    try {
+      await _apiConversations.webrtcSendSignale(signalData);
+      debugPrint("WebRTC signal envoyé: $signalData");
+    } catch (e) {
+      debugPrint("Erreur lors de l'envoi du signal WebRTC: $e");
+    }
+  }
 
-    final videoTrack = _localStream!
-        .getVideoTracks()
-        .firstWhere((track) => track.kind == 'video');
-    await Helper.switchCamera(videoTrack);
-    setState(() {
-      _isFrontCamera = _isFrontCamera;
+  Future<void> _makeAnswer() async {
+    RTCSessionDescription answer = await _rtcPeerConnection!.createAnswer();
+    await _rtcPeerConnection!.setLocalDescription(answer);
+
+    _sendSignal({
+      "type": "answer",
+      "sdp": answer.sdp,
     });
   }
 
-  void _captureFrame() async {
-    if (_localStream == null) throw Exception('Stream is not initialized');
+  void _leaveCall() {
+    Navigator.pop(context);
+  }
 
-    final videoTrack = _localStream!
-        .getVideoTracks()
-        .firstWhere((track) => track.kind == 'video');
-    final frame = await videoTrack.captureFrame();
-    await showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-              content:
-                  Image.memory(frame.asUint8List(), height: 720, width: 1280),
-              actions: <Widget>[
-                TextButton(
-                  onPressed: Navigator.of(context, rootNavigator: true).pop,
-                  child: Text('OK'),
-                )
-              ],
-            ));
+  void _toggleMic() {
+    isAudioOn = !isAudioOn;
+    _localStream?.getAudioTracks().forEach((track) {
+      track.enabled = isAudioOn;
+    });
+    setState(() {});
+  }
+
+  void _toggleCamera() {
+    isVideoOn = !isVideoOn;
+    _localStream?.getVideoTracks().forEach((track) {
+      track.enabled = isVideoOn;
+    });
+    setState(() {});
+  }
+
+  void _switchCamera() {
+    isFrontCameraSelected = !isFrontCameraSelected;
+    _localStream?.getVideoTracks().forEach((track) {
+      track.switchCamera();
+    });
+    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('GetUserMedia API Test'),
-        actions: _inCalling
-            ? <Widget>[
-                IconButton(
-                  icon: Icon(_isAudioMuted ? Icons.mic_off : Icons.mic),
-                  onPressed: _toggleAudio,
-                ),
-                IconButton(
-                  icon:
-                      Icon(_isVideoMuted ? Icons.videocam_off : Icons.videocam),
-                  onPressed: _toggleVideo,
-                ),
-                IconButton(
-                  icon: Icon(_isTorchOn ? Icons.flash_off : Icons.flash_on),
-                  onPressed: _toggleTorch,
-                ),
-                IconButton(
-                  icon: Icon(Icons.switch_video),
-                  onPressed: _switchCamera,
-                ),
-                IconButton(
-                  icon: Icon(Icons.camera),
-                  onPressed: _captureFrame,
-                ),
-                IconButton(
-                  icon: Icon(_isRec ? Icons.stop : Icons.fiber_manual_record),
-                  onPressed: _isRec ? _stopRecording : _startRecording,
-                ),
-                PopupMenuButton<String>(
-                  onSelected: _selectAudioOutput,
-                  itemBuilder: (BuildContext context) {
-                    if (_mediaDevicesList != null) {
-                      return _mediaDevicesList!
-                          .where((device) => device.kind == 'audiooutput')
-                          .map((device) {
-                        return PopupMenuItem<String>(
-                          value: device.deviceId,
-                          child: Text(device.label),
-                        );
-                      }).toList();
-                    }
-                    return [];
-                  },
-                ),
-              ]
-            : null,
+      backgroundColor: Theme.of(context).colorScheme.background,
+      appBar: AppBar(title: const Text("P2P Call App")),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: Stack(
+                children: [
+                  RTCVideoView(
+                    _remoteRTCVideoRenderer,
+                    objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitCover,
+                  ),
+                  Positioned(
+                    right: 20,
+                    bottom: 20,
+                    child: SizedBox(
+                      height: 150,
+                      width: 120,
+                      child: RTCVideoView(
+                        _localRTCVideoRenderer,
+                        mirror: isFrontCameraSelected,
+                        objectFit:
+                            RTCVideoViewObjectFit.RTCVideoViewObjectFitCover,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  IconButton(
+                      icon: Icon(isAudioOn ? Icons.mic : Icons.mic_off),
+                      onPressed: _toggleMic),
+                  IconButton(
+                      icon: const Icon(Icons.call_end),
+                      iconSize: 30,
+                      onPressed: _leaveCall),
+                  IconButton(
+                      icon: const Icon(Icons.cameraswitch),
+                      onPressed: _switchCamera),
+                  IconButton(
+                      icon:
+                          Icon(isVideoOn ? Icons.videocam : Icons.videocam_off),
+                      onPressed: _toggleCamera),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
-      body: OrientationBuilder(
-        builder: (context, orientation) {
-          return Center(
-              child: Container(
-            margin: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 0.0),
-            width: MediaQuery.of(context).size.width,
-            height: MediaQuery.of(context).size.height,
-            decoration: BoxDecoration(color: Colors.black54),
-            child: LayoutBuilder(
-                builder: (BuildContext context, BoxConstraints constraints) {
-              return GestureDetector(
-                onScaleStart: (details) {},
-                onScaleUpdate: (details) {
-                  if (details.scale != 1.0) {
-                    setZoom(details.scale);
-                  }
-                },
-                onTapDown: (TapDownDetails details) =>
-                    onViewFinderTap(details, constraints),
-                child: RTCVideoView(_localRenderer, mirror: false),
-              );
-            }),
-          ));
-        },
-      ),
-      // floatingActionButton: FloatingActionButton(
-      //   onPressed: _inCalling ? _hangUp : _makeCall,
-      //   tooltip: _inCalling ? 'Hangup' : 'Call',
-      //   child: Icon(_inCalling ? Icons.call_end : Icons.phone),
-      // ),
     );
   }
 
-  void _selectAudioOutput(String deviceId) {
-    _localRenderer.audioOutput(deviceId);
+  _getUserMedia() async {
+    final Map<String, dynamic> mediaConstraints = {
+      'audio': true,
+      'video': {
+        'facingMode': 'user',
+      }
+    };
+
+    MediaStream stream =
+        await navigator.mediaDevices.getUserMedia(mediaConstraints);
+    _localRTCVideoRenderer.srcObject = stream;
+  }
+
+  @override
+  void dispose() {
+    _localRTCVideoRenderer.dispose();
+    _remoteRTCVideoRenderer.dispose();
+    _localStream?.dispose();
+    _rtcPeerConnection?.dispose();
+    super.dispose();
   }
 }

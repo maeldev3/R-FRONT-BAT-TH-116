@@ -1,156 +1,10 @@
-// import 'package:flutter/material.dart';
-// import 'package:flutter_webrtc/flutter_webrtc.dart';
-// import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
+import 'dart:async';
+import 'dart:convert';
 
-// class Receivecallvideo extends StatefulWidget {
-//   final bool isCaller;
-//   final String userId;
-//   final String peerId;
-
-//   const Receivecallvideo(
-//       {super.key,
-//       required this.isCaller,
-//       required this.userId,
-//       required this.peerId});
-
-//   @override
-//   _VideoCallScreenState createState() => _VideoCallScreenState();
-// }
-
-// class _VideoCallScreenState extends State<Receivecallvideo> {
-//   late PusherChannelsFlutter pusher;
-//   RTCPeerConnection? _peerConnection;
-//   MediaStream? _localStream;
-//   final _localRenderer = RTCVideoRenderer();
-//   final _remoteRenderer = RTCVideoRenderer();
-
-//   @override
-//   void initState() {
-//     super.initState();
-//     _initRenderers();
-//     _setupPusher();
-//     _createPeerConnection().then((_) {
-//       if (widget.isCaller) {
-//         _makeOffer();
-//       }
-//     });
-//   }
-
-//   @override
-//   void dispose() {
-//     _localRenderer.dispose();
-//     _remoteRenderer.dispose();
-//     _peerConnection?.close();
-//     pusher = PusherChannelsFlutter.getInstance();
-
-//     if (_localRenderer != null) {
-//       _localRenderer.dispose();
-//     }
-//     navigator.mediaDevices.ondevicechange = null;
-//     super.dispose();
-//   }
-
-//   Future<void> _initRenderers() async {
-//     await _localRenderer.initialize();
-
-//     await _localRenderer.initialize();
-//     if (mounted) {
-//       setState(() async {
-//         await _remoteRenderer.initialize();
-//       });
-//     }
-//   }
-
-//   Future<void> _setupPusher() async {
-//     pusher = PusherChannelsFlutter();
-//     await pusher.init(
-//       apiKey: "your_pusher_key",
-//       cluster: "your_cluster",
-//       onEvent: (event) async {
-//         Map<String, dynamic> data = event.data;
-//         if (data["type"] == "offer") {
-//           await _peerConnection?.setRemoteDescription(
-//               RTCSessionDescription(data["sdp"], data["type"]));
-//           _makeAnswer();
-//         } else if (data["type"] == "answer") {
-//           await _peerConnection?.setRemoteDescription(
-//               RTCSessionDescription(data["sdp"], data["type"]));
-//         } else if (data["type"] == "candidate") {
-//           RTCIceCandidate candidate = RTCIceCandidate(
-//               data["candidate"], data["sdpMid"], data["sdpMLineIndex"]);
-//           await _peerConnection?.addCandidate(candidate);
-//         }
-//       },
-//     );
-//     await pusher.subscribe(channelName: "immatriculations.1");
-//   }
-
-//   Future<void> _createPeerConnection() async {
-//     _peerConnection = await createPeerConnection({
-//       "iceServers": [
-//         {"urls": "stun:stun.l.google.com:19302"}
-//       ]
-//     }, {});
-//     _localStream = await navigator.mediaDevices
-//         .getUserMedia({"video": true, "audio": true});
-//     _localRenderer.srcObject = _localStream;
-//     _localStream?.getTracks().forEach((track) {
-//       _peerConnection?.addTrack(track, _localStream!);
-//     });
-//     _peerConnection?.onTrack = (event) {
-//       setState(() {
-//         _remoteRenderer.srcObject = event.streams[0];
-//       });
-//     };
-//   }
-
-//   Future<void> _makeOffer() async {
-//     RTCSessionDescription offer = await _peerConnection!.createOffer();
-//     await _peerConnection!.setLocalDescription(offer);
-//     _sendSignal("offer", offer);
-//   }
-
-//   Future<void> _makeAnswer() async {
-//     RTCSessionDescription answer = await _peerConnection!.createAnswer();
-//     await _peerConnection!.setLocalDescription(answer);
-//     _sendSignal("answer", answer);
-//   }
-
-//   Future<void> _sendSignal(
-//       String type, RTCSessionDescription description) async {
-//     // await pusher.trigger(
-//     //   "private-call-${widget.peerId}", // Nom du canal sans clé "channelName"
-//     //   "client-webrtc-signal",
-//     //   {"type": type, "sdp": description.sdp},
-//     // );
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(
-//           title: Text(
-//               widget.isCaller ? "Calling ${widget.peerId}" : "Incoming Call")),
-//       body: Column(
-//         children: [
-//           Expanded(child: RTCVideoView(_localRenderer, mirror: true)),
-//           Expanded(child: RTCVideoView(_remoteRenderer)),
-//           Row(
-//             mainAxisAlignment: MainAxisAlignment.center,
-//             children: [
-//               FloatingActionButton(
-//                 onPressed: () => _peerConnection?.close(),
-//                 backgroundColor: Colors.red,
-//                 child: Icon(Icons.call_end),
-//               ),
-//             ],
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-
+import 'package:automoto/api/api_conversations.dart';
+import 'package:automoto/config.dart';
+import 'package:automoto/pusher_config.dart';
+import 'package:automoto/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
@@ -160,171 +14,269 @@ class ReceiveCallVideo extends StatefulWidget {
   final String userId;
   final String peerId;
 
-  const ReceiveCallVideo(
-      {super.key,
-      required this.isCaller,
-      required this.userId,
-      required this.peerId});
+  const ReceiveCallVideo({
+    Key? key,
+    required this.isCaller,
+    required this.userId,
+    required this.peerId,
+  }) : super(key: key);
 
   @override
-  _VideoCallScreenState createState() => _VideoCallScreenState();
+  _ReceiveCallVideoState createState() => _ReceiveCallVideoState();
 }
 
-class _VideoCallScreenState extends State<ReceiveCallVideo> {
+class _ReceiveCallVideoState extends State<ReceiveCallVideo> {
   late PusherChannelsFlutter pusher;
   RTCPeerConnection? _peerConnection;
   MediaStream? _localStream;
   MediaStream? _remoteStream;
-  final _localRenderer = RTCVideoRenderer();
-  final _remoteRenderer = RTCVideoRenderer();
+  final RTCVideoRenderer _localRenderer = RTCVideoRenderer();
+  final RTCVideoRenderer _remoteRenderer = RTCVideoRenderer();
   bool isVideoEnabled = true;
+  bool isAudioEnabled = true;
+  bool isFrontCamera = true;
+  int callDuration = 0;
+  Timer? _callTimer;
+
+  final AuthService authService = AuthService();
+  final ApiConversations _apiConversations = ApiConversations();
 
   @override
   void initState() {
     super.initState();
-    _initRenderers();
-    _setupPusher();
-    _createPeerConnection().then((_) {
-      if (widget.isCaller) {
-        _makeOffer();
-      }
-    });
+    _initialize();
+    print('user id ${widget.userId}');
+  }
+
+  Future<void> _initialize() async {
+    await _initRenderers();
+    await _setupPusher();
+    await _createPeerConnection();
+    if (widget.isCaller) {
+      await _makeOffer();
+    }
+    _startTimer();
   }
 
   @override
   void dispose() {
-    _localRenderer.dispose();
-    _remoteRenderer.dispose();
-    _peerConnection?.close();
-    pusher = PusherChannelsFlutter.getInstance();
-
+    _disposeResources();
     super.dispose();
   }
 
   Future<void> _initRenderers() async {
-    await _localRenderer.initialize();
-    await _remoteRenderer.initialize();
-    if (mounted) {
-      setState(() {});
+    try {
+      await _localRenderer.initialize();
+      await _remoteRenderer.initialize();
+      if (mounted) setState(() {});
+    } catch (e) {
+      debugPrint("Error initializing renderers: $e");
     }
   }
 
   Future<void> _setupPusher() async {
-    pusher = PusherChannelsFlutter();
-    await pusher.init(
-      apiKey: "your_pusher_key",
-      cluster: "your_cluster",
-      onEvent: (event) async {
-        Map<String, dynamic> data = event.data;
-        if (data["type"] == "offer") {
-          await _peerConnection?.setRemoteDescription(
-              RTCSessionDescription(data["sdp"], data["type"]));
-          _makeAnswer();
-        } else if (data["type"] == "answer") {
-          await _peerConnection?.setRemoteDescription(
-              RTCSessionDescription(data["sdp"], data["type"]));
-        } else if (data["type"] == "candidate") {
-          RTCIceCandidate candidate = RTCIceCandidate(
-              data["candidate"], data["sdpMid"], data["sdpMLineIndex"]);
-          await _peerConnection?.addCandidate(candidate);
-        }
-      },
-    );
-    await pusher.subscribe(channelName: "immatriculations.1");
-  }
-
-  Future<void> _createPeerConnection() async {
-    _peerConnection = await createPeerConnection({
-      "iceServers": [
-        {"urls": "stun:stun.l.google.com:19302"}
-      ]
-    }, {});
-
-    _localStream = await navigator.mediaDevices
-        .getUserMedia({"video": true, "audio": true});
-    _localRenderer.srcObject = _localStream;
-    _localStream?.getTracks().forEach((track) {
-      _peerConnection?.addTrack(track, _localStream!);
-    });
-
-    _peerConnection?.onTrack = (event) {
-      setState(() {
-        _remoteRenderer.srcObject = event.streams[0];
-      });
-    };
+    try {
+      pusher = PusherChannelsFlutter();
+      await pusher.init(
+        apiKey: PusherConfig.apiKey,
+        cluster: PusherConfig.cluster,
+        useTLS: PusherConfig.useTLS,
+        authEndpoint: '${AppConfig.baseUrl}/pusher/auth',
+        onEvent: _onEvent,
+      );
+      await pusher.subscribe(channelName: "webrtc-signaling.${widget.userId}");
+      debugPrint(
+          'Connected to Pusher channel: webrtc-signaling.${widget.userId}');
+    } catch (e) {
+      debugPrint("Error setting up Pusher: $e");
+    }
   }
 
   Future<void> _makeOffer() async {
     RTCSessionDescription offer = await _peerConnection!.createOffer();
     await _peerConnection!.setLocalDescription(offer);
-    _sendSignal("offer", offer);
+    _sendSignal({"type": "offer", "sdp": offer.sdp});
   }
 
   Future<void> _makeAnswer() async {
     RTCSessionDescription answer = await _peerConnection!.createAnswer();
     await _peerConnection!.setLocalDescription(answer);
-    _sendSignal("answer", answer);
+    _sendSignal({"type": "answer", "sdp": answer.sdp});
   }
 
-  Future<void> _sendSignal(
-      String type, RTCSessionDescription description) async {
-    // await pusher.trigger(
-    //   "private-call-${widget.peerId}", // Nom du canal sans clé "channelName"
-    //   "client-webrtc-signal",
-    //   {"type": type, "sdp": description.sdp},
-    // );
+  Future<void> _sendSignal(Map<String, dynamic> signalData) async {
+    try {
+      await _apiConversations.webrtcSendSignale(signalData);
+      debugPrint("WebRTC signal sent: $signalData");
+    } catch (e) {
+      debugPrint("Error sending WebRTC signal: $e");
+    }
+  }
+
+  Future<void> _onEvent(PusherEvent event) async {
+    debugPrint('Event received: ${event.eventName}');
+    try {
+      Map<String, dynamic> data = jsonDecode(event.data);
+      switch (data["type"]) {
+        case "offer":
+          await _peerConnection?.setRemoteDescription(
+              RTCSessionDescription(data["sdp"], "offer"));
+          await _makeAnswer();
+          break;
+        case "answer":
+          await _peerConnection?.setRemoteDescription(
+              RTCSessionDescription(data["sdp"], "answer"));
+          break;
+        case "candidate":
+          RTCIceCandidate candidate = RTCIceCandidate(
+              data["candidate"], data["sdpMid"], data["sdpMLineIndex"]);
+          await _peerConnection?.addCandidate(candidate);
+          break;
+      }
+    } catch (e) {
+      debugPrint("Error handling Pusher event: $e");
+    }
+  }
+
+  Future<void> _createPeerConnection() async {
+    try {
+      _peerConnection = await createPeerConnection({
+        "iceServers": [
+          {"urls": "stun:stun.l.google.com:19302"},
+          {
+            "urls": "turn:your.turn.server",
+            "username": "user",
+            "credential": "password"
+          }
+        ]
+      });
+
+      _peerConnection!.onIceCandidate = (RTCIceCandidate candidate) {
+        print('candidate.candidate');
+        if (candidate.candidate != null) {
+          debugPrint("New ICE Candidate: ${candidate.toMap()}");
+          _sendSignal({
+            "type": "candidate",
+            "candidate": candidate.candidate,
+            "sdpMid": candidate.sdpMid,
+            "sdpMLineIndex": candidate.sdpMLineIndex,
+          });
+        }
+      };
+
+      _localStream = await navigator.mediaDevices
+          .getUserMedia({"video": true, "audio": true});
+      _localRenderer.srcObject = _localStream;
+      _localStream?.getTracks().forEach((track) {
+        _peerConnection?.addTrack(track, _localStream!);
+      });
+
+      _peerConnection!.onTrack = (RTCTrackEvent event) {
+        if (event.streams.isNotEmpty) {
+          setState(() {
+            _remoteStream = event.streams.first;
+            _remoteRenderer.srcObject = _remoteStream;
+          });
+        }
+      };
+    } catch (e) {
+      debugPrint("Error creating peer connection: $e");
+    }
+  }
+
+  void _startTimer() {
+    _callTimer = Timer.periodic(Duration(seconds: 1), (timer) {
+      setState(() {
+        callDuration++;
+      });
+    });
   }
 
   void _toggleVideo() {
     setState(() {
       isVideoEnabled = !isVideoEnabled;
-      _localStream?.getVideoTracks().forEach((track) {
-        track.enabled = isVideoEnabled;
-      });
+    });
+    _localStream?.getVideoTracks().forEach((track) {
+      track.enabled = isVideoEnabled;
     });
   }
 
   void _toggleAudio() {
+    setState(() {
+      isAudioEnabled = !isAudioEnabled;
+    });
     _localStream?.getAudioTracks().forEach((track) {
-      track.enabled = !track.enabled;
+      track.enabled = isAudioEnabled;
     });
   }
 
+  void _switchCamera() async {
+    if (_localStream != null) {
+      for (var track in _localStream!.getVideoTracks()) {
+        await track.switchCamera();
+      }
+      setState(() {
+        isFrontCamera = !isFrontCamera;
+      });
+    }
+  }
+
+  Future<void> _disposeResources() async {
+    _callTimer?.cancel();
+    await _peerConnection?.close();
+    await _localStream?.dispose();
+    await _remoteStream?.dispose();
+    await _localRenderer.dispose();
+    await _remoteRenderer.dispose();
+    pusher.disconnect();
+  }
+
   void _endCall() {
-    _peerConnection?.close();
+    _disposeResources();
     Navigator.of(context).pop();
+  }
+
+  String _formatDuration(int seconds) {
+    int minutes = seconds ~/ 60;
+    int remainingSeconds = seconds % 60;
+    return '${minutes.toString().padLeft(2, '0')}:${remainingSeconds.toString().padLeft(2, '0')}';
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-          title: Text(
-              widget.isCaller ? "Calling ${widget.peerId}" : "Incoming Call")),
+        title: Column(
+          children: [
+            Text(
+                widget.isCaller ? "Calling ${widget.peerId}" : "Incoming Call"),
+            Text(_formatDuration(callDuration), style: TextStyle(fontSize: 14)),
+          ],
+        ),
+      ),
       body: Column(
         children: [
-          Expanded(child: RTCVideoView(_localRenderer, mirror: true)),
+          Expanded(child: RTCVideoView(_localRenderer, mirror: isFrontCamera)),
           Expanded(child: RTCVideoView(_remoteRenderer)),
           Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              FloatingActionButton(
-                onPressed: _toggleAudio,
-                backgroundColor: Colors.green,
-                child: Icon(Icons.mic),
-              ),
-              SizedBox(width: 10),
-              FloatingActionButton(
-                onPressed: _toggleVideo,
-                backgroundColor: isVideoEnabled ? Colors.blue : Colors.grey,
-                child:
+              IconButton(
+                icon:
                     Icon(isVideoEnabled ? Icons.videocam : Icons.videocam_off),
+                onPressed: _toggleVideo,
               ),
-              SizedBox(width: 10),
-              FloatingActionButton(
+              IconButton(
+                icon: Icon(isAudioEnabled ? Icons.mic : Icons.mic_off),
+                onPressed: _toggleAudio,
+              ),
+              IconButton(
+                icon: Icon(Icons.switch_camera),
+                onPressed: _switchCamera,
+              ),
+              IconButton(
+                icon: Icon(Icons.call_end, color: Colors.red),
                 onPressed: _endCall,
-                backgroundColor: Colors.red,
-                child: Icon(Icons.call_end),
               ),
             ],
           ),

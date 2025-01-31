@@ -481,42 +481,42 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              RichText(
-                  text: TextSpan(
-                      text: "Presentation: ",
-                      style: const TextStyle(fontSize: 15, color: Colors.black),
-                      children: [
-                    TextSpan(
-                      text: 'daddymotors.com',
-                      style: const TextStyle(
-                        color: Colors.blue,
-                        fontSize: 14,
-                        decoration: TextDecoration.underline,
-                      ),
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () {
-                          _showModal(context, "DaddyMotors.com",
-                              "DaddyMotors.com révolutionne le monde des véhicules terrestres à moteur en regroupant sur une seule plateforme : des services innovants comme le système de contact par immatriculation (cliquez pour en savoir plus), le contrôle technique avec rapport détaillé (photo/vidéo), et le système de clients mystères pour valoriser l'intégrité des prestataires. Découvrez également notre moteur de recherche intelligent pour des transactions et prestations simplifiées, où transparence, efficacité et sécurité sont nos priorités.");
-                        },
-                    ),
-                    const TextSpan(
-                      text: " et ",
-                      style: TextStyle(color: Colors.black),
-                    ),
-                    TextSpan(
-                      text: "Motors",
-                      style: const TextStyle(
-                        color: Colors.blue,
-                        fontSize: 14,
-                        decoration: TextDecoration.underline,
-                      ),
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () {
-                          _showModal(context, "Daddy Motors",
-                              "DaddyMotors.com révolutionne le monde des véhicules terrestres à moteur en regroupant sur une seule plateforme : des services innovants comme le système de contact par immatriculation (cliquez pour en savoir plus), le contrôle technique avec rapport détaillé (photo/vidéo), et le système de clients mystères pour valoriser l'intégrité des prestataires. Découvrez également notre moteur de recherche intelligent pour des transactions et prestations simplifiées, où transparence, efficacité et sécurité sont nos priorités.");
-                        },
-                    ),
-                  ])),
+              // RichText(
+              //     text: TextSpan(
+              //         text: "Presentation: ",
+              //         style: const TextStyle(fontSize: 15, color: Colors.black),
+              //         children: [
+              //       TextSpan(
+              //         text: 'daddymotors.com',
+              //         style: const TextStyle(
+              //           color: Colors.blue,
+              //           fontSize: 14,
+              //           decoration: TextDecoration.underline,
+              //         ),
+              //         recognizer: TapGestureRecognizer()
+              //           ..onTap = () {
+              //             _showModal(context, "DaddyMotors.com",
+              //                 "DaddyMotors.com révolutionne le monde des véhicules terrestres à moteur en regroupant sur une seule plateforme : des services innovants comme le système de contact par immatriculation (cliquez pour en savoir plus), le contrôle technique avec rapport détaillé (photo/vidéo), et le système de clients mystères pour valoriser l'intégrité des prestataires. Découvrez également notre moteur de recherche intelligent pour des transactions et prestations simplifiées, où transparence, efficacité et sécurité sont nos priorités.");
+              //           },
+              //       ),
+              //       const TextSpan(
+              //         text: " et ",
+              //         style: TextStyle(color: Colors.black),
+              //       ),
+              //       TextSpan(
+              //         text: "Motors",
+              //         style: const TextStyle(
+              //           color: Colors.blue,
+              //           fontSize: 14,
+              //           decoration: TextDecoration.underline,
+              //         ),
+              //         recognizer: TapGestureRecognizer()
+              //           ..onTap = () {
+              //             _showModal(context, "Daddy Motors",
+              //                 "DaddyMotors.com révolutionne le monde des véhicules terrestres à moteur en regroupant sur une seule plateforme : des services innovants comme le système de contact par immatriculation (cliquez pour en savoir plus), le contrôle technique avec rapport détaillé (photo/vidéo), et le système de clients mystères pour valoriser l'intégrité des prestataires. Découvrez également notre moteur de recherche intelligent pour des transactions et prestations simplifiées, où transparence, efficacité et sécurité sont nos priorités.");
+              //           },
+              //       ),
+              //     ])),
               // Text("Présentation: DaddyMotors.com"),
               // InfoDescriptionSlogan(
               //     presentation: "Présentation: ",
@@ -525,94 +525,94 @@ class _HomeScreenState extends State<HomeScreen> {
               //     modalContent: "modalContent"),
               // Text("Explication"),
 
-              Padding(
-                padding: const EdgeInsets.all(5.0),
-                child: Column(
-                  children: [
-                    _buildRow([
-                      "Entrez vos critères",
-                      "Filtrez les services",
-                      "Précisez vos besoins",
-                      "Accédez aux résultats"
-                    ]),
-                    const SizedBox(height: 16), // Espacement entre les sections
-                    // _buildRow(["Titre 5", "Titre 6", "Titre 7", "Titre 8"]),
-                    // const SizedBox(height: 16),
-                    // _buildRow(["Titre 9", "Titre 10", "Titre 11", "Titre 12"]),
-                  ],
-                ),
-              ),
+              // Padding(
+              //   padding: const EdgeInsets.all(5.0),
+              //   child: Column(
+              //     children: [
+              //       _buildRow([
+              //         "Entrez vos critères",
+              //         "Filtrez les services",
+              //         "Précisez vos besoins",
+              //         "Accédez aux résultats"
+              //       ]),
+              //       const SizedBox(height: 16), // Espacement entre les sections
+              //       // _buildRow(["Titre 5", "Titre 6", "Titre 7", "Titre 8"]),
+              //       // const SizedBox(height: 16),
+              //       // _buildRow(["Titre 9", "Titre 10", "Titre 11", "Titre 12"]),
+              //     ],
+              //   ),
+              // ),
 
-              Text("Filtre"),
-              SizedBox(
-                height: 10,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  // Menu déroulant 1
-                  Expanded(
-                    child: _buildDropdown(
-                      label: "Secteur géographique",
-                      value: dropdownValue1,
-                      options: options1,
-                      onChanged: (value) {
-                        setState(() {
-                          dropdownValue1 = value;
-                        });
-                      },
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  // Menu déroulant 2
-                  Expanded(
-                    child: _buildDropdown(
-                      label: "Services",
-                      value: dropdownValue2,
-                      options: options2,
-                      onChanged: (value) {
-                        setState(() {
-                          dropdownValue2 = value;
-                        });
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  // Menu déroulant 1
-                  Expanded(
-                    child: _buildDropdown(
-                      label: "Secteur géographique",
-                      value: dropdownValue1,
-                      options: options1,
-                      onChanged: (value) {
-                        setState(() {
-                          dropdownValue1 = value;
-                        });
-                      },
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  // Menu déroulant 2
-                  Expanded(
-                    child: _buildDropdown(
-                      label: "Services",
-                      value: dropdownValue2,
-                      options: options2,
-                      onChanged: (value) {
-                        setState(() {
-                          dropdownValue2 = value;
-                        });
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
+              // Text("Filtre"),
+              // SizedBox(
+              //   height: 10,
+              // ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     // Menu déroulant 1
+              //     Expanded(
+              //       child: _buildDropdown(
+              //         label: "Secteur géographique",
+              //         value: dropdownValue1,
+              //         options: options1,
+              //         onChanged: (value) {
+              //           setState(() {
+              //             dropdownValue1 = value;
+              //           });
+              //         },
+              //       ),
+              //     ),
+              //     const SizedBox(width: 8),
+              //     // Menu déroulant 2
+              //     Expanded(
+              //       child: _buildDropdown(
+              //         label: "Services",
+              //         value: dropdownValue2,
+              //         options: options2,
+              //         onChanged: (value) {
+              //           setState(() {
+              //             dropdownValue2 = value;
+              //           });
+              //         },
+              //       ),
+              //     ),
+              //   ],
+              // ),
+              // const SizedBox(height: 16),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     // Menu déroulant 1
+              //     Expanded(
+              //       child: _buildDropdown(
+              //         label: "Secteur géographique",
+              //         value: dropdownValue1,
+              //         options: options1,
+              //         onChanged: (value) {
+              //           setState(() {
+              //             dropdownValue1 = value;
+              //           });
+              //         },
+              //       ),
+              //     ),
+              //     const SizedBox(width: 8),
+              //     // Menu déroulant 2
+              //     Expanded(
+              //       child: _buildDropdown(
+              //         label: "Services",
+              //         value: dropdownValue2,
+              //         options: options2,
+              //         onChanged: (value) {
+              //           setState(() {
+              //             dropdownValue2 = value;
+              //           });
+              //         },
+              //       ),
+              //     ),
+              //   ],
+              // ),
+              // const SizedBox(height: 16),
 
               // Container(
               //   decoration: BoxDecoration(
@@ -674,79 +674,79 @@ class _HomeScreenState extends State<HomeScreen> {
               //   ),
               // ),
 
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.red),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: List.generate(_options.length, (index) {
-                    return Expanded(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            padding: EdgeInsets.symmetric(vertical: 5),
-                            decoration: BoxDecoration(
-                              color: _selectedIndex == index
-                                  ? Colors.red
-                                  : Colors.white,
-                              borderRadius: BorderRadius.horizontal(
-                                left: index == 0
-                                    ? Radius.circular(10)
-                                    : Radius.zero,
-                                right: index == _options.length - 1
-                                    ? Radius.circular(10)
-                                    : Radius.zero,
-                              ),
-                            ),
-                            alignment: Alignment.center,
-                            child: DropdownButtonHideUnderline(
-                              child: DropdownButton<String>(
-                                value: _selectedFilters[index].isNotEmpty
-                                    ? _selectedFilters[index]
-                                    : null,
-                                hint: Text(
-                                  _options[index],
-                                  style: TextStyle(
-                                    color: _selectedIndex == index
-                                        ? Colors.white
-                                        : Colors.black,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                dropdownColor: Colors.white,
-                                style: TextStyle(
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                                onChanged: (String? newValue) {
-                                  setState(() {
-                                    _selectedIndex = index;
-                                    _selectedFilters[index] = newValue!;
-                                  });
-                                },
-                                items: _getDropdownItems(index),
-                              ),
-                            ),
-                          ),
-                          if (index < _options.length - 1)
-                            Container(
-                              width: 1.5,
-                              height: 40,
-                              color: Colors.red,
-                            ),
-                        ],
-                      ),
-                    );
-                  }),
-                ),
-              ),
+              // Container(
+              //   decoration: BoxDecoration(
+              //     borderRadius: BorderRadius.circular(10),
+              //     border: Border.all(color: Colors.red),
+              //   ),
+              //   child: Row(
+              //     mainAxisSize: MainAxisSize.min,
+              //     children: List.generate(_options.length, (index) {
+              //       return Expanded(
+              //         child: Row(
+              //           mainAxisSize: MainAxisSize.min,
+              //           children: [
+              //             Container(
+              //               padding: EdgeInsets.symmetric(vertical: 5),
+              //               decoration: BoxDecoration(
+              //                 color: _selectedIndex == index
+              //                     ? Colors.red
+              //                     : Colors.white,
+              //                 borderRadius: BorderRadius.horizontal(
+              //                   left: index == 0
+              //                       ? Radius.circular(10)
+              //                       : Radius.zero,
+              //                   right: index == _options.length - 1
+              //                       ? Radius.circular(10)
+              //                       : Radius.zero,
+              //                 ),
+              //               ),
+              //               alignment: Alignment.center,
+              //               child: DropdownButtonHideUnderline(
+              //                 child: DropdownButton<String>(
+              //                   value: _selectedFilters[index].isNotEmpty
+              //                       ? _selectedFilters[index]
+              //                       : null,
+              //                   hint: Text(
+              //                     _options[index],
+              //                     style: TextStyle(
+              //                       color: _selectedIndex == index
+              //                           ? Colors.white
+              //                           : Colors.black,
+              //                       fontWeight: FontWeight.bold,
+              //                     ),
+              //                   ),
+              //                   dropdownColor: Colors.white,
+              //                   style: TextStyle(
+              //                     color: Colors.black,
+              //                     fontWeight: FontWeight.bold,
+              //                   ),
+              //                   onChanged: (String? newValue) {
+              //                     setState(() {
+              //                       _selectedIndex = index;
+              //                       _selectedFilters[index] = newValue!;
+              //                     });
+              //                   },
+              //                   items: _getDropdownItems(index),
+              //                 ),
+              //               ),
+              //             ),
+              //             if (index < _options.length - 1)
+              //               Container(
+              //                 width: 1.5,
+              //                 height: 40,
+              //                 color: Colors.red,
+              //               ),
+              //           ],
+              //         ),
+              //       );
+              //     }),
+              //   ),
+              // ),
 
-              SizedBox(
-                height: 10,
-              ),
+              // SizedBox(
+              //   height: 10,
+              // ),
               Center(
                 child: Container(
                   width: double.infinity, // Prend toute la largeur de l'écran
