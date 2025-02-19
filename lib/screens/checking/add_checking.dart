@@ -49,6 +49,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
           return Checking(
             categoryId: category.id,
             parentId: category.parentId,
+             
           );
         }).toList();
       });
@@ -144,6 +145,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
           observation: item['observation'],
           categoryId: item['category_id'],
           inspectionId: item['inspection_id'],
+           price: item['price'] ?? 0.0,
           mediaFiles: item['file'] != null ? List<File>.from(item['file']) : [],
         );
         checkingsToSend.add(checking);
@@ -186,6 +188,8 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
 
   void _addToSelectedItems(Checking checking) {
     // final inspectionId = checking.inspectionId ?? 1;
+      print("Vérification avant envoi : ${checking.price}"); // Debug
+
     final inspectionId = widget.inspectionId;
     final existingItemIndex = _selectedItems.indexWhere((item) =>
         item['category_id'] == checking.categoryId &&
@@ -195,6 +199,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
       _selectedItems[existingItemIndex]['color'] = checking.color;
       _selectedItems[existingItemIndex]['observation'] = checking.observation;
       _selectedItems[existingItemIndex]['file'] = checking.mediaFiles;
+      _selectedItems[existingItemIndex]['price'] = checking.price; // Ajout de la mise à jour de price
     } else {
       _selectedItems.add({
         'color': checking.color,
@@ -202,6 +207,7 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
         'category_id': checking.categoryId,
         'inspection_id': inspectionId,
         'file': checking.mediaFiles,
+        'price': checking.price,
       });
     }
   }
@@ -285,48 +291,6 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
       );
     }
 
-    // return Card(
-    //   margin: EdgeInsets.symmetric(vertical: 8.0),
-    //   child: Padding(
-    //     padding: const EdgeInsets.all(16.0),
-    //     child: Column(
-    //       crossAxisAlignment: CrossAxisAlignment.start,
-    //       children: [
-    //         Text('${category?.name ?? 'unconnu'}',
-    //             style: TextStyle(fontSize: 15)),
-    //         SizedBox(height: 20),
-    //         ColorSelectionGrid(
-    //           colorOptions: Checking.colorOptions,
-    //           colorLabels: [
-    //             'Bon État',
-    //             'Contrôle Nécessaire',
-    //             'Urgent à Réparer'
-    //           ], // Ajoutez ici les étiquettes correspondantes
-    //           selectedColor: checking.color,
-    //           onColorSelected: (newColor) {
-    //             setState(() {
-    //               checking.color = newColor;
-    //               _addToSelectedItems(checking);
-    //             });
-    //           },
-    //         ),
-    //         SizedBox(height: 20),
-    //         ObservationList(
-    //           categoryId: category?.id ?? 0,
-    //           onObservationSelected: (observation) {
-    //             setState(() {
-    //               checking.observation = observation.description;
-    //               _addToSelectedItems(checking);
-    //             });
-    //           },
-    //         ),
-    //         SizedBox(height: 10),
-    //         MediaButtons(checking: checking, picker: _picker),
-    //         SizedBox(height: 20),
-    //       ],
-    //     ),
-    //   ),
-    // );
 
     return Card(
       margin: EdgeInsets.symmetric(vertical: 16.0),
@@ -377,7 +341,65 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
               },
             ),
             SizedBox(height: 10),
-            // Boutons pour média centrés
+ 
+        //  TextField(
+        //   keyboardType: TextInputType.number,
+        //   decoration: InputDecoration(
+        //     labelText: 'Prix',
+        //     border: OutlineInputBorder(),
+        //     prefixIcon: Icon(Icons.euro),
+        //   ),
+        //   onChanged: (value) {
+        //     setState(() {
+        //        checking.price = double.tryParse(value) ?? 0; // Ensures an int is assigned
+        //       _addToSelectedItems(checking);
+        //           print("Prix mis à jour : ${checking.price}"); // Debug
+
+        //     });
+        //   },
+        // ),
+
+        TextField(
+  keyboardType: TextInputType.number,
+  decoration: InputDecoration(
+    labelText: 'Prix',
+    hintText: 'Entrez le prix',
+    prefixIcon: Icon(Icons.euro, color: Colors.blue),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10.0), // Bordure arrondie
+      borderSide: BorderSide(color: Colors.grey, width: 1.5),
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10.0),
+      borderSide: BorderSide(color: Colors.grey, width: 1.5),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10.0),
+      borderSide: BorderSide(color: Colors.blue, width: 2.0), // Bordure plus épaisse et colorée au focus
+    ),
+    errorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10.0),
+      borderSide: BorderSide(color: Colors.red, width: 1.5),
+    ),
+    focusedErrorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10.0),
+      borderSide: BorderSide(color: Colors.red, width: 2.0),
+    ),
+    filled: true,
+    fillColor: Colors.white, // Fond blanc pour une meilleure visibilité
+    contentPadding: EdgeInsets.symmetric(vertical: 14.0, horizontal: 16.0),
+  ),
+  onChanged: (value) {
+    setState(() {
+      checking.price = double.tryParse(value) ?? 0;
+      _addToSelectedItems(checking);
+      print("Prix mis à jour : ${checking.price}");
+    });
+  },
+),
+
+
+        SizedBox(height: 20),
             MediaButtons(checking: checking, picker: _picker),
             SizedBox(height: 20),
           ],
@@ -489,45 +511,4 @@ class _CategoryCheckingScreenState extends State<CategoryCheckingScreen> {
     );
   }
 
-  // Widget _buildNavigationButtons() {
-  //   return Row(
-  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //     children: [
-  //       // Bouton précédent uniquement si l'index n'est pas 0
-  //       if (_currentCategoryIndex > 0)
-  //         ElevatedButton(
-  //           onPressed: _previousCategory,
-  //           child: Text('Précédent'),
-  //         ),
-
-  //       // Si la catégorie actuelle est la dernière, afficher le bouton "Envoyer"
-  //       if (_currentCategoryIndex >= _checkings.length - 1)
-  //         ElevatedButton(
-  //           onPressed: _isLoading
-  //               ? null
-  //               : _finishSelection, // Désactiver si en chargement
-  //           child: _isLoading
-  //               ? Row(
-  //                   mainAxisSize: MainAxisSize.min,
-  //                   children: [
-  //                     SizedBox(
-  //                       width: 20,
-  //                       height: 20,
-  //                       child: CircularProgressIndicator(strokeWidth: 2),
-  //                     ),
-  //                     SizedBox(width: 10),
-  //                     Text('Envoi en cours...'),
-  //                   ],
-  //                 )
-  //               : Text('Envoyer'),
-  //         )
-  //       else
-  //         // Si ce n'est pas la dernière catégorie, afficher le bouton "Suivant"
-  //         ElevatedButton(
-  //           onPressed: _nextCategory,
-  //           child: Text('Suivant'),
-  //         ),
-  //     ],
-  //   );
-  // }
 }

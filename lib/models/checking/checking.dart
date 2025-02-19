@@ -159,6 +159,7 @@ class Checking {
   int? parentId;
   List<File> mediaFiles;
   Category? category;
+  double? price;
 
   static const List<String> statusOptions = [
     'OK',
@@ -176,6 +177,7 @@ class Checking {
     this.inspectionId,
     this.parentId,
     this.category,
+    this.price,
     List<File>? mediaFiles,
   }) : mediaFiles = mediaFiles ?? [];
 
@@ -188,6 +190,8 @@ class Checking {
       categoryId: json['category_id'] as int?,
       inspectionId: json['inspection_id'] as int?,
       parentId: json['parentId'] as int?,
+      price: json['price'] as double?,
+
       category:
           json['category'] != null ? Category.fromJson(json['category']) : null,
     );
@@ -203,6 +207,7 @@ class Checking {
       'inspection_id': inspectionId,
       'parent_id': parentId,
       'category': category != null ? category!.toJson() : null,
+      'price': price ?? 0,
       'file': mediaFiles,
     };
   }
