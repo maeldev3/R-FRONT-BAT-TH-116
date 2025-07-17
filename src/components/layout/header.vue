@@ -43,7 +43,7 @@
                             <li class="menu">
                                 <router-link to="/" @click="toggleMobileMenu" class="nav-link">Accueil</router-link>
                             </li>
-                            <li class="menu" v-if="isSuperAdmin || useRole(['commercial','Propositions commercial','Tiers'])">
+                            <li class="menu" >
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#commercial" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Commercial <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -132,7 +132,7 @@
                                         </li>
                                 </ul>
                             </li>
-                            <li v-if="isSuperAdmin || useRole(['Interventions','ModuleTechnicien'])" class="menu">
+                            <li  class="menu">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#intervention" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Intervention<svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -171,7 +171,7 @@
                                             </li>
                                 </ul>
                             </li>
-                            <li v-if="isSuperAdmin || useRole(['Produits'])" class="menu">
+                            <li  class="menu">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#produit" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Produit<svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -224,7 +224,7 @@
 
                                 </ul>
                             </li>
-                            <li  v-if="isSuperAdmin || useRole(['Stock'])" class="menu">
+                            <li   class="menu">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#entrepot" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Entrepot<svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -277,7 +277,7 @@
 
                                 </ul>
                             </li>
-                            <li v-if="isSuperAdmin || useRole(['Services','Utilisateur'])" class="menu">
+                            <li  class="menu">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#services" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Services<svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -312,7 +312,7 @@
                                 </ul>
                             </li>
 
-                            <li v-if="isSuperAdmin" class="menu">
+                            <li  class="menu">
                                 <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#batiment" aria-controls="dashboard" aria-expanded="false">
                                         <span class="mr-4">Batiment<svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -486,7 +486,7 @@
                         </li>
 
 
-                        <li class="nav-item dropdown" v-if="isSuperAdmin || useRole(['Produits'])">
+                        <li class="nav-item dropdown">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Produit
@@ -538,7 +538,7 @@
                         </li>
 
 
-                        <li class="nav-item dropdown" v-if="isSuperAdmin || useRole(['Services','Utilisateur'])">
+                        <li class="nav-item dropdown">
                             <router-link to="#" data-bs-toggle="dropdown" aria-expanded="false"
                                 class="dropdown-toggle nav-link">
                                 Services
