@@ -43,7 +43,6 @@ app.*.map.json
 /android/app/release
 
 
-<<<<<<< HEAD
 # Ignorer les fichiers de construction Flutter
 .dart_tool/chrome-device/
 
@@ -55,8 +54,9 @@ build/
 .flutter-plugins-dependencies
 .packages
 flutter_assets/
-=======
->>>>>>> fb2c6e149b2a621718826674cc86668307b2ab03
+
+.cache/
+*.dill
 
 # Ignorer les fichiers de construction Android
 android/.gradle/
